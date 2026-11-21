@@ -1,5 +1,7 @@
 # Aurora 水体架构：先明确职责，再增加效果
 
+当前实现与各模块边界见[水管线 A–L 对照](WATER_PIPELINE.zh-CN.md)。以下保留首次拆分 M0 时的架构与验收记录。
+
 M0 之后的实现见[水体 M1](WATER_M1_OPTICS.zh-CN.md)，其中列出实际启用的缓冲格式、透明层判定和显存成本。本文后面的紧凑型缓冲布局仍是备选设计。
 
 更新日期：2026-11-21。[English](WATER_ARCHITECTURE.md) · [水体路线图](WATER_ROADMAP.zh-CN.md)。

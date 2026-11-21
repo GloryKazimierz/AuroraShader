@@ -1,5 +1,7 @@
 # Aurora water architecture: contracts before effects
 
+For the current water stages, capabilities and buffers, see the [project overview](../README.md#current-features) and [A–L implementation table](WATER_PIPELINE.zh-CN.md). This page preserves the original M0 design and acceptance record.
+
 The implementation following M0 is documented in [Water M1](WATER_M1_OPTICS.md), including its actual attachment formats, ownership guards and memory cost. The compact typed layout described below remains a design alternative.
 
 Updated: 2026-11-21. [中文](WATER_ARCHITECTURE.zh-CN.md) · [Water roadmap](WATER_ROADMAP.md).
