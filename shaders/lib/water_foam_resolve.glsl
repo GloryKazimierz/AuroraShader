@@ -83,6 +83,9 @@ vec3 resolveWaterFoam(vec3 resolvedScene, ivec2 pixel, ivec2 size, out vec4 hist
         historyMetadata=vec2(depth,float(frameCounter+1));
     }
 #endif
+#ifdef AURORA_WATER_DIAGNOSTIC_ACTIVE
+    waterDiagnosticFoam=coverage;
+#endif
     if(coverage<=0.0)return resolvedScene;
     vec3 light=celestialUnit(shadowLightPosition);
     float visibility=waterInterfaceVisibility(point,normal,light);

@@ -116,6 +116,29 @@ def water_temporal_configurations():
     for variant in variants:yield 'composite5',dict(enabled,**variant)
 
 
+def water_diagnostic_configurations():
+    for mode in (1,2,3):
+        enabled=dict(WATER_DIAGNOSTIC=mode,WATER_OPTICS=0,WATER_STYLE=0,IRIS_FEATURE_PER_BUFFER_BLENDING=True)
+        for name in ('gbuffers_water','deferred','composite','composite1','composite2','composite5','final'):
+            yield name,enabled
+        for variant in ({'WATER_FOAM':1},{'WATER_FOAM':2},{'WATER_REFRACTION':1},{'WATER_REFRACTION':3},
+                        {'DEBUG_VIEW':7},{'IRIS_FEATURE_PER_BUFFER_BLENDING':False},
+                        {'WATER_FFT':1,'IRIS_FEATURE_COMPUTE_SHADERS':True,'IRIS_FEATURE_CUSTOM_IMAGES':True}):
+            yield 'composite1',dict(enabled,**variant)
+        for variant in ({'IRIS_FEATURE_PER_BUFFER_BLENDING':False},{'SCENE_COLOR_MODE':0},{'DEBUG_VIEW':9}):
+            yield 'final',dict(enabled,**variant)
+
+
+    observed=dict(WATER_DIAGNOSTIC=4,WATER_OPTICS=1,WATER_STYLE=1,WATER_CAUSTICS=1,WATER_NEARCLIP=0,IRIS_FEATURE_PER_BUFFER_BLENDING=True)
+    for name in ('gbuffers_water','shadow','deferred','composite1','composite2','composite5','final'):
+        yield name,observed
+    for variant in ({'WATER_OPTICS':0},{'WATER_STYLE':0},{'WATER_CAUSTICS':0},{'SHADOWS_ENABLED':False},
+                    {'IRIS_FEATURE_PER_BUFFER_BLENDING':False},{'SCENE_COLOR_MODE':0},{'WATER_NEARCLIP':1},
+                    {'DEBUG_VIEW':4},{'DEBUG_VIEW':7},{'DEBUG_VIEW':8},{'DEBUG_VIEW':9},
+                    {'WATER_FFT':1,'IRIS_FEATURE_COMPUTE_SHADERS':True,'IRIS_FEATURE_CUSTOM_IMAGES':True}):
+        yield 'final',dict(observed,**variant)
+
+
 def configurations():
     # Every geometry category, prepare and fullscreen path in both storage modes.
     for mode in (0, 1):
@@ -259,6 +282,7 @@ def configurations():
     yield from water_debug_configurations()
     yield from water_optics_configurations()
     yield from water_temporal_configurations()
+    yield from water_diagnostic_configurations()
 
     # M17 adds actual profile selections without replacing prior configurations.
     from validate_settings_profiles import profile_configurations
@@ -268,6 +292,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--compiler', help='Path to installed glslangValidator')
     scope = parser.add_mutually_exclusive_group()
+    scope.add_argument('--water-diagnostic-only',action='store_true',help='Compile water diagnostic gates')
     scope.add_argument('--water-temporal-only',action='store_true',help='Compile K temporal routes')
     scope.add_argument('--water-optics-only', action='store_true', help='Compile the water optics and capability matrix')
     scope.add_argument('--profiles-only', action='store_true', help='Compile only the actual M17 profile/program pairs')
@@ -276,7 +301,9 @@ def main():
     compiler = args.compiler or shutil.which('glslangValidator')
     if not compiler:
         raise SystemExit('glslangValidator unavailable; install separately or pass --compiler. No runtime validation performed.')
-    if args.water_temporal_only:
+    if args.water_diagnostic_only:
+        configs=list(water_diagnostic_configurations())
+    elif args.water_temporal_only:
         configs=list(water_temporal_configurations())
     elif args.water_optics_only:
         configs = list(water_optics_configurations())

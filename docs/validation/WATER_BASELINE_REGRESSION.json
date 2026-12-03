@@ -1,0 +1,133 @@
+{
+  "ok": true,
+  "source_commit": "5ab6f4c085e6c2e8a50d2a542a5067d8640020ef",
+  "shader_sha256": "7bfbfe8ed207efbd5dbc527db009b528f5f364c75378ed56be1748c9df89725d",
+  "scope": "Independent native Windows replay of the original spectral-normal release at its recorded revision.",
+  "driver": {
+    "vendor": "Intel",
+    "renderer": "Intel(R) Iris(R) Xe Graphics",
+    "version": "3.3.0 - Build 31.0.101.3962",
+    "glsl_version": "3.30 - Build 31.0.101.3962",
+    "major": 3,
+    "minor": 3,
+    "profile_mask": 2,
+    "profile": "compatibility",
+    "max_texture_size": 16384,
+    "max_texture_units": 32,
+    "max_draw_buffers": 8,
+    "max_color_attachments": 8
+  },
+  "suites": {
+    "filtered-waves": {
+      "started_utc": "2026-11-21T19:55:28.237283+00:00",
+      "report_sha256": "f37c25a01dc1a54cd0ed69e46f7d0dec9094c36836c4bb245a4c8f3ef122b4a6",
+      "checks": [
+        "controls",
+        "water_filtered_waves"
+      ]
+    },
+    "screen-reflections": {
+      "started_utc": "2026-11-21T19:58:38.868703+00:00",
+      "report_sha256": "94177e17ef007b29993ff2cacf0948925b104817e4a5b076a6b33223a9711c1e",
+      "checks": [
+        "controls",
+        "water_screen_reflection"
+      ]
+    },
+    "snapshot": {
+      "started_utc": "2026-11-21T19:55:28.236283+00:00",
+      "report_sha256": "72e4fabf2640b397b82937d1df3d9378775d686f0873b6e5ceeb7c6ad2f2c886",
+      "checks": [
+        "controls",
+        "water_snapshot"
+      ]
+    },
+    "water-bounds": {
+      "started_utc": "2026-11-21T20:12:02.910425+00:00",
+      "report_sha256": "eb2f6912c3e59c65a9cbf8327c9da7152564afbf41936ef4922ad34df6da2f8d",
+      "checks": [
+        "water_bounds"
+      ]
+    },
+    "water-caustic-waves": {
+      "started_utc": "2026-11-21T20:38:57.490674+00:00",
+      "report_sha256": "0914172b85efab2a5526c34e692f7b1286437cb226f9b640d92f7b71aa72bb57",
+      "checks": [
+        "water_caustic_waves"
+      ]
+    },
+    "water-caustics": {
+      "started_utc": "2026-11-21T20:36:54.783998+00:00",
+      "report_sha256": "22b57d0735f776289ca136e1ee9f25d4376ad180f9ed5a8c185b1d6180e18c20",
+      "checks": [
+        "water_caustics"
+      ]
+    },
+    "water-debug": {
+      "started_utc": "2026-11-21T19:58:51.153020+00:00",
+      "report_sha256": "016f202502f9d834b4e8014fdaeb21c4c2066e5945cd598217968ee97f5df0c2",
+      "checks": [
+        "water_debug"
+      ]
+    },
+    "water-foam": {
+      "started_utc": "2026-11-21T20:13:13.459345+00:00",
+      "report_sha256": "f74b27cdc044fc1b12a8f8a45cec262256e2c3b89770c450f57e4395fa13c3a2",
+      "checks": [
+        "water_foam"
+      ]
+    },
+    "water-glints": {
+      "started_utc": "2026-11-21T20:34:44.026265+00:00",
+      "report_sha256": "0fb643e2260292b04025a2ce8ebf7ec515dd9b749eeab2b862fabb1999ec43b9",
+      "checks": [
+        "water_glints"
+      ]
+    },
+    "water-materials": {
+      "started_utc": "2026-11-21T20:39:59.007491+00:00",
+      "report_sha256": "3d6bf8cb02eae92c84702bec94268539b3a5a74260c1e7d8d078ce755e292e63",
+      "checks": [
+        "water_materials"
+      ]
+    },
+    "water-motion": {
+      "started_utc": "2026-11-21T20:30:09.975946+00:00",
+      "report_sha256": "e617613b647da31b0bce58cbf9582456bc5e7bd1d0ab3384797795386da5191e",
+      "checks": [
+        "water_current",
+        "water_ripples"
+      ]
+    },
+    "water-refraction": {
+      "started_utc": "2026-11-21T20:17:05.085251+00:00",
+      "report_sha256": "b55ae82e0dd63a83701da2587c2ff3656f2fdffd2adcce3d778249a0e264604f",
+      "checks": [
+        "water_refraction"
+      ]
+    },
+    "water-stability": {
+      "started_utc": "2026-11-21T20:10:40.598599+00:00",
+      "report_sha256": "1f54c83c1d5b845f079a2c926ac31d8afc8e45f3c44206505f8b16f60193af4d",
+      "checks": [
+        "water_reflection_stability"
+      ]
+    },
+    "water-transport": {
+      "started_utc": "2026-11-21T20:00:03.169244+00:00",
+      "report_sha256": "1d3bc2a15e850793b09e24cfff2d892c60d02b1ec8f3533242104705341aa17b",
+      "checks": [
+        "controls",
+        "water_optics_capture",
+        "water_transport"
+      ]
+    },
+    "water-underwater": {
+      "started_utc": "2026-11-21T20:30:34.153741+00:00",
+      "report_sha256": "1e54758602d22e96183b65db048ce4318c5ff3df8261da6649b8a13b1b1534d5",
+      "checks": [
+        "water_underwater"
+      ]
+    }
+  }
+}

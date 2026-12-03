@@ -371,6 +371,8 @@ if __name__ == '__main__':
     test_foam_routes()
     test_underwater_routes()
     test_temporal()
+    from validate_water_diagnostic import diagnostic_tests
+    diagnostic_tests()
     if args.migration_base:
         test_planar_migration(args.migration_base)
     test_lab()

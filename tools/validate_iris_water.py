@@ -328,6 +328,39 @@ def verify(work, iris_jar, slf4j_jar, fastutil_jar):
         lines.append(['shader',name,'0,12' if active else '0','RGBA32F' if active else '-',str(int(active)),'resolveWaterTemporal('])
     for body,optics in product(range(5),range(2)):
         lines.append(['biome_weights',str(body),str(optics)])
+    # Diagnostic selection explicitly acquires auxiliary water data, independent
+    # of normal optics/style controls; legacy views still win.
+    for mode,support,hdr,debug in product((1,2,3),(0,1),(0,1),(0,1)):
+        opts=dict(WATER_DIAGNOSTIC=mode,WATER_OPTICS=0,WATER_STYLE=0,SCENE_COLOR_MODE=hdr,
+                  DEBUG_VIEW=7*debug,WATER_TRACE_TILES=0,WATER_SCREEN_REFLECTIONS=0,
+                  WATER_REFRACTION=0,WATER_FOAM=0,WATER_TEMPORAL=1)
+        if support:opts[FEATURE]=1
+        active=bool(support and hdr and not debug)
+        lines.append(['settings',str(int(active)),str(int(bool(support and (active or debug)))),
+                      '0',*(f'{k}={v}' for k,v in opts.items())])
+        entries=[('gbuffers_water','0,7,8' if active else ('0,7' if debug else '0'),
+                  'RGBA32F' if debug else '-',active,'captureWaterOpticsSurface('),
+                 ('deferred','0,5,6,7,8,9' if active else '0,5,6','RGBA32F,RGBA8,R16F' if active else '-',active,'waterOpticsDirectionalFraction('),
+                 ('composite1','0','-',active,'waterDiagnosticColor('),
+                 ('final','-','-',active,'ivec2 diagnosticSize'),
+                 ('composite5','0','-',False,'resolveWaterTemporal(')]
+        for program,target,formats,present,marker in entries:
+            name='diagnostic-'+program+'-'+''.join(map(str,(mode,support,hdr,debug)))+'.fsh'
+            (work/name).write_text(configure(expand(SHADERS/(program+'.fsh')),opts),encoding='utf-8')
+            lines.append(['shader',name,target,formats,str(int(present)),marker])
+    # Mode4 consumes existing resources only; legacy debug keeps precedence.
+    for support,optics,style,caustics,debug in product((0,1),repeat=5):
+        opts=dict(WATER_DIAGNOSTIC=4,WATER_OPTICS=optics,WATER_STYLE=style,WATER_CAUSTICS=caustics,
+                  WATER_NEARCLIP=0,SCENE_COLOR_MODE=1,DEBUG_VIEW=7*debug,WATER_TRACE_TILES=0,
+                  WATER_SCREEN_REFLECTIONS=0,WATER_REFRACTION=0,WATER_FOAM=0,WATER_TEMPORAL=1)
+        if support:opts[FEATURE]=1
+        active=bool(support and optics and style and not debug)
+        evidence=bool(active and caustics)
+        lines.append(['settings',str(int(active)),str(int(bool(support and (active or debug)))),
+                      '0',*(f'{k}={v}' for k,v in opts.items())])
+        name='diagnostic4-final-'+''.join(map(str,(support,optics,style,caustics,debug)))+'.fsh'
+        (work/name).write_text(configure(expand(SHADERS/'final.fsh'),opts),encoding='utf-8')
+        lines.append(['shader',name,'-','-',str(int(evidence)),'classifyWaterNearClip(eye,nearPoint'])
     (work/'cases.tsv').write_text('\n'.join('\t'.join(row) for row in lines),encoding='utf-8')
     env=dict(os.environ,TEMP=str(work),TMP=str(work),TMPDIR=str(work))
     subprocess.run(['javac','-J-XX:-UsePerfData',f'-J-Djava.io.tmpdir={work}','-cp',cp,str(java)],

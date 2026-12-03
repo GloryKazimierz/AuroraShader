@@ -1,0 +1,459 @@
+{
+  "ok": false,
+  "candidate_shader_sha256": "fa36161367efb2ae4dff07e793115d369224f943b844835e9b9a6cbb967f03a0",
+  "phase": "all",
+  "batches": [
+    {
+      "round": 1,
+      "index": 0,
+      "label": "A",
+      "warmup": 6,
+      "samples_ms": [
+        8.732048,
+        8.637512,
+        9.713704,
+        8.724144,
+        8.628048,
+        8.647236,
+        9.632064,
+        8.730488,
+        8.669908,
+        9.16812,
+        8.7334,
+        8.63824,
+        9.6668,
+        8.729032,
+        8.667464,
+        9.5732,
+        8.723,
+        8.644376,
+        9.019244,
+        8.764236,
+        8.638656,
+        9.554584,
+        8.744736,
+        8.653632,
+        9.789208
+      ],
+      "median_ms": 8.730488,
+      "p95_ms": 9.713704,
+      "rgba16f_comparison": {
+        "changed_rgb_pixels": 0,
+        "max_rgb_difference": 0.0,
+        "max_alpha_difference": 0.0,
+        "byte_identical": true
+      }
+    }
+  ],
+  "rounds": [],
+  "scope": "One analytic Newton exact-coordinate break candidate. Actual composite1/Coastal profile with 87.5 percent authored water. GPU shared with unrelated correctness jobs; no exclusive timing or Minecraft FPS claim.",
+  "source_checks": {
+    "unrelated_shader_files_pinned": 157,
+    "single_exact_insertion": true,
+    "spectral_active_tokens_identical": true
+  },
+  "profile": {
+    "SHADOWS_ENABLED": true,
+    "SHADOW_FILTER": "1",
+    "BLOOM_ENABLED": "1",
+    "AURORA_ENABLED": "1",
+    "WATER_WAVES": "1",
+    "WATER_DEPTH_TINT": "1",
+    "FOLIAGE_WIND": "1",
+    "WATER_OPTICS": "1",
+    "WATER_FFT": "0",
+    "WATER_UNDERWATER": "0",
+    "WATER_REFRACTION": "0",
+    "WATER_CELESTIAL_GLINT": "1",
+    "WATER_FLOW": "1",
+    "WATER_INTERACTIONS": "1",
+    "WATER_FOAM": "1",
+    "WATER_CAUSTICS": "0",
+    "WATER_SURFACE_DETAIL": "1",
+    "WATER_SCREEN_REFLECTIONS": "0",
+    "WATER_TRACE_TILES": "1",
+    "WATER_REFLECTION_STEPS": "64",
+    "WATER_STYLE": "1",
+    "SCENE_COLOR_MODE": "1",
+    "DEBUG_VIEW": "0",
+    "IRIS_FEATURE_PER_BUFFER_BLENDING": true
+  },
+  "correctness": {
+    "cases": [
+      {
+        "size": [
+          96,
+          54
+        ],
+        "night": false,
+        "speed": 0,
+        "seconds": 0.0,
+        "comparison": {
+          "changed_rgb_pixels": 0,
+          "max_rgb_difference": 0.0,
+          "max_alpha_difference": 0.0,
+          "byte_identical": true
+        }
+      },
+      {
+        "size": [
+          96,
+          54
+        ],
+        "night": false,
+        "speed": 0,
+        "seconds": 17.0,
+        "comparison": {
+          "changed_rgb_pixels": 0,
+          "max_rgb_difference": 0.0,
+          "max_alpha_difference": 0.0,
+          "byte_identical": true
+        }
+      },
+      {
+        "size": [
+          96,
+          54
+        ],
+        "night": false,
+        "speed": 0,
+        "seconds": 199.999,
+        "comparison": {
+          "changed_rgb_pixels": 0,
+          "max_rgb_difference": 0.0,
+          "max_alpha_difference": 0.0,
+          "byte_identical": true
+        }
+      },
+      {
+        "size": [
+          96,
+          54
+        ],
+        "night": false,
+        "speed": 1,
+        "seconds": 0.0,
+        "comparison": {
+          "changed_rgb_pixels": 0,
+          "max_rgb_difference": 0.0,
+          "max_alpha_difference": 0.0,
+          "byte_identical": true
+        }
+      },
+      {
+        "size": [
+          96,
+          54
+        ],
+        "night": false,
+        "speed": 1,
+        "seconds": 17.0,
+        "comparison": {
+          "changed_rgb_pixels": 0,
+          "max_rgb_difference": 0.0,
+          "max_alpha_difference": 0.0,
+          "byte_identical": true
+        }
+      },
+      {
+        "size": [
+          96,
+          54
+        ],
+        "night": false,
+        "speed": 1,
+        "seconds": 199.999,
+        "comparison": {
+          "changed_rgb_pixels": 0,
+          "max_rgb_difference": 0.0,
+          "max_alpha_difference": 0.0,
+          "byte_identical": true
+        }
+      },
+      {
+        "size": [
+          96,
+          54
+        ],
+        "night": false,
+        "speed": 2,
+        "seconds": 0.0,
+        "comparison": {
+          "changed_rgb_pixels": 0,
+          "max_rgb_difference": 0.0,
+          "max_alpha_difference": 0.0,
+          "byte_identical": true
+        }
+      },
+      {
+        "size": [
+          96,
+          54
+        ],
+        "night": false,
+        "speed": 2,
+        "seconds": 17.0,
+        "comparison": {
+          "changed_rgb_pixels": 0,
+          "max_rgb_difference": 0.0,
+          "max_alpha_difference": 0.0,
+          "byte_identical": true
+        }
+      },
+      {
+        "size": [
+          96,
+          54
+        ],
+        "night": false,
+        "speed": 2,
+        "seconds": 199.999,
+        "comparison": {
+          "changed_rgb_pixels": 0,
+          "max_rgb_difference": 0.0,
+          "max_alpha_difference": 0.0,
+          "byte_identical": true
+        }
+      },
+      {
+        "size": [
+          96,
+          54
+        ],
+        "night": true,
+        "speed": 0,
+        "seconds": 0.0,
+        "comparison": {
+          "changed_rgb_pixels": 0,
+          "max_rgb_difference": 0.0,
+          "max_alpha_difference": 0.0,
+          "byte_identical": true
+        }
+      },
+      {
+        "size": [
+          96,
+          54
+        ],
+        "night": true,
+        "speed": 0,
+        "seconds": 17.0,
+        "comparison": {
+          "changed_rgb_pixels": 0,
+          "max_rgb_difference": 0.0,
+          "max_alpha_difference": 0.0,
+          "byte_identical": true
+        }
+      },
+      {
+        "size": [
+          96,
+          54
+        ],
+        "night": true,
+        "speed": 0,
+        "seconds": 199.999,
+        "comparison": {
+          "changed_rgb_pixels": 0,
+          "max_rgb_difference": 0.0,
+          "max_alpha_difference": 0.0,
+          "byte_identical": true
+        }
+      },
+      {
+        "size": [
+          96,
+          54
+        ],
+        "night": true,
+        "speed": 1,
+        "seconds": 0.0,
+        "comparison": {
+          "changed_rgb_pixels": 0,
+          "max_rgb_difference": 0.0,
+          "max_alpha_difference": 0.0,
+          "byte_identical": true
+        }
+      },
+      {
+        "size": [
+          96,
+          54
+        ],
+        "night": true,
+        "speed": 1,
+        "seconds": 17.0,
+        "comparison": {
+          "changed_rgb_pixels": 0,
+          "max_rgb_difference": 0.0,
+          "max_alpha_difference": 0.0,
+          "byte_identical": true
+        }
+      },
+      {
+        "size": [
+          96,
+          54
+        ],
+        "night": true,
+        "speed": 1,
+        "seconds": 199.999,
+        "comparison": {
+          "changed_rgb_pixels": 0,
+          "max_rgb_difference": 0.0,
+          "max_alpha_difference": 0.0,
+          "byte_identical": true
+        }
+      },
+      {
+        "size": [
+          96,
+          54
+        ],
+        "night": true,
+        "speed": 2,
+        "seconds": 0.0,
+        "comparison": {
+          "changed_rgb_pixels": 0,
+          "max_rgb_difference": 0.0,
+          "max_alpha_difference": 0.0,
+          "byte_identical": true
+        }
+      },
+      {
+        "size": [
+          96,
+          54
+        ],
+        "night": true,
+        "speed": 2,
+        "seconds": 17.0,
+        "comparison": {
+          "changed_rgb_pixels": 0,
+          "max_rgb_difference": 0.0,
+          "max_alpha_difference": 0.0,
+          "byte_identical": true
+        }
+      },
+      {
+        "size": [
+          96,
+          54
+        ],
+        "night": true,
+        "speed": 2,
+        "seconds": 199.999,
+        "comparison": {
+          "changed_rgb_pixels": 0,
+          "max_rgb_difference": 0.0,
+          "max_alpha_difference": 0.0,
+          "byte_identical": true
+        }
+      },
+      {
+        "size": [
+          97,
+          55
+        ],
+        "night": false,
+        "speed": 0,
+        "seconds": 199.999,
+        "comparison": {
+          "changed_rgb_pixels": 0,
+          "max_rgb_difference": 0.0,
+          "max_alpha_difference": 0.0,
+          "byte_identical": true
+        }
+      },
+      {
+        "size": [
+          97,
+          55
+        ],
+        "night": false,
+        "speed": 1,
+        "seconds": 199.999,
+        "comparison": {
+          "changed_rgb_pixels": 0,
+          "max_rgb_difference": 0.0,
+          "max_alpha_difference": 0.0,
+          "byte_identical": true
+        }
+      },
+      {
+        "size": [
+          97,
+          55
+        ],
+        "night": false,
+        "speed": 2,
+        "seconds": 199.999,
+        "comparison": {
+          "changed_rgb_pixels": 0,
+          "max_rgb_difference": 0.0,
+          "max_alpha_difference": 0.0,
+          "byte_identical": true
+        }
+      },
+      {
+        "size": [
+          97,
+          55
+        ],
+        "night": true,
+        "speed": 0,
+        "seconds": 199.999,
+        "comparison": {
+          "changed_rgb_pixels": 0,
+          "max_rgb_difference": 0.0,
+          "max_alpha_difference": 0.0,
+          "byte_identical": true
+        }
+      },
+      {
+        "size": [
+          97,
+          55
+        ],
+        "night": true,
+        "speed": 1,
+        "seconds": 199.999,
+        "comparison": {
+          "changed_rgb_pixels": 0,
+          "max_rgb_difference": 0.0,
+          "max_alpha_difference": 0.0,
+          "byte_identical": true
+        }
+      },
+      {
+        "size": [
+          97,
+          55
+        ],
+        "night": true,
+        "speed": 2,
+        "seconds": 199.999,
+        "comparison": {
+          "changed_rgb_pixels": 0,
+          "max_rgb_difference": 0.0,
+          "max_alpha_difference": 0.0,
+          "byte_identical": true
+        }
+      }
+    ],
+    "paired_pixels": 125322,
+    "active_controls": {
+      "foam": {
+        "changed_rgb_pixels": 1234,
+        "max_rgb_difference": 0.232421875,
+        "max_alpha_difference": 0.0
+      },
+      "bioluminescence": {
+        "changed_rgb_pixels": 761,
+        "max_rgb_difference": 0.144287109375,
+        "max_alpha_difference": 0.0
+      }
+    }
+  },
+  "error": "RuntimeError: Candidate changed actual RGBA16F output:{'changed_rgb_pixels': 10, 'max_rgb_difference': 0.000244140625, 'max_alpha_difference': 0.0, 'byte_identical': False}"
+}

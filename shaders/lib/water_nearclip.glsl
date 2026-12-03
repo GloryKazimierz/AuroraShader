@@ -1,7 +1,7 @@
 #ifndef AURORA_WATER_NEARCLIP_INCLUDED
 #define AURORA_WATER_NEARCLIP_INCLUDED
 #include "/lib/water_nearclip_settings.glsl"
-#ifdef AURORA_WATER_NEARCLIP_ACTIVE
+#ifdef AURORA_WATER_NEARCLIP_EVIDENCE
 #include "/lib/water_caustics.glsl"
 // Geometry comes from raw matched depth; packed wave normals never move the interface.
 struct WaterNearPatch { vec3 p[4]; vec3 normal; float bedTop; float bedBottom; ivec2 key; };

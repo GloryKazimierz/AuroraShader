@@ -275,3 +275,13 @@ option.WATER_NEARCLIP=Shallow bed near the waterline
 value.WATER_NEARCLIP.0=Off
 value.WATER_NEARCLIP.1=Finite shadow evidence
 option.WATER_NEARCLIP.comment=Requires shadow-space caustics. Corrects a fully submerged view of a shallow, level bed when the water column is observed. Costs additional shadow reads.
+
+# Water production-data diagnostics.
+screen.WATER_DIAGNOSTICS=Water Diagnostics
+option.WATER_DIAGNOSTIC=Water Data View
+option.WATER_DIAGNOSTIC.comment=Views 1-3 request auxiliary capture; blue means disabled, magenta unsupported. View 4 uses existing caustic evidence: blue water, amber air, gray unknown. Existing Debug View wins.
+value.WATER_DIAGNOSTIC.0=Off
+value.WATER_DIAGNOSTIC.1=Water Path (0-16 m)
+value.WATER_DIAGNOSTIC.2=SSR Status / Confidence
+value.WATER_DIAGNOSTIC.3=Foam Coverage
+value.WATER_DIAGNOSTIC.4=Near-Clip Medium

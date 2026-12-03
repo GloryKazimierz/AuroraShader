@@ -15,6 +15,10 @@ uniform sampler2D colortex7;
 uniform sampler2D colortex8;
 uniform sampler2D depthtex0;
 uniform vec3 shadowLightPosition;
+#ifdef AURORA_WATER_DIAGNOSTIC_ACTIVE
+#include "/lib/water_foam_settings.glsl"
+#include "/lib/water_diagnostic.glsl"
+#endif
 #include "/lib/water_refraction_settings.glsl"
 #include "/lib/water_refraction.glsl"
 #include "/lib/water_refraction_transport.glsl"
@@ -122,6 +126,9 @@ vec3 resolveWaterOptics(vec3 nativeScene, ivec2 pixel, ivec2 size) {
         confidence *= 1.0 - smoothstep(max(0.25, viewMeters * 0.05), max(0.5, viewMeters * 0.15), difference);
     }
     if (confidence <= 0.0) return nativeScene;
+#ifdef AURORA_WATER_DIAGNOSTIC_ACTIVE
+    waterDiagnosticPath=viewMeters;waterDiagnosticPathKind=1;
+#endif
     float lightCosine = clamp(dot(celestialUnit(shadowLightPosition), up), 0.0, 1.0);
     float underwaterCosine = sqrt(max(1.0 - (1.0 - lightCosine * lightCosine)
                                       / (params.refractiveIndex * params.refractiveIndex), 0.0));
@@ -182,6 +189,12 @@ vec3 resolveWaterOptics(vec3 nativeScene, ivec2 pixel, ivec2 size) {
         int steps, outcome;
         bool hit = traceWaterSceneClassified(surfaceView + up * 0.01, reflectedDirection,
                             hitPixel, hitView, hitRGB, hitDistance, hitConfidence, steps, outcome);
+#ifdef AURORA_WATER_DIAGNOSTIC_ACTIVE
+#if WATER_SCREEN_REFLECTIONS != 0
+        waterDiagnosticReflection=outcome;
+        if(hit)waterDiagnosticReflection=WATER_TRACE_INVALID; // q must also be usable below.
+#endif
+#endif
         // A known opaque intersection or malformed source cannot reveal sky.
         // Missing off-screen/range information remains an explicitly approximate fallback.
         if (outcome == WATER_TRACE_HIT || outcome == WATER_TRACE_OCCLUDED || outcome == WATER_TRACE_INVALID)
@@ -191,6 +204,9 @@ vec3 resolveWaterOptics(vec3 nativeScene, ivec2 pixel, ivec2 size) {
             // M1's negative share sentinel rejects that source for reflections too.
             float reflectedShare = texelFetch(colortex9, hitPixel, 0).r;
             if (waterResolveScalar(reflectedShare) && reflectedShare >= 0.0 && reflectedShare <= 1.0) {
+#ifdef AURORA_WATER_DIAGNOSTIC_ACTIVE
+                waterDiagnosticReflection=WATER_TRACE_HIT;waterDiagnosticConfidence=hitConfidence;
+#endif
                 vec3 filteredRadiance = waterFilteredReflectionRadiance(hitPixel, hitView, hitRGB);
                 vec3 segmentRadiance = waterReflectedAtmosphere(filteredRadiance, surfaceView, hitView);
                 resolved = mix(resolved, mix(transmitted, segmentRadiance, reflectionWeight), hitConfidence);

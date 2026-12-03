@@ -2,6 +2,7 @@
 #define AURORA_BLOOM_INCLUDED
 #include "/lib/bloom_settings.glsl"
 #include "/lib/pipeline_settings.glsl"
+#include "/lib/water_diagnostic_settings.glsl"
 #include "/lib/lighting_settings.glsl"
 
 // Storage protection for the new RGBA16F path, not an artistic display clamp.
@@ -12,7 +13,7 @@ vec3 bloomSafe(vec3 value) {
     return vec3(bloomSafeComponent(value.r), bloomSafeComponent(value.g), bloomSafeComponent(value.b));
 }
 bool bloomActive() {
-#if BLOOM_ENABLED == 0 || SCENE_COLOR_MODE == 0 || DEBUG_VIEW != 0
+#if BLOOM_ENABLED == 0 || SCENE_COLOR_MODE == 0 || DEBUG_VIEW != 0 || WATER_DIAGNOSTIC > 0
     return false;
 #else
     return BLOOM_STRENGTH > 0.0;

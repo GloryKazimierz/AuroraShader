@@ -4,6 +4,8 @@ AuroraShader pairs azure days, coral sunsets and indigo nights with world-anchor
 
 [Four water bodies at three depths](docs/validation/WATER_MATERIALS_views.png) · [中文画质与水色指南](docs/WATER_MATERIALS_AND_PRESETS.zh-CN.md) · [水管线、缓冲与观察视角](docs/WATER_PIPELINE.zh-CN.md) · [浅滩贴水镜头](docs/WATER_NEAR_BED.zh-CN.md) · [夜光浪花](docs/WATER_NIGHT_SURF.zh-CN.md) · [双尺度频谱波](docs/WATER_M6_SPECTRAL_NORMALS.zh-CN.md) · [水面时域稳定](docs/WATER_K_TEMPORAL.zh-CN.md) · [Optical transport](docs/WATER_M1_OPTICS.md) · [Reflections](docs/WATER_M2_REFLECTION_STABILITY.md)
 
+Choose **Water → Water Diagnostics** to inspect optical travel distance, screen-ray confidence, foam coverage and the observed medium at the near plane. [English color key](docs/WATER_DIAGNOSTICS.md) · [中文读图方法](docs/WATER_DIAGNOSTICS.zh-CN.md) · [27-frame wave and foam comparison](docs/WATER_SPECTRAL_GALLERY.md)
+
 Open **Shader Pack Settings → Advanced → Debug View** for the water mask (7),
 filtered view-space normal (8), and distance to the recorded background (9).
 The depth display maps 0–16 modeled metres to black–white. Magenta marks a
@@ -214,7 +216,7 @@ is not a GPU-performance benchmark.
 | Optical water transport | [M1 optics](docs/WATER_M1_OPTICS.md) / [中文](docs/WATER_M1_OPTICS.zh-CN.md) |
 | Matched scene/depth capture | [W1](docs/WATER_01_SNAPSHOT.md) / [中文](docs/WATER_01_SNAPSHOT.zh-CN.md) |
 
-`shaders/` contains 25 program pairs and configuration. Shared code/settings live
+`shaders/` contains 28 graphics program pairs, four optional compute programs and the pack configuration. Shared code/settings live
 in `shaders/lib/`, native geometry helpers in `shaders/lib/geometry/`, translations
 in `shaders/lang/`, optional validation tools in `tools/`, and learning notes and
 retained evidence in `docs/`.

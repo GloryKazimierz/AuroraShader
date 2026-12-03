@@ -19,6 +19,9 @@ void main() {
     ivec2 pixel = ivec2(gl_FragCoord.xy);
     vec4 scene = texelFetch(colortex0, pixel, 0);
     color = scene;
+#ifdef AURORA_WATER_DIAGNOSTIC_ACTIVE
+    beginWaterDiagnostic(pixel,textureSize(colortex0,0));
+#endif
 #ifdef AURORA_WATER_OPTICS_ACTIVE
     color.rgb = resolveWaterOptics(scene.rgb, pixel, textureSize(colortex0, 0));
 #endif
@@ -37,6 +40,9 @@ void main() {
 #ifdef AURORA_WATER_FOAM_HISTORY
     foamState=nextFoamState;foamMetadata=nextFoamMetadata;
 #endif
+#endif
+#ifdef AURORA_WATER_DIAGNOSTIC_ACTIVE
+    color.rgb=waterDiagnosticColor();
 #endif
     // Full-resolution water optics precedes bloom; alpha is always copied exactly.
 }

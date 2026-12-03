@@ -1,0 +1,483 @@
+{
+  "schema": 1,
+  "started_utc": "2026-11-21T20:26:49.906685+00:00",
+  "suite": "water-diagnostic",
+  "shader_sha256": "5723d9ac39f0934736e21f99c64a7d339b90f3c18657ebfaaa418fbbf5f39ce6",
+  "scope": "Native OpenGL synthetic inputs only: no Iris patcher, Minecraft world, render-order/texture-binding integration, screenshots or performance measurement.",
+  "ok": true,
+  "gl": {
+    "vendor": "Intel",
+    "renderer": "Intel(R) Iris(R) Xe Graphics",
+    "version": "3.3.0 - Build 31.0.101.3962",
+    "glsl_version": "3.30 - Build 31.0.101.3962",
+    "major": 3,
+    "minor": 3,
+    "profile_mask": 2,
+    "profile": "compatibility",
+    "max_texture_size": 16384,
+    "max_texture_units": 32,
+    "max_draw_buffers": 8,
+    "max_color_attachments": 8
+  },
+  "build": {
+    "compiler": "g++.exe",
+    "flags": [
+      "-std=c++17",
+      "-O2",
+      "-Wall",
+      "-Wextra",
+      "-Wpedantic",
+      "-static"
+    ],
+    "diagnostics": ""
+  },
+  "water_diagnostic": {
+    "palette": {
+      "label": "Discrete statuses and unmodified confidence",
+      "channels": 36,
+      "max_absolute_error": 2.384185793236071e-08,
+      "max_tolerance_fraction": 0.2384185793236071,
+      "tolerance": {
+        "half_ulps": 0,
+        "absolute": 1e-07,
+        "relative": 0.0
+      },
+      "binary_confidence_exact": true
+    },
+    "auxiliary_capture": {
+      "actual_water_pixels": 13408,
+      "normal_and_depth": true,
+      "optics_off": true,
+      "style_off": true
+    },
+    "paths": [
+      {
+        "label": "same-camera-ray 0.5",
+        "channels": 3072,
+        "max_absolute_error": 1.0877437829834302e-06,
+        "max_tolerance_fraction": 0.054387189149171504,
+        "tolerance": {
+          "half_ulps": 0,
+          "absolute": 2e-05,
+          "relative": 0.0
+        }
+      },
+      {
+        "label": "same-camera-ray 2.0",
+        "channels": 3072,
+        "max_absolute_error": 2.01960683007818e-06,
+        "max_tolerance_fraction": 0.10098034150390899,
+        "tolerance": {
+          "half_ulps": 0,
+          "absolute": 2e-05,
+          "relative": 0.0
+        }
+      },
+      {
+        "label": "same-camera-ray 12.0",
+        "channels": 3072,
+        "max_absolute_error": 1.1374221472015833e-05,
+        "max_tolerance_fraction": 0.5687110736007917,
+        "tolerance": {
+          "half_ulps": 0,
+          "absolute": 2e-05,
+          "relative": 0.0
+        }
+      },
+      {
+        "analytic_snell_queries": 19,
+        "max_normalized_path_error": 2.151787835802388e-06
+      }
+    ],
+    "reflections": {
+      "cases": [
+        {
+          "kind": "unknown",
+          "checked": 1804,
+          "trace_states": {
+            "0": 216,
+            "2": 1401,
+            "1": 187
+          },
+          "max_confidence_error": 2.8386712074279785e-05,
+          "confidence_bound": 0.0005
+        },
+        {
+          "kind": "contaminated",
+          "checked": 1804,
+          "trace_states": {
+            "0": 1461,
+            "1": 343
+          },
+          "max_confidence_error": 2.8386712074279785e-05,
+          "confidence_bound": 0.0005
+        },
+        {
+          "kind": "open",
+          "checked": 1804,
+          "trace_states": {
+            "0": 1617,
+            "1": 187
+          },
+          "max_confidence_error": 2.8386712074279785e-05,
+          "confidence_bound": 0.0005
+        }
+      ],
+      "hit_pixels": 561,
+      "unknown_pixels": 3294,
+      "disabled_controls": 2
+    },
+    "foam": {
+      "positive_shore_pixels": 404,
+      "nonwater_black": true,
+      "disabled_blue": true
+    },
+    "display": [
+      {
+        "label": "Diagnostic bypasses exposure/tone/grading",
+        "channels": 32,
+        "max_absolute_error": 0.0,
+        "max_tolerance_fraction": 0.0,
+        "tolerance": {
+          "half_ulps": 0,
+          "absolute": 0.0,
+          "relative": 0.0
+        }
+      },
+      {
+        "label": "Diagnostic bypasses bloom and temporal history",
+        "channels": 32,
+        "max_absolute_error": 0.0,
+        "max_tolerance_fraction": 0.0,
+        "tolerance": {
+          "half_ulps": 0,
+          "absolute": 0.0,
+          "relative": 0.0
+        }
+      },
+      {
+        "label": "Diagnostic bypasses exposure/tone/grading",
+        "channels": 32,
+        "max_absolute_error": 0.0,
+        "max_tolerance_fraction": 0.0,
+        "tolerance": {
+          "half_ulps": 0,
+          "absolute": 0.0,
+          "relative": 0.0
+        }
+      },
+      {
+        "label": "Diagnostic bypasses bloom and temporal history",
+        "channels": 32,
+        "max_absolute_error": 0.0,
+        "max_tolerance_fraction": 0.0,
+        "tolerance": {
+          "half_ulps": 0,
+          "absolute": 0.0,
+          "relative": 0.0
+        }
+      },
+      {
+        "label": "Diagnostic bypasses exposure/tone/grading",
+        "channels": 32,
+        "max_absolute_error": 0.0,
+        "max_tolerance_fraction": 0.0,
+        "tolerance": {
+          "half_ulps": 0,
+          "absolute": 0.0,
+          "relative": 0.0
+        }
+      },
+      {
+        "label": "Diagnostic bypasses bloom and temporal history",
+        "channels": 32,
+        "max_absolute_error": 0.0,
+        "max_tolerance_fraction": 0.0,
+        "tolerance": {
+          "half_ulps": 0,
+          "absolute": 0.0,
+          "relative": 0.0
+        }
+      },
+      {
+        "label": "Explicit unsupported capability/storage",
+        "channels": 32,
+        "max_absolute_error": 0.0,
+        "max_tolerance_fraction": 0.0,
+        "tolerance": {
+          "half_ulps": 0,
+          "absolute": 0.0,
+          "relative": 0.0
+        }
+      },
+      {
+        "label": "Explicit unsupported capability/storage",
+        "channels": 32,
+        "max_absolute_error": 0.0,
+        "max_tolerance_fraction": 0.0,
+        "tolerance": {
+          "half_ulps": 0,
+          "absolute": 0.0,
+          "relative": 0.0
+        }
+      }
+    ],
+    "nearclip": {
+      "samples": 34560,
+      "accepted_medium_pixels": 26640,
+      "cases": [
+        {
+          "light": [
+            0.3,
+            0.9,
+            0.2
+          ],
+          "offset": -0.04,
+          "counts": {
+            "0": 684,
+            "1": 0,
+            "2": 1620
+          }
+        },
+        {
+          "light": [
+            0.3,
+            0.9,
+            0.2
+          ],
+          "offset": -0.01,
+          "counts": {
+            "0": 684,
+            "1": 450,
+            "2": 1170
+          }
+        },
+        {
+          "light": [
+            0.3,
+            0.9,
+            0.2
+          ],
+          "offset": 0.0,
+          "counts": {
+            "0": 684,
+            "1": 810,
+            "2": 810
+          }
+        },
+        {
+          "light": [
+            0.3,
+            0.9,
+            0.2
+          ],
+          "offset": 0.01,
+          "counts": {
+            "0": 684,
+            "1": 1170,
+            "2": 450
+          }
+        },
+        {
+          "light": [
+            0.3,
+            0.9,
+            0.2
+          ],
+          "offset": 0.04,
+          "counts": {
+            "0": 684,
+            "1": 1620,
+            "2": 0
+          }
+        },
+        {
+          "light": [
+            0.7,
+            0.5,
+            0.3
+          ],
+          "offset": -0.04,
+          "counts": {
+            "0": 900,
+            "1": 0,
+            "2": 1404
+          }
+        },
+        {
+          "light": [
+            0.7,
+            0.5,
+            0.3
+          ],
+          "offset": -0.01,
+          "counts": {
+            "0": 900,
+            "1": 390,
+            "2": 1014
+          }
+        },
+        {
+          "light": [
+            0.7,
+            0.5,
+            0.3
+          ],
+          "offset": 0.0,
+          "counts": {
+            "0": 900,
+            "1": 702,
+            "2": 702
+          }
+        },
+        {
+          "light": [
+            0.7,
+            0.5,
+            0.3
+          ],
+          "offset": 0.01,
+          "counts": {
+            "0": 900,
+            "1": 1014,
+            "2": 390
+          }
+        },
+        {
+          "light": [
+            0.7,
+            0.5,
+            0.3
+          ],
+          "offset": 0.04,
+          "counts": {
+            "0": 900,
+            "1": 1404,
+            "2": 0
+          }
+        },
+        {
+          "light": [
+            0.9,
+            0.2,
+            0.1
+          ],
+          "offset": -0.04,
+          "counts": {
+            "0": 0,
+            "1": 0,
+            "2": 2304
+          }
+        },
+        {
+          "light": [
+            0.9,
+            0.2,
+            0.1
+          ],
+          "offset": -0.01,
+          "counts": {
+            "0": 0,
+            "1": 640,
+            "2": 1664
+          }
+        },
+        {
+          "light": [
+            0.9,
+            0.2,
+            0.1
+          ],
+          "offset": 0.0,
+          "counts": {
+            "0": 0,
+            "1": 1152,
+            "2": 1152
+          }
+        },
+        {
+          "light": [
+            0.9,
+            0.2,
+            0.1
+          ],
+          "offset": 0.01,
+          "counts": {
+            "0": 0,
+            "1": 1664,
+            "2": 640
+          }
+        },
+        {
+          "light": [
+            0.9,
+            0.2,
+            0.1
+          ],
+          "offset": 0.04,
+          "counts": {
+            "0": 0,
+            "1": 2304,
+            "2": 0
+          }
+        }
+      ],
+      "gray_controls": [
+        "no-caustics",
+        "no-optics",
+        "no-feature",
+        "no-shadows",
+        "missing-record",
+        "overlay",
+        "front-mismatch",
+        "invalid-share",
+        "nan-share",
+        "zero-raw-light",
+        "attachment-size"
+      ],
+      "exact_legacy_pairs": [
+        [
+          4,
+          4
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          4,
+          7
+        ],
+        [
+          4,
+          8
+        ],
+        [
+          4,
+          9
+        ]
+      ],
+      "scaled_viewport_samples": 5141,
+      "visible_color_option_off_exact": true,
+      "palette_display_rgb": {
+        "0": [
+          0.3499999940395355,
+          0.3499999940395355,
+          0.3499999940395355
+        ],
+        "1": [
+          0.8799999952316284,
+          0.6499999761581421,
+          0.23999999463558197
+        ],
+        "2": [
+          0.05000000074505806,
+          0.1599999964237213,
+          0.30000001192092896
+        ]
+      },
+      "scope": "Actual final.fsh invokes same-pixel production eye/near classifier using actual shadow.fsh records and authored current opaque metadata. No inferred mask, no color correction, no Minecraft/FPS claim."
+    }
+  },
+  "finished_utc": "2026-11-21T20:33:56.872251+00:00"
+}

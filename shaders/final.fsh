@@ -1,11 +1,25 @@
 #version 330 compatibility
 #include "/lib/settings.glsl"
+#include "/lib/water_diagnostic_settings.glsl"
 #include "/lib/scene_color.glsl"
 #include "/lib/tone_mapping.glsl"
 #include "/lib/color.glsl"
 #include "/lib/lighting_settings.glsl"
 #include "/lib/lighting.glsl"
+#if DEBUG_VIEW == 0
+#if WATER_DIAGNOSTIC == 4
+#define AURORA_WATER_NEARCLIP_DIAGNOSTIC
+#endif
+#endif
+#ifdef AURORA_WATER_NEARCLIP_DIAGNOSTIC
+#include "/lib/water_nearclip_diagnostic.glsl"
+uniform sampler2D colortex8;
+uniform sampler2D colortex9;
+uniform sampler2D depthtex0;
+uniform sampler2D depthtex1;
+#else
 #include "/lib/shadow.glsl"
+#endif
 // Normal mode keeps Milestone 1 grading after deferred lighting/translucency.
 // Debug reads raw surface buffers, bypassing grading and later color overlays.
 uniform sampler2D colortex0;
@@ -22,7 +36,31 @@ uniform sampler2D depthtex2;
 in vec2 texcoord;
 layout(location = 0) out vec4 color;
 void main() {
+#ifdef AURORA_WATER_NEARCLIP_DIAGNOSTIC
+    ivec2 diagnosticSize=textureSize(colortex0,0);
+    ivec2 diagnosticPixel=ivec2(clamp(texcoord,vec2(0),vec2(.999999))*vec2(diagnosticSize));
+    vec3 diagnosticColor;
+    waterNearClipDiagnostic(diagnosticPixel,diagnosticSize,colortex8,depthtex0,depthtex1,colortex9,
+                           shadowLightPosition,diagnosticColor);
+    color=vec4(diagnosticColor,texelFetch(colortex0,diagnosticPixel,0).a);
+#else
 #if DEBUG_VIEW == 0
+#ifdef AURORA_WATER_DIAGNOSTIC_REQUESTED
+#ifdef AURORA_WATER_DIAGNOSTIC_ACTIVE
+    ivec2 diagnosticSize=textureSize(colortex0,0);
+    vec3 diagnostic=vec3(1,0,1);
+    if(all(greaterThan(diagnosticSize,ivec2(0)))&&!any(isnan(texcoord))&&!any(isinf(texcoord))
+       &&all(greaterThanEqual(texcoord,vec2(0)))&&all(lessThan(texcoord,vec2(1)))) {
+        ivec2 pixel=min(ivec2(texcoord*vec2(diagnosticSize)),diagnosticSize-ivec2(1));
+        diagnostic=texelFetch(colortex0,pixel,0).rgb;
+    }
+    color=vec4(diagnostic,1);
+#else
+    // Requested diagnostics need HDR and independent blending; never show a
+    // plausible-looking empty measurement when those capabilities are absent.
+    color=vec4(1,.25,0,1);
+#endif
+#else
     vec4 scene = texture(colortex0, texcoord);
 #if SCENE_COLOR_MODE == 0
     color = vec4(gradeColor(scene.rgb), scene.a);
@@ -31,6 +69,7 @@ void main() {
     vec3 exposed = max(scene.rgb, vec3(0.0)) * exp2(EXPOSURE);
     vec3 displayColor = linearToSrgb(toneMapScene(exposed));
     color = vec4(gradeColor(displayColor), scene.a);
+#endif
 #endif
 #elif DEBUG_VIEW == 4
     color = vec4(vec3(rawShadowDepth(texcoord)), 1.0);
@@ -77,5 +116,6 @@ void main() {
 #endif
     }
     color = vec4(debugColor, 1.0);
+#endif
 #endif
 }

@@ -44,6 +44,9 @@ vec3 applyWaterRefractionTransport(vec3 sameRay,vec3 surfaceView,vec3 up,vec3 no
 #endif
     WaterRefractionHit greenHit;
     if(!selectWaterRefraction(surfaceView,up,normal,1.0,greenIOR,WATER_REFRACTION_STEPS,greenHit))return sameRay;
+#ifdef AURORA_WATER_DIAGNOSTIC_ACTIVE
+    waterDiagnosticPath=greenHit.pathLength*params.worldBlockMeters;waterDiagnosticPathKind=2;
+#endif
     vec3 green=waterRefractedTransport(greenHit,surfaceView,up,lightCosine,greenIOR,levels,skySource);
     vec3 result=mix(sameRay,green,greenHit.confidence);
 #if WATER_DISPERSION == 1

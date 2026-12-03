@@ -1,0 +1,2805 @@
+{
+  "source": "Untouched cumulative 3c4b53fd69f0d12669bf474890a8c0fd834528f4930590b20741c595b69274b5; 169 refreshed pins plus 18 diagnostic4 legacy priority pins",
+  "stages": [
+    {
+      "program": "composite.fsh",
+      "options": {},
+      "sha256": "896b397834000ebcfd47d6820ef8addc011045d9a7e7e05e40a54428af083e99"
+    },
+    {
+      "program": "composite.fsh",
+      "options": {
+        "IRIS_FEATURE_PER_BUFFER_BLENDING": true,
+        "WATER_OPTICS": 1,
+        "WATER_FOAM": 2,
+        "WATER_CELESTIAL_GLINT": 1,
+        "WATER_UNDERWATER": 1,
+        "WATER_REFRACTION": 3,
+        "WATER_FLOW": 1,
+        "WATER_INTERACTIONS": 1,
+        "WATER_TEMPORAL": 1,
+        "WATER_CAUSTICS": 1,
+        "WATER_NEARCLIP": 1,
+        "WATER_BODY": 4,
+        "WATER_BIOLUMINESCENCE": 1
+      },
+      "sha256": "614001376cabfd43b189d9dabaad5894d299c59fdd9ce1b60050b6b1e7bedc68"
+    },
+    {
+      "program": "composite.vsh",
+      "options": {},
+      "sha256": "10c17b1ec61e4d7fdccbb57c402b10fbdc071c87d768dda1137b6ad5c6c95ba0"
+    },
+    {
+      "program": "composite.vsh",
+      "options": {
+        "IRIS_FEATURE_PER_BUFFER_BLENDING": true,
+        "WATER_OPTICS": 1,
+        "WATER_FOAM": 2,
+        "WATER_CELESTIAL_GLINT": 1,
+        "WATER_UNDERWATER": 1,
+        "WATER_REFRACTION": 3,
+        "WATER_FLOW": 1,
+        "WATER_INTERACTIONS": 1,
+        "WATER_TEMPORAL": 1,
+        "WATER_CAUSTICS": 1,
+        "WATER_NEARCLIP": 1,
+        "WATER_BODY": 4,
+        "WATER_BIOLUMINESCENCE": 1
+      },
+      "sha256": "10c17b1ec61e4d7fdccbb57c402b10fbdc071c87d768dda1137b6ad5c6c95ba0"
+    },
+    {
+      "program": "composite1.fsh",
+      "options": {},
+      "sha256": "6112e0ee993d67f816dfc6b2304abb175c939b5088e03469722285f8784640f0"
+    },
+    {
+      "program": "composite1.fsh",
+      "options": {
+        "IRIS_FEATURE_PER_BUFFER_BLENDING": true,
+        "WATER_OPTICS": 1,
+        "WATER_FOAM": 2,
+        "WATER_CELESTIAL_GLINT": 1,
+        "WATER_UNDERWATER": 1,
+        "WATER_REFRACTION": 3,
+        "WATER_FLOW": 1,
+        "WATER_INTERACTIONS": 1,
+        "WATER_TEMPORAL": 1,
+        "WATER_CAUSTICS": 1,
+        "WATER_NEARCLIP": 1,
+        "WATER_BODY": 4,
+        "WATER_BIOLUMINESCENCE": 1
+      },
+      "sha256": "242f8f16a4f023bd9bcbaf057916d13d6c18f2e37b6532cdef5eae0b204dc4a8"
+    },
+    {
+      "program": "composite1.vsh",
+      "options": {},
+      "sha256": "10c17b1ec61e4d7fdccbb57c402b10fbdc071c87d768dda1137b6ad5c6c95ba0"
+    },
+    {
+      "program": "composite1.vsh",
+      "options": {
+        "IRIS_FEATURE_PER_BUFFER_BLENDING": true,
+        "WATER_OPTICS": 1,
+        "WATER_FOAM": 2,
+        "WATER_CELESTIAL_GLINT": 1,
+        "WATER_UNDERWATER": 1,
+        "WATER_REFRACTION": 3,
+        "WATER_FLOW": 1,
+        "WATER_INTERACTIONS": 1,
+        "WATER_TEMPORAL": 1,
+        "WATER_CAUSTICS": 1,
+        "WATER_NEARCLIP": 1,
+        "WATER_BODY": 4,
+        "WATER_BIOLUMINESCENCE": 1
+      },
+      "sha256": "10c17b1ec61e4d7fdccbb57c402b10fbdc071c87d768dda1137b6ad5c6c95ba0"
+    },
+    {
+      "program": "composite2.fsh",
+      "options": {},
+      "sha256": "2368c66b32d5ba951af6f864bcd25e47dbfe85e11f66ac6a80f9af87911d4b4e"
+    },
+    {
+      "program": "composite2.fsh",
+      "options": {
+        "IRIS_FEATURE_PER_BUFFER_BLENDING": true,
+        "WATER_OPTICS": 1,
+        "WATER_FOAM": 2,
+        "WATER_CELESTIAL_GLINT": 1,
+        "WATER_UNDERWATER": 1,
+        "WATER_REFRACTION": 3,
+        "WATER_FLOW": 1,
+        "WATER_INTERACTIONS": 1,
+        "WATER_TEMPORAL": 1,
+        "WATER_CAUSTICS": 1,
+        "WATER_NEARCLIP": 1,
+        "WATER_BODY": 4,
+        "WATER_BIOLUMINESCENCE": 1
+      },
+      "sha256": "2368c66b32d5ba951af6f864bcd25e47dbfe85e11f66ac6a80f9af87911d4b4e"
+    },
+    {
+      "program": "composite2.vsh",
+      "options": {},
+      "sha256": "10c17b1ec61e4d7fdccbb57c402b10fbdc071c87d768dda1137b6ad5c6c95ba0"
+    },
+    {
+      "program": "composite2.vsh",
+      "options": {
+        "IRIS_FEATURE_PER_BUFFER_BLENDING": true,
+        "WATER_OPTICS": 1,
+        "WATER_FOAM": 2,
+        "WATER_CELESTIAL_GLINT": 1,
+        "WATER_UNDERWATER": 1,
+        "WATER_REFRACTION": 3,
+        "WATER_FLOW": 1,
+        "WATER_INTERACTIONS": 1,
+        "WATER_TEMPORAL": 1,
+        "WATER_CAUSTICS": 1,
+        "WATER_NEARCLIP": 1,
+        "WATER_BODY": 4,
+        "WATER_BIOLUMINESCENCE": 1
+      },
+      "sha256": "10c17b1ec61e4d7fdccbb57c402b10fbdc071c87d768dda1137b6ad5c6c95ba0"
+    },
+    {
+      "program": "composite3.fsh",
+      "options": {},
+      "sha256": "671b624ff43c4625d27b2bcd714c69021c7ad3a24f83f631f6589c402e9ce09c"
+    },
+    {
+      "program": "composite3.fsh",
+      "options": {
+        "IRIS_FEATURE_PER_BUFFER_BLENDING": true,
+        "WATER_OPTICS": 1,
+        "WATER_FOAM": 2,
+        "WATER_CELESTIAL_GLINT": 1,
+        "WATER_UNDERWATER": 1,
+        "WATER_REFRACTION": 3,
+        "WATER_FLOW": 1,
+        "WATER_INTERACTIONS": 1,
+        "WATER_TEMPORAL": 1,
+        "WATER_CAUSTICS": 1,
+        "WATER_NEARCLIP": 1,
+        "WATER_BODY": 4,
+        "WATER_BIOLUMINESCENCE": 1
+      },
+      "sha256": "671b624ff43c4625d27b2bcd714c69021c7ad3a24f83f631f6589c402e9ce09c"
+    },
+    {
+      "program": "composite3.vsh",
+      "options": {},
+      "sha256": "10c17b1ec61e4d7fdccbb57c402b10fbdc071c87d768dda1137b6ad5c6c95ba0"
+    },
+    {
+      "program": "composite3.vsh",
+      "options": {
+        "IRIS_FEATURE_PER_BUFFER_BLENDING": true,
+        "WATER_OPTICS": 1,
+        "WATER_FOAM": 2,
+        "WATER_CELESTIAL_GLINT": 1,
+        "WATER_UNDERWATER": 1,
+        "WATER_REFRACTION": 3,
+        "WATER_FLOW": 1,
+        "WATER_INTERACTIONS": 1,
+        "WATER_TEMPORAL": 1,
+        "WATER_CAUSTICS": 1,
+        "WATER_NEARCLIP": 1,
+        "WATER_BODY": 4,
+        "WATER_BIOLUMINESCENCE": 1
+      },
+      "sha256": "10c17b1ec61e4d7fdccbb57c402b10fbdc071c87d768dda1137b6ad5c6c95ba0"
+    },
+    {
+      "program": "composite4.fsh",
+      "options": {},
+      "sha256": "26a02d863bda2cfeced9dc47a950713b7a6bc5d71b61750b2027723fb154ebc6"
+    },
+    {
+      "program": "composite4.fsh",
+      "options": {
+        "IRIS_FEATURE_PER_BUFFER_BLENDING": true,
+        "WATER_OPTICS": 1,
+        "WATER_FOAM": 2,
+        "WATER_CELESTIAL_GLINT": 1,
+        "WATER_UNDERWATER": 1,
+        "WATER_REFRACTION": 3,
+        "WATER_FLOW": 1,
+        "WATER_INTERACTIONS": 1,
+        "WATER_TEMPORAL": 1,
+        "WATER_CAUSTICS": 1,
+        "WATER_NEARCLIP": 1,
+        "WATER_BODY": 4,
+        "WATER_BIOLUMINESCENCE": 1
+      },
+      "sha256": "26a02d863bda2cfeced9dc47a950713b7a6bc5d71b61750b2027723fb154ebc6"
+    },
+    {
+      "program": "composite4.vsh",
+      "options": {},
+      "sha256": "10c17b1ec61e4d7fdccbb57c402b10fbdc071c87d768dda1137b6ad5c6c95ba0"
+    },
+    {
+      "program": "composite4.vsh",
+      "options": {
+        "IRIS_FEATURE_PER_BUFFER_BLENDING": true,
+        "WATER_OPTICS": 1,
+        "WATER_FOAM": 2,
+        "WATER_CELESTIAL_GLINT": 1,
+        "WATER_UNDERWATER": 1,
+        "WATER_REFRACTION": 3,
+        "WATER_FLOW": 1,
+        "WATER_INTERACTIONS": 1,
+        "WATER_TEMPORAL": 1,
+        "WATER_CAUSTICS": 1,
+        "WATER_NEARCLIP": 1,
+        "WATER_BODY": 4,
+        "WATER_BIOLUMINESCENCE": 1
+      },
+      "sha256": "10c17b1ec61e4d7fdccbb57c402b10fbdc071c87d768dda1137b6ad5c6c95ba0"
+    },
+    {
+      "program": "composite5.fsh",
+      "options": {},
+      "sha256": "d714884db0a54449343811f24fff4855c4aa9c790bb94097e9aa03ed838f87a8"
+    },
+    {
+      "program": "composite5.fsh",
+      "options": {
+        "IRIS_FEATURE_PER_BUFFER_BLENDING": true,
+        "WATER_OPTICS": 1,
+        "WATER_FOAM": 2,
+        "WATER_CELESTIAL_GLINT": 1,
+        "WATER_UNDERWATER": 1,
+        "WATER_REFRACTION": 3,
+        "WATER_FLOW": 1,
+        "WATER_INTERACTIONS": 1,
+        "WATER_TEMPORAL": 1,
+        "WATER_CAUSTICS": 1,
+        "WATER_NEARCLIP": 1,
+        "WATER_BODY": 4,
+        "WATER_BIOLUMINESCENCE": 1
+      },
+      "sha256": "c1b4d174eddd4d5a4751cfceb85d8688479fb9be93091d9a4297a45675587c7f"
+    },
+    {
+      "program": "composite5.vsh",
+      "options": {},
+      "sha256": "10c17b1ec61e4d7fdccbb57c402b10fbdc071c87d768dda1137b6ad5c6c95ba0"
+    },
+    {
+      "program": "composite5.vsh",
+      "options": {
+        "IRIS_FEATURE_PER_BUFFER_BLENDING": true,
+        "WATER_OPTICS": 1,
+        "WATER_FOAM": 2,
+        "WATER_CELESTIAL_GLINT": 1,
+        "WATER_UNDERWATER": 1,
+        "WATER_REFRACTION": 3,
+        "WATER_FLOW": 1,
+        "WATER_INTERACTIONS": 1,
+        "WATER_TEMPORAL": 1,
+        "WATER_CAUSTICS": 1,
+        "WATER_NEARCLIP": 1,
+        "WATER_BODY": 4,
+        "WATER_BIOLUMINESCENCE": 1
+      },
+      "sha256": "10c17b1ec61e4d7fdccbb57c402b10fbdc071c87d768dda1137b6ad5c6c95ba0"
+    },
+    {
+      "program": "deferred.fsh",
+      "options": {},
+      "sha256": "459897d39167e99393d55485dcd0bbc44c9938a3f24e8e79bea359d22a3e94e9"
+    },
+    {
+      "program": "deferred.fsh",
+      "options": {
+        "IRIS_FEATURE_PER_BUFFER_BLENDING": true,
+        "WATER_OPTICS": 1,
+        "WATER_FOAM": 2,
+        "WATER_CELESTIAL_GLINT": 1,
+        "WATER_UNDERWATER": 1,
+        "WATER_REFRACTION": 3,
+        "WATER_FLOW": 1,
+        "WATER_INTERACTIONS": 1,
+        "WATER_TEMPORAL": 1,
+        "WATER_CAUSTICS": 1,
+        "WATER_NEARCLIP": 1,
+        "WATER_BODY": 4,
+        "WATER_BIOLUMINESCENCE": 1
+      },
+      "sha256": "03bfa479f828865b4249a49d959364180dcb250ce9ab9c48b5a47455521c31c1"
+    },
+    {
+      "program": "deferred.vsh",
+      "options": {},
+      "sha256": "10c17b1ec61e4d7fdccbb57c402b10fbdc071c87d768dda1137b6ad5c6c95ba0"
+    },
+    {
+      "program": "deferred.vsh",
+      "options": {
+        "IRIS_FEATURE_PER_BUFFER_BLENDING": true,
+        "WATER_OPTICS": 1,
+        "WATER_FOAM": 2,
+        "WATER_CELESTIAL_GLINT": 1,
+        "WATER_UNDERWATER": 1,
+        "WATER_REFRACTION": 3,
+        "WATER_FLOW": 1,
+        "WATER_INTERACTIONS": 1,
+        "WATER_TEMPORAL": 1,
+        "WATER_CAUSTICS": 1,
+        "WATER_NEARCLIP": 1,
+        "WATER_BODY": 4,
+        "WATER_BIOLUMINESCENCE": 1
+      },
+      "sha256": "10c17b1ec61e4d7fdccbb57c402b10fbdc071c87d768dda1137b6ad5c6c95ba0"
+    },
+    {
+      "program": "deferred1.fsh",
+      "options": {},
+      "sha256": "bb52222e0e41dbbbf9d10cb0c3b542ce2b2d8335972f33fdc567fa46f7345bfb"
+    },
+    {
+      "program": "deferred1.fsh",
+      "options": {
+        "IRIS_FEATURE_PER_BUFFER_BLENDING": true,
+        "WATER_OPTICS": 1,
+        "WATER_FOAM": 2,
+        "WATER_CELESTIAL_GLINT": 1,
+        "WATER_UNDERWATER": 1,
+        "WATER_REFRACTION": 3,
+        "WATER_FLOW": 1,
+        "WATER_INTERACTIONS": 1,
+        "WATER_TEMPORAL": 1,
+        "WATER_CAUSTICS": 1,
+        "WATER_NEARCLIP": 1,
+        "WATER_BODY": 4,
+        "WATER_BIOLUMINESCENCE": 1
+      },
+      "sha256": "c4dee66cf64c46dd2ad36779bb0cbac7d448945e9ef293f6bc2ca3f63c07738d"
+    },
+    {
+      "program": "deferred1.vsh",
+      "options": {},
+      "sha256": "10c17b1ec61e4d7fdccbb57c402b10fbdc071c87d768dda1137b6ad5c6c95ba0"
+    },
+    {
+      "program": "deferred1.vsh",
+      "options": {
+        "IRIS_FEATURE_PER_BUFFER_BLENDING": true,
+        "WATER_OPTICS": 1,
+        "WATER_FOAM": 2,
+        "WATER_CELESTIAL_GLINT": 1,
+        "WATER_UNDERWATER": 1,
+        "WATER_REFRACTION": 3,
+        "WATER_FLOW": 1,
+        "WATER_INTERACTIONS": 1,
+        "WATER_TEMPORAL": 1,
+        "WATER_CAUSTICS": 1,
+        "WATER_NEARCLIP": 1,
+        "WATER_BODY": 4,
+        "WATER_BIOLUMINESCENCE": 1
+      },
+      "sha256": "10c17b1ec61e4d7fdccbb57c402b10fbdc071c87d768dda1137b6ad5c6c95ba0"
+    },
+    {
+      "program": "final.fsh",
+      "options": {},
+      "sha256": "d62744566a3b5721775d7fa55c6c9ffd367ac12897bfff5056569a26b9374ebf"
+    },
+    {
+      "program": "final.fsh",
+      "options": {
+        "IRIS_FEATURE_PER_BUFFER_BLENDING": true,
+        "WATER_OPTICS": 1,
+        "WATER_FOAM": 2,
+        "WATER_CELESTIAL_GLINT": 1,
+        "WATER_UNDERWATER": 1,
+        "WATER_REFRACTION": 3,
+        "WATER_FLOW": 1,
+        "WATER_INTERACTIONS": 1,
+        "WATER_TEMPORAL": 1,
+        "WATER_CAUSTICS": 1,
+        "WATER_NEARCLIP": 1,
+        "WATER_BODY": 4,
+        "WATER_BIOLUMINESCENCE": 1
+      },
+      "sha256": "d62744566a3b5721775d7fa55c6c9ffd367ac12897bfff5056569a26b9374ebf"
+    },
+    {
+      "program": "final.vsh",
+      "options": {},
+      "sha256": "10c17b1ec61e4d7fdccbb57c402b10fbdc071c87d768dda1137b6ad5c6c95ba0"
+    },
+    {
+      "program": "final.vsh",
+      "options": {
+        "IRIS_FEATURE_PER_BUFFER_BLENDING": true,
+        "WATER_OPTICS": 1,
+        "WATER_FOAM": 2,
+        "WATER_CELESTIAL_GLINT": 1,
+        "WATER_UNDERWATER": 1,
+        "WATER_REFRACTION": 3,
+        "WATER_FLOW": 1,
+        "WATER_INTERACTIONS": 1,
+        "WATER_TEMPORAL": 1,
+        "WATER_CAUSTICS": 1,
+        "WATER_NEARCLIP": 1,
+        "WATER_BODY": 4,
+        "WATER_BIOLUMINESCENCE": 1
+      },
+      "sha256": "10c17b1ec61e4d7fdccbb57c402b10fbdc071c87d768dda1137b6ad5c6c95ba0"
+    },
+    {
+      "program": "gbuffers_armor_glint.fsh",
+      "options": {},
+      "sha256": "c6e23fee0f706ab861b364de4824e7eb8db94b722a62a19129d153043bef3f4c"
+    },
+    {
+      "program": "gbuffers_armor_glint.fsh",
+      "options": {
+        "IRIS_FEATURE_PER_BUFFER_BLENDING": true,
+        "WATER_OPTICS": 1,
+        "WATER_FOAM": 2,
+        "WATER_CELESTIAL_GLINT": 1,
+        "WATER_UNDERWATER": 1,
+        "WATER_REFRACTION": 3,
+        "WATER_FLOW": 1,
+        "WATER_INTERACTIONS": 1,
+        "WATER_TEMPORAL": 1,
+        "WATER_CAUSTICS": 1,
+        "WATER_NEARCLIP": 1,
+        "WATER_BODY": 4,
+        "WATER_BIOLUMINESCENCE": 1
+      },
+      "sha256": "776eb5bd14ca9e8d14a2a07ee0badb8e67f6647dc78ebac94a4180128799768c"
+    },
+    {
+      "program": "gbuffers_armor_glint.vsh",
+      "options": {},
+      "sha256": "4011ea87f645f026296b2496c412ac6e299e180c0fcb8e474b04b3a509a772b4"
+    },
+    {
+      "program": "gbuffers_armor_glint.vsh",
+      "options": {
+        "IRIS_FEATURE_PER_BUFFER_BLENDING": true,
+        "WATER_OPTICS": 1,
+        "WATER_FOAM": 2,
+        "WATER_CELESTIAL_GLINT": 1,
+        "WATER_UNDERWATER": 1,
+        "WATER_REFRACTION": 3,
+        "WATER_FLOW": 1,
+        "WATER_INTERACTIONS": 1,
+        "WATER_TEMPORAL": 1,
+        "WATER_CAUSTICS": 1,
+        "WATER_NEARCLIP": 1,
+        "WATER_BODY": 4,
+        "WATER_BIOLUMINESCENCE": 1
+      },
+      "sha256": "4011ea87f645f026296b2496c412ac6e299e180c0fcb8e474b04b3a509a772b4"
+    },
+    {
+      "program": "gbuffers_basic.fsh",
+      "options": {},
+      "sha256": "dfbdb0b3843919e17c04401420badb0eaf36eb510c6a8c4b2b84ab35efd31d60"
+    },
+    {
+      "program": "gbuffers_basic.fsh",
+      "options": {
+        "IRIS_FEATURE_PER_BUFFER_BLENDING": true,
+        "WATER_OPTICS": 1,
+        "WATER_FOAM": 2,
+        "WATER_CELESTIAL_GLINT": 1,
+        "WATER_UNDERWATER": 1,
+        "WATER_REFRACTION": 3,
+        "WATER_FLOW": 1,
+        "WATER_INTERACTIONS": 1,
+        "WATER_TEMPORAL": 1,
+        "WATER_CAUSTICS": 1,
+        "WATER_NEARCLIP": 1,
+        "WATER_BODY": 4,
+        "WATER_BIOLUMINESCENCE": 1
+      },
+      "sha256": "3762e60eb32608175be6c64769f62bd1657b1b0150c1f051c59383625ac66718"
+    },
+    {
+      "program": "gbuffers_basic.vsh",
+      "options": {},
+      "sha256": "b3f513911ce4aa06ede32134e861095fde97d7b8a95a68203e412102318d7c18"
+    },
+    {
+      "program": "gbuffers_basic.vsh",
+      "options": {
+        "IRIS_FEATURE_PER_BUFFER_BLENDING": true,
+        "WATER_OPTICS": 1,
+        "WATER_FOAM": 2,
+        "WATER_CELESTIAL_GLINT": 1,
+        "WATER_UNDERWATER": 1,
+        "WATER_REFRACTION": 3,
+        "WATER_FLOW": 1,
+        "WATER_INTERACTIONS": 1,
+        "WATER_TEMPORAL": 1,
+        "WATER_CAUSTICS": 1,
+        "WATER_NEARCLIP": 1,
+        "WATER_BODY": 4,
+        "WATER_BIOLUMINESCENCE": 1
+      },
+      "sha256": "b3f513911ce4aa06ede32134e861095fde97d7b8a95a68203e412102318d7c18"
+    },
+    {
+      "program": "gbuffers_beaconbeam.fsh",
+      "options": {},
+      "sha256": "8cc5b5461c69629650be6983bc83642276e52e3121876385dbc016357f2edba3"
+    },
+    {
+      "program": "gbuffers_beaconbeam.fsh",
+      "options": {
+        "IRIS_FEATURE_PER_BUFFER_BLENDING": true,
+        "WATER_OPTICS": 1,
+        "WATER_FOAM": 2,
+        "WATER_CELESTIAL_GLINT": 1,
+        "WATER_UNDERWATER": 1,
+        "WATER_REFRACTION": 3,
+        "WATER_FLOW": 1,
+        "WATER_INTERACTIONS": 1,
+        "WATER_TEMPORAL": 1,
+        "WATER_CAUSTICS": 1,
+        "WATER_NEARCLIP": 1,
+        "WATER_BODY": 4,
+        "WATER_BIOLUMINESCENCE": 1
+      },
+      "sha256": "be1b4445543f31cc859d1e64fe82b8fbc47ce2f77d5de48ff96e5a1a722bf61f"
+    },
+    {
+      "program": "gbuffers_beaconbeam.vsh",
+      "options": {},
+      "sha256": "7eca420f6a4697fb308b2f2080517eb47c588ef958b8d618bce8825073e25211"
+    },
+    {
+      "program": "gbuffers_beaconbeam.vsh",
+      "options": {
+        "IRIS_FEATURE_PER_BUFFER_BLENDING": true,
+        "WATER_OPTICS": 1,
+        "WATER_FOAM": 2,
+        "WATER_CELESTIAL_GLINT": 1,
+        "WATER_UNDERWATER": 1,
+        "WATER_REFRACTION": 3,
+        "WATER_FLOW": 1,
+        "WATER_INTERACTIONS": 1,
+        "WATER_TEMPORAL": 1,
+        "WATER_CAUSTICS": 1,
+        "WATER_NEARCLIP": 1,
+        "WATER_BODY": 4,
+        "WATER_BIOLUMINESCENCE": 1
+      },
+      "sha256": "7eca420f6a4697fb308b2f2080517eb47c588ef958b8d618bce8825073e25211"
+    },
+    {
+      "program": "gbuffers_block.fsh",
+      "options": {},
+      "sha256": "da6a50461d18beb521fd00558a9e69aaf3f0dba40a47b3639f9779d11dea77c4"
+    },
+    {
+      "program": "gbuffers_block.fsh",
+      "options": {
+        "IRIS_FEATURE_PER_BUFFER_BLENDING": true,
+        "WATER_OPTICS": 1,
+        "WATER_FOAM": 2,
+        "WATER_CELESTIAL_GLINT": 1,
+        "WATER_UNDERWATER": 1,
+        "WATER_REFRACTION": 3,
+        "WATER_FLOW": 1,
+        "WATER_INTERACTIONS": 1,
+        "WATER_TEMPORAL": 1,
+        "WATER_CAUSTICS": 1,
+        "WATER_NEARCLIP": 1,
+        "WATER_BODY": 4,
+        "WATER_BIOLUMINESCENCE": 1
+      },
+      "sha256": "c30563bf11e68d63df486e178750f647a4a0107615fe91e53774c09da938ad90"
+    },
+    {
+      "program": "gbuffers_block.vsh",
+      "options": {},
+      "sha256": "4011ea87f645f026296b2496c412ac6e299e180c0fcb8e474b04b3a509a772b4"
+    },
+    {
+      "program": "gbuffers_block.vsh",
+      "options": {
+        "IRIS_FEATURE_PER_BUFFER_BLENDING": true,
+        "WATER_OPTICS": 1,
+        "WATER_FOAM": 2,
+        "WATER_CELESTIAL_GLINT": 1,
+        "WATER_UNDERWATER": 1,
+        "WATER_REFRACTION": 3,
+        "WATER_FLOW": 1,
+        "WATER_INTERACTIONS": 1,
+        "WATER_TEMPORAL": 1,
+        "WATER_CAUSTICS": 1,
+        "WATER_NEARCLIP": 1,
+        "WATER_BODY": 4,
+        "WATER_BIOLUMINESCENCE": 1
+      },
+      "sha256": "4011ea87f645f026296b2496c412ac6e299e180c0fcb8e474b04b3a509a772b4"
+    },
+    {
+      "program": "gbuffers_clouds.fsh",
+      "options": {},
+      "sha256": "f214556599bd42865b84ba3071a173f5b7a0691c0fed53b8483debde14e505d3"
+    },
+    {
+      "program": "gbuffers_clouds.fsh",
+      "options": {
+        "IRIS_FEATURE_PER_BUFFER_BLENDING": true,
+        "WATER_OPTICS": 1,
+        "WATER_FOAM": 2,
+        "WATER_CELESTIAL_GLINT": 1,
+        "WATER_UNDERWATER": 1,
+        "WATER_REFRACTION": 3,
+        "WATER_FLOW": 1,
+        "WATER_INTERACTIONS": 1,
+        "WATER_TEMPORAL": 1,
+        "WATER_CAUSTICS": 1,
+        "WATER_NEARCLIP": 1,
+        "WATER_BODY": 4,
+        "WATER_BIOLUMINESCENCE": 1
+      },
+      "sha256": "a98bf5f6929856ac48c11dc7998eb5b77eb45e97ed2b331d51402339c0e4f385"
+    },
+    {
+      "program": "gbuffers_clouds.vsh",
+      "options": {},
+      "sha256": "7eca420f6a4697fb308b2f2080517eb47c588ef958b8d618bce8825073e25211"
+    },
+    {
+      "program": "gbuffers_clouds.vsh",
+      "options": {
+        "IRIS_FEATURE_PER_BUFFER_BLENDING": true,
+        "WATER_OPTICS": 1,
+        "WATER_FOAM": 2,
+        "WATER_CELESTIAL_GLINT": 1,
+        "WATER_UNDERWATER": 1,
+        "WATER_REFRACTION": 3,
+        "WATER_FLOW": 1,
+        "WATER_INTERACTIONS": 1,
+        "WATER_TEMPORAL": 1,
+        "WATER_CAUSTICS": 1,
+        "WATER_NEARCLIP": 1,
+        "WATER_BODY": 4,
+        "WATER_BIOLUMINESCENCE": 1
+      },
+      "sha256": "7eca420f6a4697fb308b2f2080517eb47c588ef958b8d618bce8825073e25211"
+    },
+    {
+      "program": "gbuffers_entities.fsh",
+      "options": {},
+      "sha256": "8900b8b2d253aceb9d8d8f920d3ab313bc5e05b50b6edc783ea4086a43c22519"
+    },
+    {
+      "program": "gbuffers_entities.fsh",
+      "options": {
+        "IRIS_FEATURE_PER_BUFFER_BLENDING": true,
+        "WATER_OPTICS": 1,
+        "WATER_FOAM": 2,
+        "WATER_CELESTIAL_GLINT": 1,
+        "WATER_UNDERWATER": 1,
+        "WATER_REFRACTION": 3,
+        "WATER_FLOW": 1,
+        "WATER_INTERACTIONS": 1,
+        "WATER_TEMPORAL": 1,
+        "WATER_CAUSTICS": 1,
+        "WATER_NEARCLIP": 1,
+        "WATER_BODY": 4,
+        "WATER_BIOLUMINESCENCE": 1
+      },
+      "sha256": "1ae869214cb1614c5e05f456eaf959c4858f69c24fffbae999e35a17d4d2164e"
+    },
+    {
+      "program": "gbuffers_entities.vsh",
+      "options": {},
+      "sha256": "4011ea87f645f026296b2496c412ac6e299e180c0fcb8e474b04b3a509a772b4"
+    },
+    {
+      "program": "gbuffers_entities.vsh",
+      "options": {
+        "IRIS_FEATURE_PER_BUFFER_BLENDING": true,
+        "WATER_OPTICS": 1,
+        "WATER_FOAM": 2,
+        "WATER_CELESTIAL_GLINT": 1,
+        "WATER_UNDERWATER": 1,
+        "WATER_REFRACTION": 3,
+        "WATER_FLOW": 1,
+        "WATER_INTERACTIONS": 1,
+        "WATER_TEMPORAL": 1,
+        "WATER_CAUSTICS": 1,
+        "WATER_NEARCLIP": 1,
+        "WATER_BODY": 4,
+        "WATER_BIOLUMINESCENCE": 1
+      },
+      "sha256": "4011ea87f645f026296b2496c412ac6e299e180c0fcb8e474b04b3a509a772b4"
+    },
+    {
+      "program": "gbuffers_hand.fsh",
+      "options": {},
+      "sha256": "c6e23fee0f706ab861b364de4824e7eb8db94b722a62a19129d153043bef3f4c"
+    },
+    {
+      "program": "gbuffers_hand.fsh",
+      "options": {
+        "IRIS_FEATURE_PER_BUFFER_BLENDING": true,
+        "WATER_OPTICS": 1,
+        "WATER_FOAM": 2,
+        "WATER_CELESTIAL_GLINT": 1,
+        "WATER_UNDERWATER": 1,
+        "WATER_REFRACTION": 3,
+        "WATER_FLOW": 1,
+        "WATER_INTERACTIONS": 1,
+        "WATER_TEMPORAL": 1,
+        "WATER_CAUSTICS": 1,
+        "WATER_NEARCLIP": 1,
+        "WATER_BODY": 4,
+        "WATER_BIOLUMINESCENCE": 1
+      },
+      "sha256": "776eb5bd14ca9e8d14a2a07ee0badb8e67f6647dc78ebac94a4180128799768c"
+    },
+    {
+      "program": "gbuffers_hand.vsh",
+      "options": {},
+      "sha256": "4011ea87f645f026296b2496c412ac6e299e180c0fcb8e474b04b3a509a772b4"
+    },
+    {
+      "program": "gbuffers_hand.vsh",
+      "options": {
+        "IRIS_FEATURE_PER_BUFFER_BLENDING": true,
+        "WATER_OPTICS": 1,
+        "WATER_FOAM": 2,
+        "WATER_CELESTIAL_GLINT": 1,
+        "WATER_UNDERWATER": 1,
+        "WATER_REFRACTION": 3,
+        "WATER_FLOW": 1,
+        "WATER_INTERACTIONS": 1,
+        "WATER_TEMPORAL": 1,
+        "WATER_CAUSTICS": 1,
+        "WATER_NEARCLIP": 1,
+        "WATER_BODY": 4,
+        "WATER_BIOLUMINESCENCE": 1
+      },
+      "sha256": "4011ea87f645f026296b2496c412ac6e299e180c0fcb8e474b04b3a509a772b4"
+    },
+    {
+      "program": "gbuffers_hand_water.fsh",
+      "options": {},
+      "sha256": "c6e23fee0f706ab861b364de4824e7eb8db94b722a62a19129d153043bef3f4c"
+    },
+    {
+      "program": "gbuffers_hand_water.fsh",
+      "options": {
+        "IRIS_FEATURE_PER_BUFFER_BLENDING": true,
+        "WATER_OPTICS": 1,
+        "WATER_FOAM": 2,
+        "WATER_CELESTIAL_GLINT": 1,
+        "WATER_UNDERWATER": 1,
+        "WATER_REFRACTION": 3,
+        "WATER_FLOW": 1,
+        "WATER_INTERACTIONS": 1,
+        "WATER_TEMPORAL": 1,
+        "WATER_CAUSTICS": 1,
+        "WATER_NEARCLIP": 1,
+        "WATER_BODY": 4,
+        "WATER_BIOLUMINESCENCE": 1
+      },
+      "sha256": "776eb5bd14ca9e8d14a2a07ee0badb8e67f6647dc78ebac94a4180128799768c"
+    },
+    {
+      "program": "gbuffers_hand_water.vsh",
+      "options": {},
+      "sha256": "4011ea87f645f026296b2496c412ac6e299e180c0fcb8e474b04b3a509a772b4"
+    },
+    {
+      "program": "gbuffers_hand_water.vsh",
+      "options": {
+        "IRIS_FEATURE_PER_BUFFER_BLENDING": true,
+        "WATER_OPTICS": 1,
+        "WATER_FOAM": 2,
+        "WATER_CELESTIAL_GLINT": 1,
+        "WATER_UNDERWATER": 1,
+        "WATER_REFRACTION": 3,
+        "WATER_FLOW": 1,
+        "WATER_INTERACTIONS": 1,
+        "WATER_TEMPORAL": 1,
+        "WATER_CAUSTICS": 1,
+        "WATER_NEARCLIP": 1,
+        "WATER_BODY": 4,
+        "WATER_BIOLUMINESCENCE": 1
+      },
+      "sha256": "4011ea87f645f026296b2496c412ac6e299e180c0fcb8e474b04b3a509a772b4"
+    },
+    {
+      "program": "gbuffers_skybasic.fsh",
+      "options": {},
+      "sha256": "6db9aa6a2ebc178f19ef3db36f4804d19a944288d7766d5e93149c97445d9950"
+    },
+    {
+      "program": "gbuffers_skybasic.fsh",
+      "options": {
+        "IRIS_FEATURE_PER_BUFFER_BLENDING": true,
+        "WATER_OPTICS": 1,
+        "WATER_FOAM": 2,
+        "WATER_CELESTIAL_GLINT": 1,
+        "WATER_UNDERWATER": 1,
+        "WATER_REFRACTION": 3,
+        "WATER_FLOW": 1,
+        "WATER_INTERACTIONS": 1,
+        "WATER_TEMPORAL": 1,
+        "WATER_CAUSTICS": 1,
+        "WATER_NEARCLIP": 1,
+        "WATER_BODY": 4,
+        "WATER_BIOLUMINESCENCE": 1
+      },
+      "sha256": "366ac4ebb1754923046af38acb1f15cc3fd1df3a6862ae8ca298d253cb330656"
+    },
+    {
+      "program": "gbuffers_skybasic.vsh",
+      "options": {},
+      "sha256": "4682ead1e351f4c94a3a84691d9600b20e195aba0558746c9dbf6909d40f9b33"
+    },
+    {
+      "program": "gbuffers_skybasic.vsh",
+      "options": {
+        "IRIS_FEATURE_PER_BUFFER_BLENDING": true,
+        "WATER_OPTICS": 1,
+        "WATER_FOAM": 2,
+        "WATER_CELESTIAL_GLINT": 1,
+        "WATER_UNDERWATER": 1,
+        "WATER_REFRACTION": 3,
+        "WATER_FLOW": 1,
+        "WATER_INTERACTIONS": 1,
+        "WATER_TEMPORAL": 1,
+        "WATER_CAUSTICS": 1,
+        "WATER_NEARCLIP": 1,
+        "WATER_BODY": 4,
+        "WATER_BIOLUMINESCENCE": 1
+      },
+      "sha256": "4682ead1e351f4c94a3a84691d9600b20e195aba0558746c9dbf6909d40f9b33"
+    },
+    {
+      "program": "gbuffers_skytextured.fsh",
+      "options": {},
+      "sha256": "8cc5b5461c69629650be6983bc83642276e52e3121876385dbc016357f2edba3"
+    },
+    {
+      "program": "gbuffers_skytextured.fsh",
+      "options": {
+        "IRIS_FEATURE_PER_BUFFER_BLENDING": true,
+        "WATER_OPTICS": 1,
+        "WATER_FOAM": 2,
+        "WATER_CELESTIAL_GLINT": 1,
+        "WATER_UNDERWATER": 1,
+        "WATER_REFRACTION": 3,
+        "WATER_FLOW": 1,
+        "WATER_INTERACTIONS": 1,
+        "WATER_TEMPORAL": 1,
+        "WATER_CAUSTICS": 1,
+        "WATER_NEARCLIP": 1,
+        "WATER_BODY": 4,
+        "WATER_BIOLUMINESCENCE": 1
+      },
+      "sha256": "be1b4445543f31cc859d1e64fe82b8fbc47ce2f77d5de48ff96e5a1a722bf61f"
+    },
+    {
+      "program": "gbuffers_skytextured.vsh",
+      "options": {},
+      "sha256": "7eca420f6a4697fb308b2f2080517eb47c588ef958b8d618bce8825073e25211"
+    },
+    {
+      "program": "gbuffers_skytextured.vsh",
+      "options": {
+        "IRIS_FEATURE_PER_BUFFER_BLENDING": true,
+        "WATER_OPTICS": 1,
+        "WATER_FOAM": 2,
+        "WATER_CELESTIAL_GLINT": 1,
+        "WATER_UNDERWATER": 1,
+        "WATER_REFRACTION": 3,
+        "WATER_FLOW": 1,
+        "WATER_INTERACTIONS": 1,
+        "WATER_TEMPORAL": 1,
+        "WATER_CAUSTICS": 1,
+        "WATER_NEARCLIP": 1,
+        "WATER_BODY": 4,
+        "WATER_BIOLUMINESCENCE": 1
+      },
+      "sha256": "7eca420f6a4697fb308b2f2080517eb47c588ef958b8d618bce8825073e25211"
+    },
+    {
+      "program": "gbuffers_spidereyes.fsh",
+      "options": {},
+      "sha256": "8cc5b5461c69629650be6983bc83642276e52e3121876385dbc016357f2edba3"
+    },
+    {
+      "program": "gbuffers_spidereyes.fsh",
+      "options": {
+        "IRIS_FEATURE_PER_BUFFER_BLENDING": true,
+        "WATER_OPTICS": 1,
+        "WATER_FOAM": 2,
+        "WATER_CELESTIAL_GLINT": 1,
+        "WATER_UNDERWATER": 1,
+        "WATER_REFRACTION": 3,
+        "WATER_FLOW": 1,
+        "WATER_INTERACTIONS": 1,
+        "WATER_TEMPORAL": 1,
+        "WATER_CAUSTICS": 1,
+        "WATER_NEARCLIP": 1,
+        "WATER_BODY": 4,
+        "WATER_BIOLUMINESCENCE": 1
+      },
+      "sha256": "be1b4445543f31cc859d1e64fe82b8fbc47ce2f77d5de48ff96e5a1a722bf61f"
+    },
+    {
+      "program": "gbuffers_spidereyes.vsh",
+      "options": {},
+      "sha256": "7eca420f6a4697fb308b2f2080517eb47c588ef958b8d618bce8825073e25211"
+    },
+    {
+      "program": "gbuffers_spidereyes.vsh",
+      "options": {
+        "IRIS_FEATURE_PER_BUFFER_BLENDING": true,
+        "WATER_OPTICS": 1,
+        "WATER_FOAM": 2,
+        "WATER_CELESTIAL_GLINT": 1,
+        "WATER_UNDERWATER": 1,
+        "WATER_REFRACTION": 3,
+        "WATER_FLOW": 1,
+        "WATER_INTERACTIONS": 1,
+        "WATER_TEMPORAL": 1,
+        "WATER_CAUSTICS": 1,
+        "WATER_NEARCLIP": 1,
+        "WATER_BODY": 4,
+        "WATER_BIOLUMINESCENCE": 1
+      },
+      "sha256": "7eca420f6a4697fb308b2f2080517eb47c588ef958b8d618bce8825073e25211"
+    },
+    {
+      "program": "gbuffers_terrain.fsh",
+      "options": {},
+      "sha256": "da6a50461d18beb521fd00558a9e69aaf3f0dba40a47b3639f9779d11dea77c4"
+    },
+    {
+      "program": "gbuffers_terrain.fsh",
+      "options": {
+        "IRIS_FEATURE_PER_BUFFER_BLENDING": true,
+        "WATER_OPTICS": 1,
+        "WATER_FOAM": 2,
+        "WATER_CELESTIAL_GLINT": 1,
+        "WATER_UNDERWATER": 1,
+        "WATER_REFRACTION": 3,
+        "WATER_FLOW": 1,
+        "WATER_INTERACTIONS": 1,
+        "WATER_TEMPORAL": 1,
+        "WATER_CAUSTICS": 1,
+        "WATER_NEARCLIP": 1,
+        "WATER_BODY": 4,
+        "WATER_BIOLUMINESCENCE": 1
+      },
+      "sha256": "c30563bf11e68d63df486e178750f647a4a0107615fe91e53774c09da938ad90"
+    },
+    {
+      "program": "gbuffers_terrain.vsh",
+      "options": {},
+      "sha256": "f554cce0e2f15d8fce506f1fddd96c9b33546f2ba68d6c6b7d1103de0af84ad4"
+    },
+    {
+      "program": "gbuffers_terrain.vsh",
+      "options": {
+        "IRIS_FEATURE_PER_BUFFER_BLENDING": true,
+        "WATER_OPTICS": 1,
+        "WATER_FOAM": 2,
+        "WATER_CELESTIAL_GLINT": 1,
+        "WATER_UNDERWATER": 1,
+        "WATER_REFRACTION": 3,
+        "WATER_FLOW": 1,
+        "WATER_INTERACTIONS": 1,
+        "WATER_TEMPORAL": 1,
+        "WATER_CAUSTICS": 1,
+        "WATER_NEARCLIP": 1,
+        "WATER_BODY": 4,
+        "WATER_BIOLUMINESCENCE": 1
+      },
+      "sha256": "f554cce0e2f15d8fce506f1fddd96c9b33546f2ba68d6c6b7d1103de0af84ad4"
+    },
+    {
+      "program": "gbuffers_textured.fsh",
+      "options": {},
+      "sha256": "c35cd84d3fed256e84676b47d2d26b45f546b4e2509104c88fb3076f9e98c94e"
+    },
+    {
+      "program": "gbuffers_textured.fsh",
+      "options": {
+        "IRIS_FEATURE_PER_BUFFER_BLENDING": true,
+        "WATER_OPTICS": 1,
+        "WATER_FOAM": 2,
+        "WATER_CELESTIAL_GLINT": 1,
+        "WATER_UNDERWATER": 1,
+        "WATER_REFRACTION": 3,
+        "WATER_FLOW": 1,
+        "WATER_INTERACTIONS": 1,
+        "WATER_TEMPORAL": 1,
+        "WATER_CAUSTICS": 1,
+        "WATER_NEARCLIP": 1,
+        "WATER_BODY": 4,
+        "WATER_BIOLUMINESCENCE": 1
+      },
+      "sha256": "523ac05af4a1bb3cad24db49b663d0f22d5cb5bef1d28f683d2d468bf2e1aed4"
+    },
+    {
+      "program": "gbuffers_textured.vsh",
+      "options": {},
+      "sha256": "4011ea87f645f026296b2496c412ac6e299e180c0fcb8e474b04b3a509a772b4"
+    },
+    {
+      "program": "gbuffers_textured.vsh",
+      "options": {
+        "IRIS_FEATURE_PER_BUFFER_BLENDING": true,
+        "WATER_OPTICS": 1,
+        "WATER_FOAM": 2,
+        "WATER_CELESTIAL_GLINT": 1,
+        "WATER_UNDERWATER": 1,
+        "WATER_REFRACTION": 3,
+        "WATER_FLOW": 1,
+        "WATER_INTERACTIONS": 1,
+        "WATER_TEMPORAL": 1,
+        "WATER_CAUSTICS": 1,
+        "WATER_NEARCLIP": 1,
+        "WATER_BODY": 4,
+        "WATER_BIOLUMINESCENCE": 1
+      },
+      "sha256": "4011ea87f645f026296b2496c412ac6e299e180c0fcb8e474b04b3a509a772b4"
+    },
+    {
+      "program": "gbuffers_textured_lit.fsh",
+      "options": {},
+      "sha256": "c35cd84d3fed256e84676b47d2d26b45f546b4e2509104c88fb3076f9e98c94e"
+    },
+    {
+      "program": "gbuffers_textured_lit.fsh",
+      "options": {
+        "IRIS_FEATURE_PER_BUFFER_BLENDING": true,
+        "WATER_OPTICS": 1,
+        "WATER_FOAM": 2,
+        "WATER_CELESTIAL_GLINT": 1,
+        "WATER_UNDERWATER": 1,
+        "WATER_REFRACTION": 3,
+        "WATER_FLOW": 1,
+        "WATER_INTERACTIONS": 1,
+        "WATER_TEMPORAL": 1,
+        "WATER_CAUSTICS": 1,
+        "WATER_NEARCLIP": 1,
+        "WATER_BODY": 4,
+        "WATER_BIOLUMINESCENCE": 1
+      },
+      "sha256": "523ac05af4a1bb3cad24db49b663d0f22d5cb5bef1d28f683d2d468bf2e1aed4"
+    },
+    {
+      "program": "gbuffers_textured_lit.vsh",
+      "options": {},
+      "sha256": "4011ea87f645f026296b2496c412ac6e299e180c0fcb8e474b04b3a509a772b4"
+    },
+    {
+      "program": "gbuffers_textured_lit.vsh",
+      "options": {
+        "IRIS_FEATURE_PER_BUFFER_BLENDING": true,
+        "WATER_OPTICS": 1,
+        "WATER_FOAM": 2,
+        "WATER_CELESTIAL_GLINT": 1,
+        "WATER_UNDERWATER": 1,
+        "WATER_REFRACTION": 3,
+        "WATER_FLOW": 1,
+        "WATER_INTERACTIONS": 1,
+        "WATER_TEMPORAL": 1,
+        "WATER_CAUSTICS": 1,
+        "WATER_NEARCLIP": 1,
+        "WATER_BODY": 4,
+        "WATER_BIOLUMINESCENCE": 1
+      },
+      "sha256": "4011ea87f645f026296b2496c412ac6e299e180c0fcb8e474b04b3a509a772b4"
+    },
+    {
+      "program": "gbuffers_water.fsh",
+      "options": {},
+      "sha256": "1af40d791ed333595d90505e17129fda91e2a321f5d92c887eb4a84b903298d3"
+    },
+    {
+      "program": "gbuffers_water.fsh",
+      "options": {
+        "IRIS_FEATURE_PER_BUFFER_BLENDING": true,
+        "WATER_OPTICS": 1,
+        "WATER_FOAM": 2,
+        "WATER_CELESTIAL_GLINT": 1,
+        "WATER_UNDERWATER": 1,
+        "WATER_REFRACTION": 3,
+        "WATER_FLOW": 1,
+        "WATER_INTERACTIONS": 1,
+        "WATER_TEMPORAL": 1,
+        "WATER_CAUSTICS": 1,
+        "WATER_NEARCLIP": 1,
+        "WATER_BODY": 4,
+        "WATER_BIOLUMINESCENCE": 1
+      },
+      "sha256": "0028696b13c1ffa0b6a17f537aee26a49226f662df550699c9482929af5ee1c7"
+    },
+    {
+      "program": "gbuffers_water.vsh",
+      "options": {},
+      "sha256": "f2c71835da4fcabd7a1d1a32e8c72c040373b6d10333bebe17b5af0ff5a5046d"
+    },
+    {
+      "program": "gbuffers_water.vsh",
+      "options": {
+        "IRIS_FEATURE_PER_BUFFER_BLENDING": true,
+        "WATER_OPTICS": 1,
+        "WATER_FOAM": 2,
+        "WATER_CELESTIAL_GLINT": 1,
+        "WATER_UNDERWATER": 1,
+        "WATER_REFRACTION": 3,
+        "WATER_FLOW": 1,
+        "WATER_INTERACTIONS": 1,
+        "WATER_TEMPORAL": 1,
+        "WATER_CAUSTICS": 1,
+        "WATER_NEARCLIP": 1,
+        "WATER_BODY": 4,
+        "WATER_BIOLUMINESCENCE": 1
+      },
+      "sha256": "1069d3ccda6424e17e70047251bf1639f4148dc791e316993599d0f19fb260f3"
+    },
+    {
+      "program": "gbuffers_weather.fsh",
+      "options": {},
+      "sha256": "c35cd84d3fed256e84676b47d2d26b45f546b4e2509104c88fb3076f9e98c94e"
+    },
+    {
+      "program": "gbuffers_weather.fsh",
+      "options": {
+        "IRIS_FEATURE_PER_BUFFER_BLENDING": true,
+        "WATER_OPTICS": 1,
+        "WATER_FOAM": 2,
+        "WATER_CELESTIAL_GLINT": 1,
+        "WATER_UNDERWATER": 1,
+        "WATER_REFRACTION": 3,
+        "WATER_FLOW": 1,
+        "WATER_INTERACTIONS": 1,
+        "WATER_TEMPORAL": 1,
+        "WATER_CAUSTICS": 1,
+        "WATER_NEARCLIP": 1,
+        "WATER_BODY": 4,
+        "WATER_BIOLUMINESCENCE": 1
+      },
+      "sha256": "523ac05af4a1bb3cad24db49b663d0f22d5cb5bef1d28f683d2d468bf2e1aed4"
+    },
+    {
+      "program": "gbuffers_weather.vsh",
+      "options": {},
+      "sha256": "4011ea87f645f026296b2496c412ac6e299e180c0fcb8e474b04b3a509a772b4"
+    },
+    {
+      "program": "gbuffers_weather.vsh",
+      "options": {
+        "IRIS_FEATURE_PER_BUFFER_BLENDING": true,
+        "WATER_OPTICS": 1,
+        "WATER_FOAM": 2,
+        "WATER_CELESTIAL_GLINT": 1,
+        "WATER_UNDERWATER": 1,
+        "WATER_REFRACTION": 3,
+        "WATER_FLOW": 1,
+        "WATER_INTERACTIONS": 1,
+        "WATER_TEMPORAL": 1,
+        "WATER_CAUSTICS": 1,
+        "WATER_NEARCLIP": 1,
+        "WATER_BODY": 4,
+        "WATER_BIOLUMINESCENCE": 1
+      },
+      "sha256": "4011ea87f645f026296b2496c412ac6e299e180c0fcb8e474b04b3a509a772b4"
+    },
+    {
+      "program": "prepare.fsh",
+      "options": {},
+      "sha256": "16136fdb789f50169c686c5266e9a6672bcb504a1a1110dc584082d5aa822b90"
+    },
+    {
+      "program": "prepare.fsh",
+      "options": {
+        "IRIS_FEATURE_PER_BUFFER_BLENDING": true,
+        "WATER_OPTICS": 1,
+        "WATER_FOAM": 2,
+        "WATER_CELESTIAL_GLINT": 1,
+        "WATER_UNDERWATER": 1,
+        "WATER_REFRACTION": 3,
+        "WATER_FLOW": 1,
+        "WATER_INTERACTIONS": 1,
+        "WATER_TEMPORAL": 1,
+        "WATER_CAUSTICS": 1,
+        "WATER_NEARCLIP": 1,
+        "WATER_BODY": 4,
+        "WATER_BIOLUMINESCENCE": 1
+      },
+      "sha256": "16136fdb789f50169c686c5266e9a6672bcb504a1a1110dc584082d5aa822b90"
+    },
+    {
+      "program": "prepare.vsh",
+      "options": {},
+      "sha256": "10c17b1ec61e4d7fdccbb57c402b10fbdc071c87d768dda1137b6ad5c6c95ba0"
+    },
+    {
+      "program": "prepare.vsh",
+      "options": {
+        "IRIS_FEATURE_PER_BUFFER_BLENDING": true,
+        "WATER_OPTICS": 1,
+        "WATER_FOAM": 2,
+        "WATER_CELESTIAL_GLINT": 1,
+        "WATER_UNDERWATER": 1,
+        "WATER_REFRACTION": 3,
+        "WATER_FLOW": 1,
+        "WATER_INTERACTIONS": 1,
+        "WATER_TEMPORAL": 1,
+        "WATER_CAUSTICS": 1,
+        "WATER_NEARCLIP": 1,
+        "WATER_BODY": 4,
+        "WATER_BIOLUMINESCENCE": 1
+      },
+      "sha256": "10c17b1ec61e4d7fdccbb57c402b10fbdc071c87d768dda1137b6ad5c6c95ba0"
+    },
+    {
+      "program": "prepare1.fsh",
+      "options": {},
+      "sha256": "cec05c289b36f6059cb310a4590c4cefd36acc1b0d5b2a2dbbfbd3a72c9fc367"
+    },
+    {
+      "program": "prepare1.fsh",
+      "options": {
+        "IRIS_FEATURE_PER_BUFFER_BLENDING": true,
+        "WATER_OPTICS": 1,
+        "WATER_FOAM": 2,
+        "WATER_CELESTIAL_GLINT": 1,
+        "WATER_UNDERWATER": 1,
+        "WATER_REFRACTION": 3,
+        "WATER_FLOW": 1,
+        "WATER_INTERACTIONS": 1,
+        "WATER_TEMPORAL": 1,
+        "WATER_CAUSTICS": 1,
+        "WATER_NEARCLIP": 1,
+        "WATER_BODY": 4,
+        "WATER_BIOLUMINESCENCE": 1
+      },
+      "sha256": "6f4bd86ec804a37b157b58141f4485544f37d96e2ab3474c476735d7775741be"
+    },
+    {
+      "program": "prepare1.vsh",
+      "options": {},
+      "sha256": "10c17b1ec61e4d7fdccbb57c402b10fbdc071c87d768dda1137b6ad5c6c95ba0"
+    },
+    {
+      "program": "prepare1.vsh",
+      "options": {
+        "IRIS_FEATURE_PER_BUFFER_BLENDING": true,
+        "WATER_OPTICS": 1,
+        "WATER_FOAM": 2,
+        "WATER_CELESTIAL_GLINT": 1,
+        "WATER_UNDERWATER": 1,
+        "WATER_REFRACTION": 3,
+        "WATER_FLOW": 1,
+        "WATER_INTERACTIONS": 1,
+        "WATER_TEMPORAL": 1,
+        "WATER_CAUSTICS": 1,
+        "WATER_NEARCLIP": 1,
+        "WATER_BODY": 4,
+        "WATER_BIOLUMINESCENCE": 1
+      },
+      "sha256": "10c17b1ec61e4d7fdccbb57c402b10fbdc071c87d768dda1137b6ad5c6c95ba0"
+    },
+    {
+      "program": "shadow.fsh",
+      "options": {},
+      "sha256": "fea88eb40f1fa33f6484ebacb0401c21b195d27f261448b0679c29425b291f38"
+    },
+    {
+      "program": "shadow.fsh",
+      "options": {
+        "IRIS_FEATURE_PER_BUFFER_BLENDING": true,
+        "WATER_OPTICS": 1,
+        "WATER_FOAM": 2,
+        "WATER_CELESTIAL_GLINT": 1,
+        "WATER_UNDERWATER": 1,
+        "WATER_REFRACTION": 3,
+        "WATER_FLOW": 1,
+        "WATER_INTERACTIONS": 1,
+        "WATER_TEMPORAL": 1,
+        "WATER_CAUSTICS": 1,
+        "WATER_NEARCLIP": 1,
+        "WATER_BODY": 4,
+        "WATER_BIOLUMINESCENCE": 1
+      },
+      "sha256": "31da2eeb1ae99ea48ecbb7a40a84e5c223b5b0d0675ded93c4d2b33688417936"
+    },
+    {
+      "program": "shadow.vsh",
+      "options": {},
+      "sha256": "79dc0266b39fba9bf0515cc5123fb944b411f7fed9c08d2dec09254e76f602bf"
+    },
+    {
+      "program": "shadow.vsh",
+      "options": {
+        "IRIS_FEATURE_PER_BUFFER_BLENDING": true,
+        "WATER_OPTICS": 1,
+        "WATER_FOAM": 2,
+        "WATER_CELESTIAL_GLINT": 1,
+        "WATER_UNDERWATER": 1,
+        "WATER_REFRACTION": 3,
+        "WATER_FLOW": 1,
+        "WATER_INTERACTIONS": 1,
+        "WATER_TEMPORAL": 1,
+        "WATER_CAUSTICS": 1,
+        "WATER_NEARCLIP": 1,
+        "WATER_BODY": 4,
+        "WATER_BIOLUMINESCENCE": 1
+      },
+      "sha256": "ae5773311f9ff34c4948f0b13c423c1ae0871f45ad1a1ef94d9b780e5039568f"
+    },
+    {
+      "program": "gbuffers_water.fsh",
+      "options": {
+        "IRIS_FEATURE_PER_BUFFER_BLENDING": true,
+        "WATER_OPTICS": 1,
+        "WATER_FOAM": 2,
+        "WATER_CELESTIAL_GLINT": 1,
+        "WATER_UNDERWATER": 1,
+        "WATER_REFRACTION": 3,
+        "WATER_FLOW": 1,
+        "WATER_INTERACTIONS": 1,
+        "WATER_TEMPORAL": 1,
+        "WATER_CAUSTICS": 1,
+        "DEBUG_VIEW": 7,
+        "WATER_DIAGNOSTIC": 1,
+        "WATER_NEARCLIP": 1,
+        "WATER_BODY": 4,
+        "WATER_BIOLUMINESCENCE": 1
+      },
+      "sha256": "47ad684f2e880e5727a8cadc3a45a1c3f3fa7a2bf425e0d752885818c6c18f8c"
+    },
+    {
+      "program": "deferred.fsh",
+      "options": {
+        "IRIS_FEATURE_PER_BUFFER_BLENDING": true,
+        "WATER_OPTICS": 1,
+        "WATER_FOAM": 2,
+        "WATER_CELESTIAL_GLINT": 1,
+        "WATER_UNDERWATER": 1,
+        "WATER_REFRACTION": 3,
+        "WATER_FLOW": 1,
+        "WATER_INTERACTIONS": 1,
+        "WATER_TEMPORAL": 1,
+        "WATER_CAUSTICS": 1,
+        "DEBUG_VIEW": 7,
+        "WATER_DIAGNOSTIC": 1,
+        "WATER_NEARCLIP": 1,
+        "WATER_BODY": 4,
+        "WATER_BIOLUMINESCENCE": 1
+      },
+      "sha256": "65200c826e4a87a32cda3eeeff2ec8513d88c599c0e4f7f2331f49cc0db751eb"
+    },
+    {
+      "program": "composite1.fsh",
+      "options": {
+        "IRIS_FEATURE_PER_BUFFER_BLENDING": true,
+        "WATER_OPTICS": 1,
+        "WATER_FOAM": 2,
+        "WATER_CELESTIAL_GLINT": 1,
+        "WATER_UNDERWATER": 1,
+        "WATER_REFRACTION": 3,
+        "WATER_FLOW": 1,
+        "WATER_INTERACTIONS": 1,
+        "WATER_TEMPORAL": 1,
+        "WATER_CAUSTICS": 1,
+        "DEBUG_VIEW": 7,
+        "WATER_DIAGNOSTIC": 1,
+        "WATER_NEARCLIP": 1,
+        "WATER_BODY": 4,
+        "WATER_BIOLUMINESCENCE": 1
+      },
+      "sha256": "6112e0ee993d67f816dfc6b2304abb175c939b5088e03469722285f8784640f0"
+    },
+    {
+      "program": "composite2.fsh",
+      "options": {
+        "IRIS_FEATURE_PER_BUFFER_BLENDING": true,
+        "WATER_OPTICS": 1,
+        "WATER_FOAM": 2,
+        "WATER_CELESTIAL_GLINT": 1,
+        "WATER_UNDERWATER": 1,
+        "WATER_REFRACTION": 3,
+        "WATER_FLOW": 1,
+        "WATER_INTERACTIONS": 1,
+        "WATER_TEMPORAL": 1,
+        "WATER_CAUSTICS": 1,
+        "DEBUG_VIEW": 7,
+        "WATER_DIAGNOSTIC": 1,
+        "WATER_NEARCLIP": 1,
+        "WATER_BODY": 4,
+        "WATER_BIOLUMINESCENCE": 1
+      },
+      "sha256": "11cb0cf397a85df763fb9b0bed8605c5c8f5e0308826b68b3875273423026116"
+    },
+    {
+      "program": "composite5.fsh",
+      "options": {
+        "IRIS_FEATURE_PER_BUFFER_BLENDING": true,
+        "WATER_OPTICS": 1,
+        "WATER_FOAM": 2,
+        "WATER_CELESTIAL_GLINT": 1,
+        "WATER_UNDERWATER": 1,
+        "WATER_REFRACTION": 3,
+        "WATER_FLOW": 1,
+        "WATER_INTERACTIONS": 1,
+        "WATER_TEMPORAL": 1,
+        "WATER_CAUSTICS": 1,
+        "DEBUG_VIEW": 7,
+        "WATER_DIAGNOSTIC": 1,
+        "WATER_NEARCLIP": 1,
+        "WATER_BODY": 4,
+        "WATER_BIOLUMINESCENCE": 1
+      },
+      "sha256": "a7482cf30131727758675b9a736ad53f7f84096bcf7091fa0713e4fcbea97667"
+    },
+    {
+      "program": "final.fsh",
+      "options": {
+        "IRIS_FEATURE_PER_BUFFER_BLENDING": true,
+        "WATER_OPTICS": 1,
+        "WATER_FOAM": 2,
+        "WATER_CELESTIAL_GLINT": 1,
+        "WATER_UNDERWATER": 1,
+        "WATER_REFRACTION": 3,
+        "WATER_FLOW": 1,
+        "WATER_INTERACTIONS": 1,
+        "WATER_TEMPORAL": 1,
+        "WATER_CAUSTICS": 1,
+        "DEBUG_VIEW": 7,
+        "WATER_DIAGNOSTIC": 1,
+        "WATER_NEARCLIP": 1,
+        "WATER_BODY": 4,
+        "WATER_BIOLUMINESCENCE": 1
+      },
+      "sha256": "e4bbde5cc820eb4ec9418f29ed39e5df16b9133d7c96279535e630e755e78432"
+    },
+    {
+      "program": "gbuffers_water.fsh",
+      "options": {
+        "IRIS_FEATURE_PER_BUFFER_BLENDING": true,
+        "WATER_OPTICS": 1,
+        "WATER_FOAM": 2,
+        "WATER_CELESTIAL_GLINT": 1,
+        "WATER_UNDERWATER": 1,
+        "WATER_REFRACTION": 3,
+        "WATER_FLOW": 1,
+        "WATER_INTERACTIONS": 1,
+        "WATER_TEMPORAL": 1,
+        "WATER_CAUSTICS": 1,
+        "DEBUG_VIEW": 7,
+        "WATER_DIAGNOSTIC": 2,
+        "WATER_NEARCLIP": 1,
+        "WATER_BODY": 4,
+        "WATER_BIOLUMINESCENCE": 1
+      },
+      "sha256": "47ad684f2e880e5727a8cadc3a45a1c3f3fa7a2bf425e0d752885818c6c18f8c"
+    },
+    {
+      "program": "deferred.fsh",
+      "options": {
+        "IRIS_FEATURE_PER_BUFFER_BLENDING": true,
+        "WATER_OPTICS": 1,
+        "WATER_FOAM": 2,
+        "WATER_CELESTIAL_GLINT": 1,
+        "WATER_UNDERWATER": 1,
+        "WATER_REFRACTION": 3,
+        "WATER_FLOW": 1,
+        "WATER_INTERACTIONS": 1,
+        "WATER_TEMPORAL": 1,
+        "WATER_CAUSTICS": 1,
+        "DEBUG_VIEW": 7,
+        "WATER_DIAGNOSTIC": 2,
+        "WATER_NEARCLIP": 1,
+        "WATER_BODY": 4,
+        "WATER_BIOLUMINESCENCE": 1
+      },
+      "sha256": "65200c826e4a87a32cda3eeeff2ec8513d88c599c0e4f7f2331f49cc0db751eb"
+    },
+    {
+      "program": "composite1.fsh",
+      "options": {
+        "IRIS_FEATURE_PER_BUFFER_BLENDING": true,
+        "WATER_OPTICS": 1,
+        "WATER_FOAM": 2,
+        "WATER_CELESTIAL_GLINT": 1,
+        "WATER_UNDERWATER": 1,
+        "WATER_REFRACTION": 3,
+        "WATER_FLOW": 1,
+        "WATER_INTERACTIONS": 1,
+        "WATER_TEMPORAL": 1,
+        "WATER_CAUSTICS": 1,
+        "DEBUG_VIEW": 7,
+        "WATER_DIAGNOSTIC": 2,
+        "WATER_NEARCLIP": 1,
+        "WATER_BODY": 4,
+        "WATER_BIOLUMINESCENCE": 1
+      },
+      "sha256": "6112e0ee993d67f816dfc6b2304abb175c939b5088e03469722285f8784640f0"
+    },
+    {
+      "program": "composite2.fsh",
+      "options": {
+        "IRIS_FEATURE_PER_BUFFER_BLENDING": true,
+        "WATER_OPTICS": 1,
+        "WATER_FOAM": 2,
+        "WATER_CELESTIAL_GLINT": 1,
+        "WATER_UNDERWATER": 1,
+        "WATER_REFRACTION": 3,
+        "WATER_FLOW": 1,
+        "WATER_INTERACTIONS": 1,
+        "WATER_TEMPORAL": 1,
+        "WATER_CAUSTICS": 1,
+        "DEBUG_VIEW": 7,
+        "WATER_DIAGNOSTIC": 2,
+        "WATER_NEARCLIP": 1,
+        "WATER_BODY": 4,
+        "WATER_BIOLUMINESCENCE": 1
+      },
+      "sha256": "11cb0cf397a85df763fb9b0bed8605c5c8f5e0308826b68b3875273423026116"
+    },
+    {
+      "program": "composite5.fsh",
+      "options": {
+        "IRIS_FEATURE_PER_BUFFER_BLENDING": true,
+        "WATER_OPTICS": 1,
+        "WATER_FOAM": 2,
+        "WATER_CELESTIAL_GLINT": 1,
+        "WATER_UNDERWATER": 1,
+        "WATER_REFRACTION": 3,
+        "WATER_FLOW": 1,
+        "WATER_INTERACTIONS": 1,
+        "WATER_TEMPORAL": 1,
+        "WATER_CAUSTICS": 1,
+        "DEBUG_VIEW": 7,
+        "WATER_DIAGNOSTIC": 2,
+        "WATER_NEARCLIP": 1,
+        "WATER_BODY": 4,
+        "WATER_BIOLUMINESCENCE": 1
+      },
+      "sha256": "a7482cf30131727758675b9a736ad53f7f84096bcf7091fa0713e4fcbea97667"
+    },
+    {
+      "program": "final.fsh",
+      "options": {
+        "IRIS_FEATURE_PER_BUFFER_BLENDING": true,
+        "WATER_OPTICS": 1,
+        "WATER_FOAM": 2,
+        "WATER_CELESTIAL_GLINT": 1,
+        "WATER_UNDERWATER": 1,
+        "WATER_REFRACTION": 3,
+        "WATER_FLOW": 1,
+        "WATER_INTERACTIONS": 1,
+        "WATER_TEMPORAL": 1,
+        "WATER_CAUSTICS": 1,
+        "DEBUG_VIEW": 7,
+        "WATER_DIAGNOSTIC": 2,
+        "WATER_NEARCLIP": 1,
+        "WATER_BODY": 4,
+        "WATER_BIOLUMINESCENCE": 1
+      },
+      "sha256": "e4bbde5cc820eb4ec9418f29ed39e5df16b9133d7c96279535e630e755e78432"
+    },
+    {
+      "program": "gbuffers_water.fsh",
+      "options": {
+        "IRIS_FEATURE_PER_BUFFER_BLENDING": true,
+        "WATER_OPTICS": 1,
+        "WATER_FOAM": 2,
+        "WATER_CELESTIAL_GLINT": 1,
+        "WATER_UNDERWATER": 1,
+        "WATER_REFRACTION": 3,
+        "WATER_FLOW": 1,
+        "WATER_INTERACTIONS": 1,
+        "WATER_TEMPORAL": 1,
+        "WATER_CAUSTICS": 1,
+        "DEBUG_VIEW": 7,
+        "WATER_DIAGNOSTIC": 3,
+        "WATER_NEARCLIP": 1,
+        "WATER_BODY": 4,
+        "WATER_BIOLUMINESCENCE": 1
+      },
+      "sha256": "47ad684f2e880e5727a8cadc3a45a1c3f3fa7a2bf425e0d752885818c6c18f8c"
+    },
+    {
+      "program": "deferred.fsh",
+      "options": {
+        "IRIS_FEATURE_PER_BUFFER_BLENDING": true,
+        "WATER_OPTICS": 1,
+        "WATER_FOAM": 2,
+        "WATER_CELESTIAL_GLINT": 1,
+        "WATER_UNDERWATER": 1,
+        "WATER_REFRACTION": 3,
+        "WATER_FLOW": 1,
+        "WATER_INTERACTIONS": 1,
+        "WATER_TEMPORAL": 1,
+        "WATER_CAUSTICS": 1,
+        "DEBUG_VIEW": 7,
+        "WATER_DIAGNOSTIC": 3,
+        "WATER_NEARCLIP": 1,
+        "WATER_BODY": 4,
+        "WATER_BIOLUMINESCENCE": 1
+      },
+      "sha256": "65200c826e4a87a32cda3eeeff2ec8513d88c599c0e4f7f2331f49cc0db751eb"
+    },
+    {
+      "program": "composite1.fsh",
+      "options": {
+        "IRIS_FEATURE_PER_BUFFER_BLENDING": true,
+        "WATER_OPTICS": 1,
+        "WATER_FOAM": 2,
+        "WATER_CELESTIAL_GLINT": 1,
+        "WATER_UNDERWATER": 1,
+        "WATER_REFRACTION": 3,
+        "WATER_FLOW": 1,
+        "WATER_INTERACTIONS": 1,
+        "WATER_TEMPORAL": 1,
+        "WATER_CAUSTICS": 1,
+        "DEBUG_VIEW": 7,
+        "WATER_DIAGNOSTIC": 3,
+        "WATER_NEARCLIP": 1,
+        "WATER_BODY": 4,
+        "WATER_BIOLUMINESCENCE": 1
+      },
+      "sha256": "6112e0ee993d67f816dfc6b2304abb175c939b5088e03469722285f8784640f0"
+    },
+    {
+      "program": "composite2.fsh",
+      "options": {
+        "IRIS_FEATURE_PER_BUFFER_BLENDING": true,
+        "WATER_OPTICS": 1,
+        "WATER_FOAM": 2,
+        "WATER_CELESTIAL_GLINT": 1,
+        "WATER_UNDERWATER": 1,
+        "WATER_REFRACTION": 3,
+        "WATER_FLOW": 1,
+        "WATER_INTERACTIONS": 1,
+        "WATER_TEMPORAL": 1,
+        "WATER_CAUSTICS": 1,
+        "DEBUG_VIEW": 7,
+        "WATER_DIAGNOSTIC": 3,
+        "WATER_NEARCLIP": 1,
+        "WATER_BODY": 4,
+        "WATER_BIOLUMINESCENCE": 1
+      },
+      "sha256": "11cb0cf397a85df763fb9b0bed8605c5c8f5e0308826b68b3875273423026116"
+    },
+    {
+      "program": "composite5.fsh",
+      "options": {
+        "IRIS_FEATURE_PER_BUFFER_BLENDING": true,
+        "WATER_OPTICS": 1,
+        "WATER_FOAM": 2,
+        "WATER_CELESTIAL_GLINT": 1,
+        "WATER_UNDERWATER": 1,
+        "WATER_REFRACTION": 3,
+        "WATER_FLOW": 1,
+        "WATER_INTERACTIONS": 1,
+        "WATER_TEMPORAL": 1,
+        "WATER_CAUSTICS": 1,
+        "DEBUG_VIEW": 7,
+        "WATER_DIAGNOSTIC": 3,
+        "WATER_NEARCLIP": 1,
+        "WATER_BODY": 4,
+        "WATER_BIOLUMINESCENCE": 1
+      },
+      "sha256": "a7482cf30131727758675b9a736ad53f7f84096bcf7091fa0713e4fcbea97667"
+    },
+    {
+      "program": "final.fsh",
+      "options": {
+        "IRIS_FEATURE_PER_BUFFER_BLENDING": true,
+        "WATER_OPTICS": 1,
+        "WATER_FOAM": 2,
+        "WATER_CELESTIAL_GLINT": 1,
+        "WATER_UNDERWATER": 1,
+        "WATER_REFRACTION": 3,
+        "WATER_FLOW": 1,
+        "WATER_INTERACTIONS": 1,
+        "WATER_TEMPORAL": 1,
+        "WATER_CAUSTICS": 1,
+        "DEBUG_VIEW": 7,
+        "WATER_DIAGNOSTIC": 3,
+        "WATER_NEARCLIP": 1,
+        "WATER_BODY": 4,
+        "WATER_BIOLUMINESCENCE": 1
+      },
+      "sha256": "e4bbde5cc820eb4ec9418f29ed39e5df16b9133d7c96279535e630e755e78432"
+    },
+    {
+      "program": "gbuffers_water.fsh",
+      "options": {
+        "IRIS_FEATURE_PER_BUFFER_BLENDING": true,
+        "WATER_OPTICS": 1,
+        "WATER_FOAM": 2,
+        "WATER_CELESTIAL_GLINT": 1,
+        "WATER_UNDERWATER": 1,
+        "WATER_REFRACTION": 3,
+        "WATER_FLOW": 1,
+        "WATER_INTERACTIONS": 1,
+        "WATER_TEMPORAL": 1,
+        "WATER_CAUSTICS": 1,
+        "DEBUG_VIEW": 8,
+        "WATER_DIAGNOSTIC": 1,
+        "WATER_NEARCLIP": 1,
+        "WATER_BODY": 4,
+        "WATER_BIOLUMINESCENCE": 1
+      },
+      "sha256": "47ad684f2e880e5727a8cadc3a45a1c3f3fa7a2bf425e0d752885818c6c18f8c"
+    },
+    {
+      "program": "deferred.fsh",
+      "options": {
+        "IRIS_FEATURE_PER_BUFFER_BLENDING": true,
+        "WATER_OPTICS": 1,
+        "WATER_FOAM": 2,
+        "WATER_CELESTIAL_GLINT": 1,
+        "WATER_UNDERWATER": 1,
+        "WATER_REFRACTION": 3,
+        "WATER_FLOW": 1,
+        "WATER_INTERACTIONS": 1,
+        "WATER_TEMPORAL": 1,
+        "WATER_CAUSTICS": 1,
+        "DEBUG_VIEW": 8,
+        "WATER_DIAGNOSTIC": 1,
+        "WATER_NEARCLIP": 1,
+        "WATER_BODY": 4,
+        "WATER_BIOLUMINESCENCE": 1
+      },
+      "sha256": "65200c826e4a87a32cda3eeeff2ec8513d88c599c0e4f7f2331f49cc0db751eb"
+    },
+    {
+      "program": "composite1.fsh",
+      "options": {
+        "IRIS_FEATURE_PER_BUFFER_BLENDING": true,
+        "WATER_OPTICS": 1,
+        "WATER_FOAM": 2,
+        "WATER_CELESTIAL_GLINT": 1,
+        "WATER_UNDERWATER": 1,
+        "WATER_REFRACTION": 3,
+        "WATER_FLOW": 1,
+        "WATER_INTERACTIONS": 1,
+        "WATER_TEMPORAL": 1,
+        "WATER_CAUSTICS": 1,
+        "DEBUG_VIEW": 8,
+        "WATER_DIAGNOSTIC": 1,
+        "WATER_NEARCLIP": 1,
+        "WATER_BODY": 4,
+        "WATER_BIOLUMINESCENCE": 1
+      },
+      "sha256": "6112e0ee993d67f816dfc6b2304abb175c939b5088e03469722285f8784640f0"
+    },
+    {
+      "program": "composite2.fsh",
+      "options": {
+        "IRIS_FEATURE_PER_BUFFER_BLENDING": true,
+        "WATER_OPTICS": 1,
+        "WATER_FOAM": 2,
+        "WATER_CELESTIAL_GLINT": 1,
+        "WATER_UNDERWATER": 1,
+        "WATER_REFRACTION": 3,
+        "WATER_FLOW": 1,
+        "WATER_INTERACTIONS": 1,
+        "WATER_TEMPORAL": 1,
+        "WATER_CAUSTICS": 1,
+        "DEBUG_VIEW": 8,
+        "WATER_DIAGNOSTIC": 1,
+        "WATER_NEARCLIP": 1,
+        "WATER_BODY": 4,
+        "WATER_BIOLUMINESCENCE": 1
+      },
+      "sha256": "11cb0cf397a85df763fb9b0bed8605c5c8f5e0308826b68b3875273423026116"
+    },
+    {
+      "program": "composite5.fsh",
+      "options": {
+        "IRIS_FEATURE_PER_BUFFER_BLENDING": true,
+        "WATER_OPTICS": 1,
+        "WATER_FOAM": 2,
+        "WATER_CELESTIAL_GLINT": 1,
+        "WATER_UNDERWATER": 1,
+        "WATER_REFRACTION": 3,
+        "WATER_FLOW": 1,
+        "WATER_INTERACTIONS": 1,
+        "WATER_TEMPORAL": 1,
+        "WATER_CAUSTICS": 1,
+        "DEBUG_VIEW": 8,
+        "WATER_DIAGNOSTIC": 1,
+        "WATER_NEARCLIP": 1,
+        "WATER_BODY": 4,
+        "WATER_BIOLUMINESCENCE": 1
+      },
+      "sha256": "a7482cf30131727758675b9a736ad53f7f84096bcf7091fa0713e4fcbea97667"
+    },
+    {
+      "program": "final.fsh",
+      "options": {
+        "IRIS_FEATURE_PER_BUFFER_BLENDING": true,
+        "WATER_OPTICS": 1,
+        "WATER_FOAM": 2,
+        "WATER_CELESTIAL_GLINT": 1,
+        "WATER_UNDERWATER": 1,
+        "WATER_REFRACTION": 3,
+        "WATER_FLOW": 1,
+        "WATER_INTERACTIONS": 1,
+        "WATER_TEMPORAL": 1,
+        "WATER_CAUSTICS": 1,
+        "DEBUG_VIEW": 8,
+        "WATER_DIAGNOSTIC": 1,
+        "WATER_NEARCLIP": 1,
+        "WATER_BODY": 4,
+        "WATER_BIOLUMINESCENCE": 1
+      },
+      "sha256": "0f59b93648f9781b97f206e168361747ed90021e1583fd44879017c00d325ebf"
+    },
+    {
+      "program": "gbuffers_water.fsh",
+      "options": {
+        "IRIS_FEATURE_PER_BUFFER_BLENDING": true,
+        "WATER_OPTICS": 1,
+        "WATER_FOAM": 2,
+        "WATER_CELESTIAL_GLINT": 1,
+        "WATER_UNDERWATER": 1,
+        "WATER_REFRACTION": 3,
+        "WATER_FLOW": 1,
+        "WATER_INTERACTIONS": 1,
+        "WATER_TEMPORAL": 1,
+        "WATER_CAUSTICS": 1,
+        "DEBUG_VIEW": 8,
+        "WATER_DIAGNOSTIC": 2,
+        "WATER_NEARCLIP": 1,
+        "WATER_BODY": 4,
+        "WATER_BIOLUMINESCENCE": 1
+      },
+      "sha256": "47ad684f2e880e5727a8cadc3a45a1c3f3fa7a2bf425e0d752885818c6c18f8c"
+    },
+    {
+      "program": "deferred.fsh",
+      "options": {
+        "IRIS_FEATURE_PER_BUFFER_BLENDING": true,
+        "WATER_OPTICS": 1,
+        "WATER_FOAM": 2,
+        "WATER_CELESTIAL_GLINT": 1,
+        "WATER_UNDERWATER": 1,
+        "WATER_REFRACTION": 3,
+        "WATER_FLOW": 1,
+        "WATER_INTERACTIONS": 1,
+        "WATER_TEMPORAL": 1,
+        "WATER_CAUSTICS": 1,
+        "DEBUG_VIEW": 8,
+        "WATER_DIAGNOSTIC": 2,
+        "WATER_NEARCLIP": 1,
+        "WATER_BODY": 4,
+        "WATER_BIOLUMINESCENCE": 1
+      },
+      "sha256": "65200c826e4a87a32cda3eeeff2ec8513d88c599c0e4f7f2331f49cc0db751eb"
+    },
+    {
+      "program": "composite1.fsh",
+      "options": {
+        "IRIS_FEATURE_PER_BUFFER_BLENDING": true,
+        "WATER_OPTICS": 1,
+        "WATER_FOAM": 2,
+        "WATER_CELESTIAL_GLINT": 1,
+        "WATER_UNDERWATER": 1,
+        "WATER_REFRACTION": 3,
+        "WATER_FLOW": 1,
+        "WATER_INTERACTIONS": 1,
+        "WATER_TEMPORAL": 1,
+        "WATER_CAUSTICS": 1,
+        "DEBUG_VIEW": 8,
+        "WATER_DIAGNOSTIC": 2,
+        "WATER_NEARCLIP": 1,
+        "WATER_BODY": 4,
+        "WATER_BIOLUMINESCENCE": 1
+      },
+      "sha256": "6112e0ee993d67f816dfc6b2304abb175c939b5088e03469722285f8784640f0"
+    },
+    {
+      "program": "composite2.fsh",
+      "options": {
+        "IRIS_FEATURE_PER_BUFFER_BLENDING": true,
+        "WATER_OPTICS": 1,
+        "WATER_FOAM": 2,
+        "WATER_CELESTIAL_GLINT": 1,
+        "WATER_UNDERWATER": 1,
+        "WATER_REFRACTION": 3,
+        "WATER_FLOW": 1,
+        "WATER_INTERACTIONS": 1,
+        "WATER_TEMPORAL": 1,
+        "WATER_CAUSTICS": 1,
+        "DEBUG_VIEW": 8,
+        "WATER_DIAGNOSTIC": 2,
+        "WATER_NEARCLIP": 1,
+        "WATER_BODY": 4,
+        "WATER_BIOLUMINESCENCE": 1
+      },
+      "sha256": "11cb0cf397a85df763fb9b0bed8605c5c8f5e0308826b68b3875273423026116"
+    },
+    {
+      "program": "composite5.fsh",
+      "options": {
+        "IRIS_FEATURE_PER_BUFFER_BLENDING": true,
+        "WATER_OPTICS": 1,
+        "WATER_FOAM": 2,
+        "WATER_CELESTIAL_GLINT": 1,
+        "WATER_UNDERWATER": 1,
+        "WATER_REFRACTION": 3,
+        "WATER_FLOW": 1,
+        "WATER_INTERACTIONS": 1,
+        "WATER_TEMPORAL": 1,
+        "WATER_CAUSTICS": 1,
+        "DEBUG_VIEW": 8,
+        "WATER_DIAGNOSTIC": 2,
+        "WATER_NEARCLIP": 1,
+        "WATER_BODY": 4,
+        "WATER_BIOLUMINESCENCE": 1
+      },
+      "sha256": "a7482cf30131727758675b9a736ad53f7f84096bcf7091fa0713e4fcbea97667"
+    },
+    {
+      "program": "final.fsh",
+      "options": {
+        "IRIS_FEATURE_PER_BUFFER_BLENDING": true,
+        "WATER_OPTICS": 1,
+        "WATER_FOAM": 2,
+        "WATER_CELESTIAL_GLINT": 1,
+        "WATER_UNDERWATER": 1,
+        "WATER_REFRACTION": 3,
+        "WATER_FLOW": 1,
+        "WATER_INTERACTIONS": 1,
+        "WATER_TEMPORAL": 1,
+        "WATER_CAUSTICS": 1,
+        "DEBUG_VIEW": 8,
+        "WATER_DIAGNOSTIC": 2,
+        "WATER_NEARCLIP": 1,
+        "WATER_BODY": 4,
+        "WATER_BIOLUMINESCENCE": 1
+      },
+      "sha256": "0f59b93648f9781b97f206e168361747ed90021e1583fd44879017c00d325ebf"
+    },
+    {
+      "program": "gbuffers_water.fsh",
+      "options": {
+        "IRIS_FEATURE_PER_BUFFER_BLENDING": true,
+        "WATER_OPTICS": 1,
+        "WATER_FOAM": 2,
+        "WATER_CELESTIAL_GLINT": 1,
+        "WATER_UNDERWATER": 1,
+        "WATER_REFRACTION": 3,
+        "WATER_FLOW": 1,
+        "WATER_INTERACTIONS": 1,
+        "WATER_TEMPORAL": 1,
+        "WATER_CAUSTICS": 1,
+        "DEBUG_VIEW": 8,
+        "WATER_DIAGNOSTIC": 3,
+        "WATER_NEARCLIP": 1,
+        "WATER_BODY": 4,
+        "WATER_BIOLUMINESCENCE": 1
+      },
+      "sha256": "47ad684f2e880e5727a8cadc3a45a1c3f3fa7a2bf425e0d752885818c6c18f8c"
+    },
+    {
+      "program": "deferred.fsh",
+      "options": {
+        "IRIS_FEATURE_PER_BUFFER_BLENDING": true,
+        "WATER_OPTICS": 1,
+        "WATER_FOAM": 2,
+        "WATER_CELESTIAL_GLINT": 1,
+        "WATER_UNDERWATER": 1,
+        "WATER_REFRACTION": 3,
+        "WATER_FLOW": 1,
+        "WATER_INTERACTIONS": 1,
+        "WATER_TEMPORAL": 1,
+        "WATER_CAUSTICS": 1,
+        "DEBUG_VIEW": 8,
+        "WATER_DIAGNOSTIC": 3,
+        "WATER_NEARCLIP": 1,
+        "WATER_BODY": 4,
+        "WATER_BIOLUMINESCENCE": 1
+      },
+      "sha256": "65200c826e4a87a32cda3eeeff2ec8513d88c599c0e4f7f2331f49cc0db751eb"
+    },
+    {
+      "program": "composite1.fsh",
+      "options": {
+        "IRIS_FEATURE_PER_BUFFER_BLENDING": true,
+        "WATER_OPTICS": 1,
+        "WATER_FOAM": 2,
+        "WATER_CELESTIAL_GLINT": 1,
+        "WATER_UNDERWATER": 1,
+        "WATER_REFRACTION": 3,
+        "WATER_FLOW": 1,
+        "WATER_INTERACTIONS": 1,
+        "WATER_TEMPORAL": 1,
+        "WATER_CAUSTICS": 1,
+        "DEBUG_VIEW": 8,
+        "WATER_DIAGNOSTIC": 3,
+        "WATER_NEARCLIP": 1,
+        "WATER_BODY": 4,
+        "WATER_BIOLUMINESCENCE": 1
+      },
+      "sha256": "6112e0ee993d67f816dfc6b2304abb175c939b5088e03469722285f8784640f0"
+    },
+    {
+      "program": "composite2.fsh",
+      "options": {
+        "IRIS_FEATURE_PER_BUFFER_BLENDING": true,
+        "WATER_OPTICS": 1,
+        "WATER_FOAM": 2,
+        "WATER_CELESTIAL_GLINT": 1,
+        "WATER_UNDERWATER": 1,
+        "WATER_REFRACTION": 3,
+        "WATER_FLOW": 1,
+        "WATER_INTERACTIONS": 1,
+        "WATER_TEMPORAL": 1,
+        "WATER_CAUSTICS": 1,
+        "DEBUG_VIEW": 8,
+        "WATER_DIAGNOSTIC": 3,
+        "WATER_NEARCLIP": 1,
+        "WATER_BODY": 4,
+        "WATER_BIOLUMINESCENCE": 1
+      },
+      "sha256": "11cb0cf397a85df763fb9b0bed8605c5c8f5e0308826b68b3875273423026116"
+    },
+    {
+      "program": "composite5.fsh",
+      "options": {
+        "IRIS_FEATURE_PER_BUFFER_BLENDING": true,
+        "WATER_OPTICS": 1,
+        "WATER_FOAM": 2,
+        "WATER_CELESTIAL_GLINT": 1,
+        "WATER_UNDERWATER": 1,
+        "WATER_REFRACTION": 3,
+        "WATER_FLOW": 1,
+        "WATER_INTERACTIONS": 1,
+        "WATER_TEMPORAL": 1,
+        "WATER_CAUSTICS": 1,
+        "DEBUG_VIEW": 8,
+        "WATER_DIAGNOSTIC": 3,
+        "WATER_NEARCLIP": 1,
+        "WATER_BODY": 4,
+        "WATER_BIOLUMINESCENCE": 1
+      },
+      "sha256": "a7482cf30131727758675b9a736ad53f7f84096bcf7091fa0713e4fcbea97667"
+    },
+    {
+      "program": "final.fsh",
+      "options": {
+        "IRIS_FEATURE_PER_BUFFER_BLENDING": true,
+        "WATER_OPTICS": 1,
+        "WATER_FOAM": 2,
+        "WATER_CELESTIAL_GLINT": 1,
+        "WATER_UNDERWATER": 1,
+        "WATER_REFRACTION": 3,
+        "WATER_FLOW": 1,
+        "WATER_INTERACTIONS": 1,
+        "WATER_TEMPORAL": 1,
+        "WATER_CAUSTICS": 1,
+        "DEBUG_VIEW": 8,
+        "WATER_DIAGNOSTIC": 3,
+        "WATER_NEARCLIP": 1,
+        "WATER_BODY": 4,
+        "WATER_BIOLUMINESCENCE": 1
+      },
+      "sha256": "0f59b93648f9781b97f206e168361747ed90021e1583fd44879017c00d325ebf"
+    },
+    {
+      "program": "gbuffers_water.fsh",
+      "options": {
+        "IRIS_FEATURE_PER_BUFFER_BLENDING": true,
+        "WATER_OPTICS": 1,
+        "WATER_FOAM": 2,
+        "WATER_CELESTIAL_GLINT": 1,
+        "WATER_UNDERWATER": 1,
+        "WATER_REFRACTION": 3,
+        "WATER_FLOW": 1,
+        "WATER_INTERACTIONS": 1,
+        "WATER_TEMPORAL": 1,
+        "WATER_CAUSTICS": 1,
+        "DEBUG_VIEW": 9,
+        "WATER_DIAGNOSTIC": 1,
+        "WATER_NEARCLIP": 1,
+        "WATER_BODY": 4,
+        "WATER_BIOLUMINESCENCE": 1
+      },
+      "sha256": "47ad684f2e880e5727a8cadc3a45a1c3f3fa7a2bf425e0d752885818c6c18f8c"
+    },
+    {
+      "program": "deferred.fsh",
+      "options": {
+        "IRIS_FEATURE_PER_BUFFER_BLENDING": true,
+        "WATER_OPTICS": 1,
+        "WATER_FOAM": 2,
+        "WATER_CELESTIAL_GLINT": 1,
+        "WATER_UNDERWATER": 1,
+        "WATER_REFRACTION": 3,
+        "WATER_FLOW": 1,
+        "WATER_INTERACTIONS": 1,
+        "WATER_TEMPORAL": 1,
+        "WATER_CAUSTICS": 1,
+        "DEBUG_VIEW": 9,
+        "WATER_DIAGNOSTIC": 1,
+        "WATER_NEARCLIP": 1,
+        "WATER_BODY": 4,
+        "WATER_BIOLUMINESCENCE": 1
+      },
+      "sha256": "65200c826e4a87a32cda3eeeff2ec8513d88c599c0e4f7f2331f49cc0db751eb"
+    },
+    {
+      "program": "composite1.fsh",
+      "options": {
+        "IRIS_FEATURE_PER_BUFFER_BLENDING": true,
+        "WATER_OPTICS": 1,
+        "WATER_FOAM": 2,
+        "WATER_CELESTIAL_GLINT": 1,
+        "WATER_UNDERWATER": 1,
+        "WATER_REFRACTION": 3,
+        "WATER_FLOW": 1,
+        "WATER_INTERACTIONS": 1,
+        "WATER_TEMPORAL": 1,
+        "WATER_CAUSTICS": 1,
+        "DEBUG_VIEW": 9,
+        "WATER_DIAGNOSTIC": 1,
+        "WATER_NEARCLIP": 1,
+        "WATER_BODY": 4,
+        "WATER_BIOLUMINESCENCE": 1
+      },
+      "sha256": "6112e0ee993d67f816dfc6b2304abb175c939b5088e03469722285f8784640f0"
+    },
+    {
+      "program": "composite2.fsh",
+      "options": {
+        "IRIS_FEATURE_PER_BUFFER_BLENDING": true,
+        "WATER_OPTICS": 1,
+        "WATER_FOAM": 2,
+        "WATER_CELESTIAL_GLINT": 1,
+        "WATER_UNDERWATER": 1,
+        "WATER_REFRACTION": 3,
+        "WATER_FLOW": 1,
+        "WATER_INTERACTIONS": 1,
+        "WATER_TEMPORAL": 1,
+        "WATER_CAUSTICS": 1,
+        "DEBUG_VIEW": 9,
+        "WATER_DIAGNOSTIC": 1,
+        "WATER_NEARCLIP": 1,
+        "WATER_BODY": 4,
+        "WATER_BIOLUMINESCENCE": 1
+      },
+      "sha256": "11cb0cf397a85df763fb9b0bed8605c5c8f5e0308826b68b3875273423026116"
+    },
+    {
+      "program": "composite5.fsh",
+      "options": {
+        "IRIS_FEATURE_PER_BUFFER_BLENDING": true,
+        "WATER_OPTICS": 1,
+        "WATER_FOAM": 2,
+        "WATER_CELESTIAL_GLINT": 1,
+        "WATER_UNDERWATER": 1,
+        "WATER_REFRACTION": 3,
+        "WATER_FLOW": 1,
+        "WATER_INTERACTIONS": 1,
+        "WATER_TEMPORAL": 1,
+        "WATER_CAUSTICS": 1,
+        "DEBUG_VIEW": 9,
+        "WATER_DIAGNOSTIC": 1,
+        "WATER_NEARCLIP": 1,
+        "WATER_BODY": 4,
+        "WATER_BIOLUMINESCENCE": 1
+      },
+      "sha256": "a7482cf30131727758675b9a736ad53f7f84096bcf7091fa0713e4fcbea97667"
+    },
+    {
+      "program": "final.fsh",
+      "options": {
+        "IRIS_FEATURE_PER_BUFFER_BLENDING": true,
+        "WATER_OPTICS": 1,
+        "WATER_FOAM": 2,
+        "WATER_CELESTIAL_GLINT": 1,
+        "WATER_UNDERWATER": 1,
+        "WATER_REFRACTION": 3,
+        "WATER_FLOW": 1,
+        "WATER_INTERACTIONS": 1,
+        "WATER_TEMPORAL": 1,
+        "WATER_CAUSTICS": 1,
+        "DEBUG_VIEW": 9,
+        "WATER_DIAGNOSTIC": 1,
+        "WATER_NEARCLIP": 1,
+        "WATER_BODY": 4,
+        "WATER_BIOLUMINESCENCE": 1
+      },
+      "sha256": "e108b7e5e859d2a208506ff2d756cdae347bd7f47a8cc0a982a4f2bf91d6474d"
+    },
+    {
+      "program": "gbuffers_water.fsh",
+      "options": {
+        "IRIS_FEATURE_PER_BUFFER_BLENDING": true,
+        "WATER_OPTICS": 1,
+        "WATER_FOAM": 2,
+        "WATER_CELESTIAL_GLINT": 1,
+        "WATER_UNDERWATER": 1,
+        "WATER_REFRACTION": 3,
+        "WATER_FLOW": 1,
+        "WATER_INTERACTIONS": 1,
+        "WATER_TEMPORAL": 1,
+        "WATER_CAUSTICS": 1,
+        "DEBUG_VIEW": 9,
+        "WATER_DIAGNOSTIC": 2,
+        "WATER_NEARCLIP": 1,
+        "WATER_BODY": 4,
+        "WATER_BIOLUMINESCENCE": 1
+      },
+      "sha256": "47ad684f2e880e5727a8cadc3a45a1c3f3fa7a2bf425e0d752885818c6c18f8c"
+    },
+    {
+      "program": "deferred.fsh",
+      "options": {
+        "IRIS_FEATURE_PER_BUFFER_BLENDING": true,
+        "WATER_OPTICS": 1,
+        "WATER_FOAM": 2,
+        "WATER_CELESTIAL_GLINT": 1,
+        "WATER_UNDERWATER": 1,
+        "WATER_REFRACTION": 3,
+        "WATER_FLOW": 1,
+        "WATER_INTERACTIONS": 1,
+        "WATER_TEMPORAL": 1,
+        "WATER_CAUSTICS": 1,
+        "DEBUG_VIEW": 9,
+        "WATER_DIAGNOSTIC": 2,
+        "WATER_NEARCLIP": 1,
+        "WATER_BODY": 4,
+        "WATER_BIOLUMINESCENCE": 1
+      },
+      "sha256": "65200c826e4a87a32cda3eeeff2ec8513d88c599c0e4f7f2331f49cc0db751eb"
+    },
+    {
+      "program": "composite1.fsh",
+      "options": {
+        "IRIS_FEATURE_PER_BUFFER_BLENDING": true,
+        "WATER_OPTICS": 1,
+        "WATER_FOAM": 2,
+        "WATER_CELESTIAL_GLINT": 1,
+        "WATER_UNDERWATER": 1,
+        "WATER_REFRACTION": 3,
+        "WATER_FLOW": 1,
+        "WATER_INTERACTIONS": 1,
+        "WATER_TEMPORAL": 1,
+        "WATER_CAUSTICS": 1,
+        "DEBUG_VIEW": 9,
+        "WATER_DIAGNOSTIC": 2,
+        "WATER_NEARCLIP": 1,
+        "WATER_BODY": 4,
+        "WATER_BIOLUMINESCENCE": 1
+      },
+      "sha256": "6112e0ee993d67f816dfc6b2304abb175c939b5088e03469722285f8784640f0"
+    },
+    {
+      "program": "composite2.fsh",
+      "options": {
+        "IRIS_FEATURE_PER_BUFFER_BLENDING": true,
+        "WATER_OPTICS": 1,
+        "WATER_FOAM": 2,
+        "WATER_CELESTIAL_GLINT": 1,
+        "WATER_UNDERWATER": 1,
+        "WATER_REFRACTION": 3,
+        "WATER_FLOW": 1,
+        "WATER_INTERACTIONS": 1,
+        "WATER_TEMPORAL": 1,
+        "WATER_CAUSTICS": 1,
+        "DEBUG_VIEW": 9,
+        "WATER_DIAGNOSTIC": 2,
+        "WATER_NEARCLIP": 1,
+        "WATER_BODY": 4,
+        "WATER_BIOLUMINESCENCE": 1
+      },
+      "sha256": "11cb0cf397a85df763fb9b0bed8605c5c8f5e0308826b68b3875273423026116"
+    },
+    {
+      "program": "composite5.fsh",
+      "options": {
+        "IRIS_FEATURE_PER_BUFFER_BLENDING": true,
+        "WATER_OPTICS": 1,
+        "WATER_FOAM": 2,
+        "WATER_CELESTIAL_GLINT": 1,
+        "WATER_UNDERWATER": 1,
+        "WATER_REFRACTION": 3,
+        "WATER_FLOW": 1,
+        "WATER_INTERACTIONS": 1,
+        "WATER_TEMPORAL": 1,
+        "WATER_CAUSTICS": 1,
+        "DEBUG_VIEW": 9,
+        "WATER_DIAGNOSTIC": 2,
+        "WATER_NEARCLIP": 1,
+        "WATER_BODY": 4,
+        "WATER_BIOLUMINESCENCE": 1
+      },
+      "sha256": "a7482cf30131727758675b9a736ad53f7f84096bcf7091fa0713e4fcbea97667"
+    },
+    {
+      "program": "final.fsh",
+      "options": {
+        "IRIS_FEATURE_PER_BUFFER_BLENDING": true,
+        "WATER_OPTICS": 1,
+        "WATER_FOAM": 2,
+        "WATER_CELESTIAL_GLINT": 1,
+        "WATER_UNDERWATER": 1,
+        "WATER_REFRACTION": 3,
+        "WATER_FLOW": 1,
+        "WATER_INTERACTIONS": 1,
+        "WATER_TEMPORAL": 1,
+        "WATER_CAUSTICS": 1,
+        "DEBUG_VIEW": 9,
+        "WATER_DIAGNOSTIC": 2,
+        "WATER_NEARCLIP": 1,
+        "WATER_BODY": 4,
+        "WATER_BIOLUMINESCENCE": 1
+      },
+      "sha256": "e108b7e5e859d2a208506ff2d756cdae347bd7f47a8cc0a982a4f2bf91d6474d"
+    },
+    {
+      "program": "gbuffers_water.fsh",
+      "options": {
+        "IRIS_FEATURE_PER_BUFFER_BLENDING": true,
+        "WATER_OPTICS": 1,
+        "WATER_FOAM": 2,
+        "WATER_CELESTIAL_GLINT": 1,
+        "WATER_UNDERWATER": 1,
+        "WATER_REFRACTION": 3,
+        "WATER_FLOW": 1,
+        "WATER_INTERACTIONS": 1,
+        "WATER_TEMPORAL": 1,
+        "WATER_CAUSTICS": 1,
+        "DEBUG_VIEW": 9,
+        "WATER_DIAGNOSTIC": 3,
+        "WATER_NEARCLIP": 1,
+        "WATER_BODY": 4,
+        "WATER_BIOLUMINESCENCE": 1
+      },
+      "sha256": "47ad684f2e880e5727a8cadc3a45a1c3f3fa7a2bf425e0d752885818c6c18f8c"
+    },
+    {
+      "program": "deferred.fsh",
+      "options": {
+        "IRIS_FEATURE_PER_BUFFER_BLENDING": true,
+        "WATER_OPTICS": 1,
+        "WATER_FOAM": 2,
+        "WATER_CELESTIAL_GLINT": 1,
+        "WATER_UNDERWATER": 1,
+        "WATER_REFRACTION": 3,
+        "WATER_FLOW": 1,
+        "WATER_INTERACTIONS": 1,
+        "WATER_TEMPORAL": 1,
+        "WATER_CAUSTICS": 1,
+        "DEBUG_VIEW": 9,
+        "WATER_DIAGNOSTIC": 3,
+        "WATER_NEARCLIP": 1,
+        "WATER_BODY": 4,
+        "WATER_BIOLUMINESCENCE": 1
+      },
+      "sha256": "65200c826e4a87a32cda3eeeff2ec8513d88c599c0e4f7f2331f49cc0db751eb"
+    },
+    {
+      "program": "composite1.fsh",
+      "options": {
+        "IRIS_FEATURE_PER_BUFFER_BLENDING": true,
+        "WATER_OPTICS": 1,
+        "WATER_FOAM": 2,
+        "WATER_CELESTIAL_GLINT": 1,
+        "WATER_UNDERWATER": 1,
+        "WATER_REFRACTION": 3,
+        "WATER_FLOW": 1,
+        "WATER_INTERACTIONS": 1,
+        "WATER_TEMPORAL": 1,
+        "WATER_CAUSTICS": 1,
+        "DEBUG_VIEW": 9,
+        "WATER_DIAGNOSTIC": 3,
+        "WATER_NEARCLIP": 1,
+        "WATER_BODY": 4,
+        "WATER_BIOLUMINESCENCE": 1
+      },
+      "sha256": "6112e0ee993d67f816dfc6b2304abb175c939b5088e03469722285f8784640f0"
+    },
+    {
+      "program": "composite2.fsh",
+      "options": {
+        "IRIS_FEATURE_PER_BUFFER_BLENDING": true,
+        "WATER_OPTICS": 1,
+        "WATER_FOAM": 2,
+        "WATER_CELESTIAL_GLINT": 1,
+        "WATER_UNDERWATER": 1,
+        "WATER_REFRACTION": 3,
+        "WATER_FLOW": 1,
+        "WATER_INTERACTIONS": 1,
+        "WATER_TEMPORAL": 1,
+        "WATER_CAUSTICS": 1,
+        "DEBUG_VIEW": 9,
+        "WATER_DIAGNOSTIC": 3,
+        "WATER_NEARCLIP": 1,
+        "WATER_BODY": 4,
+        "WATER_BIOLUMINESCENCE": 1
+      },
+      "sha256": "11cb0cf397a85df763fb9b0bed8605c5c8f5e0308826b68b3875273423026116"
+    },
+    {
+      "program": "composite5.fsh",
+      "options": {
+        "IRIS_FEATURE_PER_BUFFER_BLENDING": true,
+        "WATER_OPTICS": 1,
+        "WATER_FOAM": 2,
+        "WATER_CELESTIAL_GLINT": 1,
+        "WATER_UNDERWATER": 1,
+        "WATER_REFRACTION": 3,
+        "WATER_FLOW": 1,
+        "WATER_INTERACTIONS": 1,
+        "WATER_TEMPORAL": 1,
+        "WATER_CAUSTICS": 1,
+        "DEBUG_VIEW": 9,
+        "WATER_DIAGNOSTIC": 3,
+        "WATER_NEARCLIP": 1,
+        "WATER_BODY": 4,
+        "WATER_BIOLUMINESCENCE": 1
+      },
+      "sha256": "a7482cf30131727758675b9a736ad53f7f84096bcf7091fa0713e4fcbea97667"
+    },
+    {
+      "program": "final.fsh",
+      "options": {
+        "IRIS_FEATURE_PER_BUFFER_BLENDING": true,
+        "WATER_OPTICS": 1,
+        "WATER_FOAM": 2,
+        "WATER_CELESTIAL_GLINT": 1,
+        "WATER_UNDERWATER": 1,
+        "WATER_REFRACTION": 3,
+        "WATER_FLOW": 1,
+        "WATER_INTERACTIONS": 1,
+        "WATER_TEMPORAL": 1,
+        "WATER_CAUSTICS": 1,
+        "DEBUG_VIEW": 9,
+        "WATER_DIAGNOSTIC": 3,
+        "WATER_NEARCLIP": 1,
+        "WATER_BODY": 4,
+        "WATER_BIOLUMINESCENCE": 1
+      },
+      "sha256": "e108b7e5e859d2a208506ff2d756cdae347bd7f47a8cc0a982a4f2bf91d6474d"
+    },
+    {
+      "program": "gbuffers_water.fsh",
+      "options": {
+        "IRIS_FEATURE_PER_BUFFER_BLENDING": true,
+        "WATER_OPTICS": 1,
+        "WATER_FOAM": 2,
+        "WATER_CELESTIAL_GLINT": 1,
+        "WATER_UNDERWATER": 1,
+        "WATER_REFRACTION": 3,
+        "WATER_FLOW": 1,
+        "WATER_INTERACTIONS": 1,
+        "WATER_TEMPORAL": 1,
+        "WATER_CAUSTICS": 1,
+        "WATER_DIAGNOSTIC": 0,
+        "WATER_FFT": 1,
+        "IRIS_FEATURE_COMPUTE_SHADERS": true,
+        "IRIS_FEATURE_CUSTOM_IMAGES": true,
+        "WATER_NEARCLIP": 1,
+        "WATER_BODY": 4,
+        "WATER_BIOLUMINESCENCE": 1
+      },
+      "sha256": "a907d15cce42dd1fc650e9e436c2bdb49ff75145f2425b3a22dc669418305bf7"
+    },
+    {
+      "program": "shadow.vsh",
+      "options": {
+        "IRIS_FEATURE_PER_BUFFER_BLENDING": true,
+        "WATER_OPTICS": 1,
+        "WATER_FOAM": 2,
+        "WATER_CELESTIAL_GLINT": 1,
+        "WATER_UNDERWATER": 1,
+        "WATER_REFRACTION": 3,
+        "WATER_FLOW": 1,
+        "WATER_INTERACTIONS": 1,
+        "WATER_TEMPORAL": 1,
+        "WATER_CAUSTICS": 1,
+        "WATER_DIAGNOSTIC": 0,
+        "WATER_FFT": 1,
+        "IRIS_FEATURE_COMPUTE_SHADERS": true,
+        "IRIS_FEATURE_CUSTOM_IMAGES": true,
+        "WATER_NEARCLIP": 1,
+        "WATER_BODY": 4,
+        "WATER_BIOLUMINESCENCE": 1
+      },
+      "sha256": "ae5773311f9ff34c4948f0b13c423c1ae0871f45ad1a1ef94d9b780e5039568f"
+    },
+    {
+      "program": "composite1.fsh",
+      "options": {
+        "IRIS_FEATURE_PER_BUFFER_BLENDING": true,
+        "WATER_OPTICS": 1,
+        "WATER_FOAM": 2,
+        "WATER_CELESTIAL_GLINT": 1,
+        "WATER_UNDERWATER": 1,
+        "WATER_REFRACTION": 3,
+        "WATER_FLOW": 1,
+        "WATER_INTERACTIONS": 1,
+        "WATER_TEMPORAL": 1,
+        "WATER_CAUSTICS": 1,
+        "WATER_DIAGNOSTIC": 0,
+        "WATER_FFT": 1,
+        "IRIS_FEATURE_COMPUTE_SHADERS": true,
+        "IRIS_FEATURE_CUSTOM_IMAGES": true,
+        "WATER_NEARCLIP": 1,
+        "WATER_BODY": 4,
+        "WATER_BIOLUMINESCENCE": 1
+      },
+      "sha256": "c0f11ad8ba3e4b6cdd3cfc587c8653f5b08cd6e3b390928e3f4ef632d85afdbb"
+    },
+    {
+      "program": "gbuffers_water.fsh",
+      "options": {
+        "IRIS_FEATURE_PER_BUFFER_BLENDING": true,
+        "WATER_OPTICS": 1,
+        "WATER_STYLE": 1,
+        "WATER_CAUSTICS": 1,
+        "WATER_NEARCLIP": 1,
+        "WATER_DIAGNOSTIC": 4,
+        "DEBUG_VIEW": 7,
+        "WATER_TEMPORAL": 1
+      },
+      "sha256": "47ad684f2e880e5727a8cadc3a45a1c3f3fa7a2bf425e0d752885818c6c18f8c"
+    },
+    {
+      "program": "deferred.fsh",
+      "options": {
+        "IRIS_FEATURE_PER_BUFFER_BLENDING": true,
+        "WATER_OPTICS": 1,
+        "WATER_STYLE": 1,
+        "WATER_CAUSTICS": 1,
+        "WATER_NEARCLIP": 1,
+        "WATER_DIAGNOSTIC": 4,
+        "DEBUG_VIEW": 7,
+        "WATER_TEMPORAL": 1
+      },
+      "sha256": "65200c826e4a87a32cda3eeeff2ec8513d88c599c0e4f7f2331f49cc0db751eb"
+    },
+    {
+      "program": "composite1.fsh",
+      "options": {
+        "IRIS_FEATURE_PER_BUFFER_BLENDING": true,
+        "WATER_OPTICS": 1,
+        "WATER_STYLE": 1,
+        "WATER_CAUSTICS": 1,
+        "WATER_NEARCLIP": 1,
+        "WATER_DIAGNOSTIC": 4,
+        "DEBUG_VIEW": 7,
+        "WATER_TEMPORAL": 1
+      },
+      "sha256": "6112e0ee993d67f816dfc6b2304abb175c939b5088e03469722285f8784640f0"
+    },
+    {
+      "program": "composite2.fsh",
+      "options": {
+        "IRIS_FEATURE_PER_BUFFER_BLENDING": true,
+        "WATER_OPTICS": 1,
+        "WATER_STYLE": 1,
+        "WATER_CAUSTICS": 1,
+        "WATER_NEARCLIP": 1,
+        "WATER_DIAGNOSTIC": 4,
+        "DEBUG_VIEW": 7,
+        "WATER_TEMPORAL": 1
+      },
+      "sha256": "11cb0cf397a85df763fb9b0bed8605c5c8f5e0308826b68b3875273423026116"
+    },
+    {
+      "program": "composite5.fsh",
+      "options": {
+        "IRIS_FEATURE_PER_BUFFER_BLENDING": true,
+        "WATER_OPTICS": 1,
+        "WATER_STYLE": 1,
+        "WATER_CAUSTICS": 1,
+        "WATER_NEARCLIP": 1,
+        "WATER_DIAGNOSTIC": 4,
+        "DEBUG_VIEW": 7,
+        "WATER_TEMPORAL": 1
+      },
+      "sha256": "a7482cf30131727758675b9a736ad53f7f84096bcf7091fa0713e4fcbea97667"
+    },
+    {
+      "program": "final.fsh",
+      "options": {
+        "IRIS_FEATURE_PER_BUFFER_BLENDING": true,
+        "WATER_OPTICS": 1,
+        "WATER_STYLE": 1,
+        "WATER_CAUSTICS": 1,
+        "WATER_NEARCLIP": 1,
+        "WATER_DIAGNOSTIC": 4,
+        "DEBUG_VIEW": 7,
+        "WATER_TEMPORAL": 1
+      },
+      "sha256": "e4bbde5cc820eb4ec9418f29ed39e5df16b9133d7c96279535e630e755e78432"
+    },
+    {
+      "program": "gbuffers_water.fsh",
+      "options": {
+        "IRIS_FEATURE_PER_BUFFER_BLENDING": true,
+        "WATER_OPTICS": 1,
+        "WATER_STYLE": 1,
+        "WATER_CAUSTICS": 1,
+        "WATER_NEARCLIP": 1,
+        "WATER_DIAGNOSTIC": 4,
+        "DEBUG_VIEW": 8,
+        "WATER_TEMPORAL": 1
+      },
+      "sha256": "47ad684f2e880e5727a8cadc3a45a1c3f3fa7a2bf425e0d752885818c6c18f8c"
+    },
+    {
+      "program": "deferred.fsh",
+      "options": {
+        "IRIS_FEATURE_PER_BUFFER_BLENDING": true,
+        "WATER_OPTICS": 1,
+        "WATER_STYLE": 1,
+        "WATER_CAUSTICS": 1,
+        "WATER_NEARCLIP": 1,
+        "WATER_DIAGNOSTIC": 4,
+        "DEBUG_VIEW": 8,
+        "WATER_TEMPORAL": 1
+      },
+      "sha256": "65200c826e4a87a32cda3eeeff2ec8513d88c599c0e4f7f2331f49cc0db751eb"
+    },
+    {
+      "program": "composite1.fsh",
+      "options": {
+        "IRIS_FEATURE_PER_BUFFER_BLENDING": true,
+        "WATER_OPTICS": 1,
+        "WATER_STYLE": 1,
+        "WATER_CAUSTICS": 1,
+        "WATER_NEARCLIP": 1,
+        "WATER_DIAGNOSTIC": 4,
+        "DEBUG_VIEW": 8,
+        "WATER_TEMPORAL": 1
+      },
+      "sha256": "6112e0ee993d67f816dfc6b2304abb175c939b5088e03469722285f8784640f0"
+    },
+    {
+      "program": "composite2.fsh",
+      "options": {
+        "IRIS_FEATURE_PER_BUFFER_BLENDING": true,
+        "WATER_OPTICS": 1,
+        "WATER_STYLE": 1,
+        "WATER_CAUSTICS": 1,
+        "WATER_NEARCLIP": 1,
+        "WATER_DIAGNOSTIC": 4,
+        "DEBUG_VIEW": 8,
+        "WATER_TEMPORAL": 1
+      },
+      "sha256": "11cb0cf397a85df763fb9b0bed8605c5c8f5e0308826b68b3875273423026116"
+    },
+    {
+      "program": "composite5.fsh",
+      "options": {
+        "IRIS_FEATURE_PER_BUFFER_BLENDING": true,
+        "WATER_OPTICS": 1,
+        "WATER_STYLE": 1,
+        "WATER_CAUSTICS": 1,
+        "WATER_NEARCLIP": 1,
+        "WATER_DIAGNOSTIC": 4,
+        "DEBUG_VIEW": 8,
+        "WATER_TEMPORAL": 1
+      },
+      "sha256": "a7482cf30131727758675b9a736ad53f7f84096bcf7091fa0713e4fcbea97667"
+    },
+    {
+      "program": "final.fsh",
+      "options": {
+        "IRIS_FEATURE_PER_BUFFER_BLENDING": true,
+        "WATER_OPTICS": 1,
+        "WATER_STYLE": 1,
+        "WATER_CAUSTICS": 1,
+        "WATER_NEARCLIP": 1,
+        "WATER_DIAGNOSTIC": 4,
+        "DEBUG_VIEW": 8,
+        "WATER_TEMPORAL": 1
+      },
+      "sha256": "0f59b93648f9781b97f206e168361747ed90021e1583fd44879017c00d325ebf"
+    },
+    {
+      "program": "gbuffers_water.fsh",
+      "options": {
+        "IRIS_FEATURE_PER_BUFFER_BLENDING": true,
+        "WATER_OPTICS": 1,
+        "WATER_STYLE": 1,
+        "WATER_CAUSTICS": 1,
+        "WATER_NEARCLIP": 1,
+        "WATER_DIAGNOSTIC": 4,
+        "DEBUG_VIEW": 9,
+        "WATER_TEMPORAL": 1
+      },
+      "sha256": "47ad684f2e880e5727a8cadc3a45a1c3f3fa7a2bf425e0d752885818c6c18f8c"
+    },
+    {
+      "program": "deferred.fsh",
+      "options": {
+        "IRIS_FEATURE_PER_BUFFER_BLENDING": true,
+        "WATER_OPTICS": 1,
+        "WATER_STYLE": 1,
+        "WATER_CAUSTICS": 1,
+        "WATER_NEARCLIP": 1,
+        "WATER_DIAGNOSTIC": 4,
+        "DEBUG_VIEW": 9,
+        "WATER_TEMPORAL": 1
+      },
+      "sha256": "65200c826e4a87a32cda3eeeff2ec8513d88c599c0e4f7f2331f49cc0db751eb"
+    },
+    {
+      "program": "composite1.fsh",
+      "options": {
+        "IRIS_FEATURE_PER_BUFFER_BLENDING": true,
+        "WATER_OPTICS": 1,
+        "WATER_STYLE": 1,
+        "WATER_CAUSTICS": 1,
+        "WATER_NEARCLIP": 1,
+        "WATER_DIAGNOSTIC": 4,
+        "DEBUG_VIEW": 9,
+        "WATER_TEMPORAL": 1
+      },
+      "sha256": "6112e0ee993d67f816dfc6b2304abb175c939b5088e03469722285f8784640f0"
+    },
+    {
+      "program": "composite2.fsh",
+      "options": {
+        "IRIS_FEATURE_PER_BUFFER_BLENDING": true,
+        "WATER_OPTICS": 1,
+        "WATER_STYLE": 1,
+        "WATER_CAUSTICS": 1,
+        "WATER_NEARCLIP": 1,
+        "WATER_DIAGNOSTIC": 4,
+        "DEBUG_VIEW": 9,
+        "WATER_TEMPORAL": 1
+      },
+      "sha256": "11cb0cf397a85df763fb9b0bed8605c5c8f5e0308826b68b3875273423026116"
+    },
+    {
+      "program": "composite5.fsh",
+      "options": {
+        "IRIS_FEATURE_PER_BUFFER_BLENDING": true,
+        "WATER_OPTICS": 1,
+        "WATER_STYLE": 1,
+        "WATER_CAUSTICS": 1,
+        "WATER_NEARCLIP": 1,
+        "WATER_DIAGNOSTIC": 4,
+        "DEBUG_VIEW": 9,
+        "WATER_TEMPORAL": 1
+      },
+      "sha256": "a7482cf30131727758675b9a736ad53f7f84096bcf7091fa0713e4fcbea97667"
+    },
+    {
+      "program": "final.fsh",
+      "options": {
+        "IRIS_FEATURE_PER_BUFFER_BLENDING": true,
+        "WATER_OPTICS": 1,
+        "WATER_STYLE": 1,
+        "WATER_CAUSTICS": 1,
+        "WATER_NEARCLIP": 1,
+        "WATER_DIAGNOSTIC": 4,
+        "DEBUG_VIEW": 9,
+        "WATER_TEMPORAL": 1
+      },
+      "sha256": "e108b7e5e859d2a208506ff2d756cdae347bd7f47a8cc0a982a4f2bf91d6474d"
+    }
+  ],
+  "baseline_shader_sha256": "3c4b53fd69f0d12669bf474890a8c0fd834528f4930590b20741c595b69274b5"
+}

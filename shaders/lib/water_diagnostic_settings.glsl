@@ -1,0 +1,16 @@
+#ifndef AURORA_WATER_DIAGNOSTIC_SETTINGS_INCLUDED
+#define AURORA_WATER_DIAGNOSTIC_SETTINGS_INCLUDED
+#include "/lib/pipeline_settings.glsl"
+#include "/lib/lighting_settings.glsl"
+#define WATER_DIAGNOSTIC 0 // [0 1 2 3 4] Off, path, SSR, foam, observed near-clip medium.
+#if WATER_DIAGNOSTIC > 0 && DEBUG_VIEW == 0
+#define AURORA_WATER_DIAGNOSTIC_REQUESTED
+#ifdef IRIS_FEATURE_PER_BUFFER_BLENDING
+#if SCENE_COLOR_MODE == 1
+#if WATER_DIAGNOSTIC == 1 || WATER_DIAGNOSTIC == 2 || WATER_DIAGNOSTIC == 3
+#define AURORA_WATER_DIAGNOSTIC_ACTIVE
+#endif
+#endif
+#endif
+#endif
+#endif
