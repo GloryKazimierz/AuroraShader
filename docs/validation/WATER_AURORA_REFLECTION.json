@@ -1,0 +1,195 @@
+{
+  "ok": true,
+  "shader_sha256": "a47e0515900ef80f118f3a2b248cfafd5f50f0f2b1125c399de5fe391da2647c",
+  "gl": {
+    "vendor": "Intel",
+    "renderer": "Intel(R) Iris(R) Xe Graphics",
+    "version": "3.3.0 - Build 31.0.101.3962",
+    "glsl_version": "3.30 - Build 31.0.101.3962",
+    "major": 3,
+    "minor": 3,
+    "profile_mask": 2,
+    "profile": "compatibility",
+    "max_texture_size": 16384,
+    "max_texture_units": 32,
+    "max_draw_buffers": 8,
+    "max_color_attachments": 8
+  },
+  "options": {
+    "SKY_STYLE": 1,
+    "SKY_BLEND": 1.0,
+    "AURORA_ENABLED": 1,
+    "WATER_REFLECTION_STRENGTH": 0.35,
+    "WATER_SCREEN_REFLECTIONS": 0,
+    "WATER_TRACE_TILES": 0,
+    "WATER_WAVES": 0,
+    "WATER_FOAM": 0,
+    "WATER_CELESTIAL_GLINT": 0,
+    "WATER_BIOLUMINESCENCE": 0,
+    "CELESTIAL_GLOW": 0,
+    "SCENE_COLOR_MODE": 1,
+    "FOG_ENABLED": 0,
+    "BLOOM_ENABLED": 0
+  },
+  "mirror_cases": [
+    {
+      "case": "NORTH",
+      "yaw_deg": 0,
+      "simulation_seconds": 17.0,
+      "compared_pixels": 18304,
+      "changed_over_0p0001": 13464,
+      "peak_linear_rgb": 0.044875431805849075,
+      "max_oracle_error": 2.2761336207557936e-06,
+      "exact_dry": 1456,
+      "exact_unlit_water": 3120,
+      "changed_partial_skylight": 2958
+    },
+    {
+      "case": "TURN 38 DEG",
+      "yaw_deg": 38,
+      "simulation_seconds": 17.0,
+      "compared_pixels": 18304,
+      "changed_over_0p0001": 11437,
+      "peak_linear_rgb": 0.046042416244745255,
+      "max_oracle_error": 6.003181311067807e-06,
+      "exact_dry": 1456,
+      "exact_unlit_water": 3120,
+      "changed_partial_skylight": 2953
+    },
+    {
+      "case": "LATER",
+      "yaw_deg": 0,
+      "simulation_seconds": 61.0,
+      "compared_pixels": 18304,
+      "changed_over_0p0001": 13264,
+      "peak_linear_rgb": 0.05135205760598183,
+      "max_oracle_error": 2.854314847283712e-06,
+      "exact_dry": 1456,
+      "exact_unlit_water": 3120,
+      "changed_partial_skylight": 2762
+    },
+    {
+      "case": "HALF SKY BLEND",
+      "yaw_deg": 0,
+      "simulation_seconds": 17.0,
+      "compared_pixels": 18304,
+      "changed_over_0p0001": 13207,
+      "peak_linear_rgb": 0.022437721490859985,
+      "max_oracle_error": 1.1349079826160346e-06,
+      "exact_dry": 1456,
+      "exact_unlit_water": 3120,
+      "changed_partial_skylight": 2808
+    },
+    {
+      "case": "HALF VISION",
+      "yaw_deg": 0,
+      "simulation_seconds": 17.0,
+      "compared_pixels": 18304,
+      "changed_over_0p0001": 13207,
+      "peak_linear_rgb": 0.022437721490859985,
+      "max_oracle_error": 1.1349079826160346e-06,
+      "exact_dry": 1456,
+      "exact_unlit_water": 3120,
+      "changed_partial_skylight": 2808
+    },
+    {
+      "case": "HALF RAIN",
+      "yaw_deg": 0,
+      "simulation_seconds": 17.0,
+      "compared_pixels": 18304,
+      "changed_over_0p0001": 11921,
+      "peak_linear_rgb": 0.011218860745429993,
+      "max_oracle_error": 5.707806598215931e-07,
+      "exact_dry": 1456,
+      "exact_unlit_water": 3120,
+      "changed_partial_skylight": 2166
+    },
+    {
+      "case": "DAY",
+      "yaw_deg": 0,
+      "simulation_seconds": 17.0,
+      "compared_pixels": 18304,
+      "changed_over_0p0001": 0,
+      "peak_linear_rgb": 0.0,
+      "max_oracle_error": 0.0,
+      "exact_dry": 1456,
+      "exact_unlit_water": 3120,
+      "changed_partial_skylight": 0
+    },
+    {
+      "case": "RAIN",
+      "yaw_deg": 0,
+      "simulation_seconds": 17.0,
+      "compared_pixels": 18304,
+      "changed_over_0p0001": 0,
+      "peak_linear_rgb": 0.0,
+      "max_oracle_error": 0.0,
+      "exact_dry": 1456,
+      "exact_unlit_water": 3120,
+      "changed_partial_skylight": 0
+    },
+    {
+      "case": "SOUTH",
+      "yaw_deg": 180,
+      "simulation_seconds": 17.0,
+      "compared_pixels": 18304,
+      "changed_over_0p0001": 0,
+      "peak_linear_rgb": 0.0,
+      "max_oracle_error": 0.0,
+      "exact_dry": 1456,
+      "exact_unlit_water": 3120,
+      "changed_partial_skylight": 0
+    }
+  ],
+  "occlusion": [
+    {
+      "roof": "unknown",
+      "hit": 187,
+      "occluded": 1401,
+      "invalid": 0,
+      "unresolved": 216,
+      "changed_unresolved": 216
+    },
+    {
+      "roof": "contaminated",
+      "hit": 187,
+      "occluded": 0,
+      "invalid": 156,
+      "unresolved": 1461,
+      "changed_unresolved": 1420
+    },
+    {
+      "roof": "open",
+      "hit": 187,
+      "occluded": 0,
+      "invalid": 0,
+      "unresolved": 1617,
+      "changed_unresolved": 1556
+    }
+  ],
+  "exact_controls": {
+    "sky_disabled": 768,
+    "base_sky": 768,
+    "no_reflectance": 768,
+    "underwater": 768,
+    "ceiling": 768,
+    "blind": 768
+  },
+  "scope": "Actual gbuffers_skybasic, composite1 and final. Matched up/down cameras on a controlled flat pool. Native WGL draws, authored geometry, isolated reflection route with separate SSR controls. No Minecraft world or FPS.",
+  "sloped_normals": {
+    "captured_world_normal_degrees": [
+      -6,
+      6
+    ],
+    "reflected_elevation_shift_degrees": [
+      -12,
+      12
+    ],
+    "changed_ribbon_vs_flat": [
+      7512,
+      5865
+    ],
+    "compared_pixels": 18304,
+    "max_oracle_error": 1.0483379690416628e-06
+  }
+}

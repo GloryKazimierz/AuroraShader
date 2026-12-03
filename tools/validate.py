@@ -149,10 +149,36 @@ def semantic_lines(source):
     return tuple(line for line in source.splitlines() if line not in ('/*', '*/'))
 
 
+def test_reflected_aurora():
+    from validate_water_diagnostic import stage_fingerprint
+    source=expand(SHADERS/'composite1.fsh')
+    base={FEATURE:True,'WATER_OPTICS':1,'WATER_STYLE':1,'SCENE_COLOR_MODE':1,'SKY_STYLE':1,
+          'AURORA_ENABLED':1,'DEBUG_VIEW':0,'WATER_DIAGNOSTIC':0}
+    bypass=({FEATURE:False},{'WATER_OPTICS':0},{'WATER_STYLE':0},{'SCENE_COLOR_MODE':0},
+            {'SKY_STYLE':0},{'AURORA_ENABLED':0},{'DEBUG_VIEW':7},{'WATER_DIAGNOSTIC':1},
+            {'WATER_DIAGNOSTIC':5})
+    for override in bypass:
+        opts=dict(base,**override)
+        require(stage_fingerprint(source,dict(opts,WATER_AURORA_REFLECTION=0))==
+                stage_fingerprint(source,dict(opts,WATER_AURORA_REFLECTION=1)),
+                f'Reflected ribbons changed a bypass stage {override}')
+    for ssr in (0,1):
+        opts=dict(base,WATER_SCREEN_REFLECTIONS=ssr)
+        for enabled in (0,1):
+            body,macros=select(source,dict(opts,WATER_AURORA_REFLECTION=enabled))
+            require(('AURORA_WATER_RIBBON_REFLECTION_ACTIVE' in macros)==bool(enabled),
+                    'Reflected aurora lost independent control')
+            require(('vec3 applyNightAurora(' in body)==bool(enabled),'Shared sky field gate differs')
+    print(f'PASS: {len(bypass)} unchanged ribbon bypass stages and independent SSR/aurora controls',
+          flush=True)
+
+
 def test_pack():
     options = option_definitions(ROOT)
     defaults = {key: spec['default'] for key, spec in options.items()}
     require(defaults['WATER_OPTICS'] == '0' and defaults['WATER_CLARITY'] == '1.0', 'Water defaults')
+    require(options['WATER_AURORA_REFLECTION']['default']=='0' and
+            options['WATER_AURORA_REFLECTION']['values']==('0','1'),'Reflected aurora must be opt-in')
     props = (SHADERS/'shaders.properties').read_text(encoding='utf-8')
     # Ordinary property comments can contain English text starting with #.
     props = '\n'.join(line for line in props.splitlines() if not line.startswith('# '))
@@ -168,10 +194,10 @@ def test_pack():
         selected=dict(defaults,**profiles[before]);selected.update(profiles[after])
         require(matching_profiles(profiles,selected)==(after,),f'Ambiguous profile: {before} -> {after}')
     for name in expected[:-1]:
-        require({'WATER_BODY','WATER_CLARITY','WATER_BIOLUMINESCENCE'}.isdisjoint(profiles[name]),
+        require({'WATER_BODY','WATER_CLARITY','WATER_BIOLUMINESCENCE','WATER_AURORA_REFLECTION'}.isdisjoint(profiles[name]),
                 f'Quality profile {name} overwrites an artistic choice')
     require(profiles['WATER_AURORA']==dict(profiles['WATER_HIGH'],WATER_FFT='1',WATER_BODY='4',
-                                           WATER_BIOLUMINESCENCE='1'),'Aurora Coast artistic preset')
+                                           WATER_BIOLUMINESCENCE='1',WATER_AURORA_REFLECTION='1'),'Aurora Coast artistic preset')
     require(profiles['WATER_MEDIUM']['WATER_SCREEN_REFLECTIONS']=='0' and
             profiles['WATER_MEDIUM']['WATER_REFRACTION']=='0','Unexpected ray cost in Coastal')
     checks = 0
@@ -371,6 +397,7 @@ if __name__ == '__main__':
     parser.add_argument('--migration-base', help='Compare this pass-layout migration with its pre-migration commit')
     args = parser.parse_args()
     test_pack()
+    test_reflected_aurora()
     test_foam_routes()
     test_underwater_routes()
     test_temporal()

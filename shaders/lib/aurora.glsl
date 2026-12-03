@@ -6,8 +6,10 @@
 #include "/lib/lighting_settings.glsl"
 #include "/lib/celestial.glsl"
 
+#ifndef AURORA_POSITION_INCLUDED
 uniform mat4 gbufferModelViewInverse;
-uniform float frameTimeCounter;
+#endif
+#include "/lib/frame_time.glsl"
 
 float auroraTemporalPhase() {
     float seconds = frameTimeCounter;

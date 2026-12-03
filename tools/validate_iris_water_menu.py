@@ -46,7 +46,8 @@ class WaterProfileMenu {
         check(start.name.equals("BALANCED"), "Unexpected default " + start.name);
         var high = entries.get("WATER_HIGH");
         var expected = new HashMap<>(high.optionValues);
-        expected.putAll(Map.of("WATER_FFT", "1", "WATER_BODY", "4", "WATER_BIOLUMINESCENCE", "1"));
+        expected.putAll(Map.of("WATER_FFT", "1", "WATER_BODY", "4", "WATER_BIOLUMINESCENCE", "1",
+                               "WATER_AURORA_REFLECTION", "1"));
         check(expected.equals(entries.get("WATER_AURORA").optionValues), "Coast inheritance differs");
 
         var transitions = new LinkedHashMap<String, List<String>>();

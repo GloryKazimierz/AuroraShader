@@ -8,6 +8,13 @@
 #include "/lib/water_transport.glsl"
 #include "/lib/water_reflection_filter.glsl"
 #include "/lib/water_caustics.glsl"
+#if WATER_AURORA_REFLECTION == 1 && WATER_DIAGNOSTIC == 0 && SKY_STYLE == 1
+#include "/lib/aurora_settings.glsl"
+#if AURORA_ENABLED == 1
+#define AURORA_WATER_RIBBON_REFLECTION_ACTIVE
+#include "/lib/aurora.glsl"
+#endif
+#endif
 #ifdef AURORA_WATER_CAUSTICS_ACTIVE
 uniform sampler2D colortex1;
 #endif
@@ -173,8 +180,16 @@ vec3 resolveWaterOptics(vec3 nativeScene, ivec2 pixel, ivec2 size) {
 #endif
     vec3 reflectedDirection = reflect(-towardEye, normal);
     float reflectedAbove = smoothstep(-0.10, 0.0, dot(reflectedDirection, up));
+#ifdef AURORA_WATER_RIBBON_REFLECTION_ACTIVE
+    // The sky renderer already fades the ribbon with visibility and SKY_BLEND.
+    // Keep the interface reflectance separate so each fade is applied once.
+    float interfaceReflectance = clamp(WATER_REFLECTION_STRENGTH, 0.0, 1.0)
+                               * waterTransportFresnel(dot(normal, towardEye));
+    float reflectionWeight = interfaceReflectance * environment;
+#else
     float reflectionWeight = clamp(WATER_REFLECTION_STRENGTH, 0.0, 1.0)
                            * waterTransportFresnel(dot(normal, towardEye)) * environment;
+#endif
     vec3 resolved = transmitted;
 #if SKY_STYLE != 0
     float skyWeight = reflectionWeight * ownership.b * reflectedAbove * clamp(SKY_BLEND, 0.0, 1.0);
@@ -194,6 +209,14 @@ vec3 resolveWaterOptics(vec3 nativeScene, ivec2 pixel, ivec2 size) {
         waterDiagnosticReflection=outcome;
         if(hit)waterDiagnosticReflection=WATER_TRACE_INVALID; // q must also be usable below.
 #endif
+#endif
+#ifdef AURORA_WATER_RIBBON_REFLECTION_ACTIVE
+        // Add sky emission only to the open-sky fallback. A scene hit, even at
+        // low confidence, or a known blocker takes priority along this ray.
+        if (outcome == WATER_TRACE_UNRESOLVED && skyWeight > 0.0) {
+            vec3 ribbons = applyNightAurora(reflectedDirection, vec3(0.0));
+            resolved += ribbons * (interfaceReflectance * ownership.b * reflectedAbove);
+        }
 #endif
         // A known opaque intersection or malformed source cannot reveal sky.
         // Missing off-screen/range information remains an explicitly approximate fallback.

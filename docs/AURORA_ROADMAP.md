@@ -1,6 +1,6 @@
 # AuroraShader: visual direction and development roadmap
 
-Updated: 2026-11-21. [中文路线图](AURORA_ROADMAP.zh-CN.md).
+Updated 2026-12-02. [中文路线图](AURORA_ROADMAP.zh-CN.md).
 
 ## Product direction
 
@@ -21,11 +21,9 @@ normals passed CPU/offline/native checks and historical depth regression.
 [W2 evidence](WATER_02_FILTERED_WAVES.md). The previous W3 stage provides bounded screen-space
 reflection on `codex/water-03-screen-reflections`; implementation, CPU/offline/native
 checks and three static synthetic perspective views are complete. [W3 notes](WATER_03_SCREEN_REFLECTIONS.md). Minecraft/Iris appearance is unobserved.
-The proposed M20 Iris-preprocessing bridge was not implemented and is deferred
-behind this water-first work.
+The installed Iris 1.10.5 preprocessor, program patchers and preset menu now have headless checks. [Iris transformation evidence](validation/WATER_IRIS_PATCH.json) · [Preset selection](validation/WATER_IRIS_PROFILE_MENU.json)
 
-Current implementation continues with **water M0 / W4A** shared optics and
-diagnostic capture. [The water architecture](WATER_ARCHITECTURE.md) separates
+The current water branch includes dual-scale spectral waves, validated bed caustics, bounded screen reflections and the Aurora Coast night look. [Wave motion](WATER_SHORE_MOTION.zh-CN.md) · [Reflected sky ribbons](WATER_AURORA_REFLECTION.md). [The water architecture](WATER_ARCHITECTURE.md) separates
 common, simulation, capture, shading and post, with A–L contracts, buffer budgets
 and a new water M0–M7 sequence. Complete historical CPU, focused offline and native M0 checks passed.
 
@@ -37,7 +35,7 @@ The proposed visual vocabulary is:
 | Dawn/dusk | Coral/gold near the sun, violet away from it | Preserve cloud and horizon detail |
 | Night | Indigo sky, cool moonlight, warm local lights | Terrain and silhouettes remain usable |
 | Weather | Muted palettes with coherent transitions | Rain should not leave a clear sunny backdrop |
-| Signature night | M11 teal/violet sky-only aurora | Optional and restrained enough for normal play |
+| Signature night | Teal/violet sky ribbons and their optional water reflection | Optional and restrained enough for normal play |
 
 M11 introduces a bounded sky-only aurora; its runtime appearance remains unconfirmed.
 Rich color should be concentrated in lighting, atmosphere and emissive accents,

@@ -9,6 +9,7 @@
 #define WATER_OPTICS 0 // [0 1]
 #define WATER_TRACE_TILES 1 // [0 1]
 #define WATER_FLOW 0 // [0 1]
+#define WATER_AURORA_REFLECTION 0 // [0 1] Reflect the night sky ribbons in open water.
 #define WATER_BODY 0 // [0 1 2 3 4] Freshwater, glacial, woodland, sea or camera biome.
 #define WATER_CLARITY 1.0 // [0.5 1.0 2.0]
 // Iris defines the feature macro only on drivers with independent blending.

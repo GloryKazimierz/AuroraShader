@@ -161,6 +161,11 @@ def cases(tree):
             ("aurora-final", "final", "COMPOSITE_AND_FINAL", "graphics"),
         ):
             yield label, program, stage, kind, fantasy
+        if "WATER_AURORA_REFLECTION" in fantasy:
+            for label, override in (("aurora-analytic-sky", {"WATER_SCREEN_REFLECTIONS": 0}),
+                                    ("aurora-reflection-off", {"WATER_AURORA_REFLECTION": 0}),
+                                    ("aurora-ribbons-off", {"AURORA_ENABLED": 0})):
+                yield label, "composite1", "COMPOSITE_AND_FINAL", "graphics", dict(fantasy, **override)
     for program in COMPUTE:
         yield program,program,"SETUP" if program=="setup" else "BEGIN","compute",ultra
     option_file=tree/"shaders/lib/water_diagnostic_settings.glsl"

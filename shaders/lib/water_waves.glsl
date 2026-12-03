@@ -4,7 +4,7 @@
 #include "/lib/camera_anchor.glsl"
 #include "/lib/position.glsl"
 #include "/lib/celestial.glsl"
-uniform float frameTimeCounter;
+#include "/lib/frame_time.glsl"
 
 float waterWaveCycle() {
     float seconds = frameTimeCounter;

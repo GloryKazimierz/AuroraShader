@@ -138,16 +138,13 @@ void main(){
 
 
 def roof_scene(kind):
-    from validate_gpu import half
+    from validate_gpu import half, require
     from validate_water_waves import f32
     import render_water_bench as bench
-    old_size=bench.WIDTH,bench.HEIGHT
     width,height=128,72
-    try:
-        bench.WIDTH,bench.HEIGHT=width,height
-        authored=bench.make_scene(20.)
-    finally:
-        bench.WIDTH,bench.HEIGHT=old_size
+    authored=bench.make_scene(20.,width,height)
+    require(len(authored['depth'])==height and all(len(row)==width for row in authored['depth']),
+            'Roof fixture depth must match the camera viewport')
     uniforms={n:(n,k,v) for n,k,v in authored['uniforms']}
     def matrix(name):
         values=uniforms[name][2]

@@ -1,0 +1,83 @@
+{
+  "ok": true,
+  "cases": [
+    {
+      "seconds": 17.0,
+      "water_changed": 16138,
+      "display_changed": 15522,
+      "isolated_ribbon_changed_by_captured_normals": 15643,
+      "confirmed_ssr_pixels": 1716
+    },
+    {
+      "seconds": 24.0,
+      "water_changed": 16183,
+      "display_changed": 15665,
+      "isolated_ribbon_changed_by_captured_normals": 15310,
+      "confirmed_ssr_pixels": 1739
+    }
+  ],
+  "width": 320,
+  "height": 184,
+  "water_pixels": 18271,
+  "exact_nonwater_pixels": 40609,
+  "changed_normals_between_times": 18271,
+  "changed_isolated_ribbon_between_times": 15845,
+  "graphics": {
+    "vendor": "Intel",
+    "renderer": "Intel(R) Iris(R) Xe Graphics",
+    "version": "3.3.0 - Build 31.0.101.3962",
+    "glsl_version": "3.30 - Build 31.0.101.3962",
+    "major": 3,
+    "minor": 3,
+    "profile_mask": 2,
+    "profile": "compatibility",
+    "max_texture_size": 16384,
+    "max_texture_units": 32,
+    "max_draw_buffers": 8,
+    "max_color_attachments": 8
+  },
+  "compute": {
+    "vendor": "Intel",
+    "renderer": "Intel(R) Iris(R) Xe Graphics",
+    "version": "4.3.0 - Build 31.0.101.3962",
+    "glsl_version": "4.30 - Build 31.0.101.3962",
+    "major": 4,
+    "minor": 3,
+    "profile_mask": 2,
+    "profile": "compatibility",
+    "max_texture_size": 16384,
+    "max_texture_units": 32,
+    "max_draw_buffers": 8,
+    "max_color_attachments": 8
+  },
+  "profile": {
+    "SHADOWS_ENABLED": true,
+    "SHADOW_FILTER": "1",
+    "BLOOM_ENABLED": "1",
+    "AURORA_ENABLED": "1",
+    "WATER_WAVES": "1",
+    "WATER_DEPTH_TINT": "1",
+    "FOLIAGE_WIND": "1",
+    "WATER_OPTICS": "1",
+    "WATER_FFT": "1",
+    "WATER_UNDERWATER": "1",
+    "WATER_REFRACTION": "0",
+    "WATER_CELESTIAL_GLINT": "1",
+    "WATER_FLOW": "1",
+    "WATER_INTERACTIONS": "1",
+    "WATER_FOAM": "1",
+    "WATER_CAUSTICS": "0",
+    "WATER_SURFACE_DETAIL": "1",
+    "WATER_SCREEN_REFLECTIONS": "1",
+    "WATER_TRACE_TILES": "1",
+    "WATER_REFLECTION_STEPS": "64",
+    "WATER_STYLE": "1",
+    "SCENE_COLOR_MODE": "1",
+    "DEBUG_VIEW": "0",
+    "WATER_BODY": "4",
+    "WATER_BIOLUMINESCENCE": "1",
+    "WATER_AURORA_REFLECTION": "1"
+  },
+  "scope": "Real 2-band FFT, a plane-vertex fixture with the production water fragment, real sky, tiled SSR, composite, bloom and final. Authored moonlit geometry and matching overhead opaque shadow map; no contacts or rain. The time-matched flat-normal control isolates the effect of captured wave normals. Two independent snapshots, no in-game observation or timing.",
+  "shader_sha256": "a47e0515900ef80f118f3a2b248cfafd5f50f0f2b1125c399de5fe391da2647c"
+}

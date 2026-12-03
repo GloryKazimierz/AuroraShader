@@ -62,6 +62,11 @@ def water_optics_configurations():
     for variant in variants:
         for path in sorted(SHADERS.glob('*.vsh')):
             yield path.stem, dict(enabled, **variant)
+    # The reflected sky can also be selected independently of screen reflections.
+    for variant in ({}, {'WATER_SCREEN_REFLECTIONS':0}, {'AURORA_ENABLED':0},
+                    {'IRIS_FEATURE_PER_BUFFER_BLENDING':False}, {'DEBUG_VIEW':7},
+                    {'WATER_OPTICS':0}, {'SCENE_COLOR_MODE':0}):
+        yield 'composite1', dict(enabled,WATER_AURORA_REFLECTION=1,**variant)
     # Foam is an independent overlay after optical transport; local/history paths
     # are exercised with and without refraction and actual receiver shadows.
     for foam, refraction, shadows in product((1,2),(0,1,3),(False,True)):

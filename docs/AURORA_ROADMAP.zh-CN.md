@@ -1,6 +1,6 @@
 # AuroraShader：视觉方向与持续开发路线
 
-更新日期：2026-11-21。[English roadmap](AURORA_ROADMAP.md)。
+更新于 2026-12-02。[English roadmap](AURORA_ROADMAP.md)。
 
 ## 我们要做成什么
 
@@ -18,10 +18,9 @@ CPU／离线／本机检查通过；W3 已成为首个水面消费者，Minecraf
 已通过 CPU／离线／本机检查及历史水深颜色回归，见 [W2 验证记录](WATER_02_FILTERED_WAVES.zh-CN.md)。
 W3 有范围限制的屏幕空间反射记录在 `codex/water-03-screen-reflections`，
 实现、CPU／离线／本机检查及三种静态合成透视视角均已完成，见 [W3 笔记](WATER_03_SCREEN_REFLECTIONS.zh-CN.md)。
-Minecraft／Iris 画面仍未观察。此前提议的 M20 Iris
-预处理桥接没有实现，现排在水体优先工作之后。
+Minecraft 存档画面仍待观察。现有测试可直接运行本机 Iris 1.10.5 的预处理、着色器转换和预设匹配代码。[Iris 转换记录](validation/WATER_IRIS_PATCH.json) · [预设选择记录](validation/WATER_IRIS_PROFILE_MENU.json)
 
-当前继续实施**水体 M0／W4A**共用光学与诊断采集。[水体架构](WATER_ARCHITECTURE.zh-CN.md)
+当前水体分支已接入双尺度频谱波、受光水底焦散、屏幕空间倒影和极光海岸夜色。[波纹回放](WATER_SHORE_MOTION.zh-CN.md) · [极光倒影](WATER_AURORA_REFLECTION.zh-CN.md)。[水体架构](WATER_ARCHITECTURE.zh-CN.md)
 分开 common、模拟、采集、着色与后处理，记录 A–L 约定、缓冲预算及新的水体 M0–M7 顺序。
 M0 完整历史 CPU／专项离线／本机检查通过。
 
@@ -33,7 +32,7 @@ M0 完整历史 CPU／专项离线／本机检查通过。
 | 晨昏 | 朝向太阳的一侧呈绯红、金橙，背向一侧偏紫 | 云层与地平线的细节不被亮色吞掉 |
 | 夜晚 | 靛蓝夜空、偏冷月光、温暖灯火 | 地形和轮廓仍能支持正常探索 |
 | 天气变化 | 雨天降低鲜艳程度，颜色平滑过渡 | 下雨时不能仍像晴天一样明亮通透 |
-| 标志性夜景 | M11 仅作用于天空的青绿／紫色极光 | 可选、可控，不持续遮住正常画面 |
+| 标志性夜景 | 天空中的青绿、紫色极光和可选的水面倒影 | 可选、可控，不持续遮住正常画面 |
 
 M11 已加入范围受限的天空极光，但实际运行画面仍待确认。浓郁色彩应主要出现在
 天空、光照和发光物上，让不同场景有情绪变化，同时保留方块本身的辨识度。
