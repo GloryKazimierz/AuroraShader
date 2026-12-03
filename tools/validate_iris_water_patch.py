@@ -1,0 +1,272 @@
+"""Run installed Iris patchers, link their output and check the patched ocean compute graph.
+
+Example on Windows:
+  python -B tools/validate_iris_water_patch.py --iris-jar <installed Iris jar> --report docs/validation/NEW.json
+"""
+import argparse
+from hashlib import sha256
+from io import BytesIO
+import json
+import math
+import os
+from pathlib import Path
+import re
+import shutil
+import struct
+import subprocess
+import tempfile
+from zipfile import ZipFile
+
+from compile_glsl import ROOT, configure
+from validate_gpu import Runner, require, shader_digest
+from validate_settings_profiles import load_profiles
+from validate_water_fft_integration import expanded
+
+HOST = r'''package net.irisshaders.iris;
+import net.irisshaders.iris.config.IrisConfig;
+// Headless host for the pack patch test. No game lifecycle or configuration I/O.
+public final class Iris {
+    public static final IrisLogging logger = new IrisLogging("AuroraShader.IrisPatchCheck");
+    private static final IrisConfig config = new IrisConfig(null, null);
+    public static IrisConfig getIrisConfig() { return config; }
+}
+'''
+JAVA = r'''import java.nio.file.*;
+import java.util.*;
+import net.irisshaders.iris.pipeline.transform.*;
+import net.irisshaders.iris.shaderpack.preprocessor.JcppProcessor;
+import net.irisshaders.iris.shaderpack.texture.TextureStage;
+import net.irisshaders.iris.gl.blending.AlphaTest;
+import it.unimi.dsi.fastutil.objects.Object2ObjectOpenHashMap;
+
+public class WaterPatcher {
+    static String source(Path directory, String stage) throws Exception {
+        return JcppProcessor.glslPreprocessSource(Files.readString(directory.resolve(stage+".glsl")),List.of());
+    }
+    public static void main(String[] args) throws Exception {
+        Path list = Path.of(args[0]).toAbsolutePath();
+        for (String line : Files.readAllLines(list)) {
+            String[] spec = line.split("\\t");
+            Path directory = list.resolveSibling(spec[0]);
+            String program = spec[1];
+            var stage = TextureStage.valueOf(spec[2]);
+            if (spec[3].equals("compute")) {
+                String output = TransformPatcher.patchCompute(program,source(directory,"COMPUTE"),stage,new Object2ObjectOpenHashMap<>());
+                Files.writeString(directory.resolve("out.comp"),output);
+            } else {
+                String vertex = source(directory,"VERTEX");
+                String fragment = source(directory,"FRAGMENT");
+                var outputs = spec[3].equals("sodium")
+                    ? TransformPatcher.patchSodium(program,vertex,null,null,null,fragment,AlphaTest.ALWAYS,new Object2ObjectOpenHashMap<>())
+                    : TransformPatcher.patchComposite(program,vertex,null,fragment,stage,new Object2ObjectOpenHashMap<>());
+                Files.writeString(directory.resolve("out.vert"),outputs.get(PatchShaderType.VERTEX));
+                Files.writeString(directory.resolve("out.frag"),outputs.get(PatchShaderType.FRAGMENT));
+            }
+            System.out.println("Transformed "+spec[0]);
+        }
+    }
+}
+'''
+
+LIBRARIES = {
+    "com.google.code.gson:gson", "com.google.guava:guava", "commons-io:commons-io",
+    "it.unimi.dsi:fastutil", "org.apache.commons:commons-lang3",
+    "org.apache.logging.log4j:log4j-api", "org.apache.logging.log4j:log4j-core",
+    "org.joml:joml", "org.lwjgl:lwjgl", "org.lwjgl:lwjgl-opengl", "org.slf4j:slf4j-api",
+}
+COMPUTE = ("setup", "begin", "begin1", "begin2")
+
+
+def checked(args, directory, timeout=160):
+    result = subprocess.run(list(map(str, args)), cwd=directory, capture_output=True, text=True,
+                            encoding="utf8", errors="replace", timeout=timeout,
+                            env=dict(os.environ,TMP=str(directory),TEMP=str(directory),TMPDIR=str(directory)))
+    if result.returncode:
+        raise RuntimeError(result.stdout + result.stderr)
+    return result.stdout
+
+
+def prepare_java(work, jar):
+    mod = jar.resolve()
+    game = mod.parent.parent
+    with ZipFile(mod) as package:
+        metadata = json.loads(package.read("fabric.mod.json"))
+        # Select the same installed game-library versions as this Iris build.
+        version_match = re.search(r"mc(\d+(?:\.\d+)+)", mod.name)
+        require(version_match is not None, "Name the installed Iris jar with its mc version")
+        version = version_match[1]
+        manifest = json.loads((game/"versions"/version/(version+".json")).read_text(encoding="utf8"))
+        paths, found = [], set()
+        for lib in manifest["libraries"]:
+            coordinate = ":".join(lib["name"].split(":")[:2])
+            if coordinate in LIBRARIES and len(lib["name"].split(":")) == 3:
+                paths.append(game/"libraries"/lib["downloads"]["artifact"]["path"])
+                found.add(coordinate)
+        require(found == LIBRARIES and all(p.is_file() for p in paths), "Missing game-library dependency")
+        bundled = []
+        for prefix in ("antlr4-runtime-", "glsl-transformer-", "jcpp-"):
+            name, = [n for n in package.namelist() if n.startswith("META-INF/jars/"+prefix) and n.endswith(".jar")]
+            path = work/Path(name).name
+            path.write_bytes(package.read(name))
+            bundled.append(path)
+    cp = os.pathsep.join(map(str, [work, mod, *bundled, *paths]))
+    for name, source in (("Iris.java",HOST),("WaterPatcher.java",JAVA)):
+        (work/name).write_text(source,encoding="utf8")
+    checked(["javac","-J-XX:-UsePerfData","-J-Djava.io.tmpdir="+str(work),"-proc:none","-cp",cp,"-d",work,
+             work/"Iris.java",work/"WaterPatcher.java"],work)
+    return cp, dict(name=mod.name,version=metadata["version"],sha256=sha256(mod.read_bytes()).hexdigest(),
+                    game_version=version,bundled={p.name:sha256(p.read_bytes()).hexdigest() for p in bundled})
+
+
+def archived_tree(work, revision):
+    full_hash = checked(["git","rev-parse","--verify",revision+"^{commit}"],ROOT).strip()
+    output=work/"reference"
+    output.mkdir()
+    data=subprocess.check_output(["git","archive","--format=zip",full_hash,"shaders"],cwd=ROOT)
+    with ZipFile(BytesIO(data)) as archive:
+        for entry in archive.infolist():
+            dest=(output/entry.filename).resolve()
+            require(output in dest.parents, "Invalid path in local Git archive")
+            if entry.is_dir():
+                dest.mkdir(parents=True,exist_ok=True)
+            else:
+                dest.parent.mkdir(parents=True,exist_ok=True)
+                dest.write_bytes(archive.read(entry))
+    return full_hash,output
+
+
+def cases(tree):
+    profiles=load_profiles(tree)
+    capabilities=dict(IRIS_FEATURE_PER_BUFFER_BLENDING=True,IRIS_FEATURE_COMPUTE_SHADERS=True,
+                      IRIS_FEATURE_CUSTOM_IMAGES=True)
+    coastal=dict(profiles["WATER_MEDIUM"],**capabilities)
+    ultra=dict(profiles["WATER_ULTRA"],**capabilities)
+    for label,program,stage,kind,settings in (
+        ("coastal-water","gbuffers_water","GBUFFERS_AND_SHADOW","sodium",coastal),
+        ("coastal-resolve","composite1","COMPOSITE_AND_FINAL","graphics",coastal),
+        ("ultra-shadow","shadow","GBUFFERS_AND_SHADOW","sodium",ultra),
+        ("ultra-water","gbuffers_water","GBUFFERS_AND_SHADOW","sodium",ultra),
+        ("ultra-deferred","deferred","DEFERRED","graphics",ultra),
+        ("ultra-bed-tiles","composite","COMPOSITE_AND_FINAL","graphics",ultra),
+        ("ultra-resolve","composite1","COMPOSITE_AND_FINAL","graphics",ultra),
+        ("ultra-temporal","composite5","COMPOSITE_AND_FINAL","graphics",dict(ultra,WATER_TEMPORAL=1)),
+        ("ultra-final","final","COMPOSITE_AND_FINAL","graphics",ultra),
+    ):
+        yield label,program,stage,kind,settings
+    if "WATER_AURORA" in profiles:
+        fantasy = dict(profiles["WATER_AURORA"], **capabilities)
+        for label, program, stage, kind in (
+            ("aurora-water", "gbuffers_water", "GBUFFERS_AND_SHADOW", "sodium"),
+            ("aurora-resolve", "composite1", "COMPOSITE_AND_FINAL", "graphics"),
+            ("aurora-final", "final", "COMPOSITE_AND_FINAL", "graphics"),
+        ):
+            yield label, program, stage, kind, fantasy
+    for program in COMPUTE:
+        yield program,program,"SETUP" if program=="setup" else "BEGIN","compute",ultra
+    option_file=tree/"shaders/lib/water_diagnostic_settings.glsl"
+    if option_file.is_file():
+        declaration=re.search(r"#define WATER_DIAGNOSTIC \d+\s*//\s*\[([\d\s]+)\]", option_file.read_text())
+        require(declaration is not None,"Missing enumerated diagnostic options")
+        for mode in map(int,declaration[1].split()):
+            if mode:
+                for program in ("composite1","final"):
+                    yield f"diagnostic-{mode}-{program}",program,"COMPOSITE_AND_FINAL","graphics",dict(ultra,WATER_DIAGNOSTIC=mode)
+
+
+def compute_comparison(location, binary, environment):
+    fields={}
+    for label,filename in (("original","COMPUTE.glsl"),("patched","out.comp")):
+        out=location/("fields-"+label)
+        out.mkdir()
+        paths=[location/p/filename for p in COMPUTE]
+        args=list(map(str,[binary,"--run",*paths,out,"0","17"]))
+        run=subprocess.run(args,env=environment,capture_output=True,text=True,encoding="utf8",timeout=100,check=True)
+        driver=json.loads(run.stdout)
+        require(driver["ok"] and driver["frames"]==2,"Two native ocean frames required")
+        fields[label]=out
+    maxima={}
+    for kind in ("seed","field","displacement","previous","moments"):
+        worst=0.
+        for frame in range(2):
+            name=f"{kind}-{frame}.raw"
+            raw=[(d/name).read_bytes() for d in fields.values()]
+            require(len(raw[0])==len(raw[1]) and len(raw[0])>0,"Missing matching compute output")
+            values=[struct.iter_unpack("<f",buf) for buf in raw]
+            for (a,), (b,) in zip(*values):
+                require(math.isfinite(a) and math.isfinite(b) and abs(a-b)<=2e-6+abs(a)*1e-6,
+                        f"Patched {kind} field differs at frame {frame}: {a} vs {b}")
+                worst=max(worst,abs(a-b))
+        maxima[kind]=worst
+    field=(fields["patched"]/"field-1.raw").read_bytes()
+    pixels=list(struct.iter_unpack("<4f",field))
+    require(max(abs(p[0]) for p in pixels)>1e-3 and all(p[3]==1 for p in pixels),"Patched field inactive")
+    return dict(gl=driver["gl"],frames=[0,17],component_max_abs_error=maxima,peak_height=max(abs(p[0]) for p in pixels))
+
+
+def validate_tree(location,tree,runner,cp,compiler,binary):
+    location.mkdir()
+    items=[]
+    for label,program,stage,kind,options in cases(tree):
+        folder=location/label
+        folder.mkdir()
+        compute=kind=="compute"
+        for key,ext in ([("COMPUTE","csh")] if compute else [("VERTEX","vsh"),("FRAGMENT","fsh")]):
+            text=expanded(tree/"shaders"/(program+"."+ext),tree/"shaders")
+            (folder/(key+".glsl")).write_text(configure(text,options),encoding="utf8")
+        items.append((label,program,stage,kind))
+    listing=location/"programs.tsv"
+    listing.write_text("\n".join("\t".join(t) for t in items),encoding="utf8")
+    checked(["java","-XX:-UsePerfData","-Djava.io.tmpdir="+str(location),"-Xmx2G","-cp",cp,"WaterPatcher",listing],location)
+    linked=[]
+    for label,program,stage,kind in items:
+        folder=location/label
+        extensions=["comp"] if kind=="compute" else ["vert","frag"]
+        outputs=[folder/("out."+ext) for ext in extensions]
+        for out in outputs:
+            header=out.read_text(encoding="utf8").splitlines()[:2]
+            require("core" in header[0] and "glsl-transformer" in header[1],"Missing Iris transformation")
+        checked([compiler,"-l",*outputs],folder)
+        if kind!="compute":
+            runner.call("--compile",*outputs)
+        linked.append(dict(case=label,entry=program,patch=kind,
+                           output_sha256={out.suffix[1:]:sha256(out.read_bytes()).hexdigest() for out in outputs}))
+    return dict(linked=linked,graphics_driver=runner.gl,compute=compute_comparison(location,binary,runner.environment))
+
+
+def main():
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--iris-jar",required=True,type=Path)
+    parser.add_argument("--report",required=True,type=Path)
+    parser.add_argument("--reference",default="cab4f4b15637dbc6cbaab2c482c3098025f03e59")
+    parser.add_argument("--compiler",default=shutil.which("glslangValidator"))
+    parser.add_argument("--cxx",default=shutil.which("g++"))
+    parser.add_argument("--expected-digest", help="Require this normalized shader SHA-256 before running")
+    args=parser.parse_args()
+    target=(ROOT/args.report).resolve()
+    require(ROOT.resolve() in target.parents and not target.exists(),"Use a fresh project report")
+    before=shader_digest()
+    require(args.expected_digest in (None, before), "Candidate shader digest differs from requested revision")
+    with tempfile.TemporaryDirectory(dir=ROOT.parent,prefix="aurora-iris-transform-") as tmp:
+        work=Path(tmp)
+        cp,iris=prepare_java(work,args.iris_jar)
+        baseline,tree=archived_tree(work,args.reference)
+        runner=Runner(work,args.cxx)
+        binary=work/"ocean.exe"
+        checked([args.cxx,"-std=c++17","-O2","-static",ROOT/"tools/gpu_fft_dynamics_harness.cpp",
+                 "-lopengl32","-lgdi32","-luser32","-o",binary],work)
+        info=dict(ok=True,shader_sha256=before,reference_commit=baseline,iris=iris,
+                  reference=validate_tree(work/"previous",tree,runner,cp,args.compiler,binary),
+                  candidate=validate_tree(work/"candidate",ROOT,runner,cp,args.compiler,binary),
+                  scope="Public Iris patchSodium, patchComposite and patchCompute on real pack sources after "
+                        "option selection and Iris Jcpp preprocessing. Empty texture-rename overrides, Sodium "
+                        "AlphaTest.ALWAYS. Only the Iris application host is replaced with real IrisLogging "
+                        "and a default uninitialized IrisConfig (no config disk I/O). glslang link and native "
+                        "driver link for each pair; two persistent compute frames compared before/after patching. "
+                        "Game scheduling, buffer binding and world visuals require an actual Iris runtime.")
+    require(shader_digest()==before,"Candidate shaders changed during checks")
+    with target.open("x",encoding="utf8") as out:json.dump(info,out,indent=2,allow_nan=False)
+    print(f"PASS {len(info['reference']['linked'])} reference / {len(info['candidate']['linked'])} candidate Iris programs")
+
+
+if __name__ == "__main__":
+    main()

@@ -9,6 +9,8 @@
 #if DEBUG_VIEW == 0
 #if WATER_DIAGNOSTIC == 4
 #define AURORA_WATER_NEARCLIP_DIAGNOSTIC
+#elif WATER_DIAGNOSTIC == 6 || WATER_DIAGNOSTIC == 7 || WATER_DIAGNOSTIC == 8
+#define AURORA_WATER_ATLAS_DIAGNOSTIC
 #endif
 #endif
 #ifdef AURORA_WATER_NEARCLIP_DIAGNOSTIC
@@ -17,6 +19,8 @@ uniform sampler2D colortex8;
 uniform sampler2D colortex9;
 uniform sampler2D depthtex0;
 uniform sampler2D depthtex1;
+#elif defined(AURORA_WATER_ATLAS_DIAGNOSTIC)
+#include "/lib/water_diagnostic_atlas.glsl"
 #else
 #include "/lib/shadow.glsl"
 #endif
@@ -36,7 +40,9 @@ uniform sampler2D depthtex2;
 in vec2 texcoord;
 layout(location = 0) out vec4 color;
 void main() {
-#ifdef AURORA_WATER_NEARCLIP_DIAGNOSTIC
+#ifdef AURORA_WATER_ATLAS_DIAGNOSTIC
+    color=vec4(waterDiagnosticAtlas(texcoord),1.0);
+#elif defined(AURORA_WATER_NEARCLIP_DIAGNOSTIC)
     ivec2 diagnosticSize=textureSize(colortex0,0);
     ivec2 diagnosticPixel=ivec2(clamp(texcoord,vec2(0),vec2(.999999))*vec2(diagnosticSize));
     vec3 diagnosticColor;

@@ -1,10 +1,10 @@
 # AuroraShader
 
-AuroraShader pairs azure days, coral sunsets and indigo nights with world-anchored water motion. Select **Shader Pack Settings → Water / Coastal (Medium)** to see currents, wakes, local foam and sun/moon glints. **Water → Water Body** offers freshwater, glacial turquoise, amber woodland streams, blue open sea and a smooth automatic camera-biome selection. Use **Water / Caustics (Ultra)** for illuminated beds, planar refraction, persistent foam and dual-cascade spectral normals on supported hardware.
+AuroraShader pairs azure days, coral sunsets and indigo nights with world-anchored water motion. Select **Shader Pack Settings → Water / Aurora Coast** for the signature look. Two wave scales break up reflections of visible banks, the camera biome sets the water color, and moving foam glows blue-green on open water at night. **Water / Coastal (Medium)** keeps currents, wakes, local foam and sun/moon glints at a lower rendering cost. **Water → Water Body** offers freshwater, glacial turquoise, amber woodland streams, blue open sea and a smooth automatic camera-biome selection. Use **Water / Caustics (Ultra)** for illuminated beds, planar refraction, persistent foam and dual-cascade spectral normals on supported hardware.
 
-[Four water bodies at three depths](docs/validation/WATER_MATERIALS_views.png) · [中文画质与水色指南](docs/WATER_MATERIALS_AND_PRESETS.zh-CN.md) · [水管线、缓冲与观察视角](docs/WATER_PIPELINE.zh-CN.md) · [浅滩贴水镜头](docs/WATER_NEAR_BED.zh-CN.md) · [夜光浪花](docs/WATER_NIGHT_SURF.zh-CN.md) · [双尺度频谱波](docs/WATER_M6_SPECTRAL_NORMALS.zh-CN.md) · [水面时域稳定](docs/WATER_K_TEMPORAL.zh-CN.md) · [Optical transport](docs/WATER_M1_OPTICS.md) · [Reflections](docs/WATER_M2_REFLECTION_STABILITY.md)
+[Two seconds of water motion and reflections](docs/WATER_SHORE_MOTION.zh-CN.md) · [Aurora Coast day/night comparison](docs/validation/WATER_AURORA_COAST_DAY_NIGHT.png) · [Four water bodies at three depths](docs/validation/WATER_MATERIALS_views.png) · [中文画质与水色指南](docs/WATER_MATERIALS_AND_PRESETS.zh-CN.md) · [水管线、缓冲与观察视角](docs/WATER_PIPELINE.zh-CN.md) · [浅滩贴水镜头](docs/WATER_NEAR_BED.zh-CN.md) · [夜光浪花](docs/WATER_NIGHT_SURF.zh-CN.md) · [双尺度频谱波](docs/WATER_M6_SPECTRAL_NORMALS.zh-CN.md) · [水面时域稳定](docs/WATER_K_TEMPORAL.zh-CN.md) · [Optical transport](docs/WATER_M1_OPTICS.md) · [Reflections](docs/WATER_M2_REFLECTION_STABILITY.md)
 
-Choose **Water → Water Diagnostics** to inspect optical travel distance, screen-ray confidence, foam coverage and the observed medium at the near plane. [English color key](docs/WATER_DIAGNOSTICS.md) · [中文读图方法](docs/WATER_DIAGNOSTICS.zh-CN.md) · [27-frame wave and foam comparison](docs/WATER_SPECTRAL_GALLERY.md)
+Choose **Water → Water Diagnostics** to inspect optical travel distance, screen-ray confidence, foam coverage and the observed medium at the near plane. Views 5–8 show glint roughness, captured slopes for caustics and each spectral band. [Views 5–8](docs/WATER_MATERIAL_VIEWS.zh-CN.md#english) · [Views 1–4](docs/WATER_DIAGNOSTICS.md) · [中文读图方法](docs/WATER_DIAGNOSTICS.zh-CN.md) · [27-frame wave and foam comparison](docs/WATER_SPECTRAL_GALLERY.md)
 
 Open **Shader Pack Settings → Advanced → Debug View** for the water mask (7),
 filtered view-space normal (8), and distance to the recorded background (9).
@@ -42,7 +42,7 @@ waterfall and translucent edges at different depths, times and weather condition
 | Reflections and lighting | Sky fallback, bounded screen-space ray traversal, roughness-aware sun/moon glints and optional shadow-space focusing on directly lit beds |
 | Foam and temporal stability | Shore and wave evidence, optional foam history, blue-green night surf and optional water-only history rejection before bloom |
 | Foliage | Eleven vanilla leaf types, short grass and joined tall grass; shared terrain/shadow wind with fixed grass roots |
-| Settings | English/Simplified Chinese, grouped pages, seven quality profiles and dedicated water diagnostics |
+| Settings | English/Simplified Chinese, grouped pages, seven quality presets, the Aurora Coast look and eight water diagnostics |
 
 Use the Coastal preset for everyday water and the High preset for reflected visible banks. Confirmed screen hits can contribute in caves. A known roof blocks the sky fallback. Occluded and off-screen geometry limit what a screen ray can recover. The optical surface uses the Minecraft mesh as its geometric boundary, so the water depth and shoreline keep their block geometry.
 
@@ -138,8 +138,7 @@ Selecting the old `MyShader` entry does not test this branch.
 The graphics programs use GLSL 3.30 compatibility. Optional spectral compute uses GLSL 4.30 with Iris custom images. Recent contracts were
 inspected at Iris commit `99d855970316329f2e0e42ac2b79ef763cb77cc3`
 (Iris 1.10.5 / Minecraft 1.21.11 source). Local vanilla 1.21.11 assets were read
-to check leaf IDs and grass model roots. The installed Iris parser and native Intel driver were exercised independently. Runtime observations for this cumulative water branch are still pending. Other GPUs, mod versions, resource packs and dimensions need
-their own integration observations.
+to check leaf IDs and grass model roots. The installed Iris 1.10.5 patchers transformed 28 graphics program pairs and four compute programs for tests on Intel Iris Xe. Two frames of the spectral fields matched the untransformed compute output component by component. In-world appearance, FPS and translucent draw order still need observation in the game. [Iris transformation and driver results](docs/validation/WATER_IRIS_PATCH.json) · [Eight selectable presets on Intel Iris Xe](docs/validation/WATER_AURORA_PROFILES_GPU.json) · [Menu selection in Iris](docs/validation/WATER_IRIS_PROFILE_MENU.json)
 
 ## Validation and limits
 

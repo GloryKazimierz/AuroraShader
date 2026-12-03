@@ -10,6 +10,9 @@ int waterDiagnosticPathKind=0; // 0: no solved path, 1: same ray, 2: green Snell
 int waterDiagnosticReflection=-2; // -2: unsupported, -1: disabled, otherwise trace outcome.
 float waterDiagnosticConfidence=0.0;
 float waterDiagnosticFoam=-1.0; // Negative means no valid coverage computation.
+#if WATER_DIAGNOSTIC == 5
+float waterDiagnosticRoughness = -2.0; // Glint option disabled until its pass runs.
+#endif
 void beginWaterDiagnostic(ivec2 pixel,ivec2 size) {
     waterDiagnosticSeen=false;waterDiagnosticPathKind=0;waterDiagnosticPath=0.0;
     waterDiagnosticReflection=-2;waterDiagnosticConfidence=0.0;waterDiagnosticFoam=-1.0;
@@ -43,6 +46,10 @@ vec3 waterDiagnosticColor() {
     if(waterDiagnosticReflection==WATER_TRACE_OCCLUDED)return vec3(1,.2,0);
     if(waterDiagnosticReflection==WATER_TRACE_UNRESOLVED)return vec3(0,.6,.6);
     return vec3(1,0,1);
+#elif WATER_DIAGNOSTIC == 5
+    if (waterDiagnosticRoughness == -2.0) return vec3(0.0,0.25,1.0);
+    if (waterDiagnosticRoughness < 0.0) return vec3(1.0,0.0,1.0);
+    return vec3(clamp(4.0 * waterDiagnosticRoughness,0.0,1.0));
 #else
 #if WATER_FOAM == 0
     return vec3(0,.25,1);

@@ -10,6 +10,9 @@
 #include "/lib/water_interface_lighting.glsl"
 uniform int moonPhase;
 vec3 applyWaterGlint(vec3 scene,ivec2 pixel,ivec2 size) {
+#if WATER_DIAGNOSTIC == 5 && defined(AURORA_WATER_DIAGNOSTIC_ACTIVE)
+    waterDiagnosticRoughness = -1.0; // This pixel has not reached its BRDF evaluation.
+#endif
     if(any(notEqual(textureSize(colortex7,0),size)) || any(notEqual(textureSize(colortex8,0),size))
        || any(notEqual(textureSize(depthtex0,0),size))) return scene;
     vec4 surface=texelFetch(colortex7,pixel,0),owner=texelFetch(colortex8,pixel,0);
@@ -38,6 +41,9 @@ vec3 applyWaterGlint(vec3 scene,ivec2 pixel,ivec2 size) {
 #else
     alpha2+=waterUnresolvedSlopeVariance(dx,dy,float(WATER_WAVE_STRENGTH));
 #endif
+#endif
+#if WATER_DIAGNOSTIC == 5 && defined(AURORA_WATER_DIAGNOSTIC_ACTIVE)
+    waterDiagnosticRoughness = sqrt(alpha2);
 #endif
     float brdf=waterGlintBRDF(n,v,l,alpha2,waterParams().refractiveIndex);
     if(brdf<=0.0)return scene;

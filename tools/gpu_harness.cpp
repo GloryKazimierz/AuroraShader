@@ -37,7 +37,7 @@ constexpr std::size_t MAX_MANIFEST_BYTES = 16u * 1024u * 1024u;
 constexpr std::size_t MAX_PIXELS = 4u * 1024u * 1024u;
 constexpr std::size_t MAX_INPUT_BYTES = 256u * 1024u * 1024u;
 constexpr int MAX_EXTENT = 4096;
-constexpr int MAX_TEXTURES = 16;
+constexpr int MAX_TEXTURES = 32;
 constexpr std::size_t MAX_BATCH_CASES = 16384;
 
 struct Failure : std::runtime_error {
@@ -517,7 +517,7 @@ RenderSpec readRender(const std::string& path) {
             imageFields(line, texture);
             inputBytes += pixels(texture.width, texture.height) * 4 * sizeof(float);
             if (inputBytes > MAX_INPUT_BYTES || result.textures.size() >= MAX_TEXTURES)
-                throw Failure("manifest", "Texture input budget exceeded (16 textures / 256 MiB)");
+                throw Failure("manifest", "Texture input budget exceeded (32 textures / 256 MiB)");
             result.textures.push_back(std::move(texture));
         } else if (directive == "uniform") {
             UniformSpec uniform;

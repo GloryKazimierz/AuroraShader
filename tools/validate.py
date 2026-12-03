@@ -161,14 +161,17 @@ def test_pack():
     geometry = {p for p in entries if p.startswith('gbuffers_')}
     profiles = load_profiles(ROOT)
     from validate_settings_profiles import matching_profiles
-    expected=('BALANCED','LIGHT','SOFT_SHADOWS','WATER_LOW','WATER_MEDIUM','WATER_HIGH','WATER_ULTRA')
+    expected=('BALANCED','LIGHT','SOFT_SHADOWS','WATER_LOW','WATER_MEDIUM','WATER_HIGH','WATER_ULTRA','WATER_AURORA')
     require(set(profiles)==set(expected),'Unexpected selectable quality profiles')
     require(matching_profiles(profiles,defaults)==('BALANCED',),'Default shaderpack profile')
     for before,after in product(profiles,repeat=2):
         selected=dict(defaults,**profiles[before]);selected.update(profiles[after])
         require(matching_profiles(profiles,selected)==(after,),f'Ambiguous profile: {before} -> {after}')
-        require('WATER_BODY' not in profiles[after] and 'WATER_CLARITY' not in profiles[after],
-                'Profiles must preserve the chosen water medium')
+    for name in expected[:-1]:
+        require({'WATER_BODY','WATER_CLARITY','WATER_BIOLUMINESCENCE'}.isdisjoint(profiles[name]),
+                f'Quality profile {name} overwrites an artistic choice')
+    require(profiles['WATER_AURORA']==dict(profiles['WATER_HIGH'],WATER_FFT='1',WATER_BODY='4',
+                                           WATER_BIOLUMINESCENCE='1'),'Aurora Coast artistic preset')
     require(profiles['WATER_MEDIUM']['WATER_SCREEN_REFLECTIONS']=='0' and
             profiles['WATER_MEDIUM']['WATER_REFRACTION']=='0','Unexpected ray cost in Coastal')
     checks = 0

@@ -330,7 +330,7 @@ def verify(work, iris_jar, slf4j_jar, fastutil_jar):
         lines.append(['biome_weights',str(body),str(optics)])
     # Diagnostic selection explicitly acquires auxiliary water data, independent
     # of normal optics/style controls; legacy views still win.
-    for mode,support,hdr,debug in product((1,2,3),(0,1),(0,1),(0,1)):
+    for mode,support,hdr,debug in product((1,2,3,5),(0,1),(0,1),(0,1)):
         opts=dict(WATER_DIAGNOSTIC=mode,WATER_OPTICS=0,WATER_STYLE=0,SCENE_COLOR_MODE=hdr,
                   DEBUG_VIEW=7*debug,WATER_TRACE_TILES=0,WATER_SCREEN_REFLECTIONS=0,
                   WATER_REFRACTION=0,WATER_FOAM=0,WATER_TEMPORAL=1)
@@ -361,6 +361,22 @@ def verify(work, iris_jar, slf4j_jar, fastutil_jar):
         name='diagnostic4-final-'+''.join(map(str,(support,optics,style,caustics,debug)))+'.fsh'
         (work/name).write_text(configure(expand(SHADERS/'final.fsh'),opts),encoding='utf-8')
         lines.append(['shader',name,'-','-',str(int(evidence)),'classifyWaterNearClip(eye,nearPoint'])
+    for blending, hdr, caustics, legacy in product((0,1),repeat=4):
+        options = dict(WATER_DIAGNOSTIC=6,WATER_OPTICS=1,WATER_STYLE=1,
+                       SCENE_COLOR_MODE=hdr,WATER_CAUSTICS=caustics,DEBUG_VIEW=7*legacy)
+        if blending:
+            options[FEATURE] = 1
+        name = f'caustic-atlas-{blending}{hdr}{caustics}{legacy}.fsh'
+        present = blending and hdr and caustics and not legacy
+        (work/name).write_text(configure(expand(SHADERS/'final.fsh'),options),encoding='utf-8')
+        lines.append(['shader',name,'-','-',str(int(bool(present))),'decodeWaterCaustic(texelFetch'])
+    for mode,fft,compute,images,legacy in product((7,8),(0,1),(0,1),(0,1),(0,1)):
+        options = dict(WATER_DIAGNOSTIC=mode,WATER_FFT=fft,DEBUG_VIEW=7*legacy,
+                       IRIS_FEATURE_CUSTOM_IMAGES=images,IRIS_FEATURE_COMPUTE_SHADERS=compute)
+        name = f'spectral-atlas-{mode}{fft}{compute}{images}{legacy}.fsh'
+        present = fft and compute and images and not legacy
+        (work/name).write_text(configure(expand(SHADERS/'final.fsh'),options),encoding='utf-8')
+        lines.append(['shader',name,'-','-',str(int(bool(present))),'vec4 field = texelFetch'])
     (work/'cases.tsv').write_text('\n'.join('\t'.join(row) for row in lines),encoding='utf-8')
     env=dict(os.environ,TEMP=str(work),TMP=str(work),TMPDIR=str(work))
     subprocess.run(['javac','-J-XX:-UsePerfData',f'-J-Djava.io.tmpdir={work}','-cp',cp,str(java)],

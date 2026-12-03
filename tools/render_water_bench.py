@@ -78,23 +78,23 @@ def radiance(point,normal,albedo):
     lighting=.22+(0 if shadow else .78*max(0,dot(normal,SUN)))
     return tuple(half(c*lighting) for c in albedo)
 
-def make_scene(pitch_degrees):
+def make_scene(pitch_degrees, width=WIDTH, height=HEIGHT):
     pitch=math.radians(pitch_degrees);s,c=math.sin(pitch),math.cos(pitch)
     eye=(0.,16*s,-2+16*c)
     rotation=((1.,0.,0.),(0.,c,-s),(0.,s,c))
     inv_rotation=tuple(tuple(rotation[j][i] for j in range(3)) for i in range(3))
     model_inverse=tuple(tuple(inv_rotation[r][col] if r<3 and col<3 else
                               1. if r==col==3 else 0. for col in range(4)) for r in range(4))
-    projection=tuple(tuple(map(f32,row)) for row in perspective_matrix(70.,WIDTH/HEIGHT,.05,128.))
+    projection=tuple(tuple(map(f32,row)) for row in perspective_matrix(70.,width/height,.05,128.))
     inverse=tuple(tuple(map(f32,row)) for row in inverse_matrix(projection))
     up=mv(rotation,(0.,1.,0.))
     snapshots,depth,coverage=[],[],[]
     opaque_count=water_count=0
-    for y in range(HEIGHT):
+    for y in range(height):
         colors,depths,masks=[],[],[]
-        for x in range(WIDTH):
-            ray_view=unit((((x+.5)/WIDTH*2-1)/projection[0][0],
-                           ((y+.5)/HEIGHT*2-1)/projection[1][1],-1.))
+        for x in range(width):
+            ray_view=unit((((x+.5)/width*2-1)/projection[0][0],
+                           ((y+.5)/height*2-1)/projection[1][1],-1.))
             ray_world=mv(inv_rotation,ray_view)
             hit=scene_hit(eye,ray_world)
             color,z,distance=(0.,0.,0.,0.),1.,math.inf
@@ -130,7 +130,7 @@ def make_scene(pitch_degrees):
         ("isEyeInWater","i1",(0,)),("blindness","f1",(0.,)),
         ("darknessFactor","f1",(0.,)),("rainStrength","f1",(0.,)),
         ("eyeBrightnessSmooth","i2",(240,240)),("fogColor","f3",(.55,.65,.70)),
-        ("viewWidth","f1",(WIDTH,)),("viewHeight","f1",(HEIGHT,)),
+        ("viewWidth","f1",(width,)),("viewHeight","f1",(height,)),
         ("frameTimeCounter","f1",(17.,)),("blendFunc","i4",(770,771,1,771)),
         ("benchEyeHeight","f1",(eye[1],)),("benchNormal","f3",up),
         ("benchWaterSource","f3",(.045,.11,.13)),("benchAlpha","f1",(.55,)),

@@ -8,7 +8,7 @@ int main(int argc,char** argv){
         const std::string command=argc>1?argv[1]:"";
         bool timing=command=="--time", suppliedSeed=command=="--seed";
         int firstTime=timing?6:(suppliedSeed?8:7);
-        if((!timing && !suppliedSeed && command!="--run") || argc<=firstTime || argc>firstTime+12 || (timing && argc!=7))
+        if((!timing && !suppliedSeed && command!="--run") || argc<=firstTime || argc>firstTime+32 || (timing && argc!=7))
             throw Failure("arguments","--run SETUP ROWS COLUMNS MOMENTS DIR T... | --seed SETUP ROWS COLUMNS MOMENTS DIR SEED T... | --time SETUP ROWS COLUMNS MOMENTS T");
         fs::path directory;
         if(!timing){

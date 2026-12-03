@@ -258,6 +258,7 @@ profile.WATER_LOW=Water / Low
 profile.WATER_MEDIUM=Water / Coastal (Medium)
 profile.WATER_HIGH=Water / Reflections (High)
 profile.WATER_ULTRA=Water / Caustics (Ultra)
+profile.WATER_AURORA=Water / Aurora Coast
 option.WATER_UNDERWATER=Finite Underwater Optics
 option.WATER_UNDERWATER.comment=Experimental, requires Water Optics and screen reflections. Uses observed top exits for Snell refraction and total internal reflection. Missing or near-clipped interfaces keep native water. No new image buffers.
 value.WATER_UNDERWATER.0=Off
@@ -279,9 +280,13 @@ option.WATER_NEARCLIP.comment=Requires shadow-space caustics. Corrects a fully s
 # Water production-data diagnostics.
 screen.WATER_DIAGNOSTICS=Water Diagnostics
 option.WATER_DIAGNOSTIC=Water Data View
-option.WATER_DIAGNOSTIC.comment=Views 1-3 request auxiliary capture; blue means disabled, magenta unsupported. View 4 uses existing caustic evidence: blue water, amber air, gray unknown. Existing Debug View wins.
+option.WATER_DIAGNOSTIC.comment=Views 1-3 and 5 use water capture. In views 5-8, blue = disabled, orange = unavailable, magenta = missing data. Existing Debug View takes priority.
 value.WATER_DIAGNOSTIC.0=Off
 value.WATER_DIAGNOSTIC.1=Water Path (0-16 m)
 value.WATER_DIAGNOSTIC.2=SSR Status / Confidence
 value.WATER_DIAGNOSTIC.3=Foam Coverage
 value.WATER_DIAGNOSTIC.4=Near-Clip Medium
+value.WATER_DIAGNOSTIC.5=Glint Roughness (0-0.25)
+value.WATER_DIAGNOSTIC.6=Caustic Source / Surface Slopes
+value.WATER_DIAGNOSTIC.7=16 m Spectral Field
+value.WATER_DIAGNOSTIC.8=64 m Spectral Field

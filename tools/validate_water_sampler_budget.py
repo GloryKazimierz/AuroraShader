@@ -16,9 +16,9 @@ def active_bindings(runner, program, options, dummy):
     declarations = re.findall(r'\buniform\s+sampler2D\s+([\w,\s]+);', fragment.read_text(encoding='utf8'))
     declarations += re.findall(r'\buniform\s+sampler2D\s+([\w,\s]+);', vertex.read_text(encoding='utf8'))
     names = sorted({name.strip() for group in declarations for name in group.split(',')})
-    # The render helper accepts at most 16 inputs per manifest. Uniform activity
-    # is a link-time result. Probe groups of names on separately linked identical
-    # programs, ignoring the color of each one-pixel draw.
+    # Link-time activity is independent of the other names in this group.
+    # Small groups keep each probe inexpensive; the Ultra draw checks the
+    # complete binding set in one draw.
     active = set()
     for start in range(0,len(names),12):
         group=names[start:start+12]
@@ -44,6 +44,8 @@ def main():
     digest=shader_digest()
     profiles=load_profiles(ROOT)
     selected={name:profiles[name] for name in ('BALANCED','WATER_LOW','WATER_MEDIUM','WATER_HIGH','WATER_ULTRA')}
+    if 'WATER_AURORA' in profiles:
+        selected['WATER_AURORA']=profiles['WATER_AURORA']
     selected['ALL_WATER']=dict(profiles['WATER_ULTRA'],WATER_BIOLUMINESCENCE=1,WATER_NEARCLIP=1,
                                WATER_BODY=4,WATER_REFRACTION=3,WATER_TEMPORAL=1)
     with tempfile.TemporaryDirectory(dir=ROOT.parent,prefix='aurora-sampler-check-') as tmp:

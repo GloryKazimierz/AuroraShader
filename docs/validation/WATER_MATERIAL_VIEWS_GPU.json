@@ -1,0 +1,86 @@
+{
+  "ok": true,
+  "shader_sha256": "04cabbfcaf4dce008139b47a486b9e6bfe627aecebd83aa0e8d6bb66533cc154",
+  "gl": {
+    "vendor": "Intel",
+    "renderer": "Intel(R) Iris(R) Xe Graphics",
+    "version": "3.3.0 - Build 31.0.101.3962",
+    "glsl_version": "3.30 - Build 31.0.101.3962",
+    "major": 3,
+    "minor": 3,
+    "profile_mask": 2,
+    "profile": "compatibility",
+    "max_texture_size": 16384,
+    "max_texture_units": 32,
+    "max_draw_buffers": 8,
+    "max_color_attachments": 8
+  },
+  "checks": {
+    "roughness": [
+      {
+        "rain": 0.0,
+        "expected_roughness": 0.06,
+        "pixels": 1189
+      },
+      {
+        "rain": 0.5,
+        "expected_roughness": 0.0975,
+        "pixels": 1189
+      },
+      {
+        "rain": 1.0,
+        "expected_roughness": 0.135,
+        "pixels": 1189
+      }
+    ],
+    "caustic_source": {
+      "valid": 34381,
+      "invalid": 31155,
+      "max_rgb_error": 3.4419967875898294e-08
+    },
+    "spectral": {
+      "cases": [
+        {
+          "time": 2.0,
+          "mode": 7,
+          "pixels": 7623,
+          "max_error": 2.9802322387695312e-08
+        },
+        {
+          "time": 2.0,
+          "mode": 8,
+          "pixels": 7623,
+          "max_error": 2.9802322387695312e-08
+        },
+        {
+          "time": 17.0,
+          "mode": 7,
+          "pixels": 7623,
+          "max_error": 2.9802322387695312e-08
+        },
+        {
+          "time": 17.0,
+          "mode": 8,
+          "pixels": 7623,
+          "max_error": 2.9802322387695312e-08
+        }
+      ],
+      "compute_driver": {
+        "vendor": "Intel",
+        "renderer": "Intel(R) Iris(R) Xe Graphics",
+        "version": "4.3.0 - Build 31.0.101.3962",
+        "glsl_version": "4.30 - Build 31.0.101.3962",
+        "major": 4,
+        "minor": 3,
+        "profile_mask": 2,
+        "profile": "compatibility",
+        "max_texture_size": 16384,
+        "max_texture_units": 32,
+        "max_draw_buffers": 8,
+        "max_color_attachments": 8
+      },
+      "samples": 30492
+    }
+  },
+  "scope": "Native production fragment and compute stages on controlled inputs. Minecraft world rendering unobserved."
+}

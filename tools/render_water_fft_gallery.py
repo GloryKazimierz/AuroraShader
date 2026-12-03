@@ -19,8 +19,10 @@ OPTIONS=dict(WATER_OPTICS=1,IRIS_FEATURE_PER_BUFFER_BLENDING=True,IRIS_FEATURE_C
              WATER_BODY=0,WATER_UNDERWATER=0,WATER_BIOLUMINESCENCE=0,FOG_ENABLED=0,SHADOWS_ENABLED=False,BLOOM_ENABLED=0,AURORA_ENABLED=0,SCENE_COLOR_MODE=1,DEBUG_VIEW=0)
 
 
-def capture(runner,pitch,seconds,frame,fft,index):
- authored=bench.make_scene(pitch);mask=authored['mask'];common={n:(n,k,v) for n,k,v in authored['uniforms']}
+def capture(runner,pitch,seconds,frame,fft,index,authored=None):
+ if authored is None: authored=bench.make_scene(pitch)
+ mask=authored['mask'];height,width=len(mask),len(mask[0])
+ common={n:(n,k,v) for n,k,v in authored['uniforms']}
  common['frameTimeCounter']=('frameTimeCounter','f1',(seconds,))
  vertex=runner.scratch/('gallery-plane-{}.vert'.format(index))
  declarations='out vec2 lmcoord,texcoord;out vec4 glcolor;out vec3 normalView;flat out int waterSurface;'
@@ -33,12 +35,12 @@ def capture(runner,pitch,seconds,frame,fft,index):
  if fft:textures.append(('waterFftOutputSampler',frame['field'],'RGBA32F'))
  _,fragment=runner.pair('gbuffers_water',dict(OPTIONS,WATER_FFT=fft,WATER_SCREEN_REFLECTIONS=0))
  uniforms=list(common.values());optional=[n for n,_,_ in uniforms]+[n for n,_,_ in textures]
- data=[runner.render('gallery actual water capture',(vertex,fragment),WIDTH,HEIGHT,textures,uniforms,optional=optional,
+ data=[runner.render('gallery actual water capture',(vertex,fragment),width,height,textures,uniforms,optional=optional,
                      extra_targets=((1,1,'RGBA32F'),(2,2,'RGBA8')),read_target=slot) for slot in (0,1,2)]
  native,record,count=data;color=[];depth=[];water=0
- for y in range(HEIGHT):
+ for y in range(height):
   crow=[];drow=[]
-  for x in range(WIDTH):
+  for x in range(width):
    background=authored['color'][y][x]
    if mask[y][x][0]:
     water+=1;require(record[y][x][3]!=-13 and count[y][x][0]>0,'Missing actual water metadata')
@@ -54,7 +56,7 @@ def capture(runner,pitch,seconds,frame,fft,index):
              'cameraPositionInt','cameraPositionFract','frameTimeCounter')]
  uniforms += [('shadowLightPosition','f3',common['sunPosition'][2]),('moonPhase','i1',(0,))]
  textures={'colortex0':color,'colortex5':authored['color'],'colortex6':authored['depth'],'colortex7':record,'colortex8':count,
-           'colortex9':[[(.25,0,0,1)]*WIDTH for _ in range(HEIGHT)],'depthtex0':depth,'depthtex1':authored['depth']}
+           'colortex9':[[(.25,0,0,1)]*width for _ in range(height)],'depthtex0':depth,'depthtex1':authored['depth']}
  return dict(textures=textures,uniforms=uniforms,water_pixels=water,mask=mask)
 
 
@@ -101,7 +103,7 @@ def gallery(runner,native,times,output,baseline):
              resolve_program='composite1', baseline_commit='5ab6f4c085e6c2e8a50d2a542a5067d8640020ef', scope='Actual water fragment capture -> current production composite1 -> final; refraction explicitly disabled to isolate spectral deformation/highlights; authored analytic geometry/radiance, explicit CPU source-alpha composition. No Minecraft/Iris runtime, actual transparent sorting, geometry displacement, visual temporal stability or FPS claim.')
 
 
-def native_frames(runner,cxx):
+def native_frames(runner,cxx,times=(0.,2.,17.,17.+1/60.,48.,600.,3599.984375,0.)):
  # Reuse the cumulative seven-image harness and production compute programs.
  # Full independent DFT/speed/mode validation is a separate completed suite.
  executable=runner.scratch/'gallery-compute.exe'
@@ -111,7 +113,7 @@ def native_frames(runner,cxx):
  for program in ('setup','begin','begin1','begin2'):
   p=runner.scratch/(program+'.comp');write_text(p,configure(expand(SHADERS/(program+'.csh')),FFT_OPTIONS));paths.append(p)
  output=runner.scratch/'images';output.mkdir()
- times=tuple(map(f32,(0.,2.,17.,17.+1/60.,48.,600.,3599.984375,0.)))
+ times=tuple(map(f32,times))
  result=subprocess.run([str(executable),'--run']+list(map(str,paths))+[str(output)]+list(map(str,times)),stdout=subprocess.PIPE,stderr=subprocess.PIPE,encoding='utf-8',timeout=90,env=runner.environment)
  require(result.returncode==0 and not result.stderr.strip(),result.stdout+result.stderr)
  driver=json.loads(result.stdout);require(driver['ok'] and driver['frames']==len(times),'Incomplete compute frames')

@@ -138,6 +138,39 @@ def water_diagnostic_configurations():
                     {'WATER_FFT':1,'IRIS_FEATURE_COMPUTE_SHADERS':True,'IRIS_FEATURE_CUSTOM_IMAGES':True}):
         yield 'final',dict(observed,**variant)
 
+    # Roughness comes from the live glint BRDF in composite1.
+    spectral = dict(WATER_FFT=1, IRIS_FEATURE_COMPUTE_SHADERS=True, IRIS_FEATURE_CUSTOM_IMAGES=True)
+    roughness = dict(WATER_DIAGNOSTIC=5, WATER_OPTICS=0, WATER_STYLE=0, WATER_CELESTIAL_GLINT=1,
+                     IRIS_FEATURE_PER_BUFFER_BLENDING=True)
+    for program in ('gbuffers_water', 'deferred', 'composite1', 'composite2', 'final'):
+        yield program, roughness
+    for changes in ({'WATER_CELESTIAL_GLINT': 0}, {'WATER_WAVES': 0}, spectral):
+        yield 'composite1', dict(roughness, **changes)
+    for changes in ({'IRIS_FEATURE_PER_BUFFER_BLENDING': False}, {'SCENE_COLOR_MODE': 0}, {'DEBUG_VIEW': 7}):
+        for program in ('composite1', 'final'):
+            yield program, dict(roughness, **changes)
+
+    # Compile both the shadow capture writer and the final atlas reader.
+    caustics = dict(observed, WATER_DIAGNOSTIC=6)
+    for changes in ({}, spectral, {'WATER_CAUSTICS': 0}, {'WATER_OPTICS': 0}, {'WATER_STYLE': 0},
+                    {'SHADOWS_ENABLED': False}, {'IRIS_FEATURE_PER_BUFFER_BLENDING': False},
+                    {'SCENE_COLOR_MODE': 0}, {'DEBUG_VIEW': 8}):
+        for program in ('shadow', 'final'):
+            yield program, dict(caustics, **changes)
+
+    # Both FFT atlas readers have independent feature and option gates.
+    for mode in (7, 8):
+        atlas = dict(spectral, WATER_DIAGNOSTIC=mode)
+        for changes in ({}, {'WATER_FFT': 0}, {'WATER_SURFACE_DETAIL': 0}, {'WATER_WAVES': 0},
+                        {'IRIS_FEATURE_COMPUTE_SHADERS': False}, {'IRIS_FEATURE_CUSTOM_IMAGES': False},
+                        {'SCENE_COLOR_MODE': 0}, {'DEBUG_VIEW': 9}):
+            yield 'final', dict(atlas, **changes)
+
+    # Every diagnostic bypasses temporal history even when reprojection is requested.
+    for mode in (5, 6, 7, 8):
+        yield 'composite5', dict(spectral, WATER_DIAGNOSTIC=mode, WATER_OPTICS=1, WATER_STYLE=1,
+                                 WATER_TEMPORAL=1, IRIS_FEATURE_PER_BUFFER_BLENDING=True)
+
 
 def configurations():
     # Every geometry category, prepare and fullscreen path in both storage modes.

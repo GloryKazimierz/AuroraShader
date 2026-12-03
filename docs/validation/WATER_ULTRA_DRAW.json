@@ -1,0 +1,80 @@
+{
+  "ok": true,
+  "shader_sha256": "2bce7b935a0d6049866ee1eae3d911c6b566b1f8c633d8856c62cc607842119b",
+  "gl": {
+    "vendor": "Intel",
+    "renderer": "Intel(R) Iris(R) Xe Graphics",
+    "version": "3.3.0 - Build 31.0.101.3962",
+    "glsl_version": "3.30 - Build 31.0.101.3962",
+    "major": 3,
+    "minor": 3,
+    "profile_mask": 2,
+    "profile": "compatibility",
+    "max_texture_size": 16384,
+    "max_texture_units": 32,
+    "max_draw_buffers": 8,
+    "max_color_attachments": 8
+  },
+  "compute_gl": {
+    "vendor": "Intel",
+    "renderer": "Intel(R) Iris(R) Xe Graphics",
+    "version": "4.3.0 - Build 31.0.101.3962",
+    "glsl_version": "4.30 - Build 31.0.101.3962",
+    "major": 4,
+    "minor": 3,
+    "profile_mask": 2,
+    "profile": "compatibility",
+    "max_texture_size": 16384,
+    "max_texture_units": 32,
+    "max_draw_buffers": 8,
+    "max_color_attachments": 8
+  },
+  "width": 128,
+  "height": 72,
+  "samplers": [
+    "colortex0",
+    "colortex1",
+    "colortex10",
+    "colortex11",
+    "colortex13",
+    "colortex14",
+    "colortex5",
+    "colortex6",
+    "colortex7",
+    "colortex8",
+    "colortex9",
+    "depthtex0",
+    "depthtex1",
+    "shadowcolor0",
+    "shadowtex0",
+    "shadowtex1",
+    "waterFftDisplacementSampler",
+    "waterFftMomentSampler",
+    "waterFftPreviousDisplacementSampler"
+  ],
+  "simultaneous_samplers": 19,
+  "frames": [
+    {
+      "time": 17.0,
+      "history_pixels": 8640,
+      "nonzero_foam": 42,
+      "surviving_history_pixels": 0,
+      "exact_overlay_pixels": 576,
+      "caustic_control_changed": 5736
+    },
+    {
+      "time": 17.016666412353516,
+      "history_pixels": 8640,
+      "nonzero_foam": 42,
+      "surviving_history_pixels": 28,
+      "exact_overlay_pixels": 576,
+      "caustic_control_changed": null
+    }
+  ],
+  "attachments": [
+    "colortex0 RGBA16F",
+    "colortex13 RGBA16F",
+    "colortex14 RG32F"
+  ],
+  "scope": "Native Ultra composite1, real spectral compute, deferred1 and planar prepass. Authored paired slab/shadow data and foreground overlay; explicit host history feedback. No in-game scheduling or frame-time measurement."
+}

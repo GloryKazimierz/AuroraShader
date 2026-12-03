@@ -151,7 +151,7 @@ def profile_configurations(root):
             yield path.stem,dict(profiles[name])
             if name.startswith('WATER_'):
                 yield path.stem,dict(profiles[name],IRIS_FEATURE_PER_BUFFER_BLENDING=True)
-            if name=='WATER_ULTRA':
+            if profiles[name].get('WATER_FFT')=='1':
                 yield path.stem,dict(profiles[name],IRIS_FEATURE_PER_BUFFER_BLENDING=True,
                                      IRIS_FEATURE_COMPUTE_SHADERS=True,IRIS_FEATURE_CUSTOM_IMAGES=True)
 

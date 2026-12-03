@@ -1,0 +1,127 @@
+"""Exercise Iris profile discovery, left/right menu navigation and all water preset switches."""
+import argparse
+import json
+from pathlib import Path
+from tempfile import TemporaryDirectory
+
+from compile_glsl import ROOT, SHADERS
+from validate_gpu import require, shader_digest
+from validate_iris_water_patch import checked, prepare_java
+
+JAVA = r'''import java.util.*;
+import java.nio.file.*;
+import com.google.common.collect.ImmutableList;
+import com.google.gson.Gson;
+import net.irisshaders.iris.shaderpack.include.*;
+import net.irisshaders.iris.shaderpack.option.*;
+import net.irisshaders.iris.shaderpack.option.values.*;
+import net.irisshaders.iris.shaderpack.properties.ShaderProperties;
+
+class WaterProfileMenu {
+    static void check(boolean ok, String text) {
+        if (!ok) throw new AssertionError(text);
+    }
+
+    public static void main(String[] args) throws Exception {
+        Path shaders = Path.of(args[0]);
+        var roots = ImmutableList.<AbsolutePackPath>builder();
+        try (var paths = Files.list(shaders)) {
+            paths.map(p -> p.getFileName().toString()).sorted()
+                 .filter(p -> p.matches(".*\\.(vsh|fsh|csh)"))
+                 .forEach(p -> roots.add(AbsolutePackPath.fromAbsolutePath("/" + p)));
+        }
+        var graph = new IncludeGraph(shaders, roots.build(), false);
+        check(graph.getFailures().isEmpty(), "Unresolved pack includes");
+        var pack = new ShaderPackOptions(graph, Map.of());
+        var options = pack.getOptionSet();
+        var defaults = pack.getOptionValues();
+        var properties = new ShaderProperties(Files.readString(shaders.resolve("shaders.properties")), pack, List.of());
+        check(Collections.frequency(properties.getMainScreenOptions().orElseThrow(), "<profile>") == 1,
+              "Profile selector missing on the root settings screen");
+        var profiles = ProfileSet.fromTree(properties.getProfiles(), options);
+        var entries = new LinkedHashMap<String, Profile>();
+        profiles.forEach(entries::put);
+        check(entries.size() == 8 && profiles.size() == 8, "Expected eight Iris profiles");
+        var start = profiles.scan(options, defaults).current.orElseThrow();
+        check(start.name.equals("BALANCED"), "Unexpected default " + start.name);
+        var high = entries.get("WATER_HIGH");
+        var expected = new HashMap<>(high.optionValues);
+        expected.putAll(Map.of("WATER_FFT", "1", "WATER_BODY", "4", "WATER_BIOLUMINESCENCE", "1"));
+        check(expected.equals(entries.get("WATER_AURORA").optionValues), "Coast inheritance differs");
+
+        var transitions = new LinkedHashMap<String, List<String>>();
+        for (var source : entries.values()) {
+            var base = defaults.mutableCopy();
+            base.addAll(source.optionValues);
+            check(profiles.scan(options, base).current.orElseThrow() == source, source.name);
+            var recognized = new ArrayList<String>();
+            for (var target : entries.values()) {
+                var pending = base.mutableCopy();
+                // Iris.queueShaderPackOptionsFromProfile puts only the selected keys in the queue.
+                pending.addAll(target.optionValues);
+                var result = profiles.scan(options, pending).current.orElseThrow();
+                check(result == target && target.matches(options, pending), source.name + " -> " + target.name);
+                recognized.add(result.name);
+            }
+            transitions.put(source.name, recognized);
+        }
+        var cycles = new LinkedHashMap<String, List<String>>();
+        for (boolean forward : List.of(true, false)) {
+            var pending = defaults.mutableCopy();
+            var cycle = new ArrayList<String>();
+            for (int i = 0; i < entries.size(); ++i) {
+                var scan = profiles.scan(options, pending);
+                var current = scan.current.orElseThrow();
+                check(!cycle.contains(current.name), "Menu cycle repeated early");
+                cycle.add(current.name);
+                var target = forward ? scan.next : scan.previous;
+                pending.addAll(target.optionValues);
+                check(profiles.scan(options, pending).current.orElseThrow() == target, "Menu action mismatch");
+            }
+            check(profiles.scan(options, pending).current.orElseThrow() == start, "Menu cycle did not wrap");
+            cycles.put(forward ? "next" : "previous", cycle);
+        }
+        var report = new LinkedHashMap<String, Object>();
+        report.put("default", start.name);
+        report.put("boolean_options", options.getBooleanOptions().size());
+        report.put("string_options", options.getStringOptions().size());
+        report.put("menu_cycles", cycles);
+        report.put("recognized_transitions", transitions);
+        report.put("aurora_options", new TreeMap<>(expected));
+        Files.writeString(Path.of(args[1]), new Gson().toJson(report));
+    }
+}
+'''
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--iris-jar', type=Path, required=True)
+    parser.add_argument('--report', type=Path, required=True)
+    args = parser.parse_args()
+    target = (ROOT / args.report).resolve()
+    require(ROOT.resolve() in target.parents and not target.exists(), 'Use a fresh project report')
+    digest = shader_digest()
+    with TemporaryDirectory(dir=ROOT.parent, prefix='aurora-iris-menu-') as folder:
+        work = Path(folder)
+        cp, iris = prepare_java(work, args.iris_jar)
+        source = work / 'WaterProfileMenu.java'
+        output = work / 'menu.json'
+        source.write_text(JAVA, encoding='utf8')
+        checked(['javac', '-J-XX:-UsePerfData', '-J-Djava.io.tmpdir=' + str(work), '-proc:none',
+                 '-cp', cp, '-d', work, source], work)
+        checked(['java', '-XX:-UsePerfData', '-Djava.io.tmpdir=' + str(work), '-cp', cp,
+                 'WaterProfileMenu', SHADERS, output], work)
+        data = json.loads(output.read_text(encoding='utf8'))
+    require(digest == shader_digest(), 'Shaders changed during profile checks')
+    data.update(ok=True, shader_sha256=digest, iris=iris,
+                scope='Installed Iris include graph, shader option discovery, profile parsing, inheritance, '
+                      'menu next/previous and matching. Profile values applied through MutableOptionValues; '
+                      'no Minecraft window or settings file writes.')
+    with target.open('x', encoding='utf8') as stream:
+        json.dump(data, stream, indent=2)
+    print('PASS 64 installed Iris profile transitions and two full menu cycles')
+
+
+if __name__ == '__main__':
+    main()

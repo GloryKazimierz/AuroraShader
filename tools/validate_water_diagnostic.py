@@ -23,7 +23,7 @@ def diagnostic_tests():
     require(defaults['WATER_DIAGNOSTIC']=='0','Diagnostic default must be off')
     require(all('WATER_DIAGNOSTIC' not in p for p in load_profiles(ROOT).values()),'Unrequested profile override')
     checks=0;source=(SHADERS/'shaders.properties').read_text(encoding='utf-8')
-    for mode,support,hdr,debug,optics,style in product((1,2,3),(False,True),(0,1),(0,7),(0,1),(0,1)):
+    for mode,support,hdr,debug,optics,style in product((1,2,3,5),(False,True),(0,1),(0,7),(0,1),(0,1)):
         case=dict(WATER_DIAGNOSTIC=mode,IRIS_FEATURE_PER_BUFFER_BLENDING=support,SCENE_COLOR_MODE=hdr,
                   DEBUG_VIEW=debug,WATER_OPTICS=optics,WATER_STYLE=style)
         active=bool(support and hdr and not debug)
@@ -40,7 +40,7 @@ def diagnostic_tests():
             require('beginWaterDiagnostic(pixel,textureSize(colortex0,0));' in selected,'Live diagnostics not initialized')
             require('color.rgb=waterDiagnosticColor();' in selected,'Live diagnostics not displayed')
         checks+=1
-    for mode in (1,2,3,4):
+    for mode in (1,2,3,4,5,6,7,8):
         case=dict(WATER_DIAGNOSTIC=mode,IRIS_FEATURE_PER_BUFFER_BLENDING=True,WATER_OPTICS=1,WATER_TEMPORAL=1)
         body,macros=select(expand(SHADERS/'composite5.fsh'),case)
         require('AURORA_WATER_TEMPORAL_ACTIVE' not in macros,'Diagnostic colors leaked into temporal history')

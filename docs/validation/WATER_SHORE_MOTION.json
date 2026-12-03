@@ -1,0 +1,267 @@
+{
+  "scope": "Authored static geometry and opaque radiance, plane vertex fixture, production water fragment, composite1 and final, native spectral compute and explicit CPU source-alpha composition. Synthetic scene, not an in-game recording.",
+  "display": {
+    "width": 320,
+    "height": 180,
+    "caption_height": 26,
+    "frame_count": 24,
+    "fps": 12,
+    "seconds": 2.0,
+    "playback_speed": 1,
+    "pitch_degrees": 35.0,
+    "eye": [
+      0.0,
+      9.177222981616737,
+      11.106432708623869
+    ],
+    "world_sun": [
+      0.15009571653867124,
+      0.600382866154685,
+      -0.7855009165523796
+    ]
+  },
+  "settings": {
+    "WATER_OPTICS": 1,
+    "IRIS_FEATURE_PER_BUFFER_BLENDING": true,
+    "IRIS_FEATURE_COMPUTE_SHADERS": true,
+    "IRIS_FEATURE_CUSTOM_IMAGES": true,
+    "WATER_FFT": 1,
+    "WATER_FOAM": 1,
+    "WATER_CELESTIAL_GLINT": 1,
+    "WATER_REFRACTION": 0,
+    "WATER_REFLECTION_STRENGTH": 0.5,
+    "WATER_SCREEN_REFLECTIONS": 1,
+    "WATER_TRACE_TILES": 0,
+    "WATER_WAVE_STRENGTH": 0.6,
+    "WATER_FLOW": 0,
+    "WATER_INTERACTIONS": 0,
+    "WATER_CAUSTICS": 0,
+    "WATER_BODY": 0,
+    "WATER_UNDERWATER": 0,
+    "WATER_BIOLUMINESCENCE": 0,
+    "FOG_ENABLED": 0,
+    "SHADOWS_ENABLED": false,
+    "BLOOM_ENABLED": 0,
+    "AURORA_ENABLED": 0,
+    "SCENE_COLOR_MODE": 1,
+    "DEBUG_VIEW": 0
+  },
+  "water_pixels": 20767,
+  "static_nonwater_pixels": 36833,
+  "static_solid_pixels": 32353,
+  "near_shore_water_pixels": 2739,
+  "changed_nonwater_pixels": 0,
+  "ssr_controls": [
+    {
+      "frame": 0,
+      "water_pixels_with_visible_ssr": 1538,
+      "near_shore_pixels_with_visible_ssr": 944
+    },
+    {
+      "frame": 23,
+      "water_pixels_with_visible_ssr": 1689,
+      "near_shore_pixels_with_visible_ssr": 944
+    }
+  ],
+  "water_pixels_with_changed_isolated_ssr_between_endpoints": 1477,
+  "frames": [
+    {
+      "frame": 0,
+      "shader_seconds": 17.0,
+      "scene_rgb_scanlines_sha256": "362e64ae5cd5a60610c06d7e78c0d0204017a6b4f84bf55359642cf2ddda7457"
+    },
+    {
+      "frame": 1,
+      "shader_seconds": 17.08333396911621,
+      "changed_water_from_previous": 6605,
+      "changed_near_shore_from_previous": 1025,
+      "scene_rgb_scanlines_sha256": "286a905209ad6d29e704eb72271675e3a9bb43b60dfeccaf481d69aadabc0645"
+    },
+    {
+      "frame": 2,
+      "shader_seconds": 17.16666603088379,
+      "changed_water_from_previous": 6642,
+      "changed_near_shore_from_previous": 1079,
+      "scene_rgb_scanlines_sha256": "2c1078aec42daf4a8854ea254fe578d4c03294134fd4559a26318fc1964cfd60"
+    },
+    {
+      "frame": 3,
+      "shader_seconds": 17.25,
+      "changed_water_from_previous": 6456,
+      "changed_near_shore_from_previous": 1035,
+      "scene_rgb_scanlines_sha256": "7ba909e82efde476464b6811907f7a4d956dbb016086fafd84af1383e8e64fb9"
+    },
+    {
+      "frame": 4,
+      "shader_seconds": 17.33333396911621,
+      "changed_water_from_previous": 6356,
+      "changed_near_shore_from_previous": 1043,
+      "scene_rgb_scanlines_sha256": "74773b83993c18fe594ec3cc76da35556f1b0e9a47589e3579ca3eba69f97e5b"
+    },
+    {
+      "frame": 5,
+      "shader_seconds": 17.41666603088379,
+      "changed_water_from_previous": 6523,
+      "changed_near_shore_from_previous": 1028,
+      "scene_rgb_scanlines_sha256": "c4c488997b9c6a91c63e80fcb487132294a7c491a94b263c47a1afbd02117c0c"
+    },
+    {
+      "frame": 6,
+      "shader_seconds": 17.5,
+      "changed_water_from_previous": 6460,
+      "changed_near_shore_from_previous": 1012,
+      "scene_rgb_scanlines_sha256": "6afd04eb95ef47e8be0fc2d3314d65daa0dd0548542c5cd17679b90f11dd1fc8"
+    },
+    {
+      "frame": 7,
+      "shader_seconds": 17.58333396911621,
+      "changed_water_from_previous": 6596,
+      "changed_near_shore_from_previous": 973,
+      "scene_rgb_scanlines_sha256": "067a811dc2b715215e8e5e65138b616b09099b6fd9b452ba51a84b18bb62ed1e"
+    },
+    {
+      "frame": 8,
+      "shader_seconds": 17.66666603088379,
+      "changed_water_from_previous": 6603,
+      "changed_near_shore_from_previous": 974,
+      "scene_rgb_scanlines_sha256": "9dd5d25f81c25d0ff3bbc13a59185628b24fbc38ef681436d6d44d64b73ed144"
+    },
+    {
+      "frame": 9,
+      "shader_seconds": 17.75,
+      "changed_water_from_previous": 6640,
+      "changed_near_shore_from_previous": 980,
+      "scene_rgb_scanlines_sha256": "d62214f7a43e0893a49a809be32469ae2665f714f65c36d1a0eb7841f288adbf"
+    },
+    {
+      "frame": 10,
+      "shader_seconds": 17.83333396911621,
+      "changed_water_from_previous": 6412,
+      "changed_near_shore_from_previous": 963,
+      "scene_rgb_scanlines_sha256": "ce7fcea9f7a894082928c08d5fbcbe25da094a6d2416027d14ad4bdcbc51dab0"
+    },
+    {
+      "frame": 11,
+      "shader_seconds": 17.91666603088379,
+      "changed_water_from_previous": 6309,
+      "changed_near_shore_from_previous": 955,
+      "scene_rgb_scanlines_sha256": "189856645c52a9b143e8c56ed5f30184838b669fa810600fe6efa413a09d6cd9"
+    },
+    {
+      "frame": 12,
+      "shader_seconds": 18.0,
+      "changed_water_from_previous": 6202,
+      "changed_near_shore_from_previous": 985,
+      "scene_rgb_scanlines_sha256": "954c80cad46115f3be35d6d7db653e8b669e952c562f660ca8b95d1cd767c123"
+    },
+    {
+      "frame": 13,
+      "shader_seconds": 18.08333396911621,
+      "changed_water_from_previous": 6257,
+      "changed_near_shore_from_previous": 1009,
+      "scene_rgb_scanlines_sha256": "3d956d77f1a4e9e0b8f999929ad5af996f46b9d704c0d575cf2caeb9a5787166"
+    },
+    {
+      "frame": 14,
+      "shader_seconds": 18.16666603088379,
+      "changed_water_from_previous": 6262,
+      "changed_near_shore_from_previous": 1071,
+      "scene_rgb_scanlines_sha256": "b193901cc73b4d94720c33f153117e4b53513a4f85155169310d6c579db47d49"
+    },
+    {
+      "frame": 15,
+      "shader_seconds": 18.25,
+      "changed_water_from_previous": 6576,
+      "changed_near_shore_from_previous": 1104,
+      "scene_rgb_scanlines_sha256": "7bfff1444010efe2384b61db63449a5429472fe88a9a59a61321c48fd4dca63e"
+    },
+    {
+      "frame": 16,
+      "shader_seconds": 18.33333396911621,
+      "changed_water_from_previous": 7010,
+      "changed_near_shore_from_previous": 1050,
+      "scene_rgb_scanlines_sha256": "63c8bcfc482a21235afbe7f6b2dd2fe3392f96e26f683d50005e42099e6c1312"
+    },
+    {
+      "frame": 17,
+      "shader_seconds": 18.41666603088379,
+      "changed_water_from_previous": 7180,
+      "changed_near_shore_from_previous": 941,
+      "scene_rgb_scanlines_sha256": "c3313b3c5ac25c14fa0a444a9d9818263b7da5cd946ce50c3da583e766685011"
+    },
+    {
+      "frame": 18,
+      "shader_seconds": 18.5,
+      "changed_water_from_previous": 7356,
+      "changed_near_shore_from_previous": 951,
+      "scene_rgb_scanlines_sha256": "a3e2a38aeb283b47d60e7334ae903dd729535fe1bb17d3e36f2daefb402d831f"
+    },
+    {
+      "frame": 19,
+      "shader_seconds": 18.58333396911621,
+      "changed_water_from_previous": 7353,
+      "changed_near_shore_from_previous": 897,
+      "scene_rgb_scanlines_sha256": "1c49a41a6d1894aeabfc81b9d2f32432405ae473634d9b64d1eca7abcdd980f2"
+    },
+    {
+      "frame": 20,
+      "shader_seconds": 18.66666603088379,
+      "changed_water_from_previous": 7547,
+      "changed_near_shore_from_previous": 872,
+      "scene_rgb_scanlines_sha256": "1a7709fd5202d3913c6494907eebea869b9c7c3d39f65745d5e5620eec0d446b"
+    },
+    {
+      "frame": 21,
+      "shader_seconds": 18.75,
+      "changed_water_from_previous": 7843,
+      "changed_near_shore_from_previous": 746,
+      "scene_rgb_scanlines_sha256": "790c45acf39b77b9469ff7ee40932105d538e5ce9a462d089e2b05a13c7a7d4b"
+    },
+    {
+      "frame": 22,
+      "shader_seconds": 18.83333396911621,
+      "changed_water_from_previous": 7663,
+      "changed_near_shore_from_previous": 716,
+      "scene_rgb_scanlines_sha256": "a377db549e77277acd32f55ca26a7a86b44c507728679626e463bf7b2b8aa7a6"
+    },
+    {
+      "frame": 23,
+      "shader_seconds": 18.91666603088379,
+      "changed_water_from_previous": 7652,
+      "changed_near_shore_from_previous": 695,
+      "scene_rgb_scanlines_sha256": "8d9b7a29d16a94f0d63095a1b200edc1d29ab19305ea92937b7668a3c8338f90"
+    }
+  ],
+  "apng_sha256": "5e18a253f5dbf19421300f1c93a567470a90716f1434e0ebdefe867b138ac354",
+  "apng_bytes": 538744,
+  "graphics_gl": {
+    "vendor": "Intel",
+    "renderer": "Intel(R) Iris(R) Xe Graphics",
+    "version": "3.3.0 - Build 31.0.101.3962",
+    "glsl_version": "3.30 - Build 31.0.101.3962",
+    "major": 3,
+    "minor": 3,
+    "profile_mask": 2,
+    "profile": "compatibility",
+    "max_texture_size": 16384,
+    "max_texture_units": 32,
+    "max_draw_buffers": 8,
+    "max_color_attachments": 8
+  },
+  "compute_gl": {
+    "vendor": "Intel",
+    "renderer": "Intel(R) Iris(R) Xe Graphics",
+    "version": "4.3.0 - Build 31.0.101.3962",
+    "glsl_version": "4.30 - Build 31.0.101.3962",
+    "major": 4,
+    "minor": 3,
+    "profile_mask": 2,
+    "profile": "compatibility",
+    "max_texture_size": 16384,
+    "max_texture_units": 32,
+    "max_draw_buffers": 8,
+    "max_color_attachments": 8
+  },
+  "shader_sha256": "2bce7b935a0d6049866ee1eae3d911c6b566b1f8c633d8856c62cc607842119b",
+  "ok": true
+}
