@@ -18,6 +18,7 @@ import validate_gpu
 from render_water_bench import draw_text, png
 from validate_foliage import IDENTITY4
 from validate_gpu import Runner, require, shader_digest, write_text
+from validate_settings_profiles import parse_properties
 from validate_gpu_depth import matrix_uniform
 from validate_water_depth import inverse_matrix, perspective_matrix
 
@@ -52,7 +53,7 @@ def xyz(u, v, face):
     return (u+face.distance*math.sin(angle), v, -face.distance*math.cos(angle))
 
 
-def mesh(path, face, projection, model):
+def mesh(path, face, projection, model, columns=range(-2,2)):
     """Emit each one-block quad independently, including its own block centre."""
     lines = [name+' '+' '.join(map(str,matrix_uniform(m))) for name,m in
              (('projection',projection),('modelview',model))]
@@ -60,7 +61,7 @@ def mesh(path, face, projection, model):
     light = tuple((.5 + 15. * c) / 16. for c in face.light)
     order = (0,2,1,0,3,2) if face.side=='reversed' else (0,1,2,0,2,3)
     for y in range(-2,2):
-        for x in range(-2,2):
+        for x in columns:
             centre = list(xyz(x+.5,y+.5,face))
             axis = 1 if face.side=='top' else 2
             centre[axis] += .5 if face.side=='inside' else -.5
@@ -232,6 +233,17 @@ def plate(path, views):
 
 
 
+def falling_render_id(shaders):
+    # The installed fluid dispatch normalizes falling water to render level 8.
+    # Both historical unsplit maps and the pack's explicit per-state tokens occur.
+    properties = parse_properties((shaders/'block.properties').read_text(encoding='utf8'))
+    tokens = {'minecraft:water', 'minecraft:water:level=8'}
+    matches = [int(key[6:]) for key, value in properties.items()
+               if key.startswith('block.') and tokens.intersection(value.split())]
+    require(len(matches)==1, 'Expected one material mapping for falling water in '+str(shaders))
+    return matches[0]
+
+
 def compare_release(runner, pack, candidate):
     # Falling and lateral flow used to share 10001. Hold the represented
     # physical block constant across the old and new Iris material mappings.
@@ -249,15 +261,16 @@ def compare_release(runner, pack, candidate):
     faces = [Face('fall-front'),Face('fall-top',side='top'),Face('glass',material=-1,fluid=-1)]
     frames = []
     digests = []
-    for shaders,is_old in ((baseline,True),(candidate,False)):
+    material_ids = [falling_render_id(shaders) for shaders in (baseline,candidate)]
+    for shaders,water_id,prefix in zip((baseline,candidate),material_ids,('old-','new-')):
         compile_glsl.SHADERS=validate_gpu.SHADERS=shaders
         compile_glsl.expand.cache_clear()
         runner.terrain_programs={}
         digests.append(shader_digest())
         buffers = []
         for physical in faces:
-            material = 10001 if is_old and physical.material==10006 else physical.material
-            face = replace(physical,label=('old-' if is_old else 'new-')+physical.label,material=material)
+            material = water_id if physical.material==10006 else physical.material
+            face = replace(physical,label=prefix+physical.label,material=material)
             buffers.append([render_case(runner,face,0,TIME,slot,color_format='RGBA16F') for slot in (0,1,2)])
         frames.append(buffers)
     checks=[]
@@ -265,8 +278,8 @@ def compare_release(runner, pack, candidate):
         labels=['scene_rgba16f','normal_depth_rgba32f','ownership_rgba8']
         for label,old,new in zip(labels,prior,now):
             require(old==new,face.label+' differs in release comparison: '+label)
-        checks.append(dict(face=face.label,prior_material=10001 if face.material==10006 else face.material,
-                           current_material=face.material,exact_attachments=labels))
+        checks.append(dict(face=face.label,prior_material=material_ids[0] if face.material==10006 else face.material,
+                           current_material=material_ids[1] if face.material==10006 else face.material,exact_attachments=labels))
     return dict(ok=True,shader_sha256=digests[1],baseline_shader_sha256=digests[0],
                 archive_sha256=hashlib.sha256(pack.read_bytes()).hexdigest(),archive=pack.name,
                 size=[SIZE,SIZE],gl=runner.gl,comparisons=checks,

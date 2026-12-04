@@ -1,0 +1,466 @@
+{
+  "ok": true,
+  "shader_sha256": "b9ada6f829ac6fe60bb37776c6a02bb978c249a2fcbef3737543b41e5c6fbcc1",
+  "prior_helper_sha256": "f3ad3ab9d6da6722256db6b4ad48bb6a0853c14f439adbabe73c38df8603f6a8",
+  "gl": {
+    "vendor": "Intel",
+    "renderer": "Intel(R) Iris(R) Xe Graphics",
+    "version": "3.3.0 - Build 31.0.101.3962",
+    "glsl_version": "3.30 - Build 31.0.101.3962",
+    "major": 3,
+    "minor": 3,
+    "profile_mask": 2,
+    "profile": "compatibility",
+    "max_texture_size": 16384,
+    "max_texture_units": 32,
+    "max_draw_buffers": 8,
+    "max_color_attachments": 8
+  },
+  "frames": 8,
+  "hz": 30,
+  "authored_camera": {
+    "fov_y": 70.0,
+    "viewport": [
+      1280,
+      720
+    ],
+    "crop": [
+      24,
+      16
+    ],
+    "yaw_deg_s": 6.8,
+    "pitch_deg_s": 2.4,
+    "local_translation_m_s": [
+      1.7,
+      0.15,
+      0.45
+    ]
+  },
+  "cases": [
+    {
+      "varying_axis": "x",
+      "lighting": "skylight",
+      "camera_depth_metres": 28.0,
+      "frame_delta_samples": 2688,
+      "metrics": {
+        "reference": {
+          "spatial_rms": 0.0,
+          "temporal_error_rms": 0.0,
+          "p95_temporal_error": 0.0,
+          "max_temporal_error": 0.0,
+          "temporal_signal_rms": 0.03784491659970289,
+          "worst_display_step_error": 0,
+          "display_step_errors_above_one_code": 0
+        },
+        "point": {
+          "spatial_rms": 0.0022377900289755432,
+          "temporal_error_rms": 0.0036217169116038233,
+          "p95_temporal_error": 0.007433029637113189,
+          "max_temporal_error": 0.010290918785706156,
+          "temporal_signal_rms": 0.04005939213813792,
+          "worst_display_step_error": 7,
+          "display_step_errors_above_one_code": 1197
+        },
+        "prior": {
+          "spatial_rms": 0.002156728133519797,
+          "temporal_error_rms": 0.0036762130152914155,
+          "p95_temporal_error": 0.007640847229585038,
+          "max_temporal_error": 0.010505343855172412,
+          "temporal_signal_rms": 0.03724620646385965,
+          "worst_display_step_error": 7,
+          "display_step_errors_above_one_code": 1213
+        },
+        "candidate": {
+          "spatial_rms": 0.0020769108851690396,
+          "temporal_error_rms": 0.003601295204716378,
+          "p95_temporal_error": 0.0075472629725933035,
+          "max_temporal_error": 0.010496031049638997,
+          "temporal_signal_rms": 0.03732269037986643,
+          "worst_display_step_error": 7,
+          "display_step_errors_above_one_code": 1190
+        },
+        "dense8": {
+          "spatial_rms": 2.145015419584448e-05,
+          "temporal_error_rms": 3.401011614623011e-05,
+          "p95_temporal_error": 6.82593341916754e-05,
+          "max_temporal_error": 8.952691256999823e-05,
+          "temporal_signal_rms": 0.037868143734815105,
+          "worst_display_step_error": 1,
+          "display_step_errors_above_one_code": 0
+        }
+      }
+    },
+    {
+      "varying_axis": "x",
+      "lighting": "skylight",
+      "camera_depth_metres": 55.0,
+      "frame_delta_samples": 2688,
+      "metrics": {
+        "reference": {
+          "spatial_rms": 0.0,
+          "temporal_error_rms": 0.0,
+          "p95_temporal_error": 0.0,
+          "max_temporal_error": 0.0,
+          "temporal_signal_rms": 0.02600805182646641,
+          "worst_display_step_error": 0,
+          "display_step_errors_above_one_code": 0
+        },
+        "point": {
+          "spatial_rms": 0.00735449095976171,
+          "temporal_error_rms": 0.010371879968947404,
+          "p95_temporal_error": 0.021700972135364996,
+          "max_temporal_error": 0.029935456366091955,
+          "temporal_signal_rms": 0.03264188760192927,
+          "worst_display_step_error": 16,
+          "display_step_errors_above_one_code": 2079
+        },
+        "prior": {
+          "spatial_rms": 0.006739169674899317,
+          "temporal_error_rms": 0.00926905026749202,
+          "p95_temporal_error": 0.017829288443922973,
+          "max_temporal_error": 0.02249919826872647,
+          "temporal_signal_rms": 0.022593188589059277,
+          "worst_display_step_error": 14,
+          "display_step_errors_above_one_code": 2132
+        },
+        "candidate": {
+          "spatial_rms": 0.006372943576525913,
+          "temporal_error_rms": 0.00901176618120765,
+          "p95_temporal_error": 0.017794246353581553,
+          "max_temporal_error": 0.02249462864287198,
+          "temporal_signal_rms": 0.022772822868034222,
+          "worst_display_step_error": 14,
+          "display_step_errors_above_one_code": 2084
+        },
+        "dense8": {
+          "spatial_rms": 5.069583685956435e-05,
+          "temporal_error_rms": 6.704929438172463e-05,
+          "p95_temporal_error": 0.00013217938281595565,
+          "max_temporal_error": 0.0001986660994589412,
+          "temporal_signal_rms": 0.026057435974255694,
+          "worst_display_step_error": 2,
+          "display_step_errors_above_one_code": 1
+        }
+      }
+    },
+    {
+      "varying_axis": "x",
+      "lighting": "torch",
+      "camera_depth_metres": 28.0,
+      "frame_delta_samples": 2688,
+      "metrics": {
+        "reference": {
+          "spatial_rms": 0.0,
+          "temporal_error_rms": 0.0,
+          "p95_temporal_error": 0.0,
+          "max_temporal_error": 0.0,
+          "temporal_signal_rms": 0.01709183747178381,
+          "worst_display_step_error": 0,
+          "display_step_errors_above_one_code": 0
+        },
+        "point": {
+          "spatial_rms": 0.0010106492491451945,
+          "temporal_error_rms": 0.0016356697158331468,
+          "p95_temporal_error": 0.0033569684598594926,
+          "max_temporal_error": 0.0046476461276412084,
+          "temporal_signal_rms": 0.018091956130170624,
+          "worst_display_step_error": 4,
+          "display_step_errors_above_one_code": 534
+        },
+        "prior": {
+          "spatial_rms": 0.0009740397377321334,
+          "temporal_error_rms": 0.0016602815644456055,
+          "p95_temporal_error": 0.0034508199829608177,
+          "max_temporal_error": 0.004744502344727522,
+          "temporal_signal_rms": 0.01682144185218846,
+          "worst_display_step_error": 4,
+          "display_step_errors_above_one_code": 570
+        },
+        "candidate": {
+          "spatial_rms": 0.0009379919377639769,
+          "temporal_error_rms": 0.001626446376840814,
+          "p95_temporal_error": 0.003408551856130357,
+          "max_temporal_error": 0.0047402947552502225,
+          "temporal_signal_rms": 0.01685598404022691,
+          "worst_display_step_error": 4,
+          "display_step_errors_above_one_code": 543
+        },
+        "dense8": {
+          "spatial_rms": 9.687266337792592e-06,
+          "temporal_error_rms": 1.5359525774494373e-05,
+          "p95_temporal_error": 3.084709085524745e-05,
+          "max_temporal_error": 4.044593349101372e-05,
+          "temporal_signal_rms": 0.01710232640555955,
+          "worst_display_step_error": 1,
+          "display_step_errors_above_one_code": 0
+        }
+      }
+    },
+    {
+      "varying_axis": "x",
+      "lighting": "torch",
+      "camera_depth_metres": 55.0,
+      "frame_delta_samples": 2688,
+      "metrics": {
+        "reference": {
+          "spatial_rms": 0.0,
+          "temporal_error_rms": 0.0,
+          "p95_temporal_error": 0.0,
+          "max_temporal_error": 0.0,
+          "temporal_signal_rms": 0.01174597256522307,
+          "worst_display_step_error": 0,
+          "display_step_errors_above_one_code": 0
+        },
+        "point": {
+          "spatial_rms": 0.0033214964642218564,
+          "temporal_error_rms": 0.00468423494714226,
+          "p95_temporal_error": 0.009800773677974946,
+          "max_temporal_error": 0.013519707731902593,
+          "temporal_signal_rms": 0.014742000868029735,
+          "worst_display_step_error": 9,
+          "display_step_errors_above_one_code": 1493
+        },
+        "prior": {
+          "spatial_rms": 0.003043599950877078,
+          "temporal_error_rms": 0.0041861656173837304,
+          "p95_temporal_error": 0.00805218548923732,
+          "max_temporal_error": 0.010161267006769788,
+          "temporal_signal_rms": 0.010203723804582523,
+          "worst_display_step_error": 7,
+          "display_step_errors_above_one_code": 1672
+        },
+        "candidate": {
+          "spatial_rms": 0.002878201834528151,
+          "temporal_error_rms": 0.00406996874613383,
+          "p95_temporal_error": 0.008036397340521223,
+          "max_temporal_error": 0.010159205316379677,
+          "temporal_signal_rms": 0.010284851771524267,
+          "worst_display_step_error": 7,
+          "display_step_errors_above_one_code": 1620
+        },
+        "dense8": {
+          "spatial_rms": 2.2895784906672667e-05,
+          "temporal_error_rms": 3.028139501945266e-05,
+          "p95_temporal_error": 5.968583598733174e-05,
+          "max_temporal_error": 8.97179409861601e-05,
+          "temporal_signal_rms": 0.01176827599666108,
+          "worst_display_step_error": 1,
+          "display_step_errors_above_one_code": 0
+        }
+      }
+    },
+    {
+      "varying_axis": "z",
+      "lighting": "skylight",
+      "camera_depth_metres": 28.0,
+      "frame_delta_samples": 2688,
+      "metrics": {
+        "reference": {
+          "spatial_rms": 0.0,
+          "temporal_error_rms": 0.0,
+          "p95_temporal_error": 0.0,
+          "max_temporal_error": 0.0,
+          "temporal_signal_rms": 0.045263557883515416,
+          "worst_display_step_error": 0,
+          "display_step_errors_above_one_code": 0
+        },
+        "point": {
+          "spatial_rms": 0.002048865637658244,
+          "temporal_error_rms": 0.002828941737973338,
+          "p95_temporal_error": 0.005277982745319598,
+          "max_temporal_error": 0.009605415568500753,
+          "temporal_signal_rms": 0.047232796388201916,
+          "worst_display_step_error": 5,
+          "display_step_errors_above_one_code": 862
+        },
+        "prior": {
+          "spatial_rms": 0.0014813758720297605,
+          "temporal_error_rms": 0.002279321876987475,
+          "p95_temporal_error": 0.0046320026502013265,
+          "max_temporal_error": 0.010345668049901731,
+          "temporal_signal_rms": 0.04512356818585662,
+          "worst_display_step_error": 6,
+          "display_step_errors_above_one_code": 744
+        },
+        "candidate": {
+          "spatial_rms": 0.0013253925354391755,
+          "temporal_error_rms": 0.0019984676433307397,
+          "p95_temporal_error": 0.004407552268356096,
+          "max_temporal_error": 0.010344612558186077,
+          "temporal_signal_rms": 0.0451583955515932,
+          "worst_display_step_error": 6,
+          "display_step_errors_above_one_code": 508
+        },
+        "dense8": {
+          "spatial_rms": 2.025341083812731e-05,
+          "temporal_error_rms": 2.8134447038571866e-05,
+          "p95_temporal_error": 5.3591060265908985e-05,
+          "max_temporal_error": 7.641220688820588e-05,
+          "temporal_signal_rms": 0.045285330169946555,
+          "worst_display_step_error": 1,
+          "display_step_errors_above_one_code": 0
+        }
+      }
+    },
+    {
+      "varying_axis": "z",
+      "lighting": "skylight",
+      "camera_depth_metres": 55.0,
+      "frame_delta_samples": 2688,
+      "metrics": {
+        "reference": {
+          "spatial_rms": 0.0,
+          "temporal_error_rms": 0.0,
+          "p95_temporal_error": 0.0,
+          "max_temporal_error": 0.0,
+          "temporal_signal_rms": 0.03331898923120261,
+          "worst_display_step_error": 0,
+          "display_step_errors_above_one_code": 0
+        },
+        "point": {
+          "spatial_rms": 0.007039028325469232,
+          "temporal_error_rms": 0.011003434946523019,
+          "p95_temporal_error": 0.022093326904252177,
+          "max_temporal_error": 0.027965626191347834,
+          "temporal_signal_rms": 0.04095640168649982,
+          "worst_display_step_error": 15,
+          "display_step_errors_above_one_code": 2129
+        },
+        "prior": {
+          "spatial_rms": 0.006770989932586903,
+          "temporal_error_rms": 0.011622616614259954,
+          "p95_temporal_error": 0.02102296786829829,
+          "max_temporal_error": 0.024418598769977692,
+          "temporal_signal_rms": 0.0291227670954979,
+          "worst_display_step_error": 16,
+          "display_step_errors_above_one_code": 2241
+        },
+        "candidate": {
+          "spatial_rms": 0.006513367063941751,
+          "temporal_error_rms": 0.011534350616393798,
+          "p95_temporal_error": 0.020984321556985368,
+          "max_temporal_error": 0.02438239346705378,
+          "temporal_signal_rms": 0.02957292162989103,
+          "worst_display_step_error": 16,
+          "display_step_errors_above_one_code": 2234
+        },
+        "dense8": {
+          "spatial_rms": 4.928692457455697e-05,
+          "temporal_error_rms": 8.335727874130667e-05,
+          "p95_temporal_error": 0.00014497344195842088,
+          "max_temporal_error": 0.00020612801015379434,
+          "temporal_signal_rms": 0.03338259309928488,
+          "worst_display_step_error": 2,
+          "display_step_errors_above_one_code": 1
+        }
+      }
+    },
+    {
+      "varying_axis": "z",
+      "lighting": "torch",
+      "camera_depth_metres": 28.0,
+      "frame_delta_samples": 2688,
+      "metrics": {
+        "reference": {
+          "spatial_rms": 0.0,
+          "temporal_error_rms": 0.0,
+          "p95_temporal_error": 0.0,
+          "max_temporal_error": 0.0,
+          "temporal_signal_rms": 0.02044230579362884,
+          "worst_display_step_error": 0,
+          "display_step_errors_above_one_code": 0
+        },
+        "point": {
+          "spatial_rms": 0.0009253253908300073,
+          "temporal_error_rms": 0.0012776298396552535,
+          "p95_temporal_error": 0.002383689706400044,
+          "max_temporal_error": 0.004338054243475199,
+          "temporal_signal_rms": 0.0213316686905021,
+          "worst_display_step_error": 3,
+          "display_step_errors_above_one_code": 288
+        },
+        "prior": {
+          "spatial_rms": 0.0006690315906191904,
+          "temporal_error_rms": 0.0010294063947671336,
+          "p95_temporal_error": 0.0020919476881623295,
+          "max_temporal_error": 0.0046724240534007505,
+          "temporal_signal_rms": 0.020379081475315787,
+          "worst_display_step_error": 4,
+          "display_step_errors_above_one_code": 238
+        },
+        "candidate": {
+          "spatial_rms": 0.0005985849236929499,
+          "temporal_error_rms": 0.0009025644722431059,
+          "p95_temporal_error": 0.0019905625678598993,
+          "max_temporal_error": 0.004671942759305228,
+          "temporal_signal_rms": 0.020394810491035618,
+          "worst_display_step_error": 4,
+          "display_step_errors_above_one_code": 178
+        },
+        "dense8": {
+          "spatial_rms": 9.146689999993025e-06,
+          "temporal_error_rms": 1.2705925325817496e-05,
+          "p95_temporal_error": 2.4210525676610084e-05,
+          "max_temporal_error": 3.448864445090849e-05,
+          "temporal_signal_rms": 0.02045213800543823,
+          "worst_display_step_error": 1,
+          "display_step_errors_above_one_code": 0
+        }
+      }
+    },
+    {
+      "varying_axis": "z",
+      "lighting": "torch",
+      "camera_depth_metres": 55.0,
+      "frame_delta_samples": 2688,
+      "metrics": {
+        "reference": {
+          "spatial_rms": 0.0,
+          "temporal_error_rms": 0.0,
+          "p95_temporal_error": 0.0,
+          "max_temporal_error": 0.0,
+          "temporal_signal_rms": 0.015047799924356993,
+          "worst_display_step_error": 0,
+          "display_step_errors_above_one_code": 0
+        },
+        "point": {
+          "spatial_rms": 0.003179024349988725,
+          "temporal_error_rms": 0.004969462564054232,
+          "p95_temporal_error": 0.009977961554378273,
+          "max_temporal_error": 0.012630046874284748,
+          "temporal_signal_rms": 0.018497070997327548,
+          "worst_display_step_error": 8,
+          "display_step_errors_above_one_code": 1632
+        },
+        "prior": {
+          "spatial_rms": 0.003057971223321475,
+          "temporal_error_rms": 0.005249103389423657,
+          "p95_temporal_error": 0.009494555552303809,
+          "max_temporal_error": 0.01102812774442137,
+          "temporal_signal_rms": 0.013152666407534807,
+          "worst_display_step_error": 8,
+          "display_step_errors_above_one_code": 1877
+        },
+        "candidate": {
+          "spatial_rms": 0.0029416214491595283,
+          "temporal_error_rms": 0.0052092399111664965,
+          "p95_temporal_error": 0.009477101885899897,
+          "max_temporal_error": 0.011011775482818495,
+          "temporal_signal_rms": 0.013355968904455836,
+          "worst_display_step_error": 8,
+          "display_step_errors_above_one_code": 1845
+        },
+        "dense8": {
+          "spatial_rms": 2.2258889042648493e-05,
+          "temporal_error_rms": 3.7645539351289504e-05,
+          "p95_temporal_error": 6.550631858406875e-05,
+          "max_temporal_error": 9.310888200998735e-05,
+          "temporal_signal_rms": 0.015076524472293145,
+          "worst_display_step_error": 1,
+          "display_step_errors_above_one_code": 0
+        }
+      }
+    }
+  ],
+  "scope": "Two infinite cardinal water sheets. Perspective ray/plane hits, fragment derivatives, production scattering and Fresnel, analytic camera movement and actual shader clock. 16x16 point evaluations integrate each pixel; 8x8 checks convergence. Linear luminance metrics, sRGB-equivalent step counts at fixed exposure. Resource packs, game, human flicker and FPS unmeasured."
+}

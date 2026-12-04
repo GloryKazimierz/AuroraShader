@@ -1,5 +1,7 @@
 # AuroraShader: water-first development
 
+The tables below record the original W1–W8 plan and the branches on which it began. Current coast work includes spectral waves, reflected northern lights and falling water that scatters local light. [Current water features](../README.md) · [Falling sheets and moving-camera comparisons](WATER_FALLING_SHEETS.md)
+
 The first reflection-stability stage distinguishes known obstruction from an unresolved ray and filters reflected color on a continuous surface. [M2 evidence](WATER_M2_REFLECTION_STABILITY.md).
 
 The water M1 development branch adds two-segment absorption, bounded scattering and configurable clarity. [Using and verifying water optics](WATER_M1_OPTICS.md).
@@ -29,7 +31,7 @@ No routine user acceptance is required between stages. Code, learning notes and
 actual evidence travel together on GitHub development branches; `main`, historical
 projects and existing junctions remain unchanged. Project and generated files stay on D:.
 
-## What the current water actually does
+## Water systems at the W3 snapshot
 
 | Existing system | Current scope | Important gap |
 |---|---|---|

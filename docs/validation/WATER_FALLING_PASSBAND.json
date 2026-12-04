@@ -1,0 +1,280 @@
+{
+  "ok": true,
+  "shader_sha256": "b9ada6f829ac6fe60bb37776c6a02bb978c249a2fcbef3737543b41e5c6fbcc1",
+  "gl": {
+    "vendor": "Intel",
+    "renderer": "Intel(R) Iris(R) Xe Graphics",
+    "version": "3.3.0 - Build 31.0.101.3962",
+    "glsl_version": "3.30 - Build 31.0.101.3962",
+    "major": 3,
+    "minor": 3,
+    "profile_mask": 2,
+    "profile": "compatibility",
+    "max_texture_size": 16384,
+    "max_texture_units": 32,
+    "max_draw_buffers": 8,
+    "max_color_attachments": 8
+  },
+  "axes": [
+    "x",
+    "z"
+  ],
+  "size": [
+    32,
+    24
+  ],
+  "midpoint_samples_per_pixel": 256,
+  "frames": 4,
+  "phase_step_metres": 0.08533333333333333,
+  "aggregate": {
+    "point": {
+      "rms": 0.07991472684769353,
+      "temporal_rms": 0.021307028437867963
+    },
+    "filtered": {
+      "rms": 0.0315282971815781,
+      "temporal_rms": 0.0069751938992852385
+    }
+  },
+  "records": [
+    {
+      "axis": "x",
+      "metres_per_pixel": 0.005,
+      "point_oracle_max_error": 3.0915953914911753e-05,
+      "reference_mean": 0.42803214921537786,
+      "midpoint16_to_32_spot_max": 7.647541865329899e-07,
+      "point": {
+        "rms": 0.00015258618317560174,
+        "temporal_rms": 4.8330282980467685e-05,
+        "mean": 0.42809841459714026
+      },
+      "filtered": {
+        "rms": 9.246805145917315e-06,
+        "temporal_rms": 8.346156094883553e-06,
+        "mean": 0.4280284153670201
+      }
+    },
+    {
+      "axis": "x",
+      "metres_per_pixel": 0.02,
+      "point_oracle_max_error": 2.9632002248702882e-05,
+      "reference_mean": 0.22888682706731717,
+      "midpoint16_to_32_spot_max": 1.4877857877015899e-05,
+      "point": {
+        "rms": 0.002008731816771095,
+        "temporal_rms": 0.0007935278571773079,
+        "mean": 0.22897593787914428
+      },
+      "filtered": {
+        "rms": 8.470576549128159e-05,
+        "temporal_rms": 4.8040470646122126e-05,
+        "mean": 0.2288781786004494
+      }
+    },
+    {
+      "axis": "x",
+      "metres_per_pixel": 0.035,
+      "point_oracle_max_error": 2.9612083474184203e-05,
+      "reference_mean": 0.173826645949897,
+      "midpoint16_to_32_spot_max": 3.606260198563138e-05,
+      "point": {
+        "rms": 0.005456711246678738,
+        "temporal_rms": 0.002423222850457595,
+        "mean": 0.17396345402521365
+      },
+      "filtered": {
+        "rms": 0.0003542267455019705,
+        "temporal_rms": 0.00014519119081761065,
+        "mean": 0.17382398143488234
+      }
+    },
+    {
+      "axis": "x",
+      "metres_per_pixel": 0.06,
+      "point_oracle_max_error": 2.535539251236063e-05,
+      "reference_mean": 0.142455622343564,
+      "midpoint16_to_32_spot_max": 9.319001685004213e-05,
+      "point": {
+        "rms": 0.015105719399914513,
+        "temporal_rms": 0.005547740838752401,
+        "mean": 0.14273726995516475
+      },
+      "filtered": {
+        "rms": 0.012155285885634356,
+        "temporal_rms": 0.004797652902926765,
+        "mean": 0.14433055303320316
+      }
+    },
+    {
+      "axis": "x",
+      "metres_per_pixel": 0.12,
+      "point_oracle_max_error": 2.2916840814291017e-05,
+      "reference_mean": 0.1550565002958854,
+      "midpoint16_to_32_spot_max": 0.00024947068491032454,
+      "point": {
+        "rms": 0.05079615775012101,
+        "temporal_rms": 0.017106561774707756,
+        "mean": 0.15539193466223208
+      },
+      "filtered": {
+        "rms": 0.04138460756354456,
+        "temporal_rms": 0.010259040381721018,
+        "mean": 0.15865533504336257
+      }
+    },
+    {
+      "axis": "x",
+      "metres_per_pixel": 0.25,
+      "point_oracle_max_error": 2.928018390369047e-05,
+      "reference_mean": 0.15520371010593823,
+      "midpoint16_to_32_spot_max": 0.00048642576038560037,
+      "point": {
+        "rms": 0.1187227996529416,
+        "temporal_rms": 0.0346491552262329,
+        "mean": 0.1643756722111812
+      },
+      "filtered": {
+        "rms": 0.0689055852786413,
+        "temporal_rms": 0.01379699686017186,
+        "mean": 0.15560867988290325
+      }
+    },
+    {
+      "axis": "x",
+      "metres_per_pixel": 0.5,
+      "point_oracle_max_error": 2.7428610761937033e-05,
+      "reference_mean": 0.15627111444519334,
+      "midpoint16_to_32_spot_max": 0.0004944121777392674,
+      "point": {
+        "rms": 0.17502668505485358,
+        "temporal_rms": 0.044637587478950136,
+        "mean": 0.15607675106399588
+      },
+      "filtered": {
+        "rms": 0.02171954488230817,
+        "temporal_rms": 0.005372568673656918,
+        "mean": 0.1562725181318332
+      }
+    },
+    {
+      "axis": "z",
+      "metres_per_pixel": 0.005,
+      "point_oracle_max_error": 3.4815853269698493e-05,
+      "reference_mean": 0.42486340626270885,
+      "midpoint16_to_32_spot_max": 6.160930055010283e-07,
+      "point": {
+        "rms": 0.00012150033998619473,
+        "temporal_rms": 3.04742679633943e-05,
+        "mean": 0.42491098038315916
+      },
+      "filtered": {
+        "rms": 9.389387421353146e-06,
+        "temporal_rms": 9.133736494418099e-06,
+        "mean": 0.42485869325611536
+      }
+    },
+    {
+      "axis": "z",
+      "metres_per_pixel": 0.02,
+      "point_oracle_max_error": 3.0848093433455404e-05,
+      "reference_mean": 0.24124335918024123,
+      "midpoint16_to_32_spot_max": 1.060939214481138e-05,
+      "point": {
+        "rms": 0.0013630624816317548,
+        "temporal_rms": 0.0004481696297283253,
+        "mean": 0.2413914309157281
+      },
+      "filtered": {
+        "rms": 0.0001333729623760772,
+        "temporal_rms": 4.487568540298182e-05,
+        "mean": 0.24124183291201182
+      }
+    },
+    {
+      "axis": "z",
+      "metres_per_pixel": 0.035,
+      "point_oracle_max_error": 2.702714054897415e-05,
+      "reference_mean": 0.17038423759783478,
+      "midpoint16_to_32_spot_max": 3.931493856063062e-05,
+      "point": {
+        "rms": 0.004734579688735139,
+        "temporal_rms": 0.0014712827255004089,
+        "mean": 0.1704882564032249
+      },
+      "filtered": {
+        "rms": 0.0005514695645950333,
+        "temporal_rms": 0.0002572838202438901,
+        "mean": 0.17038422307013726
+      }
+    },
+    {
+      "axis": "z",
+      "metres_per_pixel": 0.06,
+      "point_oracle_max_error": 3.0848093433455404e-05,
+      "reference_mean": 0.15490425543175843,
+      "midpoint16_to_32_spot_max": 9.160175182126862e-05,
+      "point": {
+        "rms": 0.015770951195963112,
+        "temporal_rms": 0.003983260028829131,
+        "mean": 0.15518336709212993
+      },
+      "filtered": {
+        "rms": 0.015940172295086888,
+        "temporal_rms": 0.004506322310081685,
+        "mean": 0.15810736039848416
+      }
+    },
+    {
+      "axis": "z",
+      "metres_per_pixel": 0.12,
+      "point_oracle_max_error": 3.0306200384577764e-05,
+      "reference_mean": 0.15730932461377212,
+      "midpoint16_to_32_spot_max": 0.0001607222981420131,
+      "point": {
+        "rms": 0.04459109304487294,
+        "temporal_rms": 0.013554754470145381,
+        "mean": 0.15852856306732668
+      },
+      "filtered": {
+        "rms": 0.042956480257958486,
+        "temporal_rms": 0.011215263699906558,
+        "mean": 0.16048096410671672
+      }
+    },
+    {
+      "axis": "z",
+      "metres_per_pixel": 0.25,
+      "point_oracle_max_error": 3.0536074611786646e-05,
+      "reference_mean": 0.155943012035571,
+      "midpoint16_to_32_spot_max": 0.00035543642492723987,
+      "point": {
+        "rms": 0.11027578843320887,
+        "temporal_rms": 0.029994923578620304,
+        "mean": 0.16246323017577577
+      },
+      "filtered": {
+        "rms": 0.06606377335804742,
+        "temporal_rms": 0.013085173393208107,
+        "mean": 0.15513379047959608
+      }
+    },
+    {
+      "axis": "z",
+      "metres_per_pixel": 0.5,
+      "point_oracle_max_error": 2.6092896514506858e-05,
+      "reference_mean": 0.15620077356757076,
+      "midpoint16_to_32_spot_max": 0.0004490956814106051,
+      "point": {
+        "rms": 0.16557552045876273,
+        "temporal_rms": 0.04160767640021543,
+        "mean": 0.1639814350262867
+      },
+      "filtered": {
+        "rms": 0.019289611767562356,
+        "temporal_rms": 0.004032000250333646,
+        "mean": 0.15628437003355752
+      }
+    }
+  ],
+  "scope": "Native production radiance helper with prescribed position and differentials. Independent analytical double-precision midpoint integration on two upright sheet axes. All metrics use normalized strand density under white light and normal incidence. Temporal errors compare differences across four successive 30 Hz advected phases. The separate geometry test covers Minecraft material inputs, actual clock and complete gbuffer outputs."
+}

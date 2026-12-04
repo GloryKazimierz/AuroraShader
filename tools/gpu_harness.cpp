@@ -23,6 +23,7 @@
 #include <limits>
 #include <locale>
 #include <set>
+#include <optional>
 #include <sstream>
 #include <stdexcept>
 #include <string>
@@ -672,12 +673,18 @@ void setUniform(const GlApi& gl, GLuint program, const UniformSpec& value,
 }
 
 // External triangle list in fixed-function Minecraft terrain vertex format. The
-// ordinary fullscreen path and timer queries keep using their original geometry.
-void drawTerrainMesh(const std::string& path, GLuint program) {
-    std::array<GLfloat, 16> projection{}, modelView{};
+// existing fullscreen path keeps its original geometry.
+struct TerrainMesh {
+    std::array<GLfloat,16> projection{}, modelView{};
+    std::vector<std::array<GLfloat,16>> vertices;
+};
+
+TerrainMesh readTerrainMesh(const std::string& path) {
+    TerrainMesh mesh;
+    auto& projection = mesh.projection;
+    auto& modelView = mesh.modelView;
+    auto& vertices = mesh.vertices;
     bool haveProjection = false, haveView = false;
-    // Position(3), normal(3), atlas UV(2), light UV(2), material(2), mid-block(4).
-    std::vector<std::array<GLfloat, 16>> vertices;
     manifestLines(path, [&](std::istringstream& line) {
         std::string kind = token(line);
         if (kind == "projection" || kind == "modelview") {
@@ -695,6 +702,14 @@ void drawTerrainMesh(const std::string& path, GLuint program) {
     });
     if (!haveProjection || !haveView || vertices.empty() || vertices.size() % 3 != 0)
         throw Failure("mesh", "Missing matrices or incomplete triangle list");
+    return mesh;
+}
+
+void drawTerrainMesh(const std::string& path, GLuint program) {
+    auto mesh = readTerrainMesh(path);
+    auto& projection = mesh.projection;
+    auto& modelView = mesh.modelView;
+    auto& vertices = mesh.vertices;
     auto location = Context::loadFunction<PFNGLGETATTRIBLOCATIONPROC>("glGetAttribLocation");
     auto attr = Context::loadFunction<PFNGLVERTEXATTRIB4FPROC>("glVertexAttrib4f");
     auto tex = Context::loadFunction<PFNGLMULTITEXCOORD2FPROC>("glMultiTexCoord2f");
@@ -712,6 +727,67 @@ void drawTerrainMesh(const std::string& path, GLuint program) {
     }
     glEnd();
 }
+
+// Bind immutable terrain data before warmup. The query interval contains
+// only glDrawArrays, with exactly the same packed inputs as the ordinary draw.
+class TimedTerrain {
+    GLuint buffer = 0;
+    GLsizei count = 0;
+    GLint material = -1, midBlock = -1;
+    PFNGLDELETEBUFFERSPROC erase;
+    PFNGLDISABLEVERTEXATTRIBARRAYPROC disableAttribute;
+    PFNGLCLIENTACTIVETEXTUREPROC clientTexture;
+public:
+    TimedTerrain(const std::string& path, GLuint program) {
+        auto mesh = readTerrainMesh(path);
+        auto generate = Context::loadFunction<PFNGLGENBUFFERSPROC>("glGenBuffers");
+        auto bind = Context::loadFunction<PFNGLBINDBUFFERPROC>("glBindBuffer");
+        auto upload = Context::loadFunction<PFNGLBUFFERDATAPROC>("glBufferData");
+        auto location = Context::loadFunction<PFNGLGETATTRIBLOCATIONPROC>("glGetAttribLocation");
+        auto enableAttribute = Context::loadFunction<PFNGLENABLEVERTEXATTRIBARRAYPROC>("glEnableVertexAttribArray");
+        auto attribute = Context::loadFunction<PFNGLVERTEXATTRIBPOINTERPROC>("glVertexAttribPointer");
+        disableAttribute = Context::loadFunction<PFNGLDISABLEVERTEXATTRIBARRAYPROC>("glDisableVertexAttribArray");
+        clientTexture = Context::loadFunction<PFNGLCLIENTACTIVETEXTUREPROC>("glClientActiveTexture");
+        erase = Context::loadFunction<PFNGLDELETEBUFFERSPROC>("glDeleteBuffers");
+        const GLsizei stride = 16*sizeof(GLfloat);
+        auto offset = [](std::size_t index) { return reinterpret_cast<const void*>(index*sizeof(GLfloat)); };
+        count = static_cast<GLsizei>(mesh.vertices.size());
+        generate(1,&buffer); bind(GL_ARRAY_BUFFER,buffer);
+        upload(GL_ARRAY_BUFFER,static_cast<GLsizeiptr>(count)*stride,mesh.vertices.data(),GL_STATIC_DRAW);
+        glMatrixMode(GL_PROJECTION); glLoadMatrixf(mesh.projection.data());
+        glMatrixMode(GL_MODELVIEW); glLoadMatrixf(mesh.modelView.data());
+        glColor4f(1.f,1.f,1.f,1.f);
+        glEnableClientState(GL_VERTEX_ARRAY); glVertexPointer(3,GL_FLOAT,stride,offset(0));
+        glEnableClientState(GL_NORMAL_ARRAY); glNormalPointer(GL_FLOAT,stride,offset(3));
+        for (unsigned unit=0;unit<2;++unit) {
+            clientTexture(GL_TEXTURE0+unit); glEnableClientState(GL_TEXTURE_COORD_ARRAY);
+            glTexCoordPointer(2,GL_FLOAT,stride,offset(6+2*unit));
+        }
+        clientTexture(GL_TEXTURE0);
+        material=location(program,"mc_Entity"); midBlock=location(program,"at_midBlock");
+        if (material>=0) {
+            enableAttribute(material); attribute(material,2,GL_FLOAT,GL_FALSE,stride,offset(10));
+        }
+        if (midBlock>=0) {
+            enableAttribute(midBlock); attribute(midBlock,4,GL_FLOAT,GL_FALSE,stride,offset(12));
+        }
+        bind(GL_ARRAY_BUFFER,0);
+        checkGl("resident terrain upload");
+    }
+    TimedTerrain(const TimedTerrain&) = delete;
+    TimedTerrain& operator=(const TimedTerrain&) = delete;
+    void draw() const { glDrawArrays(GL_TRIANGLES,0,count); }
+    ~TimedTerrain() {
+        if (material>=0) disableAttribute(material);
+        if (midBlock>=0) disableAttribute(midBlock);
+        for (unsigned unit=0;unit<2;++unit) {
+            clientTexture(GL_TEXTURE0+unit); glDisableClientState(GL_TEXTURE_COORD_ARRAY);
+        }
+        clientTexture(GL_TEXTURE0);
+        glDisableClientState(GL_NORMAL_ARRAY); glDisableClientState(GL_VERTEX_ARRAY);
+        erase(1,&buffer);
+    }
+};
 
 void drawFullscreenTriangle() {
     // Compatibility input matches pack ftransform/gl_MultiTexCoord0 fullscreen vertices.
@@ -813,10 +889,13 @@ std::vector<std::string> render(const GlApi& gl, const GlInfo& info, const Rende
         factors(0, GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA, GL_ONE, GL_ONE_MINUS_SRC_ALPHA);
         checkGl("source-over background");
     }
-    if (!spec.terrainMesh.empty()) {
-        if (elapsedNanoseconds) throw Failure("timing", "Terrain mesh timing is unsupported");
-        drawTerrainMesh(spec.terrainMesh, program.id());
-    } else if (elapsedNanoseconds) {
+    if (elapsedNanoseconds) {
+        std::optional<TimedTerrain> mesh;
+        if (!spec.terrainMesh.empty()) mesh.emplace(spec.terrainMesh, program.id());
+        auto draw = [&]() {
+            if (mesh) mesh->draw();
+            else drawFullscreenTriangle();
+        };
         // Warmed fixed inputs; measure draws only, outside compilation, uploads and readback.
         auto gen = Context::loadFunction<PFNGLGENQUERIESPROC>("glGenQueries");
         auto release = Context::loadFunction<PFNGLDELETEQUERIESPROC>("glDeleteQueries");
@@ -827,14 +906,14 @@ std::vector<std::string> render(const GlApi& gl, const GlInfo& info, const Rende
         GLint bits = 0;
         query(GL_TIME_ELAPSED, GL_QUERY_COUNTER_BITS, &bits);
         if (bits <= 0) throw Failure("timing", "Elapsed timer query unavailable");
-        for (int i = 0; i < 6; ++i) drawFullscreenTriangle();
+        for (int i = 0; i < 6; ++i) draw();
         glFinish();
         // Queue independent draws, then retrieve results to avoid timing host waits.
         std::array<GLuint, 25> ids{};
         gen(static_cast<GLsizei>(ids.size()), ids.data());
         for (GLuint id : ids) {
             begin(GL_TIME_ELAPSED, id);
-            drawFullscreenTriangle();
+            draw();
             end(GL_TIME_ELAPSED);
         }
         for (GLuint id : ids) {
@@ -843,6 +922,8 @@ std::vector<std::string> render(const GlApi& gl, const GlInfo& info, const Rende
             elapsedNanoseconds->push_back(duration);
         }
         release(static_cast<GLsizei>(ids.size()), ids.data());
+    } else if (!spec.terrainMesh.empty()) {
+        drawTerrainMesh(spec.terrainMesh, program.id());
     } else {
         drawFullscreenTriangle();
     }

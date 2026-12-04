@@ -201,12 +201,14 @@ def compute_comparison(location, binary, environment):
         require(driver["ok"] and driver["frames"]==2,"Two native ocean frames required")
         fields[label]=out
     maxima={}
+    readbacks={}
     for kind in ("seed","field","displacement","previous","moments"):
         worst=0.
         for frame in range(2):
             name=f"{kind}-{frame}.raw"
             raw=[(d/name).read_bytes() for d in fields.values()]
             require(len(raw[0])==len(raw[1]) and len(raw[0])>0,"Missing matching compute output")
+            readbacks[name] = {stage: sha256(blob).hexdigest() for stage, blob in zip(fields, raw)}
             values=[struct.iter_unpack("<f",buf) for buf in raw]
             for (a,), (b,) in zip(*values):
                 require(math.isfinite(a) and math.isfinite(b) and abs(a-b)<=2e-6+abs(a)*1e-6,
@@ -216,7 +218,7 @@ def compute_comparison(location, binary, environment):
     field=(fields["patched"]/"field-1.raw").read_bytes()
     pixels=list(struct.iter_unpack("<4f",field))
     require(max(abs(p[0]) for p in pixels)>1e-3 and all(p[3]==1 for p in pixels),"Patched field inactive")
-    return dict(gl=driver["gl"],frames=[0,17],component_max_abs_error=maxima,peak_height=max(abs(p[0]) for p in pixels))
+    return dict(gl=driver["gl"],frames=[0,17],component_max_abs_error=maxima,readback_sha256=readbacks,peak_height=max(abs(p[0]) for p in pixels))
 
 
 def validate_tree(location,tree,runner,cp,compiler,binary):

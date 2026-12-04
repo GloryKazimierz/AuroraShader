@@ -14,7 +14,7 @@ float fallingBand(vec2 cycles) {
     vec2 a = 3.14159265 * cycles;
     vec2 square = a * a;
     vec2 sinc = 1.0 - square * (1.0 / 6.0 - square / 120.0);
-    return sinc.x * sinc.y * (1.0 - smoothstep(0.32, 0.50, frequency));
+    return sinc.x * sinc.y * (1.0 - smoothstep(0.42, 0.50, frequency));
 }
 
 float fallingStrand(vec3 tile, vec3 k, vec2 cycles, float phaseOffset) {

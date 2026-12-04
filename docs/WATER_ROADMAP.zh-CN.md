@@ -1,5 +1,7 @@
 # AuroraShader：水体优先开发路线
 
+下表记录最初 W1–W8 的阶段规划及起点分支。当前海岸版本已有频谱波浪、极光倒影，以及随当地光照变化的下落水帘。[当前水系统和缓冲分工](WATER_PIPELINE.zh-CN.md) · [瀑布水帘与运动镜头对照](WATER_FALLING_SHEETS.zh-CN.md)
+
 反射稳定性阶段已经区分可证实的遮挡与视野外未知区域，并在连续表面上过滤反射颜色。[M2 原理与验证](WATER_M2_REFLECTION_STABILITY.zh-CN.md)。
 
 水体 M1 开发分支已经接入双程吸收、受光源限制的散射和清澈度调节。[启用方法与验证记录](WATER_M1_OPTICS.zh-CN.md)。
@@ -27,7 +29,7 @@ Minecraft／Iris 运行仍未观察，详见 [W1 验证记录](WATER_01_SNAPSHOT
 代码、知识与实际证据一起推送 GitHub 开发分支；保留 `main`、历史项目和现有
 junction，项目与生成文件继续位于 D 盘。
 
-## 现在的水实际做了什么
+## W3 阶段的水体系统
 
 | 已有系统 | 当前范围 | 主要缺口 |
 |---|---|---|
