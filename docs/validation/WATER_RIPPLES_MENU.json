@@ -1,0 +1,166 @@
+{
+  "default": "BALANCED",
+  "manual_filter_transitions": 128,
+  "manual_falling_intensity_transitions": 256,
+  "manual_impact_foam_transitions": 128,
+  "preset_ripple_custom_and_restore": 64,
+  "ripple_option_path": [
+    "WATER",
+    "WATER_MOTION",
+    "WATER_IMPACT_RIPPLES"
+  ],
+  "impact_option_path": [
+    "WATER",
+    "WATER_MOTION",
+    "WATER_IMPACT_FOAM"
+  ],
+  "boolean_options": 111,
+  "string_options": 80,
+  "menu_cycles": {
+    "next": [
+      "BALANCED",
+      "LIGHT",
+      "SOFT_SHADOWS",
+      "WATER_LOW",
+      "WATER_AURORA",
+      "WATER_MEDIUM",
+      "WATER_HIGH",
+      "WATER_ULTRA"
+    ],
+    "previous": [
+      "BALANCED",
+      "WATER_ULTRA",
+      "WATER_HIGH",
+      "WATER_MEDIUM",
+      "WATER_AURORA",
+      "WATER_LOW",
+      "SOFT_SHADOWS",
+      "LIGHT"
+    ]
+  },
+  "recognized_transitions": {
+    "BALANCED": [
+      "BALANCED",
+      "LIGHT",
+      "SOFT_SHADOWS",
+      "WATER_LOW",
+      "WATER_MEDIUM",
+      "WATER_HIGH",
+      "WATER_ULTRA",
+      "WATER_AURORA"
+    ],
+    "LIGHT": [
+      "BALANCED",
+      "LIGHT",
+      "SOFT_SHADOWS",
+      "WATER_LOW",
+      "WATER_MEDIUM",
+      "WATER_HIGH",
+      "WATER_ULTRA",
+      "WATER_AURORA"
+    ],
+    "SOFT_SHADOWS": [
+      "BALANCED",
+      "LIGHT",
+      "SOFT_SHADOWS",
+      "WATER_LOW",
+      "WATER_MEDIUM",
+      "WATER_HIGH",
+      "WATER_ULTRA",
+      "WATER_AURORA"
+    ],
+    "WATER_LOW": [
+      "BALANCED",
+      "LIGHT",
+      "SOFT_SHADOWS",
+      "WATER_LOW",
+      "WATER_MEDIUM",
+      "WATER_HIGH",
+      "WATER_ULTRA",
+      "WATER_AURORA"
+    ],
+    "WATER_MEDIUM": [
+      "BALANCED",
+      "LIGHT",
+      "SOFT_SHADOWS",
+      "WATER_LOW",
+      "WATER_MEDIUM",
+      "WATER_HIGH",
+      "WATER_ULTRA",
+      "WATER_AURORA"
+    ],
+    "WATER_HIGH": [
+      "BALANCED",
+      "LIGHT",
+      "SOFT_SHADOWS",
+      "WATER_LOW",
+      "WATER_MEDIUM",
+      "WATER_HIGH",
+      "WATER_ULTRA",
+      "WATER_AURORA"
+    ],
+    "WATER_ULTRA": [
+      "BALANCED",
+      "LIGHT",
+      "SOFT_SHADOWS",
+      "WATER_LOW",
+      "WATER_MEDIUM",
+      "WATER_HIGH",
+      "WATER_ULTRA",
+      "WATER_AURORA"
+    ],
+    "WATER_AURORA": [
+      "BALANCED",
+      "LIGHT",
+      "SOFT_SHADOWS",
+      "WATER_LOW",
+      "WATER_MEDIUM",
+      "WATER_HIGH",
+      "WATER_ULTRA",
+      "WATER_AURORA"
+    ]
+  },
+  "aurora_options": {
+    "AURORA_ENABLED": "1",
+    "BLOOM_ENABLED": "1",
+    "DEBUG_VIEW": "0",
+    "FOLIAGE_WIND": "1",
+    "SCENE_COLOR_MODE": "1",
+    "SHADOWS_ENABLED": "true",
+    "SHADOW_FILTER": "1",
+    "WATER_AURORA_REFLECTION": "1",
+    "WATER_BIOLUMINESCENCE": "1",
+    "WATER_BODY": "4",
+    "WATER_CAUSTICS": "0",
+    "WATER_CELESTIAL_GLINT": "1",
+    "WATER_DEPTH_TINT": "1",
+    "WATER_FFT": "1",
+    "WATER_FLOW": "1",
+    "WATER_FOAM": "1",
+    "WATER_IMPACT_RIPPLES": "1",
+    "WATER_INTERACTIONS": "1",
+    "WATER_OPTICS": "1",
+    "WATER_REFLECTION_STEPS": "64",
+    "WATER_REFRACTION": "0",
+    "WATER_SCREEN_REFLECTIONS": "1",
+    "WATER_STYLE": "1",
+    "WATER_SURFACE_DETAIL": "1",
+    "WATER_TRACE_TILES": "1",
+    "WATER_UNDERWATER": "1",
+    "WATER_WAVES": "1"
+  },
+  "ok": true,
+  "shader_sha256": "f8015977198c6124f8fe166c56e9be34557326b0e971bff106f047ba27c90cc0",
+  "iris": {
+    "name": "iris-fabric-1.10.5+mc1.21.11.jar",
+    "version": "1.10.5+mc1.21.11",
+    "sha256": "616d64a2522a7c864835175fd929c675b8d00a7fa37c8cc3c601f6034b90a09e",
+    "game_version": "1.21.11",
+    "bundled": {
+      "antlr4-runtime-4.13.1.jar": "8e07b800ff81b68f1581af6d5fc3f2f376889ec99f4946bef957914a5b4b4631",
+      "glsl-transformer-3.0.0-pre3.jar": "92531f3ddada790c4be93fe45d9908709be5ee4ea065ad770511342758fd7447",
+      "jcpp-1.4.14.jar": "1d115a6fd07ee28db7c33b87c41e912361dd037fa8e5202ccfb4ed264d668d54"
+    }
+  },
+  "scope": "Installed Iris include graph, shader option discovery, profile parsing, inheritance, menu next/previous and matching. Profile values applied through MutableOptionValues; no Minecraft window or settings file writes."
+}

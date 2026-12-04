@@ -1,4 +1,4 @@
-"""Measure the composite1 cost of contact foam against local foam in one GL context."""
+"""Measure the composite1 cost of waterfall foam or optical ripples in one GL context."""
 import argparse
 import hashlib
 import json
@@ -41,10 +41,10 @@ def hash_file(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
-def geometry(runner, root, scene, camera):
+def geometry(runner, root, scene, camera, options, switch):
     mesh = root/'terrain.mesh'
     fixture.write_mesh(mesh, scene, camera)
-    pair = runner.pair('gbuffers_water', dict(OPTIONS, WATER_IMPACT_FOAM=1))
+    pair = runner.pair('gbuffers_water', {**options, switch:1})
     inputs = []
     for name, values in [('gtexture', (.20,.40,.46,fixture.ALPHA)), ('lightmap', (.91,.94,1.,1.))]:
         source = root/(name+'.bin')
@@ -69,9 +69,9 @@ def geometry(runner, root, scene, camera):
     return *paths,depth
 
 
-def prepare(runner, root, scene):
+def prepare(runner, root, scene, options, switch):
     camera = fixture.Camera(scene.eye)
-    color, normal, owner, depth = geometry(runner, root, scene, camera)
+    color, normal, owner, depth = geometry(runner, root, scene, camera, options, switch)
     require(all(p.stat().st_size == W*H*PIXEL.size for p in (color,normal,owner,depth)),
             'Unexpected producer output size')
     # This camera has no roll. Every pixel in a given row hits the level bed at the same depth.
@@ -95,17 +95,17 @@ def prepare(runner, root, scene):
                 z=round(max(0.,min(1.,z))*16777215.)/16777215. if alpha>=0. else 1.
                 depth_row.extend(PIXEL.pack(z,0.,0.,1.))
             composited.write(color_row); quantized.write(depth_row)
-    return resolve_pair(runner,root,scene,camera,paths)
+    return resolve_pair(runner,root,scene,camera,paths,options,switch)
 
 
-def resolve_pair(runner,root,scene,camera,paths):
+def resolve_pair(runner,root,scene,camera,paths,options=OPTIONS,switch='WATER_IMPACT_FOAM'):
     owner=paths['colortex8']
     inputs = [texture(name,paths[name],W,H,fmt) for name,fmt in FORMATS.items()]
     inputs += bindings(camera.uniforms())
     cases = []
     hashes = {}
     for enabled in (0,1):
-        pair = runner.pair('composite1',dict(OPTIONS,WATER_IMPACT_FOAM=enabled))
+        pair = runner.pair('composite1',{**options,switch:enabled})
         image = root/('composite-{}.raw'.format(enabled))
         spec = image.with_suffix('.txt')
         manifest(spec,pair,image,'RGBA16F',inputs)
@@ -171,12 +171,20 @@ def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--shaders',type=Path,default=compile_glsl.SHADERS)
     parser.add_argument('--cxx',default=r'C:\msys64\ucrt64\bin\g++.exe')
+    parser.add_argument('--effect', choices=('foam','ripples'), default='foam')
     parser.add_argument('--report',required=True,type=Path)
     args=parser.parse_args()
     report=args.report.resolve()
     require(not report.exists() and report.parent.is_dir(),'Use a fresh report path')
     compile_glsl.SHADERS=validate_gpu.SHADERS=args.shaders.resolve()
     before=shader_digest()
+    options=dict(OPTIONS)
+    switch='WATER_IMPACT_FOAM'
+    if args.effect=='ripples':
+        switch='WATER_IMPACT_RIPPLES'
+        options.update(WATER_IMPACT_FOAM=0, WATER_REFLECTION_STRENGTH=.75,
+                       WATER_SCREEN_REFLECTIONS=1, WATER_TRACE_TILES=0,
+                       WATER_CELESTIAL_GLINT=1, SKY_STYLE=1)
     fixture.W,fixture.H=W,H
     with tempfile.TemporaryDirectory(prefix='impact-paired-',dir=report.parent) as tmp:
         scratch=Path(tmp);r=Runner(scratch,args.cxx)
@@ -184,13 +192,14 @@ def main():
         for s in (fixture.Scene('pool',sheet=False,packed=True),
                   fixture.Scene('fall',sheet_z=-.001,bottom=.001,packed=True)):
             folder=scratch/s.label;folder.mkdir()
-            prepared[s.label]=prepare(r,folder,s)
+            prepared[s.label]=prepare(r,folder,s,options,switch)
         results={}
         for label,(cases,details) in prepared.items():
             results[label]=dict(**details,**measure(r,cases))
             print(label,results[label]['paired_on_minus_off_ms'],flush=True)
     require(shader_digest()==before,'Shader changed during measurement')
-    result=dict(ok=True,shader_sha256=before,gl=r.gl,viewport=[W,H],program='composite1',options=OPTIONS,
+    result=dict(ok=True,shader_sha256=before,gl=r.gl,viewport=[W,H],program='composite1',options=options,
+                effect=args.effect,compared_option=switch,
                 scene_color_format='RGBA16F',texture_formats=FORMATS,
                 warmups_per_program_per_run=8,draws_per_program_per_scene=64,results=results,
                 falling_geometry=dict(midpoint='signed byte truncated toward zero',bottom_inset_m=.001,sheet_face_inset_m=.001),
@@ -199,7 +208,7 @@ def main():
                       'uploads, preparation and readback are outside the GPU query. Both orders are used. Local foam '
                       'and HDR water optics are on in both programs. Cached active producer data is shared to isolate '
                       'the composite cost. Independent HDR readbacks check changed coverage and alpha. Geometry '
-                      'capture, a full Minecraft frame, Iris transformations and other optical features are outside this measurement.')
+                      'capture, a full Minecraft frame and Iris transformations are outside this measurement.')
     with report.open('x',encoding='utf8') as f: json.dump(result,f,indent=2,allow_nan=False)
 
 

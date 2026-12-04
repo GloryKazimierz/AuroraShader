@@ -135,7 +135,7 @@ def archived_tree(work, revision):
     return full_hash,output
 
 
-def cases(tree):
+def core_cases(tree):
     profiles=load_profiles(tree)
     capabilities=dict(IRIS_FEATURE_PER_BUFFER_BLENDING=True,IRIS_FEATURE_COMPUTE_SHADERS=True,
                       IRIS_FEATURE_CUSTOM_IMAGES=True)
@@ -220,6 +220,39 @@ def cases(tree):
                     yield f"diagnostic-{mode}-{program}",program,"COMPOSITE_AND_FINAL","graphics",dict(ultra,WATER_DIAGNOSTIC=mode)
 
 
+def cases(tree):
+    for label, program, stage, kind, options in core_cases(tree):
+        yield label, program, stage, kind, options
+        if label.startswith("aurora-") and "WATER_IMPACT_RIPPLES" in options:
+            yield "manual-ripple-off-"+label, program, stage, kind, dict(options, WATER_IMPACT_RIPPLES=0)
+
+    profiles = load_profiles(tree)
+    if "WATER_IMPACT_RIPPLES" not in profiles["BALANCED"]:
+        return
+    active = dict(profiles["WATER_MEDIUM"], IRIS_FEATURE_PER_BUFFER_BLENDING=True,
+                  IRIS_FEATURE_COMPUTE_SHADERS=True, IRIS_FEATURE_CUSTOM_IMAGES=True,
+                  WATER_IMPACT_RIPPLES=1, WATER_FOAM=0, WATER_IMPACT_FOAM=0)
+    for label, override in (
+        ("isolated", {}), ("history", {"WATER_FOAM": 2, "WATER_IMPACT_FOAM": 1}),
+        ("no-flow-waves", {"WATER_FLOW": 0, "WATER_WAVES": 0, "WATER_FALLING_STREAKS": 0}),
+        ("off", {"WATER_IMPACT_RIPPLES": 0}), ("no-optics", {"WATER_OPTICS": 0}),
+        ("no-style", {"WATER_STYLE": 0}), ("ldr", {"SCENE_COLOR_MODE": 0}),
+        ("no-blend", {"IRIS_FEATURE_PER_BUFFER_BLENDING": False}), ("diag3", {"WATER_DIAGNOSTIC": 3}),
+    ):
+        opts = dict(active, **override)
+        yield "ripple-"+label+"-capture", "gbuffers_water", "GBUFFERS_AND_SHADOW", "sodium", opts
+        yield "ripple-"+label+"-resolve", "composite1", "COMPOSITE_AND_FINAL", "graphics", opts
+    for label, program, override in (
+        ("ssr", "composite1", {"WATER_SCREEN_REFLECTIONS": 1, "WATER_REFRACTION": 3}),
+        ("analytic", "composite1", {"WATER_SCREEN_REFLECTIONS": 0, "WATER_AURORA_REFLECTION": 1,
+                                       "WATER_AURORA_FILTER": 1, "AURORA_ENABLED": 1}),
+        ("glint", "composite1", {"WATER_CELESTIAL_GLINT": 1}),
+        ("temporal", "composite5", {"WATER_TEMPORAL": 1}),
+        ("bed-tiles", "composite", {"WATER_REFRACTION": 3}),
+    ):
+        yield "ripple-"+label, program, "COMPOSITE_AND_FINAL", "graphics", dict(active, **override)
+
+
 def compute_comparison(location, binary, environment):
     fields={}
     for label,filename in (("original","COMPUTE.glsl"),("patched","out.comp")):
@@ -291,6 +324,14 @@ def validate_tree(location,tree,runner,cp,compiler,binary):
             active = len(re.findall(r'\b'+marker+r'\b', source)) >= 2
             require(active != rejected, "Unexpected transformed impact path in "+label)
             record["impact_path"] = {"symbol": marker, "active": active}
+        if label.startswith("ripple-") and program in ("composite1", "gbuffers_water"):
+            source = outputs[-1].read_text(encoding="utf8")
+            symbol = "heightInBlock" if program == "gbuffers_water" else "impactNormal"
+            active = len(re.findall(r"\b"+symbol+r"\b", source)) >= 2
+            rejected = label.startswith(("ripple-off-", "ripple-no-optics-", "ripple-no-style-",
+                                         "ripple-ldr-", "ripple-no-blend-", "ripple-diag3-"))
+            require(active != rejected, "Unexpected optical ripple path in "+label)
+            record["ripple_path"] = {"symbol": symbol, "active": active}
         linked.append(record)
     # Each transformed pair is still built and linked separately. Reuse the
     # driver's context, just as the existing full-pack compile matrix does.
@@ -340,6 +381,13 @@ def main():
     info["shared_cases"] = {name: {"patched_sources_identical": old[name]["output_sha256"] == new[name]["output_sha256"]}
                             for name in sorted(old)}
     info["candidate_only_cases"] = sorted(new.keys() - old.keys())
+    if "manual-ripple-off-aurora-water" in new and baseline.startswith("4274e4a"):
+        for name in old:
+            equivalent = "manual-ripple-off-"+name if name.startswith("aurora-") else name
+            require(new[equivalent]["output_sha256"] == old[name]["output_sha256"],
+                    "Changed legacy Iris transformation: "+name)
+        info["legacy_equivalence"] = {name: ("manual-ripple-off-"+name if name.startswith("aurora-") else name)
+                                      for name in sorted(old)}
     require(shader_digest()==before,"Candidate shaders changed during checks")
     with target.open("x",encoding="utf8") as out:json.dump(info,out,indent=2,allow_nan=False)
     print(f"PASS {len(info['reference']['linked'])} reference / {len(info['candidate']['linked'])} candidate Iris programs")

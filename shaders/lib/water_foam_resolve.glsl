@@ -1,7 +1,7 @@
 #ifndef AURORA_WATER_FOAM_RESOLVE_INCLUDED
 #define AURORA_WATER_FOAM_RESOLVE_INCLUDED
 #include "/lib/water_foam_settings.glsl"
-#ifdef AURORA_WATER_FOAM_ACTIVE
+#if defined(AURORA_WATER_FOAM_ACTIVE) || defined(AURORA_WATER_IMPACT_RIPPLES_ACTIVE)
 #include "/lib/water_foam_model.glsl"
 #include "/lib/water_foam_history.glsl"
 #include "/lib/water_interface_lighting.glsl"
@@ -9,6 +9,7 @@
 #include "/lib/water_impact_foam.glsl"
 #endif
 
+#ifdef AURORA_WATER_FOAM_ACTIVE
 float waterFoamShoreDistance(vec3 waterView, ivec2 size, vec2 worldDx, vec2 worldDy) {
     // Evidence from four known visible land points around a 0.45-block ring.
     // This is NOT a world shoreline SDF and never uses the water-to-bottom gap.
@@ -36,7 +37,16 @@ float waterFoamShoreDistance(vec3 waterView, ivec2 size, vec2 worldDx, vec2 worl
     }
     return nearest<=0.65?nearest:-1.0;
 }
+#endif
+#ifdef AURORA_WATER_IMPACT_RIPPLES_ACTIVE
+vec3 resolveWaterFoam(vec3 resolvedScene, ivec2 pixel, ivec2 size, out vec4 historyState, out vec2 historyMetadata,
+    out vec3 impactNormal, out float foamWeight) {
+#else
 vec3 resolveWaterFoam(vec3 resolvedScene, ivec2 pixel, ivec2 size, out vec4 historyState, out vec2 historyMetadata) {
+#endif
+#ifdef AURORA_WATER_IMPACT_RIPPLES_ACTIVE
+    impactNormal=vec3(0.0); foamWeight=0.0;
+#endif
     historyState=vec4(0.0);historyMetadata=vec2(0.0);
     if(any(lessThanEqual(size,ivec2(0)))||any(lessThan(pixel,ivec2(0)))||any(greaterThanEqual(pixel,size))
        ||any(notEqual(size,textureSize(colortex5,0)))||any(notEqual(size,textureSize(colortex6,0)))
@@ -69,6 +79,26 @@ vec3 resolveWaterFoam(vec3 resolvedScene, ivec2 pixel, ivec2 size, out vec4 hist
        ||!waterFoamFinite2(cameraPositionFract.xz))return resolvedScene;
     vec2 anchor=vec2(uvec2(cameraPositionInt.xz)&uvec2(127u));
     vec2 position=mod(anchor+cameraPositionFract.xz+playerPoint.xz,128.0);
+#ifdef AURORA_WATER_IMPACT_RIPPLES_ACTIVE
+    float impactCoverage = 0.0;
+    if (ordinaryReceiver && waterFoamFinite(frameTimeCounter)) {
+        vec2 slope;
+        impactCoverage = waterImpactCoverage(point, playerPoint, size, dx, dy, position, max(owner.g, owner.b) > 0.0, slope);
+        if (waterFoamFinite2(slope) && any(notEqual(slope, vec2(0.0)))) {
+            // A slope dh/dxz adds to the slope already present in the stored normal.
+            // Iris supplies a rigid view transform. Keep the original normal for geometry tests.
+            mat3 viewToWorld = mat3(gbufferModelViewInverse);
+            vec3 worldNormal = viewToWorld * normal;
+            worldNormal.xz -= worldNormal.y * slope;
+            vec3 candidate = normalize(transpose(viewToWorld) * worldNormal);
+            if (waterFoamFinite3(candidate) && dot(candidate,up) > 0.65
+                && dot(candidate,celestialUnit(-point)) > 0.0) impactNormal = candidate;
+        }
+    }
+#endif
+#ifndef AURORA_WATER_FOAM_ACTIVE
+    return resolvedScene;
+#else
     float strength=0.0;
 #if WATER_WAVES != 0
     strength=clamp(WATER_WAVE_STRENGTH,0.0,1.0);
@@ -93,8 +123,14 @@ vec3 resolveWaterFoam(vec3 resolvedScene, ivec2 pixel, ivec2 size, out vec4 hist
 #ifdef AURORA_WATER_IMPACT_ACTIVE
     // Only the current frame proves the falling sheet still meets this pool.
     // Keep transient impact out of the persistent crest/shore history.
+#ifdef AURORA_WATER_IMPACT_RIPPLES_ACTIVE
+#if WATER_IMPACT_FOAM == 1
+    coverage = max(coverage, impactCoverage);
+#endif
+#else
     if (ordinaryReceiver && max(owner.g, owner.b) > 0.0)
         coverage = max(coverage, waterImpactCoverage(point, playerPoint, size, dx, dy, position));
+#endif
 #endif
 #ifdef AURORA_WATER_DIAGNOSTIC_ACTIVE
     waterDiagnosticFoam=coverage;
@@ -123,7 +159,13 @@ vec3 resolveWaterFoam(vec3 resolvedScene, ivec2 pixel, ivec2 size, out vec4 hist
     if(!waterFoamFinite3(radiance))return resolvedScene;
     // Both colors already have the identical surface-to-camera fog operation.
     // Mixing them preserves one camera segment and preserves native alpha.
+#ifdef AURORA_WATER_IMPACT_RIPPLES_ACTIVE
+    foamWeight=coverage*environment;
+    return radiance;
+#else
     return mix(resolvedScene,radiance,coverage*environment);
+#endif
+#endif
 }
 #endif
 #endif

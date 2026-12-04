@@ -1,6 +1,10 @@
 #ifndef AURORA_WATER_IMPACT_FOAM_INCLUDED
 #define AURORA_WATER_IMPACT_FOAM_INCLUDED
 
+#ifdef AURORA_WATER_IMPACT_RIPPLES_ACTIVE
+#include "/lib/water_impact_ripple.glsl"
+#endif
+
 // Each query is a candidate WORLD point. Project it, then unproject the actual
 // visible texel. Agreement in screen XY alone cannot show a physical join.
 bool waterImpactSample(vec3 expectedView, ivec2 size, vec2 outward, bool sheet,
@@ -61,7 +65,14 @@ bool waterImpactLipVisible(vec3 edge, ivec2 size) {
 }
 
 float waterImpactCoverage(vec3 viewPoint, vec3 playerPoint, ivec2 size,
+#ifdef AURORA_WATER_IMPACT_RIPPLES_ACTIVE
+                          vec2 dx, vec2 dy, vec2 worldPhase, bool foamLit, out vec2 opticalSlope) {
+#else
                           vec2 dx, vec2 dy, vec2 worldPhase) {
+#endif
+#ifdef AURORA_WATER_IMPACT_RIPPLES_ACTIVE
+    opticalSlope = vec2(0.0);
+#endif
     float footprint = max(length(dx), length(dy));
     if (isEyeInWater != 0 || footprint >= 0.045 || !waterFoamFinite3(cameraPositionFract))
         return 0.0;
@@ -75,7 +86,11 @@ float waterImpactCoverage(vec3 viewPoint, vec3 playerPoint, ivec2 size,
     float coverage = 0.0;
     for (int axis = 0; axis < 2; ++axis) {
         float across = abs(distanceToPlane[axis]);
+#ifdef AURORA_WATER_IMPACT_RIPPLES_ACTIVE
+        if (across >= 0.46 || abs(rise) > 0.015 + 0.33 * across) continue;
+#else
         if (across >= 0.36 || abs(rise) > 0.015 + 0.33 * across) continue;
+#endif
         vec2 outward = vec2(0.0);
         outward[axis] = distanceToPlane[axis] >= 0.0 ? 1.0 : -1.0;
         vec2 offset = -across * outward;
@@ -106,6 +121,15 @@ float waterImpactCoverage(vec3 viewPoint, vec3 playerPoint, ivec2 size,
         if (across > 0.09 && !waterImpactSample(mix(edge, viewPoint, 0.5), size,
                                                 outward, false, error, height)) continue;
 
+#ifdef AURORA_WATER_IMPACT_RIPPLES_ACTIVE
+        opticalSlope += outward * waterImpactRippleGradient(across, outward, dx, dy,
+            frameTimeCounter * float(WATER_WAVE_SPEED));
+#endif
+#if WATER_FOAM > 0 && WATER_IMPACT_FOAM == 1
+#ifdef AURORA_WATER_IMPACT_RIPPLES_ACTIVE
+        // The geometric disturbance reaches farther than the illuminated, aerated strip.
+        if (!foamLit || across >= 0.36) continue;
+#endif
         // A dense aerated seam opens into travelling, broken bands. Integer
         // cycles per 128-block tile keep the variation continuous at wrap.
         vec2 tangent = outward.yx;
@@ -124,7 +148,12 @@ float waterImpactCoverage(vec3 viewPoint, vec3 playerPoint, ivec2 size,
         float seam = 0.22 * (1.0 - smoothstep(0.01, 0.065, across));
         float amount = envelope * (seam + (0.14 + 0.35 * band) * filigree);
         coverage = max(coverage, amount);
+#endif
     }
+#ifdef AURORA_WATER_IMPACT_RIPPLES_ACTIVE
+    opticalSlope *= 1.0 - smoothstep(0.020, 0.045, footprint);
+    opticalSlope *= 0.045 / max(0.045, length(opticalSlope));
+#endif
     return coverage * (1.0 - smoothstep(0.020, 0.045, footprint));
 }
 #endif

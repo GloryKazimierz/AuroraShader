@@ -202,10 +202,12 @@ def test_pack():
         selected=dict(defaults,**profiles[before]);selected.update(profiles[after])
         require(matching_profiles(profiles,selected)==(after,),f'Ambiguous profile: {before} -> {after}')
     for name in expected[:-1]:
+        require(profiles[name]['WATER_IMPACT_RIPPLES']=='0', f'Unexpected waterfall ripple preset: {name}')
         require({'WATER_BODY','WATER_CLARITY','WATER_BIOLUMINESCENCE','WATER_AURORA_REFLECTION','WATER_AURORA_FILTER'}.isdisjoint(profiles[name]),
                 f'Quality profile {name} overwrites an artistic choice')
     require(profiles['WATER_AURORA']==dict(profiles['WATER_HIGH'],WATER_FFT='1',WATER_BODY='4',
-                                           WATER_BIOLUMINESCENCE='1',WATER_AURORA_REFLECTION='1'),'Aurora Coast artistic preset')
+                                           WATER_BIOLUMINESCENCE='1',WATER_AURORA_REFLECTION='1',
+                                           WATER_IMPACT_RIPPLES='1'),'Aurora Coast artistic preset')
     require(profiles['WATER_MEDIUM']['WATER_SCREEN_REFLECTIONS']=='0' and
             profiles['WATER_MEDIUM']['WATER_REFRACTION']=='0','Unexpected ray cost in Coastal')
     checks = 0
@@ -374,6 +376,18 @@ def test_foam_routes():
             selected, macros = select(stage, dict(case, WATER_IMPACT_FOAM=1))
             require(('AURORA_WATER_IMPACT_ACTIVE' in macros)==allowed, 'Impact gate differs '+str(case))
             require(allowed or disabled==selected, 'Inactive impact changed shader code '+str(case))
+    require(options['WATER_IMPACT_RIPPLES']['default']=='0','Impact ripples must remain opt-in')
+    for override, allowed in (({},True), ({'WATER_FOAM':0},True), ({'WATER_FOAM':2},True),
+                              ({FEATURE:False},False), ({'WATER_OPTICS':0},False), ({'WATER_STYLE':0},False),
+                              ({'WATER_DIAGNOSTIC':2},False), ({'WATER_DIAGNOSTIC':3},False),
+                              ({'DEBUG_VIEW':7},False), ({'SCENE_COLOR_MODE':0},False)):
+        case = {**impact_base, 'WATER_IMPACT_FOAM':0, **override}
+        for stage in impact_sources:
+            off, _ = select(stage, dict(case, WATER_IMPACT_RIPPLES=0))
+            on, macros = select(stage, dict(case, WATER_IMPACT_RIPPLES=1))
+            require(('AURORA_WATER_IMPACT_RIPPLES_ACTIVE' in macros)==allowed, 'Ripple optics gate '+str(case))
+            require(('AURORA_WATER_IMPACT_ACTIVE' in macros)==allowed, 'Ripple producer gate '+str(case))
+            require(allowed or off==on, 'Inactive ripples changed shader code '+str(case))
     checks=0
     for foam,support,optics,style,hdr,debug in product((0,1,2),(False,True),(0,1),(0,1),(0,1),(0,7)):
         case=dict(WATER_FOAM=foam,IRIS_FEATURE_PER_BUFFER_BLENDING=support,WATER_OPTICS=optics,

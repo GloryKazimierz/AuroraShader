@@ -53,8 +53,16 @@ bool waterRibbonAxis(ivec2 pixel, ivec2 axis, ivec2 size, vec4 owner, vec3 cente
 }
 
 vec3 waterFilteredRibbon(vec3 ray, ivec2 pixel, ivec2 size, vec4 owner,
-                         vec3 surfaceView, float depth, vec3 up) {
+                         vec3 surfaceView, float depth, vec3 up
+#ifdef AURORA_WATER_IMPACT_RIPPLES_ACTIVE
+                         , vec3 opticalRay
+#endif
+) {
+#ifdef AURORA_WATER_IMPACT_RIPPLES_ACTIVE
+    vec3 point = applyNightAurora(opticalRay, vec3(0.0));
+#else
     vec3 point = applyNightAurora(ray, vec3(0.0));
+#endif
     // Preserve the visible sky's support, including full daylight and rain.
     // No material/depth reads are needed where its emission is zero.
     if (all(equal(point, vec3(0.0))) || any(lessThan(pixel, ivec2(1)))
@@ -63,6 +71,16 @@ vec3 waterFilteredRibbon(vec3 ray, ivec2 pixel, ivec2 size, vec4 owner,
     if (!waterRibbonAxis(pixel, ivec2(1,0), size, owner, surfaceView, depth, up, ray, dx)
         || !waterRibbonAxis(pixel, ivec2(0,1), size, owner, surfaceView, depth, up, ray, dy)) return point;
 
+#ifdef AURORA_WATER_IMPACT_RIPPLES_ACTIVE
+    // Neighbor normals belong to the captured surface. Rotate its measured footprint
+    // along the shortest arc to the optical reflection. The slope cap keeps the two
+    // unit rays within six degrees. Subtracting the rays makes zero tilt exactly neutral.
+    vec3 rotation = (ray + opticalRay) / (1.0 + dot(ray, opticalRay));
+    vec3 shift = opticalRay - ray;
+    dx -= rotation * dot(dx, shift);
+    dy -= rotation * dot(dy, shift);
+    ray = opticalRay;
+#endif
     // Tangent lengths approximate radians for these small angular footprints.
     // Blend in from 0.5 to 1 degree. Fade out beyond 6 degrees, where four
     // samples no longer resolve a large spread, and fully bypass at 8 degrees.

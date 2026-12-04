@@ -22,7 +22,16 @@ void main() {
 #ifdef AURORA_WATER_DIAGNOSTIC_ACTIVE
     beginWaterDiagnostic(pixel,textureSize(colortex0,0));
 #endif
-#ifdef AURORA_WATER_OPTICS_ACTIVE
+#ifdef AURORA_WATER_IMPACT_RIPPLES_ACTIVE
+    // Foam lighting and contact depend on the captured geometry. Apply their color after all water optics.
+    vec3 impactNormal;
+    float foamWeight;
+    vec4 nextFoamState;
+    vec2 nextFoamMetadata;
+    vec3 foamRadiance=resolveWaterFoam(vec3(0.0),pixel,textureSize(colortex0,0),nextFoamState,nextFoamMetadata,
+        impactNormal,foamWeight);
+    color.rgb = resolveWaterOptics(scene.rgb,pixel,textureSize(colortex0,0),impactNormal);
+#elif defined(AURORA_WATER_OPTICS_ACTIVE)
     color.rgb = resolveWaterOptics(scene.rgb, pixel, textureSize(colortex0, 0));
 #endif
 #ifdef AURORA_WATER_UNDERWATER_ACTIVE
@@ -32,11 +41,19 @@ void main() {
     color.rgb=resolveWaterNearClipColor(color.rgb,pixel,textureSize(colortex0,0));
 #endif
 #ifdef AURORA_WATER_GLINT_ACTIVE
+#ifdef AURORA_WATER_IMPACT_RIPPLES_ACTIVE
+    color.rgb=applyWaterGlint(color.rgb,pixel,textureSize(colortex0,0),impactNormal);
+#else
     color.rgb=applyWaterGlint(color.rgb,pixel,textureSize(colortex0,0));
 #endif
+#endif
 #ifdef AURORA_WATER_FOAM_ACTIVE
+#ifdef AURORA_WATER_IMPACT_RIPPLES_ACTIVE
+    if (foamWeight > 0.0) color.rgb=mix(color.rgb,foamRadiance,foamWeight);
+#else
     vec4 nextFoamState;vec2 nextFoamMetadata;
     color.rgb = resolveWaterFoam(color.rgb, pixel, textureSize(colortex0, 0), nextFoamState, nextFoamMetadata);
+#endif
 #ifdef AURORA_WATER_FOAM_HISTORY
     foamState=nextFoamState;foamMetadata=nextFoamMetadata;
 #endif

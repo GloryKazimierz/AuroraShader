@@ -60,12 +60,19 @@ class WaterProfileMenu {
         check(options.getStringOptions().containsKey(impact) && defaults.getStringValueOrDefault(impact).equals("0"),
               "Impact foam must be a manual option with default 0");
         int impactChecks = 0;
+        String ripples = "WATER_IMPACT_RIPPLES";
+        check(options.getStringOptions().containsKey(ripples) &&
+              defaults.getStringValueOrDefault(ripples).equals("0"), "Expected standard ripple default off");
+        expected.put(ripples, "1");
+        int rippleChecks = 0;
         var pages = properties.getSubScreenOptions();
         check(properties.getMainScreenOptions().orElseThrow().contains("[WATER]") &&
               pages.getOrDefault("WATER", List.of()).contains("[WATER_MOTION]") &&
               Collections.frequency(pages.getOrDefault("WATER_MOTION", List.of()), impact) == 1,
               "Impact foam is unreachable through Water > Water Motion");
 
+        check(Collections.frequency(pages.getOrDefault("WATER_MOTION", List.of()), ripples) == 1,
+              "Ripple option is unreachable through Water > Water Motion");
         check(expected.equals(entries.get("WATER_AURORA").optionValues), "Coast inheritance differs");
 
         var transitions = new LinkedHashMap<String, List<String>>();
@@ -80,6 +87,18 @@ class WaterProfileMenu {
                 pending.addAll(target.optionValues);
                 var result = profiles.scan(options, pending).current.orElseThrow();
                 check(result == target && target.matches(options, pending), source.name + " -> " + target.name);
+                String rippleValue = target.name.equals("WATER_AURORA") ? "1" : "0";
+                check(rippleValue.equals(target.optionValues.get(ripples)) &&
+                      rippleValue.equals(pending.getStringValueOrDefault(ripples)),
+                      "Preset did not apply its ripple level: " + target.name);
+                var custom = pending.mutableCopy();
+                custom.addAll(Map.of(ripples, rippleValue.equals("0") ? "1" : "0"));
+                check(profiles.scan(options, custom).current.isEmpty(),
+                      "Opposite ripple level unexpectedly matches a preset: " + target.name);
+                custom.addAll(target.optionValues);
+                check(profiles.scan(options, custom).current.orElseThrow() == target &&
+                      rippleValue.equals(custom.getStringValueOrDefault(ripples)), "Preset did not restore ripples");
+                ++rippleChecks;
                 for (String value : List.of("0", "1")) {
                     var manual = base.mutableCopy();
                     manual.addAll(Map.of(filter, value));
@@ -130,6 +149,8 @@ class WaterProfileMenu {
         report.put("manual_filter_transitions", filterChecks);
         report.put("manual_falling_intensity_transitions", streakChecks);
         report.put("manual_impact_foam_transitions", impactChecks);
+        report.put("preset_ripple_custom_and_restore", rippleChecks);
+        report.put("ripple_option_path", List.of("WATER", "WATER_MOTION", ripples));
         report.put("impact_option_path", List.of("WATER", "WATER_MOTION", impact));
         report.put("boolean_options", options.getBooleanOptions().size());
         report.put("string_options", options.getStringOptions().size());

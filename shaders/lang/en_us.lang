@@ -228,6 +228,10 @@ value.WATER_REFRACTION.2=Planar + Strict128 (Experimental)
 value.WATER_REFRACTION.3=RGB Planar
 option.WATER_REFRACTION.comment=Proves horizontal water and bed tiles before analytic refraction. Ordinary/RGB failures keep same-ray transport. Strict128 can be very expensive.
 
+option.WATER_IMPACT_RIPPLES=Waterfall Impact Ripples
+value.WATER_IMPACT_RIPPLES.0=Off
+value.WATER_IMPACT_RIPPLES.1=On
+option.WATER_IMPACT_RIPPLES.comment=Ripples bend reflections, highlights and refraction where falling water meets a visible pool. Requires Water Optics. Works with foam off.
 option.WATER_IMPACT_FOAM=Waterfall Impact Foam
 value.WATER_IMPACT_FOAM.0=Off
 value.WATER_IMPACT_FOAM.1=On

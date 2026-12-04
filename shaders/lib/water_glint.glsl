@@ -9,7 +9,11 @@
 #include "/lib/water_fft_dynamics.glsl"
 #include "/lib/water_interface_lighting.glsl"
 uniform int moonPhase;
+#ifdef AURORA_WATER_IMPACT_RIPPLES_ACTIVE
+vec3 applyWaterGlint(vec3 scene,ivec2 pixel,ivec2 size,vec3 impactNormal) {
+#else
 vec3 applyWaterGlint(vec3 scene,ivec2 pixel,ivec2 size) {
+#endif
 #if WATER_DIAGNOSTIC == 5 && defined(AURORA_WATER_DIAGNOSTIC_ACTIVE)
     waterDiagnosticRoughness = -1.0; // This pixel has not reached its BRDF evaluation.
 #endif
@@ -27,6 +31,9 @@ vec3 applyWaterGlint(vec3 scene,ivec2 pixel,ivec2 size) {
     vec3 point;
     if(!waterTraceUnproject(pixel,surface.a,size,point))return scene;
     vec3 n=surface.xyz,v=celestialUnit(-point),up=celestialUnit(upPosition);
+#ifdef AURORA_WATER_IMPACT_RIPPLES_ACTIVE
+    if (any(notEqual(impactNormal, vec3(0.0)))) n=impactNormal;
+#endif
     if(!waterTraceFinite3(shadowLightPosition) || dot(shadowLightPosition,shadowLightPosition)<1e-8) return scene;
     vec3 l=celestialUnit(shadowLightPosition);
     float env=celestialEnvironmentWeight(), nl=dot(n,l),nv=dot(n,v),alt=dot(up,l);
@@ -50,7 +57,11 @@ vec3 applyWaterGlint(vec3 scene,ivec2 pixel,ivec2 size) {
 #endif
     float brdf=waterGlintBRDF(n,v,l,alpha2,waterParams().refractiveIndex);
     if(brdf<=0.0)return scene;
+#ifdef AURORA_WATER_IMPACT_RIPPLES_ACTIVE
+    float visible=waterInterfaceVisibility(point,surface.xyz,l);
+#else
     float visible=waterInterfaceVisibility(point,n,l);
+#endif
     if(visible<=0.0)return scene;
     bool moon=dot(l,celestialUnit(sunPosition))<0.0;
     float lunar=.5+.5*cos(6.2831853*float(clamp(moonPhase,0,7))/8.0);

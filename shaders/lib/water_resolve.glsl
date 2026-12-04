@@ -73,7 +73,11 @@ vec3 waterReflectedAtmosphere(vec3 radiance, vec3 startView, vec3 endView) {
     return mix(atmosphere, radiance, transmission);
 #endif
 }
+#ifdef AURORA_WATER_IMPACT_RIPPLES_ACTIVE
+vec3 resolveWaterOptics(vec3 nativeScene, ivec2 pixel, ivec2 size, vec3 impactNormal) {
+#else
 vec3 resolveWaterOptics(vec3 nativeScene, ivec2 pixel, ivec2 size) {
+#endif
     // Every unsupported case keeps native transparent blending, including overlays,
     // multiple water layers, underwater views and non-water translucent materials.
     if (any(lessThanEqual(size, ivec2(0))) || any(lessThan(pixel, ivec2(0)))
@@ -181,6 +185,9 @@ vec3 resolveWaterOptics(vec3 nativeScene, ivec2 pixel, ivec2 size) {
     vec3 transmitted = waterTransportRadiance(source, directShare, viewMeters, lightMeters,
                                              ownership.g, ownership.b, skySource);
 #endif
+#ifdef AURORA_WATER_IMPACT_RIPPLES_ACTIVE
+    if (any(notEqual(impactNormal, vec3(0.0)))) normal = impactNormal;
+#endif
 #if WATER_REFRACTION > 0
     transmitted = applyWaterRefractionTransport(transmitted,surfaceView,up,normal,
                                                 lightCosine,ownership.gb,skySource);
@@ -222,7 +229,13 @@ vec3 resolveWaterOptics(vec3 nativeScene, ivec2 pixel, ivec2 size) {
         // low confidence, or a known blocker takes priority along this ray.
         if (outcome == WATER_TRACE_UNRESOLVED && skyWeight > 0.0) {
 #if WATER_AURORA_FILTER == 1
+#ifdef AURORA_WATER_IMPACT_RIPPLES_ACTIVE
+            vec3 capturedRay = reflect(-towardEye, normalize(surface.xyz));
+            vec3 ribbons = waterFilteredRibbon(capturedRay, pixel, size, ownership, surfaceView,
+                                               surface.a, up, reflectedDirection);
+#else
             vec3 ribbons = waterFilteredRibbon(reflectedDirection, pixel, size, ownership, surfaceView, surface.a, up);
+#endif
 #else
             vec3 ribbons = applyNightAurora(reflectedDirection, vec3(0.0));
 #endif
