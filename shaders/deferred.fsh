@@ -35,6 +35,9 @@ const vec4 colortex6ClearColor = vec4(1.0, 0.0, 0.0, 0.0);
 
 #ifdef AURORA_WATER_OPTICS_ACTIVE
 uniform sampler2D colortex8;
+#ifdef AURORA_WATER_CLOUD_CAPTURE
+uniform sampler2D colortex7;
+#endif
 /*
 const int colortex7Format = RGBA32F;
 const int colortex8Format = RGBA8;
@@ -71,6 +74,19 @@ void main() {
     waterOpticsSurfaceReset = vec4(0.0);
     waterOpticsOwnershipReset = vec4(0.0);
     waterOpticsDirectionalData = -1.0;
+#ifdef AURORA_WATER_CLOUD_CAPTURE
+    if (surface.a == 0.0 && all(equal(textureSize(colortex7, 0), textureSize(colortex0, 0)))
+        && all(equal(textureSize(colortex8, 0), textureSize(colortex0, 0)))) {
+        vec4 owner = texelFetch(colortex8, pixel, 0);
+        if (abs(owner.r * 255.0 - 128.0) < 0.01 && abs(owner.a * 255.0 - 1.0) < 0.01) {
+            vec4 raw = texelFetch(colortex7, pixel, 0);
+            if (raw.a < 0.0 && raw.a > -1.0 && raw.b >= 65536.0) {
+                // Negative B distinguishes carried early clouds from later cloud draws.
+                waterOpticsSurfaceReset = vec4(raw.rg, -(1.0 + raw.b), raw.a);
+            }
+        }
+    }
+#endif
 #endif
     if (surface.a > 0.5) {
         vec2 levels = texelFetch(colortex2, pixel, 0).rg;

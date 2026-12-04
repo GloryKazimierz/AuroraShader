@@ -1,0 +1,107 @@
+{
+  "ok": true,
+  "shader_sha256": "ad41838025380a5ad7d38f08e92111e6eff7894d1e7ea504f3ba1073c8e8d9a7",
+  "driver": {
+    "vendor": "Intel",
+    "renderer": "Intel(R) Iris(R) Xe Graphics",
+    "version": "3.3.0 - Build 31.0.101.3962",
+    "glsl_version": "3.30 - Build 31.0.101.3962",
+    "major": 3,
+    "minor": 3,
+    "profile_mask": 2,
+    "profile": "compatibility",
+    "max_texture_size": 16384,
+    "max_texture_units": 32,
+    "max_draw_buffers": 8,
+    "max_color_attachments": 8
+  },
+  "geometry": "Indexed 0,1,2/0,2,3 quads; VSH gl_VertexID, native FSH, deferred, composite1; finite planar source, analytic calm water and independent mirrored cloud raster.",
+  "MC_VERSION": 12111,
+  "IRIS_VERSION": 11005,
+  "cases": [
+    {
+      "name": "whole-face",
+      "mode": {
+        "1": {
+          "accepted": 497,
+          "empty_mirror_false_cloud": 0,
+          "changed": 497,
+          "max_mirror_rgb_error": 4.906299679217907e-06
+        },
+        "2": {
+          "accepted": 483,
+          "empty_mirror_false_cloud": 0,
+          "changed": 483,
+          "max_mirror_rgb_error": 4.906299679217907e-06
+        }
+      },
+      "gpu_full_pixel_sources": 640,
+      "independent_full_pixel_sources": 640
+    },
+    {
+      "name": "filled-slit",
+      "mode": {
+        "1": {
+          "accepted": 497,
+          "empty_mirror_false_cloud": 0,
+          "changed": 497,
+          "max_mirror_rgb_error": 4.906299679217907e-06
+        },
+        "2": {
+          "accepted": 462,
+          "empty_mirror_false_cloud": 0,
+          "changed": 462,
+          "max_mirror_rgb_error": 4.906299679217907e-06
+        }
+      },
+      "gpu_full_pixel_sources": 617,
+      "independent_full_pixel_sources": 617
+    },
+    {
+      "name": "open-slit",
+      "mode": {
+        "1": {
+          "accepted": 497,
+          "empty_mirror_false_cloud": 22,
+          "changed": 497,
+          "max_mirror_rgb_error": 4.906299679217907e-06
+        },
+        "2": {
+          "accepted": 462,
+          "empty_mirror_false_cloud": 0,
+          "changed": 462,
+          "max_mirror_rgb_error": 4.906299679217907e-06
+        }
+      },
+      "gpu_full_pixel_sources": 617,
+      "independent_full_pixel_sources": 617
+    },
+    {
+      "name": "reverse-open",
+      "mode": {
+        "1": {
+          "accepted": 497,
+          "empty_mirror_false_cloud": 22,
+          "changed": 497,
+          "max_mirror_rgb_error": 4.906299679217907e-06
+        },
+        "2": {
+          "accepted": 462,
+          "empty_mirror_false_cloud": 0,
+          "changed": 462,
+          "max_mirror_rgb_error": 4.906299679217907e-06
+        }
+      },
+      "gpu_full_pixel_sources": 617,
+      "independent_full_pixel_sources": 617
+    }
+  ],
+  "slit_width_m": 0.44000000000005457,
+  "slit_world_z": [
+    -563.961153222857,
+    -563.5211532228569
+  ],
+  "direct_camera_rgba_depth_owner_identical": true,
+  "mirror_pixels_changed_by_slit": 23,
+  "plate_legend": "Teal = accepted real mirrored cloud. Red = accepted although independent mirror sees empty sky. Dark = fallback. Fixture classifications, not Minecraft screenshots."
+}

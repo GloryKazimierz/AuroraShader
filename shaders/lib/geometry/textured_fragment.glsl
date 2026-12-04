@@ -12,7 +12,12 @@ uniform float alphaTestRef = 0.1;
 in vec2 texcoord;
 in vec4 glcolor;
 
-#ifdef AURORA_WATER_OPTICS_ACTIVE
+#if defined(AURORA_WATER_CLOUD_CAPTURE) && defined(APPLY_CLOUD_ATMOSPHERE)
+#include "/lib/water_cloud_capture.glsl"
+/* RENDERTARGETS: 0,8,7 */
+layout(location = 2) out vec4 cloudSurfaceRecord;
+layout(location = 1) out vec4 waterOpticsOwnership;
+#elif defined(AURORA_WATER_OPTICS_ACTIVE)
 /* RENDERTARGETS: 0,8 */
 layout(location = 1) out vec4 waterOpticsOwnership;
 #else
@@ -21,6 +26,13 @@ layout(location = 1) out vec4 waterOpticsOwnership;
 layout(location = 0) out vec4 color;
 
 void main() {
+#if defined(AURORA_WATER_CLOUD_CAPTURE) && defined(APPLY_CLOUD_ATMOSPHERE)
+    // Evaluate fragment derivatives while every lane is still active.
+    bool usableFace = waterCloudUnderside();
+#ifdef AURORA_NATIVE_CLOUD_QUADS
+    bool fullPixel = waterCloudFullPixel();
+#endif
+#endif
 	color = texture(gtexture, texcoord) * glcolor;
 	if (color.a < alphaTestRef) {
 		discard;
@@ -32,6 +44,16 @@ void main() {
 #endif
 #ifdef APPLY_CLOUD_ATMOSPHERE
     // Cloud source color changes only after its original coverage/discard decision.
+#ifdef AURORA_WATER_CLOUD_CAPTURE
+    vec3 intrinsic;
+    color.rgb = applyCloudAtmosphere(color.rgb, intrinsic);
+    cloudSurfaceRecord = waterEncodeCloud(intrinsic, color.a, usableFace);
+#ifdef AURORA_NATIVE_CLOUD_QUADS
+    if (fullPixel && cloudSurfaceRecord.a < 0.0) cloudSurfaceRecord.r = -(1.0 + cloudSurfaceRecord.r);
+#endif
+    waterOpticsOwnership = vec4(128.0 / 255.0, 0.0, 0.0, 1.0 / 255.0);
+#else
     color.rgb = applyCloudAtmosphere(color.rgb);
+#endif
 #endif
 }

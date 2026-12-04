@@ -199,6 +199,11 @@ value.WATER_SURFACE_DETAIL.0=关
 value.WATER_SURFACE_DETAIL.1=开
 option.WATER_SURFACE_DETAIL.comment=在过滤后的长波法线上增加细波纹。关闭后保留长波；不移动水面或模拟水流。
 
+option.WATER_REFLECTED_CLOUDS=可见云层倒影
+value.WATER_REFLECTED_CLOUDS.0=关闭
+value.WATER_REFLECTED_CLOUDS.1=屏幕采样
+value.WATER_REFLECTED_CLOUDS.2=原生云面覆盖（1.21.11 / Iris 1.10.5）
+option.WATER_REFLECTED_CLOUDS.comment=让开阔水面映出屏幕上可见的原生云底。需要水体光学、屏幕空间反射与极光天空风格。屏外或无法辨认的云区域沿用天空倒影。
 option.WATER_SCREEN_REFLECTIONS=水面屏幕空间反射
 value.WATER_SCREEN_REFLECTIONS.0=关
 value.WATER_SCREEN_REFLECTIONS.1=开

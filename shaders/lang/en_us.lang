@@ -199,6 +199,11 @@ value.WATER_SURFACE_DETAIL.0=Off
 value.WATER_SURFACE_DETAIL.1=On
 option.WATER_SURFACE_DETAIL.comment=Adds fine ripples to filtered broad-wave normals. Off keeps broad waves. No geometry displacement or simulated water flow.
 
+option.WATER_REFLECTED_CLOUDS=Observed Cloud Reflections
+value.WATER_REFLECTED_CLOUDS.0=Off
+value.WATER_REFLECTED_CLOUDS.1=Screen samples
+value.WATER_REFLECTED_CLOUDS.2=Native face coverage (1.21.11 / Iris 1.10.5)
+option.WATER_REFLECTED_CLOUDS.comment=Reflects visible native cloud undersides on open water. Requires water optics, screen reflections and Aurora sky. Missing or obscured samples use the sky.
 option.WATER_SCREEN_REFLECTIONS=Screen-Space Water Reflections
 value.WATER_SCREEN_REFLECTIONS.0=Off
 value.WATER_SCREEN_REFLECTIONS.1=On

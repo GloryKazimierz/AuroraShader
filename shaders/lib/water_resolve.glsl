@@ -27,6 +27,9 @@ uniform sampler2D colortex1;
 uniform sampler2D colortex7;
 uniform sampler2D colortex8;
 uniform sampler2D depthtex0;
+#ifdef AURORA_WATER_CLOUD_CAPTURE
+#include "/lib/water_cloud_reflection.glsl"
+#endif
 uniform vec3 shadowLightPosition;
 #ifdef AURORA_WATER_DIAGNOSTIC_ACTIVE
 #include "/lib/water_foam_settings.glsl"
@@ -236,10 +239,12 @@ vec3 resolveWaterOptics(vec3 nativeScene, ivec2 pixel, ivec2 size) {
         if(hit)waterDiagnosticReflection=WATER_TRACE_INVALID; // q must also be usable below.
 #endif
 #endif
-#if defined(AURORA_WATER_RIBBON_REFLECTION_ACTIVE) || defined(AURORA_WATER_SKY_GLOW_ACTIVE)
+#if defined(AURORA_WATER_RIBBON_REFLECTION_ACTIVE) || defined(AURORA_WATER_SKY_GLOW_ACTIVE) || defined(AURORA_WATER_CLOUD_CAPTURE)
         // Even a low-confidence scene hit takes priority over the analytic sky.
         if (outcome == WATER_TRACE_UNRESOLVED && skyWeight > 0.0) {
+#if defined(AURORA_WATER_RIBBON_REFLECTION_ACTIVE) || defined(AURORA_WATER_SKY_GLOW_ACTIVE)
             float reflectedSkyShare = interfaceReflectance * ownership.b * reflectedAbove;
+#endif
 #ifdef AURORA_WATER_SKY_GLOW_ACTIVE
             // Broad atmospheric light from the same mirror direction as the sky.
             // The surface glint has its own roughness, shadow and light direction.
@@ -258,6 +263,14 @@ vec3 resolveWaterOptics(vec3 nativeScene, ivec2 pixel, ivec2 size) {
             vec3 ribbons = applyNightAurora(reflectedDirection, vec3(0.0));
 #endif
             resolved += ribbons * reflectedSkyShare;
+#endif
+#ifdef AURORA_WATER_CLOUD_CAPTURE
+            vec3 cloudSource, cloudView;
+            float opacity;
+            if (sampleReflectedCloud(surfaceView, reflectedDirection, up, size, cloudSource, opacity, cloudView)) {
+                vec3 cloudLight = waterReflectedAtmosphere(cloudSource, surfaceView, cloudView);
+                resolved = mix(resolved, mix(transmitted, cloudLight, skyWeight), opacity);
+            }
 #endif
         }
 #endif

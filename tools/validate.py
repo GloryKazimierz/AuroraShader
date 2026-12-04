@@ -214,6 +214,32 @@ def test_water_sky_glow():
           flush=True)
 
 
+def test_cloud_capture():
+    defaults = {key: spec['default'] for key, spec in option_definitions(ROOT).items()}
+    require(defaults['WATER_REFLECTED_CLOUDS'] == '0', 'Cloud observations must be opt-in')
+    props = (SHADERS / 'shaders.properties').read_text(encoding='utf8')
+    props = '\n'.join(line for line in props.splitlines() if not line.startswith('# '))
+    for mode, native, ssr, support in product((0, 1, 2), (False, True), (0, 1), (False, True)):
+        versions = {'MC_VERSION': '12111' if native else '12110', 'IRIS_VERSION': '11005'}
+        case = {FEATURE: support, 'WATER_OPTICS': 1, 'WATER_SCREEN_REFLECTIONS': ssr,
+                'WATER_REFLECTED_CLOUDS': mode}
+        values = {**defaults, **versions, **case}
+        values.pop(FEATURE)
+        active = support and ssr and (mode == 1 or mode == 2 and native)
+        targets = parse_properties(select(props, case, values)[0])
+        stage, macros = select(expand(SHADERS / 'gbuffers_clouds.fsh'), case, versions)
+        require(('AURORA_WATER_CLOUD_CAPTURE' in macros) == bool(active), f'Cloud producer gate {case}')
+        require(routing(stage) == ((0, 8, 7) if active else (0, 8) if support else (0,)), 'Cloud MRT')
+        require((targets.get('blend.gbuffers_clouds.colortex8') == 'ONE ZERO ONE ONE') == bool(active),
+                'Cloud material and layer-count blending')
+        for program in ('deferred.fsh', 'composite1.fsh'):
+            body, macros = select(expand(SHADERS / program), case, versions)
+            require(('AURORA_WATER_CLOUD_CAPTURE' in macros) == bool(active), f'Cloud reader {program}')
+            require(('sampleReflectedCloud(' in body) == bool(active and program == 'composite1.fsh'),
+                    'Cloud sampling stage')
+    print('PASS: 24 cloud capture, ownership and resolve configurations', flush=True)
+
+
 def test_lake_guard():
     options = option_definitions(ROOT)
     require(options['WATER_LAKE_GUARD']['default'] == '0', 'Lake guard must be opt-in')
@@ -513,6 +539,7 @@ if __name__ == '__main__':
     args = parser.parse_args()
     test_pack()
     test_lake_guard()
+    test_cloud_capture()
     test_reflected_aurora()
     test_water_sky_glow()
     check_falling_water()

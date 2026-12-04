@@ -13,7 +13,12 @@ vec3 cloudColorTint() {
     // The native cloud source already includes weather shading; only mute our hue.
     return mix(tint, vec3(1.0), 0.8 * clamp(rainStrength, 0.0, 1.0));
 }
+#ifdef AURORA_WATER_CLOUD_CAPTURE
+vec3 applyCloudAtmosphere(vec3 scene, out vec3 intrinsic) {
+    intrinsic = scene;
+#else
 vec3 applyCloudAtmosphere(vec3 scene) {
+#endif
 #if CLOUD_STYLE == 0 || SCENE_COLOR_MODE == 0 || DEBUG_VIEW != 0
     return scene;
 #else
@@ -29,6 +34,9 @@ vec3 applyCloudAtmosphere(vec3 scene) {
     float weight = clamp(CLOUD_COLOR_STRENGTH, 0.0, 1.0) * environment;
     vec3 tinted = scene;
     if (weight > 0.0) tinted = scene * mix(vec3(1.0), cloudColorTint(), weight);
+#ifdef AURORA_WATER_CLOUD_CAPTURE
+    intrinsic = tinted;
+#endif
 #if CLOUD_FOG == 0 || FOG_ENABLED == 0
     return tinted;
 #else
