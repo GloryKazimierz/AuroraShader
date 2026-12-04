@@ -6,8 +6,8 @@ const int colortex13Format = RGBA16F;
 const int colortex14Format = RG32F;
 const bool colortex13Clear = false;
 const bool colortex14Clear = false;
-const vec4 colortex13ClearColor = vec4(0.0);
-const vec4 colortex14ClearColor = vec4(0.0);
+const vec4 colortex13ClearColor = vec4(0.0, 0.0, 0.0, 0.0);
+const vec4 colortex14ClearColor = vec4(0.0, 0.0, 0.0, 0.0);
 */
 // Persistent quality only. Iris full-clears BOTH sides on allocation/resize even
 // with per-frame clearing disabled. Zero frame+1 is always an invalid record.

@@ -147,7 +147,18 @@ def routing(source):
 
 
 def semantic_lines(source):
-    return tuple(line for line in source.splitlines() if line not in ('/*', '*/'))
+    # Historical fixtures used GLSL splats. Compare their numerical values here.
+    # The installed Iris parser test separately verifies the spelling it accepts.
+    lines = []
+    for line in source.splitlines():
+        if line in ('/*', '*/'):
+            continue
+        line = re.sub(r'^(const vec4 (?:colortex(?:5|7|8|12|13|14)|shadowcolor[01])ClearColor = )vec4\(0\.0, 0\.0, 0\.0, 0\.0\);$',
+                      r'\g<1>vec4(0.0);', line)
+        if line == 'const ivec3 workGroups=ivec3(1,1,1);':
+            line = 'const ivec3 workGroups=ivec3(1);'
+        lines.append(line)
+    return tuple(lines)
 
 
 def test_reflected_aurora():
@@ -201,6 +212,36 @@ def test_water_sky_glow():
         require(body.count('uniform int moonPhase;') == int(bool(glow or glint)), 'Moon phase uniform ownership')
     print(f'PASS: {len(bypass)} unchanged water halo bypasses and 16 independent light/trace selections',
           flush=True)
+
+
+def test_lake_guard():
+    options = option_definitions(ROOT)
+    require(options['WATER_LAKE_GUARD']['default'] == '0', 'Lake guard must be opt-in')
+    defaults = {key: spec['default'] for key, spec in options.items()}
+    props = (SHADERS / 'shaders.properties').read_text(encoding='utf-8')
+    props = '\n'.join(line for line in props.splitlines() if not line.startswith('# '))
+    programs = ['shadow.vsh', 'shadow.fsh', 'gbuffers_water.fsh', 'composite1.fsh']
+    sources = {name: expand(SHADERS / name) for name in programs}
+    for guard, caustics, ssr, shadows, blend in product((0, 1), repeat=5):
+        case = {FEATURE: bool(blend), 'WATER_LAKE_GUARD': guard, 'WATER_CAUSTICS': caustics,
+                'WATER_OPTICS': 1, 'WATER_SCREEN_REFLECTIONS': ssr, 'SHADOWS_ENABLED': bool(shadows)}
+        values = {**defaults, **case}
+        values.pop(FEATURE)
+        if not shadows:
+            values.pop('SHADOWS_ENABLED', None)
+        selected = parse_properties(select(props, case, values)[0])
+        lake = bool(guard and ssr and shadows and blend)
+        caustic = bool(caustics and shadows and blend)
+        require((selected['shadowTranslucent'] == 'true') == (lake or caustic),
+                f'Incorrect translucent shadow scheduling {case}')
+        for name, source in sources.items():
+            body, macros = select(source, case)
+            require(('AURORA_WATER_LAKE_ACTIVE' in macros) == lake, f'Lake option in {name}: {case}')
+            if name == 'shadow.fsh' and lake:
+                require(routing(body) == ((0, 1) if caustic else (0,)), f'Lake shadow targets {case}')
+                target = 1 if caustic else 0
+                require(f'const int shadowcolor{target}Format = R32F;' in body, 'Lake record precision')
+    print('PASS: 32 lake shadow routing cases across capture and both reflection paths', flush=True)
 
 
 def test_pack():
@@ -471,6 +512,7 @@ if __name__ == '__main__':
     parser.add_argument('--migration-base', help='Compare this pass-layout migration with its pre-migration commit')
     args = parser.parse_args()
     test_pack()
+    test_lake_guard()
     test_reflected_aurora()
     test_water_sky_glow()
     check_falling_water()

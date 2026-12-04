@@ -8,7 +8,7 @@
 /*
 const int colortex12Format = RGBA32F;
 const bool colortex12Clear = false;
-const vec4 colortex12ClearColor = vec4(0.0);
+const vec4 colortex12ClearColor = vec4(0.0, 0.0, 0.0, 0.0);
 */
 uniform sampler2D colortex7,colortex8,colortex12,depthtex0;
 #ifdef AURORA_WATER_IMPACT_TEMPORAL_ACTIVE

@@ -310,6 +310,10 @@ bool traceWaterScene(vec3 originView, vec3 directionView, out ivec2 hitPixel,
                                     hitRGB, hitDistance, hitConfidence, stepsTaken, outcome);
 }
 #endif
+#include "/lib/water_lake_settings.glsl"
+#ifdef AURORA_WATER_LAKE_ACTIVE
+#include "/lib/water_lake_crossing.glsl"
+#endif
 vec3 applyWaterScreenReflection(vec3 tinted, vec3 fallback, vec3 surfaceView,
                                 vec3 originalNormalView, vec3 reflectedDirection, float localWeight) {
 #if WATER_SCREEN_REFLECTIONS == 0
@@ -323,6 +327,9 @@ vec3 applyWaterScreenReflection(vec3 tinted, vec3 fallback, vec3 surfaceView,
     float distance, confidence;
     int steps;
     if (!traceWaterScene(origin, reflectedDirection, pixel, hitView, radiance, distance, confidence, steps)) return fallback;
+#ifdef AURORA_WATER_LAKE_ACTIVE
+    if (waterLakeSubmergedHit(surfaceView, origin, reflectedDirection, pixel, hitView)) return tinted;
+#endif
     // Replace the fallback contribution; do not add a second Fresnel reflection.
     // Radiance is pre-camera-fog. Reflected-segment atmosphere is deferred to W4;
     // the existing late fog still applies exactly once from water to camera.

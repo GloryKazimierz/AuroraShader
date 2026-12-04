@@ -28,12 +28,51 @@ The swimming camera's central ray reaches the bed after 13.66 m and the trace re
 
 In the top row, 777 final 8-bit pixels visibly acquire a second contribution from the submerged bed. The middle column retains the transmitted bed without that reflection. In the lower row, all 800 marked reflections reach a genuine dry wall. The orange and cyan overlays identify measured light paths. The bright wall is an authored marker material.
 
-Two trial corrections failed the controls. Shortening the ray's normal offset removed legitimate dry-ground reflections near the lip. Restricting removal to the certified interior of a single triangle preserved the bank but left bright lines along triangle and block boundaries in the continuous lake. The released pack retains its previous reflection path while those seams are being addressed.
+Two trial corrections failed the controls. Shortening the ray's normal offset removed legitimate dry-ground reflections near the lip. Restricting removal to the certified interior of a single triangle preserved the bank but left bright lines along triangle and block boundaries in the continuous lake. The original camera baseline below predates the optional lake correction.
 
 The in-game laboratory includes two spectator poses, `shallow_grazing` and `shallow_grazing_turn`, at the same eye position with one degree of yaw between them. In its deeper striped pool the center ray reaches the bed in both views at a 5° downward pitch. [Camera functions](../tests/water_lab/README.md)
 
 The table characterizes release `fce9ae6`. A second native run on the lake-halo release `0b34522` reproduced all five classifications, peak mirror differences and coverage alpha values. Use `python -B tools/validate_gpu_lake_mirror.py --report D:/MinecraftShaders/artifacts/local-lake.json` on Windows with a fresh output path. Add `--expect-known-issue` when reproducing the historical defect. The default check permits a later fix to remove wet-bed hits while retaining the dry wall and both open-air pool-edge cases. [Published baseline](validation/WATER_LAKE_MIRROR_BASELINE.json) · [Halo-release rerun](validation/WATER_LAKE_MIRROR.json). To regenerate the figure, run `python -B tools/render_lake_grazing_views.py --report D:/MinecraftShaders/artifacts/local-grazing-views.json --plate D:/MinecraftShaders/artifacts/local-grazing-views.png`.
 
-一项保守的实验只在阴影贴图中能确认同一个水面三角形时剔除反射。这会漏掉紧邻真实格边的水面，在连续湖面印出亮线。缩短射线出发时的法线偏移又会丢失池沿外的合法干地。当前开发包保留原有反射；这五组对照用于判断下一版能否同时通过这两关。
+一项保守的实验只在阴影贴图中能确认同一个水面三角形时剔除反射。这会漏掉紧邻真实格边的水面，在连续湖面印出亮线。缩短射线出发时的法线偏移又会丢失池沿外的合法干地。这五组对照成为下方修正的回归场景。
 
 这组数据来自 Intel Iris Xe 绘制的固定场景。距采样点只有五厘米的池沿，足以让看似相同的低目标出现在干地上。统计以光线和有限网格的位置关系为依据。拿相机自己看到的水深，无法替镜像方向回答这个问题。
+
+## Shallow lake reflection correction · 浅湖倒影修正
+
+在「水面与反射 → 反射与折射」打开「浅湖倒影修正」。它需要水体光学、屏幕空间反射和阴影。贴近湖面看明暗相间的池底时，底纹应该透过水面出现一次。面对同样低的干岸，岸壁依然可以出现在波纹的倒影里。
+
+阴影绘制时，程序记下第一层普通平坦水面的深度，以及真正覆盖该处的三角形。镜面射线需要先穿过这个水面，再到达水下同一层方块内可见的实体。如果穿点恰好落在方块的对角线上，程序会到同一格的另一半取样，确认那里也有一块拼得上的水面。缺证据的岸边、干沟、桥下及贴图范围外沿用原采样。快速转头时不会累积上一帧的错误判断。
+
+The option starts off. Both the forward water pass and the optical composite check the measured water crossing and the actual opaque receiver. Proving the second triangle exists in the same block closes an internal grid seam without filling a real gap between neighboring water tiles. Ordinary terrain shadows keep their opaque-depth input. [Native crossing checks](validation/WATER_LAKE_GEOMETRY.json) · [Real shadow capture and terrain filters](validation/WATER_LAKE_CAPTURE.json)
+
+| Camera and check | Verified observation |
+| --- | --- |
+| Eye 0.25 m, shadow map 2048², light 42° from vertical | Removed all 782 known double reflections in the forward pass and 750 in the composite. |
+| Same eye, light directly overhead | Removed 725 of 782 forward hits and 709 of 750 composite hits. The remaining wet receivers were outside the measured light window. |
+| Eye 1.60 m, light 42° | Removed 86 of 102 forward wet hits. All 86 were in the sampled region. |
+| Dry controls, 42°, cropped light map | Preserved 800 forward bank reflections, 96 at the pool lip, 228 on open ground beyond the five-centimetre lip, and the central reflection along a six-millimetre dry channel. |
+
+![Same finite lake from swimming, standing and ledge cameras. At right, teal marks measured wet-bed reflections removed and orange marks ones retained.](validation/WATER_LAKE_SHADOW_RANGE.png)
+
+The large-map test uses the pack's texel density and 64-block half-width with a camera-centred orthographic light. The finite-geometry regression uses a smaller light window at the same texel density to stress its boundary. These are native Intel Iris Xe renders with fixed geometry. In-game cloud, water, shadow-camera and frame-time behavior still require a Minecraft session. [Large-map measurements](validation/WATER_LAKE_SHADOW_RANGE.json) · [Repeatable finite geometry and camera turns](validation/WATER_LAKE_GUARD.json)
+
+在同一片水上，较低的太阳可能让阴影贴图覆盖到天顶光照时看不到的物点。这解释了上表中两个光照角度的差异。贴图外仍可能出现重复的底纹。在 Intel Iris Xe 的独立计时中，2048² 的阴影绘制中位增量约为 0.59 毫秒，已有焦散时约为 0.63 毫秒。320 × 192 的泳姿复合通道约增加 0.05 毫秒。这些数值来自固定场景的单个通道，游戏帧耗时还包括其余绘制和深度复制。[泳姿和干岸的配对计时](validation/WATER_LAKE_RESOLVE_COST.json) / [2048 x 2048 shadow draw pairs](validation/WATER_LAKE_SHADOW_COST.json)
+
+The first correction uses a hard transition at the measured map boundary. In a separate 2048² test with Iris's two-block shadow-camera interval, a 0.2 mm eye movement crossed a snap point. The two standing views changed by up to 0.132 and 0.162 in linear composite RGB. This test isolates a remaining source of edge flicker. [Shadow-camera motion measurements](validation/WATER_LAKE_SHADOW_SNAP.json)
+
+在阴影贴图边缘，上一帧能确认的湖底可能在下一帧超出范围。两次站姿测试都测到了因此产生的亮度跳变。这个开关默认关闭，便于在自己的场景里直接对照。
+
+At 2048², one R32F texture is 16 MiB. Iris 1.10.5 allocates two textures per shadow color target. With caustics off, the guard uses target 0 at the same bytes per pixel as the original RGBA8. With caustics on, the original RGBA16 target and the additional R32F pair use a nominal 96 MiB of shadow color storage. Driver overhead and depth buffers are separate.
+
+### Iris loading and reproduction
+
+Iris 1.10.5 reads clear colors and compute group counts itself. A scalar constructor that GLSL can expand caused Iris to throw while reading missing components. Explicit four-component clear colors and three-component work-group counts preserve the intended values. The installed parser read all 70 checked values across 160 configured stages. 使用真实 Iris 读取器可以发现这种加载错误，单独编译 GLSL 无法覆盖它。[Dispatch results](validation/WATER_LAKE_IRIS_DIRECTIVES.json) · [Transformed program links and active target formats](validation/WATER_LAKE_IRIS_ROUTES.json)
+
+Run the following with a fresh report path on a Windows machine with a compatibility-profile OpenGL driver and MinGW g++. Supply the installed Iris JAR for the last check.
+
+```powershell
+python -B tools/validate_gpu_lake_guard.py --output lake-guard.json
+python -B tools/validate_lake_shadow_capture.py --report lake-shadow.json
+python -B tools/validate_iris_pack_vectors.py --iris-jar $irisJar --report iris-vectors.json
+```

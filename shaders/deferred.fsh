@@ -30,7 +30,7 @@ const int colortex6Format = R32F;
 */
 const bool colortex5Clear = true;
 const bool colortex6Clear = true;
-const vec4 colortex5ClearColor = vec4(0.0);
+const vec4 colortex5ClearColor = vec4(0.0, 0.0, 0.0, 0.0);
 const vec4 colortex6ClearColor = vec4(1.0, 0.0, 0.0, 0.0);
 
 #ifdef AURORA_WATER_OPTICS_ACTIVE
@@ -43,8 +43,8 @@ const int colortex9Format = R16F;
 const bool colortex7Clear = true;
 const bool colortex8Clear = true;
 const bool colortex9Clear = true;
-const vec4 colortex7ClearColor = vec4(0.0);
-const vec4 colortex8ClearColor = vec4(0.0);
+const vec4 colortex7ClearColor = vec4(0.0, 0.0, 0.0, 0.0);
+const vec4 colortex8ClearColor = vec4(0.0, 0.0, 0.0, 0.0);
 const vec4 colortex9ClearColor = vec4(-1.0, 0.0, 0.0, 0.0);
 /* RENDERTARGETS: 0,5,6,7,8,9 */
 layout(location = 3) out vec4 waterOpticsSurfaceReset;

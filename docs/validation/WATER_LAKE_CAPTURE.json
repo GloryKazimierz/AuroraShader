@@ -1,0 +1,208 @@
+{
+  "ok": true,
+  "gl": {
+    "vendor": "Intel",
+    "renderer": "Intel(R) Iris(R) Xe Graphics",
+    "version": "3.3.0 - Build 31.0.101.3962",
+    "glsl_version": "3.30 - Build 31.0.101.3962",
+    "major": 3,
+    "minor": 3,
+    "profile_mask": 2,
+    "profile": "compatibility",
+    "max_texture_size": 16384,
+    "max_texture_units": 32,
+    "max_draw_buffers": 8,
+    "max_color_attachments": 8
+  },
+  "shader_sha256": "b14b2263eef62c62284d7cd01aa92b1199d2e38a9f82c6acf9f7617e440c9a5a",
+  "cases": [
+    {
+      "name": "full fluid top",
+      "active": true,
+      "certified_missing_corners": [
+        1,
+        2
+      ],
+      "exact_triangles": 240,
+      "round_trip_values": [
+        1.5612508802249426e-18,
+        1.023181173576311e-13,
+        1.0231812413389468e-13
+      ],
+      "central_pixels": 256
+    },
+    {
+      "name": "full-height fluid",
+      "active": true,
+      "certified_missing_corners": [
+        1,
+        2
+      ],
+      "exact_triangles": 240,
+      "round_trip_values": [
+        1.040834333740268e-18,
+        6.821209856721147e-14,
+        6.821210534347505e-14
+      ],
+      "central_pixels": 256
+    },
+    {
+      "name": "full over elevated channel",
+      "active": true,
+      "certified_missing_corners": [
+        1,
+        2
+      ],
+      "exact_triangles": 240,
+      "round_trip_values": [
+        1.5612508802249426e-18,
+        1.023181173576311e-13,
+        1.0231812413389468e-13
+      ],
+      "central_pixels": 256
+    },
+    {
+      "name": "signed byte 31 inset",
+      "active": true,
+      "certified_missing_corners": [
+        1,
+        2
+      ],
+      "exact_triangles": 0,
+      "round_trip_values": [
+        1.561250570032213e-18,
+        1.5612506734297895e-18
+      ],
+      "central_pixels": 256
+    },
+    {
+      "name": "only original triangle missing corner 1",
+      "active": true,
+      "certified_missing_corners": [
+        1
+      ],
+      "exact_triangles": 120,
+      "round_trip_values": [
+        -11931.25,
+        1.023181173576311e-13
+      ],
+      "central_pixels": 256
+    },
+    {
+      "name": "only original triangle missing corner 2",
+      "active": true,
+      "certified_missing_corners": [
+        2
+      ],
+      "exact_triangles": 120,
+      "round_trip_values": [
+        -11931.25,
+        1.5612508802249426e-18,
+        1.0231812413389468e-13
+      ],
+      "central_pixels": 256
+    },
+    {
+      "name": "laterally cropped top",
+      "active": false,
+      "certified_missing_corners": [],
+      "exact_triangles": 0,
+      "round_trip_values": [
+        0.0
+      ],
+      "central_pixels": 256
+    },
+    {
+      "name": "low partial fluid",
+      "active": false,
+      "certified_missing_corners": [],
+      "exact_triangles": 0,
+      "round_trip_values": [
+        0.0
+      ],
+      "central_pixels": 256
+    },
+    {
+      "name": "flat normal on sloping actual geometry",
+      "active": false,
+      "certified_missing_corners": [],
+      "exact_triangles": 0,
+      "round_trip_values": [
+        0.0
+      ],
+      "central_pixels": 256
+    },
+    {
+      "name": "falling top",
+      "active": false,
+      "certified_missing_corners": [],
+      "exact_triangles": 0,
+      "round_trip_values": [
+        0.0
+      ],
+      "central_pixels": 256
+    },
+    {
+      "name": "glass",
+      "active": false,
+      "certified_missing_corners": [],
+      "exact_triangles": 0,
+      "round_trip_values": [
+        0.0
+      ],
+      "central_pixels": 256
+    },
+    {
+      "name": "lower face of elevated channel",
+      "active": false,
+      "certified_missing_corners": [],
+      "exact_triangles": 0,
+      "round_trip_values": [
+        0.0
+      ],
+      "central_pixels": 256
+    },
+    {
+      "name": "cutout",
+      "active": false,
+      "certified_missing_corners": [],
+      "exact_triangles": 0,
+      "round_trip_values": [
+        -11931.25
+      ],
+      "central_pixels": 256
+    }
+  ],
+  "original_ground_filters": [
+    {
+      "filter": 0,
+      "identical_pixels": 2304,
+      "shadowed": 480,
+      "lit": 1824,
+      "partial": 0
+    },
+    {
+      "filter": 1,
+      "identical_pixels": 2304,
+      "shadowed": 368,
+      "lit": 1728,
+      "partial": 208
+    },
+    {
+      "filter": 2,
+      "identical_pixels": 2304,
+      "shadowed": 264,
+      "lit": 1632,
+      "partial": 408
+    },
+    {
+      "filter": 3,
+      "identical_pixels": 2304,
+      "shadowed": 368,
+      "lit": 1728,
+      "partial": 208
+    }
+  ],
+  "changed_first_layer_pixels": 912,
+  "scope": "Real pack shadow vertex and fragment, packed Sodium-style material and midpoint bytes. Raw R32F single and combined RGBA16/R32F two-target writes."
+}

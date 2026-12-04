@@ -223,6 +223,13 @@ vec3 resolveWaterOptics(vec3 nativeScene, ivec2 pixel, ivec2 size) {
         int steps, outcome;
         bool hit = traceWaterSceneClassified(surfaceView + up * 0.01, reflectedDirection,
                             hitPixel, hitView, hitRGB, hitDistance, hitConfidence, steps, outcome);
+#ifdef AURORA_WATER_LAKE_ACTIVE
+        if (hit && waterLakeSubmergedHit(surfaceView, surfaceView + up * 0.01,
+                                         reflectedDirection, hitPixel, hitView)) {
+            hit = false;
+            outcome = WATER_TRACE_OCCLUDED;
+        }
+#endif
 #ifdef AURORA_WATER_DIAGNOSTIC_ACTIVE
 #if WATER_SCREEN_REFLECTIONS != 0
         waterDiagnosticReflection=outcome;

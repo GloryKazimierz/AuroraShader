@@ -62,6 +62,10 @@ def water_optics_configurations():
     for variant in variants:
         for path in sorted(SHADERS.glob('*.vsh')):
             yield path.stem, dict(enabled, **variant)
+    # Exercise both target layouts and both consumers of the lake surface record.
+    for caustics in (0, 1):
+        for program in ('shadow', 'gbuffers_water', 'composite1'):
+            yield program, dict(enabled, WATER_LAKE_GUARD=1, WATER_CAUSTICS=caustics)
     # The reflected sky can also be selected independently of screen reflections.
     for variant in ({}, {'WATER_SCREEN_REFLECTIONS':0}, {'AURORA_ENABLED':0},
                     {'IRIS_FEATURE_PER_BUFFER_BLENDING':False}, {'DEBUG_VIEW':7},

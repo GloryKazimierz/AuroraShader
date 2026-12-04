@@ -9,7 +9,7 @@
 const int colortex7Format = RGBA32F;
 */
 const bool colortex7Clear = true;
-const vec4 colortex7ClearColor = vec4(0.0);
+const vec4 colortex7ClearColor = vec4(0.0, 0.0, 0.0, 0.0);
 
 vec4 captureWaterDebugSurface(vec3 viewPosition, vec3 normalView, vec2 worldDx,
                               vec2 worldDy, int waterSurface, float windowDepth) {

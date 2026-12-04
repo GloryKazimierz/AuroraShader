@@ -1,0 +1,149 @@
+{
+  "shader": "849dc2aa607555f61a05a812d3178f5572fc33981787623cf9bb24a8b94ebdbc",
+  "gl": {
+    "vendor": "Intel",
+    "renderer": "Intel(R) Iris(R) Xe Graphics",
+    "version": "3.3.0 - Build 31.0.101.3962",
+    "glsl_version": "3.30 - Build 31.0.101.3962",
+    "major": 3,
+    "minor": 3,
+    "profile_mask": 2,
+    "profile": "compatibility",
+    "max_texture_size": 16384,
+    "max_texture_units": 32,
+    "max_draw_buffers": 8,
+    "max_color_attachments": 8
+  },
+  "scope": "Actual native 2048x2048 R32F triangle tags, 24-bit nearest and opaque depths, 128 m orthographic span, fixed solar XZ direction, depth span 256 m centred at camera. Finite rectangular pool. Captures default dimensions from pack; matrices mimic a camera-centred orthographic light, not a live Iris shadow transform. Changing x_offset moves only the map. Composite uses each optical path own forward source over. No temporal pass or game.",
+  "frames": [
+    {
+      "case": "lake",
+      "light_deg": 0.0,
+      "x_offset_m": 0.0,
+      "camera": [
+        36.770284171932055,
+        0.25,
+        80.0
+      ],
+      "forward": {
+        "true_wet": 782,
+        "rejected": 725,
+        "outside": 57,
+        "outside_rejected": 0,
+        "inside": 725,
+        "inside_rejected": 725,
+        "outside_water_selected": 0
+      },
+      "composite": {
+        "true_wet": 750,
+        "rejected": 709,
+        "outside": 41,
+        "outside_rejected": 0,
+        "inside": 709,
+        "inside_rejected": 709,
+        "outside_water_selected": 0
+      }
+    },
+    {
+      "case": "lake",
+      "light_deg": 42.0,
+      "x_offset_m": 0.0,
+      "camera": [
+        36.770284171932055,
+        0.25,
+        80.0
+      ],
+      "forward": {
+        "true_wet": 782,
+        "rejected": 782,
+        "inside": 782,
+        "inside_rejected": 782,
+        "outside_water_selected": 0
+      },
+      "composite": {
+        "true_wet": 750,
+        "rejected": 750,
+        "inside": 750,
+        "inside_rejected": 750,
+        "outside_water_selected": 0
+      }
+    },
+    {
+      "case": "standing",
+      "light_deg": 0.0,
+      "x_offset_m": 0.0,
+      "camera": [
+        56.39822221460025,
+        1.6,
+        56.39822221460025
+      ],
+      "forward": {
+        "true_wet": 102,
+        "rejected": 82,
+        "outside": 19,
+        "outside_rejected": 0,
+        "inside": 83,
+        "inside_rejected": 82
+      },
+      "composite": {}
+    },
+    {
+      "case": "standing",
+      "light_deg": 42.0,
+      "x_offset_m": 0.0,
+      "camera": [
+        56.39822221460025,
+        1.6,
+        56.39822221460025
+      ],
+      "forward": {
+        "true_wet": 102,
+        "rejected": 86,
+        "outside": 16,
+        "outside_rejected": 0,
+        "inside": 86,
+        "inside_rejected": 86
+      },
+      "composite": {}
+    },
+    {
+      "case": "ledge",
+      "light_deg": 0.0,
+      "x_offset_m": 0.0,
+      "camera": [
+        87.84069390168543,
+        1.95,
+        80.0
+      ],
+      "forward": {
+        "true_wet": 34,
+        "rejected": 0,
+        "outside": 34,
+        "outside_rejected": 0,
+        "outside_water_selected": 0
+      },
+      "composite": {}
+    },
+    {
+      "case": "ledge",
+      "light_deg": 42.0,
+      "x_offset_m": 0.0,
+      "camera": [
+        87.84069390168543,
+        1.95,
+        80.0
+      ],
+      "forward": {
+        "true_wet": 34,
+        "rejected": 17,
+        "outside": 17,
+        "outside_rejected": 0,
+        "inside": 17,
+        "inside_rejected": 17,
+        "outside_water_selected": 0
+      },
+      "composite": {}
+    }
+  ],
+  "motion": []
+}

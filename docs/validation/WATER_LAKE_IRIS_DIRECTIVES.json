@@ -1,0 +1,446 @@
+{
+  "ok": true,
+  "iris": {
+    "name": "iris-fabric-1.10.5+mc1.21.11.jar",
+    "version": "1.10.5+mc1.21.11",
+    "sha256": "616d64a2522a7c864835175fd929c675b8d00a7fa37c8cc3c601f6034b90a09e",
+    "game_version": "1.21.11",
+    "bundled": {
+      "antlr4-runtime-4.13.1.jar": "8e07b800ff81b68f1581af6d5fc3f2f376889ec99f4946bef957914a5b4b4631",
+      "glsl-transformer-3.0.0-pre3.jar": "92531f3ddada790c4be93fe45d9908709be5ee4ea065ad770511342758fd7447",
+      "jcpp-1.4.14.jar": "1d115a6fd07ee28db7c33b87c41e912361dd037fa8e5202ccfb4ed264d668d54"
+    }
+  },
+  "shader_sha256": "b14b2263eef62c62284d7cd01aa92b1199d2e38a9f82c6acf9f7617e440c9a5a",
+  "programs": 160,
+  "profiles": [
+    "default",
+    "capable",
+    "lake",
+    "history_fft",
+    "debug"
+  ],
+  "observations": [
+    {
+      "program": "default--begin.csh",
+      "directive": "workGroups",
+      "literal": "ivec3(1,1,1)",
+      "actual": "1,1,1"
+    },
+    {
+      "program": "default--begin1.csh",
+      "directive": "workGroups",
+      "literal": "ivec3(1,1,1)",
+      "actual": "1,1,1"
+    },
+    {
+      "program": "default--begin2.csh",
+      "directive": "workGroups",
+      "literal": "ivec3(1,1,1)",
+      "actual": "1,1,1"
+    },
+    {
+      "program": "default--composite2.fsh",
+      "directive": "colortex3ClearColor",
+      "literal": "vec4(0.0, 0.0, 0.0, 0.0)",
+      "actual": "0.0,0.0,0.0,0.0"
+    },
+    {
+      "program": "default--composite2.fsh",
+      "directive": "colortex4ClearColor",
+      "literal": "vec4(0.0, 0.0, 0.0, 0.0)",
+      "actual": "0.0,0.0,0.0,0.0"
+    },
+    {
+      "program": "default--deferred.fsh",
+      "directive": "colortex1ClearColor",
+      "literal": "vec4(0.5, 0.5, 0.5, 0.0)",
+      "actual": "0.5,0.5,0.5,0.0"
+    },
+    {
+      "program": "default--deferred.fsh",
+      "directive": "colortex2ClearColor",
+      "literal": "vec4(0.0, 0.0, 0.0, 0.0)",
+      "actual": "0.0,0.0,0.0,0.0"
+    },
+    {
+      "program": "default--deferred.fsh",
+      "directive": "colortex5ClearColor",
+      "literal": "vec4(0.0, 0.0, 0.0, 0.0)",
+      "actual": "0.0,0.0,0.0,0.0"
+    },
+    {
+      "program": "default--deferred.fsh",
+      "directive": "colortex6ClearColor",
+      "literal": "vec4(1.0, 0.0, 0.0, 0.0)",
+      "actual": "1.0,0.0,0.0,0.0"
+    },
+    {
+      "program": "default--prepare.fsh",
+      "directive": "colortex0ClearColor",
+      "literal": "vec4(0.0, 0.0, 0.0, 1.0)",
+      "actual": "0.0,0.0,0.0,1.0"
+    },
+    {
+      "program": "default--setup.csh",
+      "directive": "workGroups",
+      "literal": "ivec3(1,1,1)",
+      "actual": "1,1,1"
+    },
+    {
+      "program": "capable--begin.csh",
+      "directive": "workGroups",
+      "literal": "ivec3(1,1,1)",
+      "actual": "1,1,1"
+    },
+    {
+      "program": "capable--begin1.csh",
+      "directive": "workGroups",
+      "literal": "ivec3(1,1,1)",
+      "actual": "1,1,1"
+    },
+    {
+      "program": "capable--begin2.csh",
+      "directive": "workGroups",
+      "literal": "ivec3(1,1,1)",
+      "actual": "1,1,1"
+    },
+    {
+      "program": "capable--composite2.fsh",
+      "directive": "colortex3ClearColor",
+      "literal": "vec4(0.0, 0.0, 0.0, 0.0)",
+      "actual": "0.0,0.0,0.0,0.0"
+    },
+    {
+      "program": "capable--composite2.fsh",
+      "directive": "colortex4ClearColor",
+      "literal": "vec4(0.0, 0.0, 0.0, 0.0)",
+      "actual": "0.0,0.0,0.0,0.0"
+    },
+    {
+      "program": "capable--deferred.fsh",
+      "directive": "colortex1ClearColor",
+      "literal": "vec4(0.5, 0.5, 0.5, 0.0)",
+      "actual": "0.5,0.5,0.5,0.0"
+    },
+    {
+      "program": "capable--deferred.fsh",
+      "directive": "colortex2ClearColor",
+      "literal": "vec4(0.0, 0.0, 0.0, 0.0)",
+      "actual": "0.0,0.0,0.0,0.0"
+    },
+    {
+      "program": "capable--deferred.fsh",
+      "directive": "colortex5ClearColor",
+      "literal": "vec4(0.0, 0.0, 0.0, 0.0)",
+      "actual": "0.0,0.0,0.0,0.0"
+    },
+    {
+      "program": "capable--deferred.fsh",
+      "directive": "colortex6ClearColor",
+      "literal": "vec4(1.0, 0.0, 0.0, 0.0)",
+      "actual": "1.0,0.0,0.0,0.0"
+    },
+    {
+      "program": "capable--prepare.fsh",
+      "directive": "colortex0ClearColor",
+      "literal": "vec4(0.0, 0.0, 0.0, 1.0)",
+      "actual": "0.0,0.0,0.0,1.0"
+    },
+    {
+      "program": "capable--setup.csh",
+      "directive": "workGroups",
+      "literal": "ivec3(1,1,1)",
+      "actual": "1,1,1"
+    },
+    {
+      "program": "lake--begin.csh",
+      "directive": "workGroups",
+      "literal": "ivec3(1,1,1)",
+      "actual": "1,1,1"
+    },
+    {
+      "program": "lake--begin1.csh",
+      "directive": "workGroups",
+      "literal": "ivec3(1,1,1)",
+      "actual": "1,1,1"
+    },
+    {
+      "program": "lake--begin2.csh",
+      "directive": "workGroups",
+      "literal": "ivec3(1,1,1)",
+      "actual": "1,1,1"
+    },
+    {
+      "program": "lake--composite2.fsh",
+      "directive": "colortex3ClearColor",
+      "literal": "vec4(0.0, 0.0, 0.0, 0.0)",
+      "actual": "0.0,0.0,0.0,0.0"
+    },
+    {
+      "program": "lake--composite2.fsh",
+      "directive": "colortex4ClearColor",
+      "literal": "vec4(0.0, 0.0, 0.0, 0.0)",
+      "actual": "0.0,0.0,0.0,0.0"
+    },
+    {
+      "program": "lake--deferred.fsh",
+      "directive": "colortex1ClearColor",
+      "literal": "vec4(0.5, 0.5, 0.5, 0.0)",
+      "actual": "0.5,0.5,0.5,0.0"
+    },
+    {
+      "program": "lake--deferred.fsh",
+      "directive": "colortex2ClearColor",
+      "literal": "vec4(0.0, 0.0, 0.0, 0.0)",
+      "actual": "0.0,0.0,0.0,0.0"
+    },
+    {
+      "program": "lake--deferred.fsh",
+      "directive": "colortex5ClearColor",
+      "literal": "vec4(0.0, 0.0, 0.0, 0.0)",
+      "actual": "0.0,0.0,0.0,0.0"
+    },
+    {
+      "program": "lake--deferred.fsh",
+      "directive": "colortex6ClearColor",
+      "literal": "vec4(1.0, 0.0, 0.0, 0.0)",
+      "actual": "1.0,0.0,0.0,0.0"
+    },
+    {
+      "program": "lake--deferred.fsh",
+      "directive": "colortex7ClearColor",
+      "literal": "vec4(0.0, 0.0, 0.0, 0.0)",
+      "actual": "0.0,0.0,0.0,0.0"
+    },
+    {
+      "program": "lake--deferred.fsh",
+      "directive": "colortex8ClearColor",
+      "literal": "vec4(0.0, 0.0, 0.0, 0.0)",
+      "actual": "0.0,0.0,0.0,0.0"
+    },
+    {
+      "program": "lake--deferred.fsh",
+      "directive": "colortex9ClearColor",
+      "literal": "vec4(-1.0, 0.0, 0.0, 0.0)",
+      "actual": "-1.0,0.0,0.0,0.0"
+    },
+    {
+      "program": "lake--deferred1.fsh",
+      "directive": "colortex10ClearColor",
+      "literal": "vec4(-1.0,0.0,0.0,0.0)",
+      "actual": "-1.0,0.0,0.0,0.0"
+    },
+    {
+      "program": "lake--prepare.fsh",
+      "directive": "colortex0ClearColor",
+      "literal": "vec4(0.0, 0.0, 0.0, 1.0)",
+      "actual": "0.0,0.0,0.0,1.0"
+    },
+    {
+      "program": "lake--setup.csh",
+      "directive": "workGroups",
+      "literal": "ivec3(1,1,1)",
+      "actual": "1,1,1"
+    },
+    {
+      "program": "lake--shadow.fsh",
+      "directive": "shadowcolor0ClearColor",
+      "literal": "vec4(0.0, 0.0, 0.0, 0.0)",
+      "actual": "0.0,0.0,0.0,0.0"
+    },
+    {
+      "program": "history_fft--begin.csh",
+      "directive": "workGroups",
+      "literal": "ivec3(2,64,1)",
+      "actual": "2,64,1"
+    },
+    {
+      "program": "history_fft--begin1.csh",
+      "directive": "workGroups",
+      "literal": "ivec3(2,64,1)",
+      "actual": "2,64,1"
+    },
+    {
+      "program": "history_fft--begin2.csh",
+      "directive": "workGroups",
+      "literal": "ivec3(2,1,1)",
+      "actual": "2,1,1"
+    },
+    {
+      "program": "history_fft--composite1.fsh",
+      "directive": "colortex13ClearColor",
+      "literal": "vec4(0.0, 0.0, 0.0, 0.0)",
+      "actual": "0.0,0.0,0.0,0.0"
+    },
+    {
+      "program": "history_fft--composite1.fsh",
+      "directive": "colortex14ClearColor",
+      "literal": "vec4(0.0, 0.0, 0.0, 0.0)",
+      "actual": "0.0,0.0,0.0,0.0"
+    },
+    {
+      "program": "history_fft--composite2.fsh",
+      "directive": "colortex3ClearColor",
+      "literal": "vec4(0.0, 0.0, 0.0, 0.0)",
+      "actual": "0.0,0.0,0.0,0.0"
+    },
+    {
+      "program": "history_fft--composite2.fsh",
+      "directive": "colortex4ClearColor",
+      "literal": "vec4(0.0, 0.0, 0.0, 0.0)",
+      "actual": "0.0,0.0,0.0,0.0"
+    },
+    {
+      "program": "history_fft--composite5.fsh",
+      "directive": "colortex12ClearColor",
+      "literal": "vec4(0.0, 0.0, 0.0, 0.0)",
+      "actual": "0.0,0.0,0.0,0.0"
+    },
+    {
+      "program": "history_fft--deferred.fsh",
+      "directive": "colortex1ClearColor",
+      "literal": "vec4(0.5, 0.5, 0.5, 0.0)",
+      "actual": "0.5,0.5,0.5,0.0"
+    },
+    {
+      "program": "history_fft--deferred.fsh",
+      "directive": "colortex2ClearColor",
+      "literal": "vec4(0.0, 0.0, 0.0, 0.0)",
+      "actual": "0.0,0.0,0.0,0.0"
+    },
+    {
+      "program": "history_fft--deferred.fsh",
+      "directive": "colortex5ClearColor",
+      "literal": "vec4(0.0, 0.0, 0.0, 0.0)",
+      "actual": "0.0,0.0,0.0,0.0"
+    },
+    {
+      "program": "history_fft--deferred.fsh",
+      "directive": "colortex6ClearColor",
+      "literal": "vec4(1.0, 0.0, 0.0, 0.0)",
+      "actual": "1.0,0.0,0.0,0.0"
+    },
+    {
+      "program": "history_fft--deferred.fsh",
+      "directive": "colortex7ClearColor",
+      "literal": "vec4(0.0, 0.0, 0.0, 0.0)",
+      "actual": "0.0,0.0,0.0,0.0"
+    },
+    {
+      "program": "history_fft--deferred.fsh",
+      "directive": "colortex8ClearColor",
+      "literal": "vec4(0.0, 0.0, 0.0, 0.0)",
+      "actual": "0.0,0.0,0.0,0.0"
+    },
+    {
+      "program": "history_fft--deferred.fsh",
+      "directive": "colortex9ClearColor",
+      "literal": "vec4(-1.0, 0.0, 0.0, 0.0)",
+      "actual": "-1.0,0.0,0.0,0.0"
+    },
+    {
+      "program": "history_fft--deferred1.fsh",
+      "directive": "colortex10ClearColor",
+      "literal": "vec4(-1.0,0.0,0.0,0.0)",
+      "actual": "-1.0,0.0,0.0,0.0"
+    },
+    {
+      "program": "history_fft--prepare.fsh",
+      "directive": "colortex0ClearColor",
+      "literal": "vec4(0.0, 0.0, 0.0, 1.0)",
+      "actual": "0.0,0.0,0.0,1.0"
+    },
+    {
+      "program": "history_fft--setup.csh",
+      "directive": "workGroups",
+      "literal": "ivec3(16,8,1)",
+      "actual": "16,8,1"
+    },
+    {
+      "program": "history_fft--shadow.fsh",
+      "directive": "shadowcolor0ClearColor",
+      "literal": "vec4(0.0, 0.0, 0.0, 0.0)",
+      "actual": "0.0,0.0,0.0,0.0"
+    },
+    {
+      "program": "history_fft--shadow.fsh",
+      "directive": "shadowcolor1ClearColor",
+      "literal": "vec4(0.0, 0.0, 0.0, 0.0)",
+      "actual": "0.0,0.0,0.0,0.0"
+    },
+    {
+      "program": "debug--begin.csh",
+      "directive": "workGroups",
+      "literal": "ivec3(1,1,1)",
+      "actual": "1,1,1"
+    },
+    {
+      "program": "debug--begin1.csh",
+      "directive": "workGroups",
+      "literal": "ivec3(1,1,1)",
+      "actual": "1,1,1"
+    },
+    {
+      "program": "debug--begin2.csh",
+      "directive": "workGroups",
+      "literal": "ivec3(1,1,1)",
+      "actual": "1,1,1"
+    },
+    {
+      "program": "debug--composite2.fsh",
+      "directive": "colortex3ClearColor",
+      "literal": "vec4(0.0, 0.0, 0.0, 0.0)",
+      "actual": "0.0,0.0,0.0,0.0"
+    },
+    {
+      "program": "debug--composite2.fsh",
+      "directive": "colortex4ClearColor",
+      "literal": "vec4(0.0, 0.0, 0.0, 0.0)",
+      "actual": "0.0,0.0,0.0,0.0"
+    },
+    {
+      "program": "debug--deferred.fsh",
+      "directive": "colortex1ClearColor",
+      "literal": "vec4(0.5, 0.5, 0.5, 0.0)",
+      "actual": "0.5,0.5,0.5,0.0"
+    },
+    {
+      "program": "debug--deferred.fsh",
+      "directive": "colortex2ClearColor",
+      "literal": "vec4(0.0, 0.0, 0.0, 0.0)",
+      "actual": "0.0,0.0,0.0,0.0"
+    },
+    {
+      "program": "debug--deferred.fsh",
+      "directive": "colortex5ClearColor",
+      "literal": "vec4(0.0, 0.0, 0.0, 0.0)",
+      "actual": "0.0,0.0,0.0,0.0"
+    },
+    {
+      "program": "debug--deferred.fsh",
+      "directive": "colortex6ClearColor",
+      "literal": "vec4(1.0, 0.0, 0.0, 0.0)",
+      "actual": "1.0,0.0,0.0,0.0"
+    },
+    {
+      "program": "debug--gbuffers_water.fsh",
+      "directive": "colortex7ClearColor",
+      "literal": "vec4(0.0, 0.0, 0.0, 0.0)",
+      "actual": "0.0,0.0,0.0,0.0"
+    },
+    {
+      "program": "debug--prepare.fsh",
+      "directive": "colortex0ClearColor",
+      "literal": "vec4(0.0, 0.0, 0.0, 1.0)",
+      "actual": "0.0,0.0,0.0,1.0"
+    },
+    {
+      "program": "debug--setup.csh",
+      "directive": "workGroups",
+      "literal": "ivec3(1,1,1)",
+      "actual": "1,1,1"
+    }
+  ],
+  "errors": []
+}
