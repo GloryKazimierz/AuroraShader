@@ -1,5 +1,6 @@
 #version 330 compatibility
 #include "/lib/water_optics_settings.glsl"
+#include "/lib/water_impact_owner.glsl"
 #include "/lib/water_refraction_settings.glsl"
 uniform sampler2D colortex1, colortex5, colortex6, colortex7, colortex8, colortex9;
 uniform sampler2D depthtex0, depthtex1;
@@ -40,6 +41,9 @@ void main(){
         vec4 scene=texelFetch(colortex5,pixel,0);
         vec4 record=texelFetch(colortex7,pixel,0);
         vec4 owner=texelFetch(colortex8,pixel,0);
+#ifdef AURORA_WATER_IMPACT_ACTIVE
+        owner = waterImpactOpticalOwner(owner);
+#endif
         vec4 bedNormal=texelFetch(colortex1,pixel,0);
         float bedDepth=texelFetch(colortex6,pixel,0).r;
         float opaque=texelFetch(depthtex1,pixel,0).r;

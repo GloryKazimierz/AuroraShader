@@ -23,10 +23,15 @@
 #endif
 flat in int waterSurface;
 #ifndef AURORA_WATER_FALLING_STREAKS_ACTIVE
+#ifndef AURORA_WATER_IMPACT_ACTIVE
 #define waterMask waterSurface
 #endif
-#ifdef AURORA_WATER_UNDERWATER_ACTIVE
+#endif
+#if defined(AURORA_WATER_UNDERWATER_ACTIVE) || defined(AURORA_WATER_IMPACT_ACTIVE)
 in float waterInterfaceHeight;
+#endif
+#ifdef AURORA_WATER_IMPACT_ACTIVE
+in vec2 waterImpactEvidence;
 #endif
 #ifndef WRITE_SURFACE_DATA
 in vec3 normalView;
@@ -69,9 +74,8 @@ layout(location = 0) out vec4 color;
 
 void main() {
 #ifdef APPLY_WATER_STYLE
-#ifdef AURORA_WATER_FALLING_STREAKS_ACTIVE
-    // Exterior falling faces use class 2 in this varying only. All existing
-    // capture, refraction and shadow consumers keep their binary water mask.
+#if defined(AURORA_WATER_FALLING_STREAKS_ACTIVE) || defined(AURORA_WATER_IMPACT_ACTIVE)
+    // The binary mask also covers an explicitly tagged falling-water face.
     int waterMask = min(waterSurface, 1);
 #endif
     vec2 waterWorldDx = vec2(0.0);
@@ -127,7 +131,12 @@ void main() {
 #endif
 #ifdef AURORA_WATER_OPTICS_ACTIVE
     captureWaterOpticsSurface(fogView, normalView, lmcoord, waterWorldDx, waterWorldDy,
+#ifdef AURORA_WATER_IMPACT_ACTIVE
+        waterMask, blendFunc, color, gl_FragCoord.z, waterSurface, waterInterfaceHeight,
+        waterImpactEvidence, waterOpticsSurface, waterOpticsOwnership);
+#else
         waterMask, blendFunc, color, gl_FragCoord.z, waterOpticsSurface, waterOpticsOwnership);
+#endif
 #ifdef AURORA_WATER_UNDERWATER_ACTIVE
     captureWaterExitSurface(fogView, normalView, lmcoord, waterWorldDx, waterWorldDy,
         waterMask, waterInterfaceHeight, blendFunc, color, gl_FragCoord.z, waterOpticsSurface, waterOpticsOwnership);

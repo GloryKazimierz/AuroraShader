@@ -1,0 +1,974 @@
+{
+  "ok": true,
+  "shader_sha256": "19d0f8483da04f3713f0462e05b6e59bf24cff7ab6f2b43ffc6b2cf2380595a6",
+  "gl": {
+    "vendor": "Intel",
+    "renderer": "Intel(R) Iris(R) Xe Graphics",
+    "version": "3.3.0 - Build 31.0.101.3962",
+    "glsl_version": "3.30 - Build 31.0.101.3962",
+    "major": 3,
+    "minor": 3,
+    "profile_mask": 2,
+    "profile": "compatibility",
+    "max_texture_size": 16384,
+    "max_texture_units": 32,
+    "max_draw_buffers": 8,
+    "max_color_attachments": 8
+  },
+  "viewport": [
+    144,
+    112
+  ],
+  "scenes": [
+    {
+      "interior_target": 0,
+      "interior_changed": 0,
+      "enclosed_hole_pixels": 0,
+      "scene": "packed-rim-trim",
+      "eye": [
+        0.67,
+        1.47,
+        3.26
+      ],
+      "world_face": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "packed_midblock": true,
+      "mesh_bottom_m": 0.001,
+      "ordinary_receiver_pixels": 990,
+      "sole_sheet_pixels": 8767,
+      "tagged_falling_top": 0,
+      "blocked_pixels": 0,
+      "cropped_optical_top": 6259,
+      "geom_target_pixels": 0,
+      "changed_inside_target": 0,
+      "changed_rgb": 0,
+      "mean_changed_linear_rgb_delta": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "nearest_m": null,
+      "farthest_m": null,
+      "max_abs_luma_change": 0.0,
+      "mean_luma_change": 0.0
+    },
+    {
+      "interior_target": 0,
+      "interior_changed": 0,
+      "enclosed_hole_pixels": 0,
+      "scene": "packed-rim-trim-oblique",
+      "eye": [
+        -1.3,
+        1.8,
+        3.0
+      ],
+      "world_face": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "packed_midblock": true,
+      "mesh_bottom_m": 0.001,
+      "ordinary_receiver_pixels": 677,
+      "sole_sheet_pixels": 7891,
+      "tagged_falling_top": 0,
+      "blocked_pixels": 0,
+      "cropped_optical_top": 6786,
+      "geom_target_pixels": 0,
+      "changed_inside_target": 0,
+      "changed_rgb": 0,
+      "mean_changed_linear_rgb_delta": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "nearest_m": null,
+      "farthest_m": null,
+      "max_abs_luma_change": 0.0,
+      "mean_luma_change": 0.0
+    },
+    {
+      "interior_target": 34,
+      "interior_changed": 0,
+      "enclosed_hole_pixels": 0,
+      "scene": "distant",
+      "eye": [
+        3.02,
+        6.61,
+        14.67
+      ],
+      "world_face": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "packed_midblock": true,
+      "mesh_bottom_m": 0.001,
+      "ordinary_receiver_pixels": 1976,
+      "sole_sheet_pixels": 1161,
+      "tagged_falling_top": 0,
+      "blocked_pixels": 33,
+      "cropped_optical_top": 0,
+      "geom_target_pixels": 87,
+      "changed_inside_target": 0,
+      "changed_rgb": 0,
+      "mean_changed_linear_rgb_delta": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "nearest_m": null,
+      "farthest_m": null,
+      "max_abs_luma_change": 0.0,
+      "mean_luma_change": 0.0
+    },
+    {
+      "interior_target": 752,
+      "interior_changed": 752,
+      "enclosed_hole_pixels": 0,
+      "scene": "torch",
+      "eye": [
+        0.67,
+        1.47,
+        3.26
+      ],
+      "world_face": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "packed_midblock": true,
+      "mesh_bottom_m": 0.001,
+      "ordinary_receiver_pixels": 7344,
+      "sole_sheet_pixels": 8767,
+      "tagged_falling_top": 0,
+      "blocked_pixels": 0,
+      "cropped_optical_top": 0,
+      "geom_target_pixels": 1821,
+      "changed_inside_target": 1805,
+      "changed_rgb": 1853,
+      "mean_changed_linear_rgb_delta": [
+        0.051340263314782385,
+        0.023197870743770055,
+        0.004743919025803024
+      ],
+      "nearest_m": 0.0010327422002377453,
+      "farthest_m": 0.36097409030817407,
+      "max_abs_luma_change": 0.10127134898789227,
+      "mean_luma_change": 0.02784856809033005
+    },
+    {
+      "interior_target": 752,
+      "interior_changed": 752,
+      "enclosed_hole_pixels": 0,
+      "scene": "packed-join-0",
+      "eye": [
+        0.67,
+        1.47,
+        3.26
+      ],
+      "world_face": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "packed_midblock": true,
+      "mesh_bottom_m": 0.001,
+      "ordinary_receiver_pixels": 7344,
+      "sole_sheet_pixels": 8767,
+      "tagged_falling_top": 0,
+      "blocked_pixels": 0,
+      "cropped_optical_top": 0,
+      "geom_target_pixels": 1821,
+      "changed_inside_target": 1805,
+      "changed_rgb": 1853,
+      "mean_changed_linear_rgb_delta": [
+        0.08517409974575461,
+        0.08098359675791479,
+        0.07178688434913102
+      ],
+      "nearest_m": 0.0010327422002377453,
+      "farthest_m": 0.36097409030817407,
+      "max_abs_luma_change": 0.29517616856023665,
+      "mean_luma_change": 0.08121049505721528
+    },
+    {
+      "interior_target": 752,
+      "interior_changed": 752,
+      "enclosed_hole_pixels": 0,
+      "scene": "packed-join-1",
+      "eye": [
+        3.26,
+        1.47,
+        -0.67
+      ],
+      "world_face": [
+        1.0,
+        0.0,
+        -0.0
+      ],
+      "packed_midblock": true,
+      "mesh_bottom_m": 0.001,
+      "ordinary_receiver_pixels": 7344,
+      "sole_sheet_pixels": 8767,
+      "tagged_falling_top": 0,
+      "blocked_pixels": 0,
+      "cropped_optical_top": 0,
+      "geom_target_pixels": 1822,
+      "changed_inside_target": 1806,
+      "changed_rgb": 1852,
+      "mean_changed_linear_rgb_delta": [
+        0.08576890045563745,
+        0.08154958471671937,
+        0.07229215797785163
+      ],
+      "nearest_m": 0.0010468972517539967,
+      "farthest_m": 0.3607151455957395,
+      "max_abs_luma_change": 0.3071539151787757,
+      "mean_luma_change": 0.0817782250322672
+    },
+    {
+      "interior_target": 752,
+      "interior_changed": 752,
+      "enclosed_hole_pixels": 0,
+      "scene": "packed-join-2",
+      "eye": [
+        -0.67,
+        1.47,
+        -3.26
+      ],
+      "world_face": [
+        -0.0,
+        0.0,
+        -1.0
+      ],
+      "packed_midblock": true,
+      "mesh_bottom_m": 0.001,
+      "ordinary_receiver_pixels": 7344,
+      "sole_sheet_pixels": 8767,
+      "tagged_falling_top": 0,
+      "blocked_pixels": 0,
+      "cropped_optical_top": 0,
+      "geom_target_pixels": 1821,
+      "changed_inside_target": 1805,
+      "changed_rgb": 1853,
+      "mean_changed_linear_rgb_delta": [
+        0.08528966168961973,
+        0.0810928545727385,
+        0.07188008264857115
+      ],
+      "nearest_m": 0.0010327422002377453,
+      "farthest_m": 0.36097409030817407,
+      "max_abs_luma_change": 0.2946172881834209,
+      "mean_luma_change": 0.08131993363286259
+    },
+    {
+      "interior_target": 752,
+      "interior_changed": 752,
+      "enclosed_hole_pixels": 0,
+      "scene": "packed-join-3",
+      "eye": [
+        -3.26,
+        1.47,
+        0.67
+      ],
+      "world_face": [
+        -1.0,
+        0.0,
+        0.0
+      ],
+      "packed_midblock": true,
+      "mesh_bottom_m": 0.001,
+      "ordinary_receiver_pixels": 7344,
+      "sole_sheet_pixels": 8767,
+      "tagged_falling_top": 0,
+      "blocked_pixels": 0,
+      "cropped_optical_top": 0,
+      "geom_target_pixels": 1822,
+      "changed_inside_target": 1806,
+      "changed_rgb": 1852,
+      "mean_changed_linear_rgb_delta": [
+        0.08562663596899894,
+        0.08141508002485878,
+        0.07217742021137256
+      ],
+      "nearest_m": 0.0010468972517539967,
+      "farthest_m": 0.3607151455957395,
+      "max_abs_luma_change": 0.3061940906047821,
+      "mean_luma_change": 0.0816434977800493
+    },
+    {
+      "interior_target": 752,
+      "interior_changed": 0,
+      "enclosed_hole_pixels": 0,
+      "scene": "packed-trim",
+      "eye": [
+        0.67,
+        1.47,
+        3.26
+      ],
+      "world_face": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "packed_midblock": true,
+      "mesh_bottom_m": 0.02,
+      "ordinary_receiver_pixels": 7344,
+      "sole_sheet_pixels": 0,
+      "tagged_falling_top": 0,
+      "blocked_pixels": 8569,
+      "cropped_optical_top": 0,
+      "geom_target_pixels": 1821,
+      "changed_inside_target": 0,
+      "changed_rgb": 0,
+      "mean_changed_linear_rgb_delta": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "nearest_m": null,
+      "farthest_m": null,
+      "max_abs_luma_change": 0.0,
+      "mean_luma_change": 0.0
+    },
+    {
+      "interior_target": 850,
+      "interior_changed": 0,
+      "enclosed_hole_pixels": 0,
+      "scene": "packed-trim-oblique",
+      "eye": [
+        -1.3,
+        1.8,
+        3.0
+      ],
+      "world_face": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "packed_midblock": true,
+      "mesh_bottom_m": 0.02,
+      "ordinary_receiver_pixels": 7578,
+      "sole_sheet_pixels": 0,
+      "tagged_falling_top": 0,
+      "blocked_pixels": 7727,
+      "cropped_optical_top": 0,
+      "geom_target_pixels": 2072,
+      "changed_inside_target": 0,
+      "changed_rgb": 0,
+      "mean_changed_linear_rgb_delta": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "nearest_m": null,
+      "farthest_m": null,
+      "max_abs_luma_change": 0.0,
+      "mean_luma_change": 0.0
+    },
+    {
+      "interior_target": 753,
+      "interior_changed": 753,
+      "enclosed_hole_pixels": 0,
+      "scene": "straight",
+      "eye": [
+        0.67,
+        1.47,
+        3.26
+      ],
+      "world_face": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "packed_midblock": false,
+      "mesh_bottom_m": 0.0,
+      "ordinary_receiver_pixels": 7344,
+      "sole_sheet_pixels": 8784,
+      "tagged_falling_top": 0,
+      "blocked_pixels": 0,
+      "cropped_optical_top": 0,
+      "geom_target_pixels": 1824,
+      "changed_inside_target": 1808,
+      "changed_rgb": 1853,
+      "mean_changed_linear_rgb_delta": [
+        0.08517409974575461,
+        0.08098359675791479,
+        0.07178688434913102
+      ],
+      "nearest_m": 3.274220023774532e-05,
+      "farthest_m": 0.35997409030817407,
+      "max_abs_luma_change": 0.29517616856023665,
+      "mean_luma_change": 0.08121049505721528,
+      "diagnostic_coverage_changed": 1853,
+      "mean_changed_foam_coverage_increase": 0.09700640510843886,
+      "peak_foam_coverage_increase": 0.35248228907585144,
+      "animated_contact_pixels": 1852
+    },
+    {
+      "interior_target": 849,
+      "interior_changed": 849,
+      "enclosed_hole_pixels": 0,
+      "scene": "reverse-angle",
+      "eye": [
+        -1.3,
+        1.8,
+        3.0
+      ],
+      "world_face": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "packed_midblock": false,
+      "mesh_bottom_m": 0.0,
+      "ordinary_receiver_pixels": 7578,
+      "sole_sheet_pixels": 7905,
+      "tagged_falling_top": 0,
+      "blocked_pixels": 0,
+      "cropped_optical_top": 0,
+      "geom_target_pixels": 2066,
+      "changed_inside_target": 1962,
+      "changed_rgb": 2062,
+      "mean_changed_linear_rgb_delta": [
+        0.10945899254677656,
+        0.10408367331489328,
+        0.09236242182401057
+      ],
+      "nearest_m": 4.263459438424988e-05,
+      "farthest_m": 0.35587397114743435,
+      "max_abs_luma_change": 0.42139734215885405,
+      "mean_luma_change": 0.10438019182594996
+    },
+    {
+      "interior_target": 929,
+      "interior_changed": 929,
+      "enclosed_hole_pixels": 0,
+      "scene": "slope",
+      "eye": [
+        0.67,
+        1.47,
+        3.26
+      ],
+      "world_face": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "packed_midblock": false,
+      "mesh_bottom_m": 0.0,
+      "ordinary_receiver_pixels": 7344,
+      "sole_sheet_pixels": 8784,
+      "tagged_falling_top": 0,
+      "blocked_pixels": 0,
+      "cropped_optical_top": 0,
+      "geom_target_pixels": 2262,
+      "changed_inside_target": 2241,
+      "changed_rgb": 2297,
+      "mean_changed_linear_rgb_delta": [
+        0.09152893875804631,
+        0.08699743112838679,
+        0.07696914164901662
+      ],
+      "nearest_m": 1.8587025795824275e-05,
+      "farthest_m": 0.35988105375119295,
+      "max_abs_luma_change": 0.30932065485008065,
+      "mean_luma_change": 0.08723678715004182
+    },
+    {
+      "interior_target": 753,
+      "interior_changed": 0,
+      "enclosed_hole_pixels": 0,
+      "scene": "suspended",
+      "eye": [
+        0.67,
+        1.47,
+        3.26
+      ],
+      "world_face": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "packed_midblock": false,
+      "mesh_bottom_m": 0.3,
+      "ordinary_receiver_pixels": 7344,
+      "sole_sheet_pixels": 0,
+      "tagged_falling_top": 0,
+      "blocked_pixels": 5544,
+      "cropped_optical_top": 0,
+      "geom_target_pixels": 1824,
+      "changed_inside_target": 0,
+      "changed_rgb": 0,
+      "mean_changed_linear_rgb_delta": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "nearest_m": null,
+      "farthest_m": null,
+      "max_abs_luma_change": 0.0,
+      "mean_luma_change": 0.0
+    },
+    {
+      "interior_target": 753,
+      "interior_changed": 0,
+      "enclosed_hole_pixels": 0,
+      "scene": "trim-2cm",
+      "eye": [
+        0.67,
+        1.47,
+        3.26
+      ],
+      "world_face": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "packed_midblock": false,
+      "mesh_bottom_m": 0.02,
+      "ordinary_receiver_pixels": 7344,
+      "sole_sheet_pixels": 0,
+      "tagged_falling_top": 0,
+      "blocked_pixels": 8575,
+      "cropped_optical_top": 0,
+      "geom_target_pixels": 1824,
+      "changed_inside_target": 0,
+      "changed_rgb": 0,
+      "mean_changed_linear_rgb_delta": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "nearest_m": null,
+      "farthest_m": null,
+      "max_abs_luma_change": 0.0,
+      "mean_luma_change": 0.0
+    },
+    {
+      "interior_target": 849,
+      "interior_changed": 0,
+      "enclosed_hole_pixels": 0,
+      "scene": "trim-2cm-oblique",
+      "eye": [
+        -1.3,
+        1.8,
+        3.0
+      ],
+      "world_face": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "packed_midblock": false,
+      "mesh_bottom_m": 0.02,
+      "ordinary_receiver_pixels": 7578,
+      "sole_sheet_pixels": 0,
+      "tagged_falling_top": 0,
+      "blocked_pixels": 7732,
+      "cropped_optical_top": 0,
+      "geom_target_pixels": 2066,
+      "changed_inside_target": 0,
+      "changed_rgb": 0,
+      "mean_changed_linear_rgb_delta": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "nearest_m": null,
+      "farthest_m": null,
+      "max_abs_luma_change": 0.0,
+      "mean_luma_change": 0.0
+    },
+    {
+      "interior_target": 439,
+      "interior_changed": 0,
+      "enclosed_hole_pixels": 0,
+      "scene": "visible-rail",
+      "eye": [
+        0.67,
+        1.47,
+        3.26
+      ],
+      "world_face": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "packed_midblock": false,
+      "mesh_bottom_m": 0.0,
+      "ordinary_receiver_pixels": 6732,
+      "sole_sheet_pixels": 5096,
+      "tagged_falling_top": 0,
+      "blocked_pixels": 0,
+      "cropped_optical_top": 0,
+      "geom_target_pixels": 1259,
+      "changed_inside_target": 0,
+      "changed_rgb": 0,
+      "mean_changed_linear_rgb_delta": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "nearest_m": null,
+      "farthest_m": null,
+      "max_abs_luma_change": 0.0,
+      "mean_luma_change": 0.0
+    },
+    {
+      "interior_target": 0,
+      "interior_changed": 0,
+      "enclosed_hole_pixels": 0,
+      "scene": "eighth-gap",
+      "eye": [
+        0.67,
+        1.47,
+        3.26
+      ],
+      "world_face": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "packed_midblock": false,
+      "mesh_bottom_m": 0.0,
+      "ordinary_receiver_pixels": 989,
+      "sole_sheet_pixels": 8784,
+      "tagged_falling_top": 0,
+      "blocked_pixels": 0,
+      "cropped_optical_top": 5743,
+      "geom_target_pixels": 0,
+      "changed_inside_target": 0,
+      "changed_rgb": 0,
+      "mean_changed_linear_rgb_delta": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "nearest_m": null,
+      "farthest_m": null,
+      "max_abs_luma_change": 0.0,
+      "mean_luma_change": 0.0
+    },
+    {
+      "interior_target": 0,
+      "interior_changed": 0,
+      "enclosed_hole_pixels": 0,
+      "scene": "pool-gap",
+      "eye": [
+        0.67,
+        1.47,
+        3.26
+      ],
+      "world_face": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "packed_midblock": false,
+      "mesh_bottom_m": 0.0,
+      "ordinary_receiver_pixels": 989,
+      "sole_sheet_pixels": 8784,
+      "tagged_falling_top": 0,
+      "blocked_pixels": 0,
+      "cropped_optical_top": 5202,
+      "geom_target_pixels": 0,
+      "changed_inside_target": 0,
+      "changed_rgb": 0,
+      "mean_changed_linear_rgb_delta": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "nearest_m": null,
+      "farthest_m": null,
+      "max_abs_luma_change": 0.0,
+      "mean_luma_change": 0.0
+    },
+    {
+      "interior_target": 781,
+      "interior_changed": 0,
+      "enclosed_hole_pixels": 0,
+      "scene": "distinct-base",
+      "eye": [
+        0.67,
+        1.47,
+        3.26
+      ],
+      "world_face": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "packed_midblock": false,
+      "mesh_bottom_m": 0.0,
+      "ordinary_receiver_pixels": 6196,
+      "sole_sheet_pixels": 8784,
+      "tagged_falling_top": 0,
+      "blocked_pixels": 0,
+      "cropped_optical_top": 0,
+      "geom_target_pixels": 1911,
+      "changed_inside_target": 0,
+      "changed_rgb": 0,
+      "mean_changed_linear_rgb_delta": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "nearest_m": null,
+      "farthest_m": null,
+      "max_abs_luma_change": 0.0,
+      "mean_luma_change": 0.0
+    },
+    {
+      "interior_target": 0,
+      "interior_changed": 0,
+      "enclosed_hole_pixels": 0,
+      "scene": "perspective-overlap",
+      "eye": [
+        0.67,
+        1.47,
+        3.26
+      ],
+      "world_face": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "packed_midblock": false,
+      "mesh_bottom_m": -0.9,
+      "ordinary_receiver_pixels": 7344,
+      "sole_sheet_pixels": 1992,
+      "tagged_falling_top": 0,
+      "blocked_pixels": 4442,
+      "cropped_optical_top": 0,
+      "geom_target_pixels": 0,
+      "changed_inside_target": 0,
+      "changed_rgb": 0,
+      "mean_changed_linear_rgb_delta": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "nearest_m": null,
+      "farthest_m": null,
+      "max_abs_luma_change": 0.0,
+      "mean_luma_change": 0.0
+    },
+    {
+      "interior_target": 753,
+      "interior_changed": 0,
+      "enclosed_hole_pixels": 0,
+      "scene": "glass-front",
+      "eye": [
+        0.67,
+        1.47,
+        3.26
+      ],
+      "world_face": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "packed_midblock": false,
+      "mesh_bottom_m": 0.0,
+      "ordinary_receiver_pixels": 7344,
+      "sole_sheet_pixels": 0,
+      "tagged_falling_top": 0,
+      "blocked_pixels": 8784,
+      "cropped_optical_top": 0,
+      "geom_target_pixels": 1824,
+      "changed_inside_target": 0,
+      "changed_rgb": 0,
+      "mean_changed_linear_rgb_delta": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "nearest_m": null,
+      "farthest_m": null,
+      "max_abs_luma_change": 0.0,
+      "mean_luma_change": 0.0
+    },
+    {
+      "interior_target": 753,
+      "interior_changed": 0,
+      "enclosed_hole_pixels": 0,
+      "scene": "glass-back",
+      "eye": [
+        0.67,
+        1.47,
+        3.26
+      ],
+      "world_face": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "packed_midblock": false,
+      "mesh_bottom_m": 0.0,
+      "ordinary_receiver_pixels": 7344,
+      "sole_sheet_pixels": 0,
+      "tagged_falling_top": 0,
+      "blocked_pixels": 8784,
+      "cropped_optical_top": 0,
+      "geom_target_pixels": 1824,
+      "changed_inside_target": 0,
+      "changed_rgb": 0,
+      "mean_changed_linear_rgb_delta": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "nearest_m": null,
+      "farthest_m": null,
+      "max_abs_luma_change": 0.0,
+      "mean_luma_change": 0.0
+    },
+    {
+      "interior_target": 0,
+      "interior_changed": 0,
+      "enclosed_hole_pixels": 0,
+      "scene": "falling-top",
+      "eye": [
+        0.67,
+        1.47,
+        3.26
+      ],
+      "world_face": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "packed_midblock": false,
+      "mesh_bottom_m": 0.0,
+      "ordinary_receiver_pixels": 0,
+      "sole_sheet_pixels": 8784,
+      "tagged_falling_top": 7344,
+      "blocked_pixels": 0,
+      "cropped_optical_top": 0,
+      "geom_target_pixels": 0,
+      "changed_inside_target": 0,
+      "changed_rgb": 0,
+      "mean_changed_linear_rgb_delta": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "nearest_m": null,
+      "farthest_m": null,
+      "max_abs_luma_change": 0.0,
+      "mean_luma_change": 0.0
+    },
+    {
+      "interior_target": 753,
+      "interior_changed": 0,
+      "enclosed_hole_pixels": 0,
+      "scene": "side-of-still",
+      "eye": [
+        0.67,
+        1.47,
+        3.26
+      ],
+      "world_face": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "packed_midblock": false,
+      "mesh_bottom_m": 0.0,
+      "ordinary_receiver_pixels": 7344,
+      "sole_sheet_pixels": 0,
+      "tagged_falling_top": 0,
+      "blocked_pixels": 8784,
+      "cropped_optical_top": 0,
+      "geom_target_pixels": 1824,
+      "changed_inside_target": 0,
+      "changed_rgb": 0,
+      "mean_changed_linear_rgb_delta": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "nearest_m": null,
+      "farthest_m": null,
+      "max_abs_luma_change": 0.0,
+      "mean_luma_change": 0.0
+    },
+    {
+      "interior_target": 753,
+      "interior_changed": 0,
+      "enclosed_hole_pixels": 0,
+      "scene": "pool-alone",
+      "eye": [
+        0.67,
+        1.47,
+        3.26
+      ],
+      "world_face": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "packed_midblock": false,
+      "mesh_bottom_m": 0.0,
+      "ordinary_receiver_pixels": 7344,
+      "sole_sheet_pixels": 0,
+      "tagged_falling_top": 0,
+      "blocked_pixels": 0,
+      "cropped_optical_top": 0,
+      "geom_target_pixels": 1824,
+      "changed_inside_target": 0,
+      "changed_rgb": 0,
+      "mean_changed_linear_rgb_delta": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "nearest_m": null,
+      "farthest_m": null,
+      "max_abs_luma_change": 0.0,
+      "mean_luma_change": 0.0
+    },
+    {
+      "interior_target": 753,
+      "interior_changed": 0,
+      "enclosed_hole_pixels": 0,
+      "scene": "dark",
+      "eye": [
+        0.67,
+        1.47,
+        3.26
+      ],
+      "world_face": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "packed_midblock": false,
+      "mesh_bottom_m": 0.0,
+      "ordinary_receiver_pixels": 7344,
+      "sole_sheet_pixels": 8784,
+      "tagged_falling_top": 0,
+      "blocked_pixels": 0,
+      "cropped_optical_top": 0,
+      "geom_target_pixels": 1824,
+      "changed_inside_target": 0,
+      "changed_rgb": 0,
+      "mean_changed_linear_rgb_delta": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "nearest_m": null,
+      "farthest_m": null,
+      "max_abs_luma_change": 0.0,
+      "mean_luma_change": 0.0
+    }
+  ],
+  "scope": "Real terrain vertices and production water shader at both settings, GPU additive normalized-byte ownership and overwrite surface data, independent matching 24-bit front-depth raster, production composite1. Synthetic light, horizontal opaque bed and far-to-near geometry. No Minecraft world, hidden flow connectivity or FPS inference."
+}

@@ -5,6 +5,9 @@
 #include "/lib/water_foam_model.glsl"
 #include "/lib/water_foam_history.glsl"
 #include "/lib/water_interface_lighting.glsl"
+#ifdef AURORA_WATER_IMPACT_ACTIVE
+#include "/lib/water_impact_foam.glsl"
+#endif
 
 float waterFoamShoreDistance(vec3 waterView, ivec2 size, vec2 worldDx, vec2 worldDy) {
     // Evidence from four known visible land points around a 0.45-block ring.
@@ -46,6 +49,10 @@ vec3 resolveWaterFoam(vec3 resolvedScene, ivec2 pixel, ivec2 size, out vec4 hist
        ||max(max(abs(upPosition.x),abs(upPosition.y)),abs(upPosition.z))<=1e-6
        ||max(max(abs(shadowLightPosition.x),abs(shadowLightPosition.y)),abs(shadowLightPosition.z))<=1e-6)return resolvedScene;
     vec4 surface=texelFetch(colortex7,pixel,0),owner=texelFetch(colortex8,pixel,0);
+#ifdef AURORA_WATER_IMPACT_ACTIVE
+    bool ordinaryReceiver = owner.a == 0.0;
+    owner = waterImpactOpticalOwner(owner);
+#endif
     float depth=texelFetch(depthtex0,pixel,0).r;
     if(!waterTraceFinite4(surface)||!waterTraceFinite4(owner)||!waterFoamFinite(depth)
        ||abs(owner.r*255.0-1.0)>.002||owner.a!=0.0
@@ -82,6 +89,12 @@ vec3 resolveWaterFoam(vec3 resolvedScene, ivec2 pixel, ivec2 size, out vec4 hist
         historyState=vec4(coverage,age,waterFoamOctEncode(worldNormal));
         historyMetadata=vec2(depth,float(frameCounter+1));
     }
+#endif
+#ifdef AURORA_WATER_IMPACT_ACTIVE
+    // Only the current frame proves the falling sheet still meets this pool.
+    // Keep transient impact out of the persistent crest/shore history.
+    if (ordinaryReceiver && max(owner.g, owner.b) > 0.0)
+        coverage = max(coverage, waterImpactCoverage(point, playerPoint, size, dx, dy, position));
 #endif
 #ifdef AURORA_WATER_DIAGNOSTIC_ACTIVE
     waterDiagnosticFoam=coverage;

@@ -470,7 +470,8 @@ struct RenderSpec {
     std::string vertex, fragment, terrainMesh, sourceOverBackground;
     ImageSpec target;
     std::vector<ColorTargetSpec> colorTargets;
-    int readTarget = 0;
+    int readTarget = 0, additiveTarget = -1;
+    bool captureAll = false;
     std::vector<TextureSpec> textures;
     std::vector<UniformSpec> uniforms;
 };
@@ -497,6 +498,14 @@ RenderSpec readRender(const std::string& path) {
             if (!result.sourceOverBackground.empty()) throw Failure("manifest", "Duplicate source-over background");
             result.sourceOverBackground = quoted(line);
             absolutePath(result.sourceOverBackground);
+        } else if (directive == "capture_all") {
+            if (result.captureAll) throw Failure("manifest", "Duplicate capture flag");
+            result.captureAll = true;
+        } else if (directive == "additive_target") {
+            if (result.additiveTarget != -1) throw Failure("manifest", "Duplicate additive target");
+            result.additiveTarget = integer(token(line));
+            if (result.additiveTarget < 1 || result.additiveTarget > 7)
+                throw Failure("manifest", "Additive auxiliary slot must be in [1,7]");
         } else if (directive == "terrain_mesh") {
             if (!result.terrainMesh.empty()) throw Failure("manifest", "Duplicate terrain mesh");
             result.terrainMesh = quoted(line);
@@ -799,7 +808,8 @@ void drawFullscreenTriangle() {
 }
 
 std::vector<std::string> render(const GlApi& gl, const GlInfo& info, const RenderSpec& spec,
-                                std::vector<GLuint64>* elapsedNanoseconds = nullptr) {
+                                std::vector<GLuint64>* elapsedNanoseconds = nullptr,
+                                const std::string& pairedVertex = {}, const std::string& pairedFragment = {}) {
     std::vector<std::string> inactiveBindings;
     if (spec.target.width > info.maxTextureSize || spec.target.height > info.maxTextureSize
         || spec.textures.size() > static_cast<std::size_t>(info.maxTextureUnits))
@@ -809,6 +819,14 @@ std::vector<std::string> render(const GlApi& gl, const GlInfo& info, const Rende
             throw Failure("render limits", "Color target mapping exceeds driver draw-buffer or attachment limits");
     Program program(gl);
     program.build(spec.vertex, spec.fragment);
+    std::optional<Program> paired;
+    if (!pairedVertex.empty()) {
+        if (!elapsedNanoseconds || !spec.terrainMesh.empty() || spec.additiveTarget >= 0 ||
+            !spec.sourceOverBackground.empty())
+            throw Failure("timing", "Paired timing requires an overwrite-only fullscreen draw");
+        paired.emplace(gl);
+        paired->build(pairedVertex, pairedFragment);
+    }
     RenderObjects objects(gl);
     gl.ActiveTexture(GL_TEXTURE0);
     gl.GenFramebuffers(1, &objects.framebuffer);
@@ -858,6 +876,19 @@ std::vector<std::string> render(const GlApi& gl, const GlInfo& info, const Rende
         checkGl("texture upload " + input.name);
     }
     for (const auto& uniform : spec.uniforms) setUniform(gl, program.id(), uniform, inactiveBindings);
+    if (paired) {
+        gl.UseProgram(paired->id());
+        for (std::size_t index = 0; index < spec.textures.size(); ++index) {
+            const auto& name = spec.textures[index].name;
+            GLint location = gl.GetUniformLocation(paired->id(), name.c_str());
+            if (location < 0) continue;
+            if (uniformType(gl, paired->id(), name) != GL_SAMPLER_2D)
+                throw Failure("sampler type", "Texture binding requires an active sampler2D: " + name);
+            gl.Uniform1i(location, static_cast<GLint>(index));
+        }
+        for (const auto& uniform : spec.uniforms) setUniform(gl, paired->id(), uniform, inactiveBindings);
+        gl.UseProgram(program.id());
+    }
     gl.ActiveTexture(GL_TEXTURE0);
     glMatrixMode(GL_TEXTURE); glLoadIdentity();
     glMatrixMode(GL_PROJECTION); glLoadIdentity();
@@ -871,6 +902,18 @@ std::vector<std::string> render(const GlApi& gl, const GlInfo& info, const Rende
     // ClearBufferfv avoids the legacy glClearColor state/clamping path.
     const GLfloat sentinel[] = {-11931.25f, -719.5f, -37.25f, -13.0f};
     for (const auto& target : spec.colorTargets) gl.ClearBufferfv(GL_COLOR, target.slot, sentinel);
+    if (spec.additiveTarget >= 0) {
+        if (elapsedNanoseconds) throw Failure("render", "Additive state must be cleared before each timed draw");
+        if (std::none_of(spec.colorTargets.begin(), spec.colorTargets.end(),
+                 [&](const ColorTargetSpec& t) { return t.slot == spec.additiveTarget; }))
+            throw Failure("render", "Additive attachment is not routed");
+        const GLfloat zero[4]{};
+        gl.ClearBufferfv(GL_COLOR, spec.additiveTarget, zero);
+        auto enable = Context::loadFunction<PFNGLENABLEIPROC>("glEnablei");
+        auto factors = Context::loadFunction<PFNGLBLENDFUNCSEPARATEIPROC>("glBlendFuncSeparatei");
+        enable(GL_BLEND, spec.additiveTarget);
+        factors(spec.additiveTarget,GL_ONE,GL_ONE,GL_ONE,GL_ONE);
+    }
     checkGl("render setup");
     if (!spec.sourceOverBackground.empty()) {
         if (elapsedNanoseconds) throw Failure("render", "A background must be restored before each timed draw");
@@ -906,13 +949,18 @@ std::vector<std::string> render(const GlApi& gl, const GlInfo& info, const Rende
         GLint bits = 0;
         query(GL_TIME_ELAPSED, GL_QUERY_COUNTER_BITS, &bits);
         if (bits <= 0) throw Failure("timing", "Elapsed timer query unavailable");
-        for (int i = 0; i < 6; ++i) draw();
+        // Each four-draw block is A, B, B, A. Switch programs outside the queries.
+        auto select = [&](std::size_t index) {
+            if (paired) gl.UseProgram(index % 4 == 1 || index % 4 == 2 ? paired->id() : program.id());
+        };
+        for (int i = 0; i < (paired ? 16 : 6); ++i) { select(i); draw(); }
         glFinish();
         // Queue independent draws, then retrieve results to avoid timing host waits.
-        std::array<GLuint, 25> ids{};
+        std::vector<GLuint> ids(paired ? 64 : 25);
         gen(static_cast<GLsizei>(ids.size()), ids.data());
-        for (GLuint id : ids) {
-            begin(GL_TIME_ELAPSED, id);
+        for (std::size_t i = 0; i < ids.size(); ++i) {
+            select(i);
+            begin(GL_TIME_ELAPSED, ids[i]);
             draw();
             end(GL_TIME_ELAPSED);
         }
@@ -933,6 +981,15 @@ std::vector<std::string> render(const GlApi& gl, const GlInfo& info, const Rende
     glReadPixels(0, 0, spec.target.width, spec.target.height, GL_RGBA, GL_FLOAT, output.data());
     checkGl("pixel readback");
     writePixelsFile(spec.target.path, output);
+    if (spec.captureAll) {
+        for (const auto& target : spec.colorTargets) {
+            if (target.slot == spec.readTarget) continue;
+            glReadBuffer(GL_COLOR_ATTACHMENT0 + static_cast<GLenum>(target.attachment));
+            glReadPixels(0,0,spec.target.width,spec.target.height,GL_RGBA,GL_FLOAT,output.data());
+            checkGl("additional target readback");
+            writePixelsFile(spec.target.path + ".slot" + std::to_string(target.slot), output);
+        }
+    }
     return inactiveBindings;
 }
 
@@ -1109,9 +1166,12 @@ int main(int argc, char** argv) {
             absolutePath(argv[2]); absolutePath(argv[3]);
         } else if (command == "--compile-batch" && argc == 3) {
             cases = readBatch(argv[2]);
+        } else if (command == "--time-render-pair" && argc == 5) {
+            spec = readRender(argv[2]);
+            absolutePath(argv[3]); absolutePath(argv[4]);
         } else if ((command == "--render" || command == "--time-render") && argc == 3) {
             spec = readRender(argv[2]);
-        } else throw Failure("arguments", "Usage: --probe | --compile VERTEX FRAGMENT | --compile-batch MANIFEST | --render MANIFEST | --time-render MANIFEST | --water-blend-check VERTEX FRAGMENT | --depth-storage-check VERTEX FRAGMENT");
+        } else throw Failure("arguments", "Usage: --probe | --compile VERTEX FRAGMENT | --compile-batch MANIFEST | --render MANIFEST | --time-render MANIFEST | --time-render-pair MANIFEST VERTEX_B FRAGMENT_B | --water-blend-check VERTEX FRAGMENT | --depth-storage-check VERTEX FRAGMENT");
         Context context;
         context.initialize(info);
         GlApi gl;
@@ -1128,6 +1188,8 @@ int main(int argc, char** argv) {
         if (command == "--depth-storage-check") depthResult = depthStorageCheck(gl,argv[2],argv[3]);
         if (command == "--water-blend-check") waterBlendResult = waterBlendCheck(gl,info,argv[2],argv[3]);
         std::vector<GLuint64> elapsedNanoseconds;
+        if (command == "--time-render-pair")
+            inactiveBindings = render(gl, info, spec, &elapsedNanoseconds, argv[3], argv[4]);
         if (command == "--time-render") inactiveBindings = render(gl, info, spec, &elapsedNanoseconds);
         if (command == "--render") inactiveBindings = render(gl, info, spec);
         std::cout << "{\"ok\":true,\"command\":" << jsonQuote(command)
@@ -1143,7 +1205,7 @@ int main(int argc, char** argv) {
         if (!depthResult.empty()) std::cout << ",\"depth_storage\":" << depthResult;
         if (!waterBlendResult.empty()) std::cout << ",\"water_blend\":" << waterBlendResult;
         if (!cases.empty()) std::cout << ",\"compiled\":" << completed << ",\"case_count\":" << cases.size();
-        if (command == "--render" || command == "--time-render") {
+        if (command == "--render" || command == "--time-render" || command == "--time-render-pair") {
             std::cout << ",\"width\":" << spec.target.width << ",\"height\":" << spec.target.height
                       << ",\"format\":" << jsonQuote(spec.target.format)
                       << ",\"output\":" << jsonQuote(spec.target.path)

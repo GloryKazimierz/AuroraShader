@@ -13,11 +13,15 @@ in vec2 mc_Entity;
 flat out int waterSurface;
 #include "/lib/water_underwater_settings.glsl"
 #include "/lib/water_falling_settings.glsl"
-#if defined(AURORA_WATER_UNDERWATER_ACTIVE) || defined(AURORA_WATER_FALLING_STREAKS_ACTIVE)
+#include "/lib/water_foam_settings.glsl"
+#if defined(AURORA_WATER_UNDERWATER_ACTIVE) || defined(AURORA_WATER_FALLING_STREAKS_ACTIVE) || defined(AURORA_WATER_IMPACT_ACTIVE)
 in vec4 at_midBlock;
 #endif
-#ifdef AURORA_WATER_UNDERWATER_ACTIVE
+#if defined(AURORA_WATER_UNDERWATER_ACTIVE) || defined(AURORA_WATER_IMPACT_ACTIVE)
 out float waterInterfaceHeight;
+#endif
+#ifdef AURORA_WATER_IMPACT_ACTIVE
+out vec2 waterImpactEvidence;
 #endif
 #endif
 #ifdef APPLY_FOLIAGE_WIND
@@ -41,7 +45,18 @@ void main() {
 #ifdef APPLY_WATER_STYLE
     int material = waterMaterialClass(mc_Entity);
     waterSurface = material != 0 ? 1 : 0;
-#ifdef AURORA_WATER_FALLING_STREAKS_ACTIVE
+#ifdef AURORA_WATER_IMPACT_ACTIVE
+    // X marks clipped pool corners. Y weights vertices lying on the cell bottom.
+    // The packed midpoint can truncate a 1 mm fluid inset to 31 instead of 32.
+    vec2 cornerOffset = abs(at_midBlock.xz);
+    bool wholeCorner = all(greaterThanEqual(cornerOffset, vec2(31.0)))
+        && all(lessThanEqual(cornerOffset, vec2(32.0)));
+    waterImpactEvidence.x = material == 1 && wholeCorner ? 0.0 : 1.0;
+    waterImpactEvidence.y = at_midBlock.y >= 31.0 && at_midBlock.y <= 32.0 ? 1.0 : 0.0;
+    // Keep ordinary receiving pools distinct from the top of the falling column.
+    if (material == 2) waterSurface = 3;
+#endif
+#if defined(AURORA_WATER_FALLING_STREAKS_ACTIVE) || defined(AURORA_WATER_IMPACT_ACTIVE)
     // Sodium can emit the reverse side of a fluid quad with a flipped normal.
     // Only a cardinal normal pointing away from its own block center is exterior.
     vec2 n = gl_Normal.xz;
@@ -49,7 +64,7 @@ void main() {
     if (material == 2 && abs(gl_Normal.y) < 0.06 && max(abs(n.x), abs(n.y)) > 0.98
         && centerOffset >= 30.0 && centerOffset <= 33.0) waterSurface = 2;
 #endif
-#ifdef AURORA_WATER_UNDERWATER_ACTIVE
+#if defined(AURORA_WATER_UNDERWATER_ACTIVE) || defined(AURORA_WATER_IMPACT_ACTIVE)
     // Signed 1/64-block vertex->center offset: a real bottom is near height0.
     // This distinguishes Sodium's reversed top quad from a downward bottom face.
     waterInterfaceHeight = 0.5 - at_midBlock.y / 64.0;

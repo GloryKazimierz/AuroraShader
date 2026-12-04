@@ -12,7 +12,7 @@ The vertex stage checks the offset from the vertex to its block center against t
 
 ### What moves and what lights it
 
-The strands model a small amount of air carried in a thin sheet. Two widths of irregular strands follow the existing world-space current. At normal speed they descend 2.56 blocks per second. Local lightmap color makes them cool in daylight and warm by a torch. At grazing angles, surface reflection progressively hides the scattered light. This draw covers the falling sheet itself. A splash on the receiving pool would require separate evidence of contact.
+The strands model a small amount of air carried in a thin sheet. Two widths of irregular strands follow the existing world-space current. At normal speed they descend 2.56 blocks per second. Local lightmap color makes them cool in daylight and warm by a torch. At grazing angles, surface reflection progressively hides the scattered light. This draw covers the falling sheet itself. The optional impact effect reads the visible sheet and receiving pool together. [Waterfall impact foam](WATER_IMPACT_FOAM.md)
 
 A pixel looking at a distant waterfall may cover several bright strands and dark gaps. The shader separates the strand profile into its mean and three spatial frequencies. Fading the unresolved frequencies retains the mean illumination. At 32 blocks the mean added linear luminance measured 0.03347, against 0.03351 in a 16 × 16 subpixel reference. The first prototype faded the whole contribution to zero. In this view, per-pixel RMS error fell from 0.03770 to 0.01484 with the first release and to 0.01405 with the current filter. [Material, angle and motion readbacks](validation/WATER_FALLING_PASSBAND_GEOMETRY.json)
 

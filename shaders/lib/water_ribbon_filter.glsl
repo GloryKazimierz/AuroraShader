@@ -7,6 +7,9 @@ bool waterRibbonNeighbor(ivec2 pixel, ivec2 size, vec4 owner, vec3 centerView,
                          vec3 up, out vec3 ray, out float depth) {
     vec4 surface = texelFetch(colortex7, pixel, 0);
     vec4 otherOwner = texelFetch(colortex8, pixel, 0);
+#ifdef AURORA_WATER_IMPACT_ACTIVE
+    otherOwner = waterImpactOpticalOwner(otherOwner);
+#endif
     depth = surface.a;
     float front = texelFetch(depthtex0, pixel, 0).r;
     if (any(notEqual(otherOwner, owner)) || !waterTraceFinite4(surface)

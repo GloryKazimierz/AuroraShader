@@ -59,10 +59,16 @@ vec4 waterOpticsOpaqueOwnership(ivec2 pixel, ivec4 blendState) {
 #endif
 
 #ifdef APPLY_WATER_STYLE
+#include "/lib/water_foam_settings.glsl"
 #include "/lib/water_filtered_waves.glsl"
 void captureWaterOpticsSurface(vec3 viewPosition, vec3 normalView, vec2 lightmapUV,
     vec2 worldDx, vec2 worldDy, int waterSurface, ivec4 blendState,
+#ifdef AURORA_WATER_IMPACT_ACTIVE
+    vec4 nativeScene, float windowDepth, int waterKind, float heightInBlock,
+    vec2 impactEvidence, out vec4 surface, out vec4 ownership) {
+#else
     vec4 nativeScene, float windowDepth, out vec4 surface, out vec4 ownership) {
+#endif
     surface = vec4(0.0);
     ownership = vec4(1.0, 0.0, 0.0, 0.0);
     if (waterSurface != 1 || !waterOpticsSurfaceBlend(blendState)) return;
@@ -84,6 +90,27 @@ void captureWaterOpticsSurface(vec3 viewPosition, vec3 normalView, vec2 lightmap
     if (normalScale <= 1e-6 || upScale <= 1e-6 || viewScale <= 1e-6) return;
     vec3 normal = celestialUnit(normalView);
     float upDot = dot(normal, celestialUnit(upPosition));
+#ifdef AURORA_WATER_IMPACT_ACTIVE
+    if (waterKind == 2) {
+        // The vertex stage verified the outer face against its own block center.
+        // Check this side faces the camera before recording its geometry.
+        if (!(impactEvidence.y > 0.025) || abs(upDot) > 0.06
+            || dot(normal, celestialUnit(-viewPosition)) <= 0.03
+            || isnan(heightInBlock) || isinf(heightInBlock)
+            || heightInBlock < -0.0001 || heightInBlock > 1.0001) return;
+        vec3 axis = mat3(gbufferModelViewInverse) * normal;
+        if (any(isnan(axis)) || any(isinf(axis)) || abs(dot(axis, axis) - 1.0) > 0.002) return;
+        vec2 lateral = abs(axis.xz);
+        if (abs(axis.y) > 0.06 || max(lateral.x, lateral.y) < 0.98 || min(lateral.x, lateral.y) > 0.06) return;
+        vec2 cardinal = lateral.x > lateral.y ? vec2(sign(axis.x), 0.0) : vec2(0.0, sign(axis.z));
+        // Record metres above the cell base with the outward world axis and window depth.
+        // This nonunit vector cannot pass the optical-normal checks. Any second
+        // translucent layer raises 254 to the saturated blocker value of 255.
+        surface = vec4(2.0 * cardinal.x, clamp(heightInBlock, 0.0, 1.0), 2.0 * cardinal.y, windowDepth);
+        ownership = vec4(254.0 / 255.0, 0.0, 0.0, 0.0);
+        return;
+    }
+#endif
     // M1 owns one front-facing top interface only. Side faces/undersides retain
     // the native W3 result; wave animation cannot change the original face gate.
     if (upDot < 0.95 || dot(normal, celestialUnit(-viewPosition)) <= 0.0) return;
@@ -97,6 +124,10 @@ void captureWaterOpticsSurface(vec3 viewPosition, vec3 normalView, vec2 lightmap
     // Additive normalized-byte counter: exactly one qualifying layer is byte1.
     // The other channels are meaningful only when that count remains exactly1.
     ownership = vec4(1.0 / 255.0, levels, 0.0);
+#ifdef AURORA_WATER_IMPACT_ACTIVE
+    if (waterKind == 3) ownership.a = 2.0 / 255.0;
+    else if (impactEvidence.x > 1e-4) ownership.a = 3.0 / 255.0;
+#endif
 }
 #include "/lib/water_exit_capture.glsl"
 #endif

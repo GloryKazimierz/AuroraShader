@@ -56,6 +56,16 @@ class WaterProfileMenu {
         check(options.getStringOptions().containsKey(streaks) && defaults.getStringValueOrDefault(streaks).equals("2"),
               "Falling water intensity missing from Iris or unexpected default");
         int streakChecks = 0;
+        String impact = "WATER_IMPACT_FOAM";
+        check(options.getStringOptions().containsKey(impact) && defaults.getStringValueOrDefault(impact).equals("0"),
+              "Impact foam must be a manual option with default 0");
+        int impactChecks = 0;
+        var pages = properties.getSubScreenOptions();
+        check(properties.getMainScreenOptions().orElseThrow().contains("[WATER]") &&
+              pages.getOrDefault("WATER", List.of()).contains("[WATER_MOTION]") &&
+              Collections.frequency(pages.getOrDefault("WATER_MOTION", List.of()), impact) == 1,
+              "Impact foam is unreachable through Water > Water Motion");
+
         check(expected.equals(entries.get("WATER_AURORA").optionValues), "Coast inheritance differs");
 
         var transitions = new LinkedHashMap<String, List<String>>();
@@ -78,6 +88,13 @@ class WaterProfileMenu {
                           profiles.scan(options, manual).current.orElseThrow() == target,
                           "Manual filter lost in " + source.name + " -> " + target.name);
                     ++filterChecks;
+                    var contact = base.mutableCopy();
+                    contact.addAll(Map.of(impact, value));
+                    contact.addAll(target.optionValues);
+                    check(value.equals(contact.getStringValueOrDefault(impact)) &&
+                          profiles.scan(options, contact).current.orElseThrow() == target,
+                          "Manual impact foam lost in " + source.name + " -> " + target.name);
+                    ++impactChecks;
                 }
                 for (String value : List.of("0", "1", "2", "3")) {
                     var manual = base.mutableCopy();
@@ -112,6 +129,8 @@ class WaterProfileMenu {
         report.put("default", start.name);
         report.put("manual_filter_transitions", filterChecks);
         report.put("manual_falling_intensity_transitions", streakChecks);
+        report.put("manual_impact_foam_transitions", impactChecks);
+        report.put("impact_option_path", List.of("WATER", "WATER_MOTION", impact));
         report.put("boolean_options", options.getBooleanOptions().size());
         report.put("string_options", options.getStringOptions().size());
         report.put("menu_cycles", cycles);

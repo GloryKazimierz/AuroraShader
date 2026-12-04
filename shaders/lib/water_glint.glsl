@@ -16,6 +16,9 @@ vec3 applyWaterGlint(vec3 scene,ivec2 pixel,ivec2 size) {
     if(any(notEqual(textureSize(colortex7,0),size)) || any(notEqual(textureSize(colortex8,0),size))
        || any(notEqual(textureSize(depthtex0,0),size))) return scene;
     vec4 surface=texelFetch(colortex7,pixel,0),owner=texelFetch(colortex8,pixel,0);
+#ifdef AURORA_WATER_IMPACT_ACTIVE
+    owner = waterImpactOpticalOwner(owner);
+#endif
     float z=texelFetch(depthtex0,pixel,0).r;
     if(!waterTraceFinite4(surface) || !waterTraceFinite4(owner) || !(z>=0.0 && z<1.0)
         || !(surface.a>=0.0 && surface.a<1.0) || abs(z-surface.a)>1.0/16777215.0

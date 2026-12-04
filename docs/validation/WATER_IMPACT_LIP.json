@@ -1,0 +1,42 @@
+{
+  "ok": true,
+  "shader_sha256": "19d0f8483da04f3713f0462e05b6e59bf24cff7ab6f2b43ffc6b2cf2380595a6",
+  "gl": {
+    "vendor": "Intel",
+    "renderer": "Intel(R) Iris(R) Xe Graphics",
+    "version": "3.3.0 - Build 31.0.101.3962",
+    "glsl_version": "3.30 - Build 31.0.101.3962",
+    "major": 3,
+    "minor": 3,
+    "profile_mask": 2,
+    "profile": "compatibility",
+    "max_texture_size": 16384,
+    "max_texture_units": 32,
+    "max_draw_buffers": 8,
+    "max_color_attachments": 8
+  },
+  "viewport": [
+    256,
+    180
+  ],
+  "replaced_lip_texels": 251,
+  "move_toward_eye_m": 0.25,
+  "results": [
+    {
+      "owner_byte": 1,
+      "control_active_receivers": 1755,
+      "remaining_foam": 0
+    },
+    {
+      "owner_byte": 254,
+      "control_active_receivers": 1755,
+      "remaining_foam": 0
+    },
+    {
+      "owner_byte": 0,
+      "control_active_receivers": 1755,
+      "remaining_foam": 0
+    }
+  ],
+  "scope": "Controlled attachment perturbation after actual gbuffers_water capture. Only one central lip raster-line receives coherent nearer depth; channel-1 ordinary water, channel-254 falling side, and channel-0 foreground tested separately. Receivers all demonstrated active in the undisturbed scene. Production composite1 foam diagnostic."
+}

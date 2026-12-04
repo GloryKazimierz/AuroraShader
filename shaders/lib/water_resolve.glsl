@@ -1,6 +1,7 @@
 #ifndef AURORA_WATER_RESOLVE_INCLUDED
 #define AURORA_WATER_RESOLVE_INCLUDED
 #include "/lib/water_optics_settings.glsl"
+#include "/lib/water_impact_owner.glsl"
 #ifdef AURORA_WATER_OPTICS_ACTIVE
 #include "/lib/water_settings.glsl"
 #include "/lib/lighting_settings.glsl"
@@ -92,6 +93,9 @@ vec3 resolveWaterOptics(vec3 nativeScene, ivec2 pixel, ivec2 size) {
         || max(max(abs(shadowLightPosition.x), abs(shadowLightPosition.y)), abs(shadowLightPosition.z)) <= 1e-6) return nativeScene;
     vec4 surface = texelFetch(colortex7, pixel, 0);
     vec4 ownership = texelFetch(colortex8, pixel, 0);
+#ifdef AURORA_WATER_IMPACT_ACTIVE
+    ownership = waterImpactOpticalOwner(ownership);
+#endif
     float finalDepth = texelFetch(depthtex0, pixel, 0).r;
     float directShare = texelFetch(colortex9, pixel, 0).r;
     if (!waterTraceFinite4(surface) || !waterTraceFinite4(ownership)

@@ -71,6 +71,12 @@ def water_optics_configurations():
                     {'AURORA_ENABLED':0}, {'DEBUG_VIEW':7}, {'WATER_DIAGNOSTIC':2}):
         options = dict(enabled,WATER_AURORA_REFLECTION=1,WATER_AURORA_FILTER=1)
         yield 'composite1', {**options, **variant}
+    impact = dict(enabled, WATER_FOAM=1, WATER_IMPACT_FOAM=1)
+    for variant in ({}, {'WATER_DIAGNOSTIC':3}, {'WATER_FOAM':2}, {'WATER_REFRACTION':1},
+                    {'WATER_FOAM':0}, {'WATER_DIAGNOSTIC':2}, {'IRIS_FEATURE_PER_BUFFER_BLENDING':False},
+                    {'WATER_TEMPORAL':1}, {'WATER_FALLING_STREAKS':0, 'WATER_FLOW':0}):
+        for program in ('gbuffers_water', 'composite', 'composite1', 'composite5'):
+            yield program, {**impact, **variant}
     base_flow = dict(enabled, WATER_FLOW=1, WATER_FALLING_STREAKS=2)
     for variant in ({'WATER_FALLING_STREAKS':0}, {}, {'WATER_FALLING_STREAKS':1}, {'WATER_FALLING_STREAKS':3},
                     {'WATER_FLOW':0}, {'WATER_WAVES':0}, {'WATER_SURFACE_DETAIL':0}, {'WATER_DIAGNOSTIC':1},

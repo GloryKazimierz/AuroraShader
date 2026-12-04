@@ -228,6 +228,10 @@ value.WATER_REFRACTION.2=水平池＋严格128（实验）
 value.WATER_REFRACTION.3=RGB 水平水池
 option.WATER_REFRACTION.comment=先确认水平水面与水底区块，再解析折射。普通／RGB无法确认时保留同射线透光；严格128可能非常耗时。
 
+option.WATER_IMPACT_FOAM=瀑布落点泡沫
+value.WATER_IMPACT_FOAM.0=关闭
+value.WATER_IMPACT_FOAM.1=开启
+option.WATER_IMPACT_FOAM.comment=水帘与池面相接时，在可见落点产生一小片向外扩散的白沫。需要开启水体光学与水面泡沫。
 option.WATER_FALLING_STREAKS=瀑布水丝
 option.WATER_FALLING_STREAKS.comment=天光和火把照亮下落水帘中的细股气泡。需要开启水流方向。
 value.WATER_FALLING_STREAKS.0=关闭

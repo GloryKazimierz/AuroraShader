@@ -358,6 +358,22 @@ def test_foam_routes():
     require(options['WATER_FOAM']['default']=='0','Foam must remain opt-in')
     require(load_profiles(ROOT)['WATER_ULTRA']['WATER_FOAM']=='2','Persistent foam preset')
     source=expand(SHADERS/'composite1.fsh')
+    require(options['WATER_IMPACT_FOAM']['default']=='0','Impact foam must remain opt-in')
+    impact_sources = [expand(SHADERS / name) for name in
+                      ('gbuffers_water.vsh', 'gbuffers_water.fsh', 'composite1.fsh')]
+    impact_base = {FEATURE:True, 'WATER_STYLE':1, 'WATER_OPTICS':1, 'WATER_FOAM':1,
+                   'SCENE_COLOR_MODE':1, 'DEBUG_VIEW':0, 'WATER_DIAGNOSTIC':0}
+    for override, allowed in (({},True), ({'WATER_DIAGNOSTIC':3},True), ({'WATER_FOAM':2},True),
+                              ({'WATER_FLOW':0,'WATER_WAVES':0,'WATER_FALLING_STREAKS':0},True),
+                              ({FEATURE:False},False), ({'WATER_OPTICS':0},False), ({'WATER_STYLE':0},False),
+                              ({'WATER_FOAM':0},False), ({'WATER_DIAGNOSTIC':1},False),
+                              ({'WATER_DIAGNOSTIC':4},False), ({'DEBUG_VIEW':7},False), ({'SCENE_COLOR_MODE':0},False)):
+        case = {**impact_base, **override}
+        for stage in impact_sources:
+            disabled, _ = select(stage, dict(case, WATER_IMPACT_FOAM=0))
+            selected, macros = select(stage, dict(case, WATER_IMPACT_FOAM=1))
+            require(('AURORA_WATER_IMPACT_ACTIVE' in macros)==allowed, 'Impact gate differs '+str(case))
+            require(allowed or disabled==selected, 'Inactive impact changed shader code '+str(case))
     checks=0
     for foam,support,optics,style,hdr,debug in product((0,1,2),(False,True),(0,1),(0,1),(0,1),(0,7)):
         case=dict(WATER_FOAM=foam,IRIS_FEATURE_PER_BUFFER_BLENDING=support,WATER_OPTICS=optics,

@@ -36,6 +36,9 @@ bool waterRefractSample(ivec2 pixel, ivec2 size, vec3 sourceSurface, vec3 waterU
         || isnan(owner) || isinf(owner) || owner<0.0 || owner>1.0) return false;
     vec4 waterRecord=texelFetch(colortex7,pixel,0);
     vec4 ownership=texelFetch(colortex8,pixel,0);
+#ifdef AURORA_WATER_IMPACT_ACTIVE
+    ownership = waterImpactOpticalOwner(ownership);
+#endif
     float finalDepth=texelFetch(depthtex0,pixel,0).r;
     if(any(isnan(waterRecord)) || any(isinf(waterRecord))
        || any(isnan(ownership)) || any(isinf(ownership))

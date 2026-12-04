@@ -18,7 +18,7 @@ import tempfile
 from zipfile import ZipFile
 
 from compile_glsl import ROOT, configure
-from validate_gpu import Runner, require, shader_digest
+from validate_gpu import Runner, quote, require, shader_digest
 from validate_settings_profiles import load_profiles
 from validate_water_fft_integration import expanded
 
@@ -177,6 +177,37 @@ def cases(tree):
         for label, override in (('no-flow', {'WATER_FLOW':0}), ('diagnostic', {'WATER_DIAGNOSTIC':1})):
             yield 'falling-water-'+label, 'gbuffers_water', 'GBUFFERS_AND_SHADOW', 'sodium', {
                 **coastal, 'WATER_FALLING_STREAKS':2, **override}
+
+    foam_options = tree / 'shaders/lib/water_foam_settings.glsl'
+    if foam_options.is_file() and re.search(r'^#define WATER_IMPACT_FOAM\s', foam_options.read_text(), re.M):
+        impact = dict(ultra, WATER_IMPACT_FOAM=1, WATER_FOAM=1, WATER_OPTICS=1, WATER_STYLE=1)
+        # Verify the surface capture against the actual Sodium vertex layout and the visible resolve.
+        for label, override in (
+            ('local', {}),
+            ('diagnostic-3', {'WATER_DIAGNOSTIC': 3}),
+            ('no-motion', {'WATER_FALLING_STREAKS': 0, 'WATER_FLOW': 0, 'WATER_WAVES': 0}),
+            ('off', {'WATER_IMPACT_FOAM': 0}),
+            ('foam-off', {'WATER_FOAM': 0}),
+            ('diagnostic-1', {'WATER_DIAGNOSTIC': 1}),
+            ('diagnostic-3-no-optics', {'WATER_DIAGNOSTIC': 3, 'WATER_OPTICS': 0}),
+            ('diagnostic-3-no-style', {'WATER_DIAGNOSTIC': 3, 'WATER_STYLE': 0}),
+            ('no-indexed-blend', {'IRIS_FEATURE_PER_BUFFER_BLENDING': False}),
+            ('ldr', {'SCENE_COLOR_MODE': 0}),
+        ):
+            options = dict(impact, **override)
+            yield 'impact-'+label+'-capture', 'gbuffers_water', 'GBUFFERS_AND_SHADOW', 'sodium', options
+            yield 'impact-'+label+'-resolve', 'composite1', 'COMPOSITE_AND_FINAL', 'graphics', options
+        for label, program, overrides in (
+            ('history', 'composite1', {'WATER_FOAM': 2}),
+            ('refraction-tiles', 'composite', {'WATER_REFRACTION': 3, 'WATER_TRACE_TILES': 1}),
+            ('refraction-resolve', 'composite1', {'WATER_REFRACTION': 3}),
+            ('temporal', 'composite5', {'WATER_TEMPORAL': 1}),
+            ('ribbon-filter', 'composite1', {'WATER_AURORA_REFLECTION': 1, 'WATER_AURORA_FILTER': 1,
+                                              'AURORA_ENABLED': 1}),
+            ('diagnostic-3-display', 'final', {'WATER_DIAGNOSTIC': 3}),
+        ):
+            yield 'impact-'+label, program, 'COMPOSITE_AND_FINAL', 'graphics', dict(impact, **overrides)
+
     for program in COMPUTE:
         yield program,program,"SETUP" if program=="setup" else "BEGIN","compute",ultra
     option_file=tree/"shaders/lib/water_diagnostic_settings.glsl"
@@ -236,6 +267,7 @@ def validate_tree(location,tree,runner,cp,compiler,binary):
     listing.write_text("\n".join("\t".join(t) for t in items),encoding="utf8")
     checked(["java","-XX:-UsePerfData","-Djava.io.tmpdir="+str(location),"-Xmx2G","-cp",cp,"WaterPatcher",listing],location)
     linked=[]
+    native_pairs=[]
     for label,program,stage,kind in items:
         folder=location/label
         extensions=["comp"] if kind=="compute" else ["vert","frag"]
@@ -245,10 +277,29 @@ def validate_tree(location,tree,runner,cp,compiler,binary):
             require("core" in header[0] and "glsl-transformer" in header[1],"Missing Iris transformation")
         checked([compiler,"-l",*outputs],folder)
         if kind!="compute":
-            runner.call("--compile",*outputs)
-        linked.append(dict(case=label,entry=program,patch=kind,
-                           output_sha256={out.suffix[1:]:sha256(out.read_bytes()).hexdigest() for out in outputs}))
-    return dict(linked=linked,graphics_driver=runner.gl,compute=compute_comparison(location,binary,runner.environment))
+            native_pairs.append(" ".join(map(quote, (label,*outputs))))
+        record = dict(case=label, entry=program, patch=kind,
+                      output_sha256={out.suffix[1:]: sha256(out.read_bytes()).hexdigest() for out in outputs})
+        if label.startswith("impact-") and program != "final":
+            # A successful linker alone does not prove the chosen guard includes
+            # the waterfall path. Verify the transformed fragment entry too.
+            source = outputs[-1].read_text(encoding="utf8")
+            rejected = label.startswith(("impact-off-", "impact-foam-off-", "impact-diagnostic-1-",
+                                         "impact-diagnostic-3-no-", "impact-no-indexed-blend-", "impact-ldr-"))
+            marker = {"gbuffers_water": "heightInBlock", "composite1": "waterImpactCoverage",
+                      "composite": "waterImpactOpticalOwner", "composite5": "waterImpactOpticalOwner"}[program]
+            active = len(re.findall(r'\b'+marker+r'\b', source)) >= 2
+            require(active != rejected, "Unexpected transformed impact path in "+label)
+            record["impact_path"] = {"symbol": marker, "active": active}
+        linked.append(record)
+    # Each transformed pair is still built and linked separately. Reuse the
+    # driver's context, just as the existing full-pack compile matrix does.
+    manifest = location/"native-links.txt"
+    manifest.write_text("\n".join(native_pairs)+"\n", encoding="utf8")
+    native = runner.call("--compile-batch", manifest)
+    require(native["compiled"] == native["case_count"] == len(native_pairs), "Incomplete native Iris links")
+    return dict(linked=linked, native_graphics_links=native["compiled"], graphics_driver=runner.gl,
+                compute=compute_comparison(location,binary,runner.environment))
 
 
 def main():
@@ -281,6 +332,14 @@ def main():
                         "and a default uninitialized IrisConfig (no config disk I/O). glslang link and native "
                         "driver link for each pair; two persistent compute frames compared before/after patching. "
                         "Game scheduling, buffer binding and world visuals require an actual Iris runtime.")
+    old = {row["case"]: row for row in info["reference"]["linked"]}
+    new = {row["case"]: row for row in info["candidate"]["linked"]}
+    require(len(old) == len(info["reference"]["linked"]) and len(new) == len(info["candidate"]["linked"]),
+            "Duplicate Iris case labels")
+    require(old.keys() <= new.keys(), "Missing candidate checks for previously supported programs")
+    info["shared_cases"] = {name: {"patched_sources_identical": old[name]["output_sha256"] == new[name]["output_sha256"]}
+                            for name in sorted(old)}
+    info["candidate_only_cases"] = sorted(new.keys() - old.keys())
     require(shader_digest()==before,"Candidate shaders changed during checks")
     with target.open("x",encoding="utf8") as out:json.dump(info,out,indent=2,allow_nan=False)
     print(f"PASS {len(info['reference']['linked'])} reference / {len(info['candidate']['linked'])} candidate Iris programs")

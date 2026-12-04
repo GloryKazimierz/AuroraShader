@@ -1,6 +1,7 @@
 #ifndef AURORA_WATER_TEMPORAL_INCLUDED
 #define AURORA_WATER_TEMPORAL_INCLUDED
 #include "/lib/water_temporal_settings.glsl"
+#include "/lib/water_impact_owner.glsl"
 #ifdef AURORA_WATER_TEMPORAL_ACTIVE
 #include "/lib/position.glsl"
 #include "/lib/celestial.glsl"
@@ -40,6 +41,9 @@ bool waterTemporalSurface(ivec2 pixel,ivec2 size,out vec3 playerPoint,out float 
     playerPoint=vec3(0);packedDepth=2.0;
     if(any(lessThan(pixel,ivec2(0)))||any(greaterThanEqual(pixel,size))||waterTemporalReserved(pixel))return false;
     vec4 surface=texelFetch(colortex7,pixel,0),owner=texelFetch(colortex8,pixel,0);
+#ifdef AURORA_WATER_IMPACT_ACTIVE
+    owner = waterImpactOpticalOwner(owner);
+#endif
     float depth=texelFetch(depthtex0,pixel,0).r;
     if(!waterTemporalFinite4(surface)||!waterTemporalFinite4(owner)||!waterTemporalFinite(depth)
        ||abs(owner.r*255.0-1.0)>.002||any(lessThan(owner.gb,vec2(0)))||any(greaterThan(owner.gb,vec2(1)))
