@@ -81,6 +81,8 @@ def water_optics_configurations():
     for variant in ({'WATER_FOAM':0}, {'WATER_FOAM':1,'WATER_IMPACT_FOAM':1},
                     {'WATER_FOAM':2,'WATER_IMPACT_FOAM':1,'WATER_TEMPORAL':1},
                     {'WATER_REFRACTION':3,'WATER_CELESTIAL_GLINT':1}, {'WATER_SCREEN_REFLECTIONS':0},
+                    {'WATER_TEMPORAL':1,'WATER_FOAM':0},
+                    {'WATER_TEMPORAL':1,'WATER_FOAM':1,'WATER_WAVE_SPEED':0},
                     {'WATER_AURORA_REFLECTION':1,'WATER_AURORA_FILTER':1},
                     {'IRIS_FEATURE_PER_BUFFER_BLENDING':False}, {'WATER_DIAGNOSTIC':3}):
         for program in ('gbuffers_water', 'composite1', 'composite5'):

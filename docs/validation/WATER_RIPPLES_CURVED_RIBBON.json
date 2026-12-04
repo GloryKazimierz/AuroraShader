@@ -1,0 +1,63 @@
+{
+  "ok": true,
+  "shader_sha256": "223694ef076bbbc92e1d1b332ce048e2b2de2c5cf86e316b9f1715b827407e31",
+  "gl": {
+    "vendor": "Intel",
+    "renderer": "Intel(R) Iris(R) Xe Graphics",
+    "version": "3.3.0 - Build 31.0.101.3962",
+    "glsl_version": "3.30 - Build 31.0.101.3962",
+    "major": 3,
+    "minor": 3,
+    "profile_mask": 2,
+    "profile": "compatibility",
+    "max_texture_size": 16384,
+    "max_texture_units": 32,
+    "max_draw_buffers": 8,
+    "max_color_attachments": 8
+  },
+  "cases": [
+    {
+      "azimuth_deg": 55.0,
+      "phase": 0.23,
+      "zero_exact": true,
+      "prior_filter_gain": 0.0081845223903656,
+      "small_tilts": [
+        {
+          "tilt_radians": -1e-05,
+          "retained_filter_peak": 1.1846423149108887e-06,
+          "point_switch_peak": 0.008182752877473831
+        },
+        {
+          "tilt_radians": 1e-05,
+          "retained_filter_peak": 1.1995434761047363e-06,
+          "point_switch_peak": 0.008186239749193192
+        }
+      ],
+      "finite_tilt_radians": 0.045,
+      "finite_tilt_change": 0.005754116922616959,
+      "finite_filter_change": 0.010180529206991196
+    },
+    {
+      "azimuth_deg": 45.0,
+      "phase": 0.46,
+      "zero_exact": true,
+      "prior_filter_gain": 0.006271611899137497,
+      "small_tilts": [
+        {
+          "tilt_radians": -1e-05,
+          "retained_filter_peak": 1.300126314163208e-06,
+          "point_switch_peak": 0.006270240992307663
+        },
+        {
+          "tilt_radians": 1e-05,
+          "retained_filter_peak": 1.2479722499847412e-06,
+          "point_switch_peak": 0.006272859871387482
+        }
+      ],
+      "finite_tilt_radians": 0.045,
+      "finite_tilt_change": 0.006234869360923767,
+      "finite_filter_change": 0.014886323362588882
+    }
+  ],
+  "scope": "Production water resolver and angular filter using controlled shifts of the local reflected ray. Native authored inputs, without game or contact capture."
+}

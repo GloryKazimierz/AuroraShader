@@ -388,6 +388,18 @@ def test_foam_routes():
             require(('AURORA_WATER_IMPACT_RIPPLES_ACTIVE' in macros)==allowed, 'Ripple optics gate '+str(case))
             require(('AURORA_WATER_IMPACT_ACTIVE' in macros)==allowed, 'Ripple producer gate '+str(case))
             require(allowed or off==on, 'Inactive ripples changed shader code '+str(case))
+    temporal = expand(SHADERS/'composite5.fsh')
+    for speed,foam,history,ripples in product((0,1,2),(0,1,2),(0,1),(0,1)):
+        case = dict(impact_base, WATER_WAVE_SPEED=speed, WATER_FOAM=foam,
+                    WATER_TEMPORAL=history, WATER_IMPACT_RIPPLES=ripples)
+        writer, _ = select(source, case)
+        reader, _ = select(temporal, case)
+        moving = bool(ripples and history and speed)
+        targets = (0,13,14) if foam==2 else (0,)
+        require(routing(writer)==(targets+(9,) if moving else targets),
+                f'Unexpected optical history output {case}')
+        require(('out float impactHistoryMask' in writer)==moving, f'Ripple history mask writer {case}')
+        require(('texelFetch(colortex9,pixel,0)' in reader)==moving, f'Ripple history mask reader {case}')
     checks=0
     for foam,support,optics,style,hdr,debug in product((0,1,2),(False,True),(0,1),(0,1),(0,1),(0,7)):
         case=dict(WATER_FOAM=foam,IRIS_FEATURE_PER_BUFFER_BLENDING=support,WATER_OPTICS=optics,

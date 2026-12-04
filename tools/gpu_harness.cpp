@@ -809,7 +809,8 @@ void drawFullscreenTriangle() {
 
 std::vector<std::string> render(const GlApi& gl, const GlInfo& info, const RenderSpec& spec,
                                 std::vector<GLuint64>* elapsedNanoseconds = nullptr,
-                                const std::string& pairedVertex = {}, const std::string& pairedFragment = {}) {
+                                const std::string& pairedVertex = {}, const std::string& pairedFragment = {},
+                                int firstDrawBuffers = 0, int secondDrawBuffers = 0) {
     std::vector<std::string> inactiveBindings;
     if (spec.target.width > info.maxTextureSize || spec.target.height > info.maxTextureSize
         || spec.textures.size() > static_cast<std::size_t>(info.maxTextureUnits))
@@ -949,9 +950,18 @@ std::vector<std::string> render(const GlApi& gl, const GlInfo& info, const Rende
         GLint bits = 0;
         query(GL_TIME_ELAPSED, GL_QUERY_COUNTER_BITS, &bits);
         if (bits <= 0) throw Failure("timing", "Elapsed timer query unavailable");
-        // Each four-draw block is A, B, B, A. Switch programs outside the queries.
+        // Each four-draw block is A, B, B, A. Switch program and MRT routing outside queries.
+        const int available = static_cast<int>(drawBuffers.size());
+        if ((firstDrawBuffers != 0 || secondDrawBuffers != 0)
+            && (!paired || firstDrawBuffers < 1 || secondDrawBuffers < 1
+                || firstDrawBuffers > available || secondDrawBuffers > available))
+            throw Failure("timing", "Paired draw-buffer counts exceed framebuffer routing");
         auto select = [&](std::size_t index) {
-            if (paired) gl.UseProgram(index % 4 == 1 || index % 4 == 2 ? paired->id() : program.id());
+            if (!paired) return;
+            const bool second = index % 4 == 1 || index % 4 == 2;
+            gl.UseProgram(second ? paired->id() : program.id());
+            if (firstDrawBuffers != 0)
+                gl.DrawBuffers(second ? secondDrawBuffers : firstDrawBuffers, drawBuffers.data());
         };
         for (int i = 0; i < (paired ? 16 : 6); ++i) { select(i); draw(); }
         glFinish();
@@ -1166,12 +1176,14 @@ int main(int argc, char** argv) {
             absolutePath(argv[2]); absolutePath(argv[3]);
         } else if (command == "--compile-batch" && argc == 3) {
             cases = readBatch(argv[2]);
-        } else if (command == "--time-render-pair" && argc == 5) {
+        } else if (command == "--time-render-pair" && (argc == 5 || argc == 7)) {
             spec = readRender(argv[2]);
             absolutePath(argv[3]); absolutePath(argv[4]);
+            if (argc == 7 && (integer(argv[5]) < 1 || integer(argv[6]) < 1))
+                throw Failure("arguments", "Draw-buffer counts must be positive");
         } else if ((command == "--render" || command == "--time-render") && argc == 3) {
             spec = readRender(argv[2]);
-        } else throw Failure("arguments", "Usage: --probe | --compile VERTEX FRAGMENT | --compile-batch MANIFEST | --render MANIFEST | --time-render MANIFEST | --time-render-pair MANIFEST VERTEX_B FRAGMENT_B | --water-blend-check VERTEX FRAGMENT | --depth-storage-check VERTEX FRAGMENT");
+        } else throw Failure("arguments", "Usage: --probe | --compile VERTEX FRAGMENT | --compile-batch MANIFEST | --render MANIFEST | --time-render MANIFEST | --time-render-pair MANIFEST VERTEX_B FRAGMENT_B [DRAW_COUNT_A DRAW_COUNT_B] | --water-blend-check VERTEX FRAGMENT | --depth-storage-check VERTEX FRAGMENT");
         Context context;
         context.initialize(info);
         GlApi gl;
@@ -1189,7 +1201,8 @@ int main(int argc, char** argv) {
         if (command == "--water-blend-check") waterBlendResult = waterBlendCheck(gl,info,argv[2],argv[3]);
         std::vector<GLuint64> elapsedNanoseconds;
         if (command == "--time-render-pair")
-            inactiveBindings = render(gl, info, spec, &elapsedNanoseconds, argv[3], argv[4]);
+            inactiveBindings = render(gl, info, spec, &elapsedNanoseconds, argv[3], argv[4],
+                                      argc == 7 ? integer(argv[5]) : 0, argc == 7 ? integer(argv[6]) : 0);
         if (command == "--time-render") inactiveBindings = render(gl, info, spec, &elapsedNanoseconds);
         if (command == "--render") inactiveBindings = render(gl, info, spec);
         std::cout << "{\"ok\":true,\"command\":" << jsonQuote(command)

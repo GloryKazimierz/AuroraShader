@@ -35,6 +35,8 @@ JAVA = r'''import java.nio.file.*;
 import java.util.*;
 import net.irisshaders.iris.pipeline.transform.*;
 import net.irisshaders.iris.shaderpack.preprocessor.JcppProcessor;
+import net.irisshaders.iris.shaderpack.parsing.CommentDirective;
+import net.irisshaders.iris.shaderpack.parsing.CommentDirectiveParser;
 import net.irisshaders.iris.shaderpack.texture.TextureStage;
 import net.irisshaders.iris.gl.blending.AlphaTest;
 import it.unimi.dsi.fastutil.objects.Object2ObjectOpenHashMap;
@@ -56,6 +58,11 @@ public class WaterPatcher {
             } else {
                 String vertex = source(directory,"VERTEX");
                 String fragment = source(directory,"FRAGMENT");
+                if (spec[0].startsWith("impact-history-route-")) {
+                    String routing = CommentDirectiveParser.findDirective(fragment, CommentDirective.Type.RENDERTARGETS)
+                        .map(CommentDirective::getDirective).orElseThrow().strip();
+                    Files.writeString(directory.resolve("iris-route.txt"), routing);
+                }
                 var outputs = spec[3].equals("sodium")
                     ? TransformPatcher.patchSodium(program,vertex,null,null,null,fragment,AlphaTest.ALWAYS,new Object2ObjectOpenHashMap<>())
                     : TransformPatcher.patchComposite(program,vertex,null,fragment,stage,new Object2ObjectOpenHashMap<>());
@@ -253,6 +260,20 @@ def cases(tree):
         yield "ripple-"+label, program, "COMPOSITE_AND_FINAL", "graphics", dict(active, **override)
 
 
+    foam_settings = tree/'shaders/lib/water_foam_settings.glsl'
+    if not re.search(r'^#define AURORA_WATER_IMPACT_TEMPORAL_ACTIVE\b', foam_settings.read_text(), re.M):
+        return
+    # The existing capture/optical matrix is supplemented by writer/reader pairs
+    # for every static/moving and local/persistent foam combination.
+    for foam in (0,2):
+        for temporal,speed,ripples in ((0,0,1),(0,1,1),(1,0,1),(1,1,1),(1,1,0)):
+            settings = dict(active, WATER_FOAM=foam, WATER_TEMPORAL=temporal, WATER_WAVE_SPEED=speed,
+                            WATER_IMPACT_RIPPLES=ripples)
+            for entry in ("composite1","composite5"):
+                name = f"impact-history-route-{foam}-{temporal}-{speed}-{ripples}-{entry}"
+                yield name,entry,"COMPOSITE_AND_FINAL","graphics",settings
+
+
 def compute_comparison(location, binary, environment):
     fields={}
     for label,filename in (("original","COMPUTE.glsl"),("patched","out.comp")):
@@ -313,7 +334,23 @@ def validate_tree(location,tree,runner,cp,compiler,binary):
             native_pairs.append(" ".join(map(quote, (label,*outputs))))
         record = dict(case=label, entry=program, patch=kind,
                       output_sha256={out.suffix[1:]: sha256(out.read_bytes()).hexdigest() for out in outputs})
-        if label.startswith("impact-") and program != "final":
+        if label.startswith("impact-history-route-"):
+            foam,temporal,speed,ripples = map(int,label.split("-")[3:7])
+            moving = bool(temporal and speed and ripples)
+            route = [int(value) for value in (folder/"iris-route.txt").read_text().split(",")]
+            fragment = outputs[-1].read_text(encoding="utf8")
+            if program == "composite1":
+                target = ([0,13,14] if foam == 2 else [0]) + ([9] if moving else [])
+                slot = re.search(r"layout\s*\(\s*location\s*=\s*(\d+)\s*\)\s*out\s+float\s+impactHistoryMask\b", fragment)
+                require((int(slot[1]) if slot else None) == (len(target)-1 if moving else None),
+                        "Incorrect transformed mask output slot: "+label)
+            else:
+                target = [0,12] if temporal else [0]
+                samples_mask = bool(re.search(r"texelFetch\s*\(\s*(?:\w*_)?colortex9\b", fragment))
+                require(samples_mask == moving, "Incorrect transformed temporal mask read: "+label)
+            require(route==target,"Unexpected installed Iris attachment mapping: "+label)
+            record["ripple_temporal_route"] = {"targets":route,"uses_mask":moving}
+        elif label.startswith("impact-") and program != "final":
             # A successful linker alone does not prove the chosen guard includes
             # the waterfall path. Verify the transformed fragment entry too.
             source = outputs[-1].read_text(encoding="utf8")
@@ -341,6 +378,38 @@ def validate_tree(location,tree,runner,cp,compiler,binary):
     require(native["compiled"] == native["case_count"] == len(native_pairs), "Incomplete native Iris links")
     return dict(linked=linked, native_graphics_links=native["compiled"], graphics_driver=runner.gl,
                 compute=compute_comparison(location,binary,runner.environment))
+
+
+def compare_impact_fronts(reference, candidate):
+    """Check each transformed stage against the first published optical ripple release."""
+    changed_fragments = {
+        "aurora-resolve", "aurora-analytic-sky", "aurora-reflection-off", "aurora-ribbons-off",
+        "aurora-filter-0", "aurora-filter-1", "ripple-isolated-resolve", "ripple-history-resolve",
+        "ripple-no-flow-waves-resolve", "ripple-ssr", "ripple-analytic", "ripple-glint", "ripple-temporal",
+    }
+    old = {item["case"]: item["output_sha256"] for item in reference["linked"]}
+    new = {item["case"]: item["output_sha256"] for item in candidate["linked"]}
+    require(len(old) == len(reference["linked"]) == 100, "Expected 100 distinct published Iris programs")
+    require(len(new) == len(candidate["linked"]) and old.keys() <= new.keys(),
+            "Missing or duplicated candidate Iris programs")
+    require(changed_fragments <= old.keys(), "Missing expected optical/temporal changes in the reference")
+    for name, stages in old.items():
+        require(stages.keys() == new[name].keys(), "Transformed shader stage set changed: " + name)
+        changed = {stage for stage, digest in stages.items() if new[name][stage] != digest}
+        expected = {"frag"} if name in changed_fragments else set()
+        require(changed == expected, f"Unexpected Iris stage difference for {name}: {changed}, expected {expected}")
+    routes = {item["case"] for item in candidate["linked"] if "ripple_temporal_route" in item}
+    require(len(routes) == 20 and routes <= new.keys() - old.keys(), "Missing supplementary history routes")
+    old_fields = reference["compute"]["readback_sha256"]
+    new_fields = candidate["compute"]["readback_sha256"]
+    require(old_fields == new_fields and len(new_fields) == 10, "Ocean FFT readbacks changed across releases")
+    require(all(values["original"] == values["patched"] for values in new_fields.values()),
+            "Installed Iris changed an ocean compute readback")
+    return {
+        "unchanged_shared_cases": sorted(old.keys() - changed_fragments),
+        "changed_shared_cases": sorted(changed_fragments),
+        "route_cases": sorted(routes),
+    }
 
 
 def main():
@@ -388,6 +457,8 @@ def main():
                     "Changed legacy Iris transformation: "+name)
         info["legacy_equivalence"] = {name: ("manual-ripple-off-"+name if name.startswith("aurora-") else name)
                                       for name in sorted(old)}
+    if baseline == "ebdd1e0f7811a5130e2ffb4404eddb11860bc5bf":
+        info.update(compare_impact_fronts(info["reference"], info["candidate"]))
     require(shader_digest()==before,"Candidate shaders changed during checks")
     with target.open("x",encoding="utf8") as out:json.dump(info,out,indent=2,allow_nan=False)
     print(f"PASS {len(info['reference']['linked'])} reference / {len(info['candidate']['linked'])} candidate Iris programs")

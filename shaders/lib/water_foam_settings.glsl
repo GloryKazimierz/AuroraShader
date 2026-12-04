@@ -16,6 +16,11 @@
 #if WATER_IMPACT_RIPPLES == 1 && WATER_DIAGNOSTIC == 0
 #define AURORA_WATER_IMPACT_RIPPLES_ACTIVE
 #define AURORA_WATER_IMPACT_ACTIVE
+#include "/lib/water_temporal_settings.glsl"
+#include "/lib/water_wave_settings.glsl"
+#if defined(AURORA_WATER_TEMPORAL_ACTIVE) && WATER_WAVE_SPEED != 0
+#define AURORA_WATER_IMPACT_TEMPORAL_ACTIVE
+#endif
 #else
 #if WATER_IMPACT_FOAM == 1 && WATER_FOAM > 0
 #if WATER_DIAGNOSTIC == 0 || WATER_DIAGNOSTIC == 3

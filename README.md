@@ -1,6 +1,6 @@
 # AuroraShader
 
-AuroraShader pairs azure days, coral sunsets and indigo nights with world-anchored water motion. Select **Shader Pack Settings → Water / Aurora Coast** for the signature look. Two wave scales break up reflections of visible banks, the camera biome sets the water color, and moving foam glows blue-green on open water at night. On clear nights, the same teal and violet ribbons visible in the northern sky break into reflections across the waves. Enable **Filter Aurora Reflections** in the water lighting settings to soften thin bands on steeply changing wave slopes. Vertical waterfalls carry thin, locally lit strands downward while the bank stays visible through the sheet. Where the waterfall meets a pool, short travelling ripples bend the reflected bank and shift the sun or moon glint.
+AuroraShader pairs azure days, coral sunsets and indigo nights with world-anchored water motion. Select **Shader Pack Settings → Water / Aurora Coast** for the signature look. Two wave scales break up reflections of visible banks, the camera biome sets the water color, and moving foam glows blue-green on open water at night. On clear nights, the same teal and violet ribbons visible in the northern sky break into reflections across the waves. Enable **Filter Aurora Reflections** in the water lighting settings to soften thin bands on steeply changing wave slopes. Vertical waterfalls carry thin, locally lit strands downward while the bank stays visible through the sheet. Where the waterfall meets a pool, short ripples bend as they travel out into the pool, warping bank reflections and breaking up the sun or moon glint.
 
 **Water / Coastal (Medium)** keeps currents, wakes, local foam and sun/moon glints at a lower rendering cost. **Water → Water Body** offers freshwater, glacial turquoise, amber woodland streams, blue open sea and a smooth automatic camera-biome selection. Use **Water / Caustics (Ultra)** for illuminated beds, planar refraction, persistent foam and dual-cascade spectral normals on supported hardware.
 
@@ -111,7 +111,7 @@ Original baked face shading and lightmap influence remain in the source.
 | `colortex5` | Full-resolution RGBA16F: pre-camera-fog lit linear RGB, alpha as snapshot validity |
 | `colortex6` | Full-resolution R32F: matching `depthtex1` value; invalid samples use 1 |
 | `colortex7`, `colortex8` | Full-resolution water surface normal and raw depth, layer ownership, lighting and observed exit marker |
-| `colortex9` | R16F direct-light share at the opaque receiver |
+| `colortex9` | R16F direct-light share through the water optics pass. With moving impact ripples and temporal filtering, the alternate side then flags the landing band for the temporal pass. |
 | `colortex10`, `colortex11` | Optional conservative reflection depths and flat-bed refraction bounds, each at one eighth width and height |
 | `colortex12` | Optional full-resolution temporal RGB and signed raw depth, RGBA32F |
 | `colortex13`, `colortex14` | Optional persistent foam and reprojection metadata |

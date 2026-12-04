@@ -158,15 +158,53 @@ class WaterProfileMenu {
         report.put("recognized_transitions", transitions);
         report.put("aurora_options", new TreeMap<>(expected));
         Files.writeString(Path.of(args[1]), new Gson().toJson(report));
+        if (args.length > 2) {
+            var registered = new LinkedHashMap<String,Object>();
+            registered.put("boolean_names", new TreeSet<>(options.getBooleanOptions().keySet()));
+            registered.put("string_names", new TreeSet<>(options.getStringOptions().keySet()));
+            registered.put("main", properties.getMainScreenOptions().orElseThrow());
+            registered.put("pages", new TreeMap<>(properties.getSubScreenOptions()));
+            Files.writeString(Path.of(args[2]), new Gson().toJson(registered));
+        }
+
     }
 }
 '''
+
+
+def compare_menu_access(previous, current, prior_results, results):
+    require(previous["main"] == current["main"] and previous["pages"] == current["pages"],
+            "Iris root/subscreen contents or ordering changed")
+    require(previous["string_names"] == current["string_names"], "Registered string option names changed")
+    stable = set(prior_results) - {"boolean_options"}
+    require(prior_results.keys() == results.keys() and all(prior_results[k] == results[k] for k in stable),
+            "Iris profile selection, option defaults or menu transitions changed")
+    added = sorted(set(current["boolean_names"]) - set(previous["boolean_names"]))
+    removed = sorted(set(previous["boolean_names"]) - set(current["boolean_names"]))
+    pending, visited, reachable = ["@root"], set(), set()
+    while pending:
+        name = pending.pop()
+        if name in visited:
+            continue
+        visited.add(name)
+        for item in (current["main"] if name == "@root" else current["pages"][name]):
+            require(item != "*", "A wildcard page needs Iris wildcard expansion to establish option visibility")
+            if item.startswith("[") and item.endswith("]"):
+                pending.append(item[1:-1])
+            else:
+                reachable.add(item)
+    require(not reachable.intersection(added + removed), "A reachable Iris boolean changed")
+    return dict(main_and_all_subscreen_contents_exact=True, registered_boolean_added=added,
+                registered_boolean_removed=removed, reachable_changed_booleans=sorted(reachable.intersection(added+removed)),
+                reached_menu_pages=sorted(visited-{"@root"}), registered_boolean_counts=[len(previous["boolean_names"]),
+                                                                                       len(current["boolean_names"])])
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--iris-jar', type=Path, required=True)
     parser.add_argument('--report', type=Path, required=True)
+    parser.add_argument('--reference-shaders', type=Path, help='Compare with a prior water-ripple shader tree and verify every player-facing menu')
     args = parser.parse_args()
     target = (ROOT / args.report).resolve()
     require(ROOT.resolve() in target.parents and not target.exists(), 'Use a fresh project report')
@@ -179,9 +217,16 @@ def main():
         source.write_text(JAVA, encoding='utf8')
         checked(['javac', '-J-XX:-UsePerfData', '-J-Djava.io.tmpdir=' + str(work), '-proc:none',
                  '-cp', cp, '-d', work, source], work)
-        checked(['java', '-XX:-UsePerfData', '-Djava.io.tmpdir=' + str(work), '-cp', cp,
-                 'WaterProfileMenu', SHADERS, output], work)
+        launch = ['java', '-XX:-UsePerfData', '-Djava.io.tmpdir=' + str(work), '-cp', cp, 'WaterProfileMenu']
+        inventory = work/'current-options.json'
+        checked([*launch, SHADERS, output, *([inventory] if args.reference_shaders else [])], work)
         data = json.loads(output.read_text(encoding='utf8'))
+        if args.reference_shaders:
+            old_menu, old_inventory = work/'reference-menu.json', work/'reference-options.json'
+            checked([*launch, args.reference_shaders.resolve(), old_menu, old_inventory], work)
+            data.update(compare_menu_access(json.loads(old_inventory.read_text(encoding='utf8')),
+                                            json.loads(inventory.read_text(encoding='utf8')),
+                                            json.loads(old_menu.read_text(encoding='utf8')), data))
     require(digest == shader_digest(), 'Shaders changed during profile checks')
     data.update(ok=True, shader_sha256=digest, iris=iris,
                 scope='Installed Iris include graph, shader option discovery, profile parsing, inheritance, '

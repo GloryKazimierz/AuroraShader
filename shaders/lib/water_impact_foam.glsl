@@ -4,6 +4,10 @@
 #ifdef AURORA_WATER_IMPACT_RIPPLES_ACTIVE
 #include "/lib/water_impact_ripple.glsl"
 #endif
+#ifdef AURORA_WATER_IMPACT_TEMPORAL_ACTIVE
+// Per-fragment evidence survives zero crossings of the travelling sine.
+bool waterHasMovingImpact = false;
+#endif
 
 // Each query is a candidate WORLD point. Project it, then unproject the actual
 // visible texel. Agreement in screen XY alone cannot show a physical join.
@@ -122,7 +126,10 @@ float waterImpactCoverage(vec3 viewPoint, vec3 playerPoint, ivec2 size,
                                                 outward, false, error, height)) continue;
 
 #ifdef AURORA_WATER_IMPACT_RIPPLES_ACTIVE
-        opticalSlope += outward * waterImpactRippleGradient(across, outward, dx, dy,
+#ifdef AURORA_WATER_IMPACT_TEMPORAL_ACTIVE
+        if (across > 0.025 && across < 0.46) waterHasMovingImpact = true;
+#endif
+        opticalSlope += waterImpactRippleGradient(across, outward, worldPhase, dx, dy,
             frameTimeCounter * float(WATER_WAVE_SPEED));
 #endif
 #if WATER_FOAM > 0 && WATER_IMPACT_FOAM == 1

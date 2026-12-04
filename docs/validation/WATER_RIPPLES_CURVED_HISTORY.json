@@ -1,0 +1,175 @@
+{
+  "ok": true,
+  "shader_sha256": "223694ef076bbbc92e1d1b332ce048e2b2de2c5cf86e316b9f1715b827407e31",
+  "gl": {
+    "vendor": "Intel",
+    "renderer": "Intel(R) Iris(R) Xe Graphics",
+    "version": "3.3.0 - Build 31.0.101.3962",
+    "glsl_version": "3.30 - Build 31.0.101.3962",
+    "major": 3,
+    "minor": 3,
+    "profile_mask": 2,
+    "profile": "compatibility",
+    "max_texture_size": 16384,
+    "max_texture_units": 32,
+    "max_draw_buffers": 8,
+    "max_color_attachments": 8
+  },
+  "viewport": [
+    320,
+    192
+  ],
+  "frequency_hz": 2.5,
+  "fps": 60,
+  "inputs": {
+    "origin": "Production gbuffers_water + packed Sodium-style mesh, real source-over and quantized depth, analytic lit rock wall. SSR/glint/refraction flags 1/0/0. 25-degree camera, 1280x720-equivalent crop.",
+    "source_wall_radiance_gains": [
+      0.19,
+      0.73
+    ]
+  },
+  "phase_count": 24,
+  "native_temporal_off_matches_composite1": true,
+  "alpha_exact": true,
+  "local_history_controls": {
+    "phase_stable_mask": true,
+    "moving_pixels": 3084,
+    "invalid_depth_for_active": true,
+    "first_unmarked_frame_matches_current": true,
+    "first_unmarked_history_restored": true,
+    "distant_positive_noise_smoothed": 8243,
+    "unmarked_matches_frozen_temporal": true,
+    "frozen_optics_static": true
+  },
+  "feedback_frames": 35,
+  "preexisting_stationary_history": true,
+  "fractional_scene_control": {
+    "values": [
+      0.375,
+      0.75
+    ],
+    "pixels_per_stage": 61440,
+    "composite1_and_composite5_exact": true
+  },
+  "history_valid_receivers": 8243,
+  "ordinary_pool_samples": 11327,
+  "changed_in_inner_or_outer": 3084,
+  "optical_sha256": [
+    "937a2e39af61c645a794ccdf409f174222fa12b8d6c558a69edaf199f9957650",
+    "55a1601c359cfec49736579853c7eb1fc9fd7ddfa614815cec6b12f4305c9e4a",
+    "9b53e4e13e4baccb86a00c8e6ecb8aa5d7030142905ffea041d6903cdb59a0e5",
+    "3dfa4b190775a09b65b0aec703b39ab552a55577958981a26a5360026de7f92a",
+    "7bbcc535e45b89d89e6a57148bb27ffe138061ff2c9f9b45cc489d19b2a9b529",
+    "2fb6b7f8bec47189e1a9c1b1786224d16802eb07dcd9a5438de91cc714b6a8ca",
+    "1fbca9233f3b4eaf08334b4822a6788641219151d7c91c59c31ddf4c5920ad6a",
+    "da64b1a4ea086c7f9e6b57c53761baf80f26de7a14d80630fb6f18135fec727b",
+    "a940e498d4e95e203f534c3ecec4e51ea5b4984faba8ded2a939c6fb9d20551d",
+    "b7f7150aee2f591ed178b5264eecfeb6c04ef599f3e12c3f5759191bc57a7806",
+    "8d4463412207caa70db956a622bc313efa3828e03049a033d6b28f23283e1d6c",
+    "756efdee1f6a500abf6d73652b2b19c7fb04e401d45eda1e1a13636ea265ea59",
+    "161b764afc2b9561586423a72bc1b6351bc6226d93a1a5b13341e18320244af7",
+    "2a54a844edbdba2826f341fb86ba5e1117251540b334ce0cf7e2114aaa92a964",
+    "78a9d902da546f5a149313805f7fef536311b0ef773490389f11fbb1bb903c5d",
+    "3921f2da985ff61c8aabb54fd439581f7e31a08fe4e8d41ab1c95f4a171c07b3",
+    "fb780abbfa46f5158b1355c7c73c846470d3356506edaaaff5bc2e60e042102f",
+    "cbebad801463de0943446becd3e085c4e1c964b248b962b6a97195fb79eeeb96",
+    "6150af5000a0e25e52776b64daf5bbfbc51f29775d67e6cb81b21d51c8523b4d",
+    "145dd73ea6cfd7d5020c6a5db85577cc02040fe06be3df822ab710ee6e71137b",
+    "6b92b6db8487eaa4ea730aa01ebc4cd0e2eb97b14a6d68f805a33b8d42fd5cae",
+    "c16daf3284b39352cf0965113b932843f8b4f50bd23ebbc104464b7af024f973",
+    "00f350e471f1a152f1d06cb6874fd007ff6fdad55ebc1ff326b452ea1eab7d2e",
+    "fb7df06a179cda0f8903bea650a5532df4d53f648d979680ca277f060c37cc87",
+    "4018f1ed9d43fde8f41d5b158f23b4579f4a60ed96c464941b139fd4a0422f43"
+  ],
+  "metrics": {
+    "outer_low": {
+      "pixels": 560,
+      "coherent_amplitude_ratio": 1.0000000000000002,
+      "lag_ms": -0.0,
+      "median_pixel_amplitude_ratio": 1.0,
+      "measured_median_relative_peak_to_peak": 0.06732833554418555,
+      "median_rms_abs_error": 0.0,
+      "mean_abs_after_blocking_contact": {
+        "0": 0.0,
+        "1": 0.0,
+        "4": 0.0,
+        "9": 0.0
+      }
+    },
+    "outer_medium": {
+      "pixels": 649,
+      "coherent_amplitude_ratio": 1.0,
+      "lag_ms": -0.0,
+      "median_pixel_amplitude_ratio": 1.0,
+      "measured_median_relative_peak_to_peak": 0.19602919711446803,
+      "median_rms_abs_error": 0.0,
+      "mean_abs_after_blocking_contact": {
+        "0": 0.0,
+        "1": 0.0,
+        "4": 0.0,
+        "9": 0.0
+      }
+    },
+    "inner_medium": {
+      "pixels": 1157,
+      "coherent_amplitude_ratio": 1.0,
+      "lag_ms": -0.0,
+      "median_pixel_amplitude_ratio": 1.0,
+      "measured_median_relative_peak_to_peak": 0.23983276731157527,
+      "median_rms_abs_error": 0.0,
+      "mean_abs_after_blocking_contact": {
+        "0": 0.0,
+        "1": 0.0,
+        "4": 0.0,
+        "9": 0.0
+      }
+    },
+    "inner_low": {
+      "pixels": 675,
+      "coherent_amplitude_ratio": 1.0,
+      "lag_ms": -0.0,
+      "median_pixel_amplitude_ratio": 1.0,
+      "measured_median_relative_peak_to_peak": 0.07471078244673214,
+      "median_rms_abs_error": 0.0,
+      "mean_abs_after_blocking_contact": {
+        "0": 0.0,
+        "1": 0.0,
+        "4": 0.0,
+        "9": 0.0
+      }
+    }
+  },
+  "options": {
+    "IRIS_FEATURE_PER_BUFFER_BLENDING": true,
+    "WATER_OPTICS": 1,
+    "WATER_FOAM": 0,
+    "WATER_WAVES": 1,
+    "WATER_WAVE_STRENGTH": 0.0,
+    "WATER_WAVE_SPEED": 1,
+    "WATER_STYLE": 1,
+    "WATER_SURFACE_DETAIL": 1,
+    "WATER_FLOW": 1,
+    "WATER_FALLING_STREAKS": 0,
+    "WATER_FFT": 0,
+    "WATER_INTERACTIONS": 0,
+    "WATER_UNDERWATER": 0,
+    "WATER_CELESTIAL_GLINT": 0,
+    "WATER_CAUSTICS": 0,
+    "WATER_DEPTH_TINT": 0,
+    "WATER_REFRACTION": 0,
+    "WATER_SCREEN_REFLECTIONS": 1,
+    "WATER_BIOLUMINESCENCE": 0,
+    "SKY_STYLE": 0,
+    "FOG_ENABLED": 0,
+    "SHADOWS_ENABLED": false,
+    "WATER_IMPACT_FOAM": 0,
+    "WATER_DIAGNOSTIC": 0,
+    "WATER_REFLECTION_STRENGTH": 0.35,
+    "WATER_REFLECTION_STEPS": 64,
+    "WATER_TRACE_TILES": 0,
+    "WATER_IMPACT_RIPPLES": 1,
+    "SCENE_COLOR_MODE": 1,
+    "BLOOM_STRENGTH": 0.0
+  },
+  "scope": "Production composite1 mode-zero traced reflection. Actual composite5 on/off, RGBA16F colors and RGBA32F feedback; one 24-sample carrier period measured. The baseline warms two carrier cycles; the guard starts from a populated stationary frame. Afterwards only falling-side evidence is blocked. Static camera, static geometry and lighting. Coherent amplitude/lag are pooled complex Fourier responses at 2.5 Hz; not a live Minecraft frame or performance measurement."
+}

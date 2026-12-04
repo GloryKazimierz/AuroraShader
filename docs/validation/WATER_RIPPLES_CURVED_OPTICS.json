@@ -1,0 +1,274 @@
+{
+  "ok": true,
+  "shader_sha256": "223694ef076bbbc92e1d1b332ce048e2b2de2c5cf86e316b9f1715b827407e31",
+  "gl": {
+    "vendor": "Intel",
+    "renderer": "Intel(R) Iris(R) Xe Graphics",
+    "version": "3.3.0 - Build 31.0.101.3962",
+    "glsl_version": "3.30 - Build 31.0.101.3962",
+    "major": 3,
+    "minor": 3,
+    "profile_mask": 2,
+    "profile": "compatibility",
+    "max_texture_size": 16384,
+    "max_texture_units": 32,
+    "max_draw_buffers": 8,
+    "max_color_attachments": 8
+  },
+  "viewport": [
+    320,
+    192
+  ],
+  "wall_behind_curtain_m": 0.04,
+  "equivalent_pinhole": "320x192 center crop from 1280x720, 70 degree FOV; eye height 1.6m, pitch 25 degrees",
+  "scope": "Native packed gbuffers_water and actual composite1 in production diagnostic mode zero. Temporary extra outputs tap the unmodified accepted hit, final reflection normal and glint exposure expressions. Authored bank/bed and synthetic light; no Minecraft, FPS or full-screen frame claim.",
+  "scenes": [
+    {
+      "scene": "snell",
+      "paired_proven_bed_hits": 2395,
+      "changed_original_refraction_texels": 657,
+      "peak_original_refraction_texel_shift": 1.4142135623730951,
+      "changed_transmission_rgb": 1844,
+      "peak_transmission_rgb": 0.2659541703760624
+    },
+    {
+      "scene": "near-occluder",
+      "inner": {
+        "receiver": 1398,
+        "rgb_changed": 0,
+        "finite_hit_pairs": 1398,
+        "changed_hit_pairs": 0,
+        "peak_hit_texel_shift": 0.0,
+        "peak_confidence": 1.0,
+        "peak_linear_rgb": 0.0,
+        "peak_normal_delta": 0.0
+      },
+      "outer": {
+        "receiver": 1228,
+        "rgb_changed": 0,
+        "finite_hit_pairs": 1228,
+        "changed_hit_pairs": 0,
+        "peak_hit_texel_shift": 0.0,
+        "peak_confidence": 1.0,
+        "peak_linear_rgb": 0.0,
+        "peak_normal_delta": 0.0
+      },
+      "distant": {
+        "receiver": 8243,
+        "rgb_changed": 0,
+        "finite_hit_pairs": 1281,
+        "changed_hit_pairs": 0,
+        "peak_hit_texel_shift": 0.0,
+        "peak_confidence": 1.0,
+        "peak_linear_rgb": 0.0,
+        "peak_normal_delta": 0.0
+      },
+      "outside_ordinary_receiver": {
+        "pixels": 30056,
+        "changed": 0
+      }
+    },
+    {
+      "scene": "dark-bank",
+      "inner": {
+        "receiver": 1856,
+        "rgb_changed": 1851,
+        "finite_hit_pairs": 1856,
+        "changed_hit_pairs": 1613,
+        "peak_hit_texel_shift": 3.1622776601683795,
+        "peak_confidence": 1.0,
+        "peak_linear_rgb": 0.06620445847511292,
+        "peak_normal_delta": 0.040856242179870605
+      },
+      "outer": {
+        "receiver": 1228,
+        "rgb_changed": 1217,
+        "finite_hit_pairs": 857,
+        "changed_hit_pairs": 765,
+        "peak_hit_texel_shift": 4.123105625617661,
+        "peak_confidence": 1.0,
+        "peak_linear_rgb": 0.04922928661108017,
+        "peak_normal_delta": 0.029908299446105957
+      },
+      "distant": {
+        "receiver": 8243,
+        "rgb_changed": 0,
+        "finite_hit_pairs": 0,
+        "changed_hit_pairs": 0,
+        "peak_hit_texel_shift": 0,
+        "peak_confidence": 0.0,
+        "peak_linear_rgb": 0.0,
+        "peak_normal_delta": 0.0
+      },
+      "outside_ordinary_receiver": {
+        "pixels": 28160,
+        "changed": 0
+      }
+    },
+    {
+      "scene": "glass",
+      "inner": {
+        "receiver": 1856,
+        "rgb_changed": 0,
+        "finite_hit_pairs": 1856,
+        "changed_hit_pairs": 0,
+        "peak_hit_texel_shift": 0.0,
+        "peak_confidence": 1.0,
+        "peak_linear_rgb": 0.0,
+        "peak_normal_delta": 0.0
+      },
+      "outer": {
+        "receiver": 1228,
+        "rgb_changed": 0,
+        "finite_hit_pairs": 944,
+        "changed_hit_pairs": 0,
+        "peak_hit_texel_shift": 0.0,
+        "peak_confidence": 1.0,
+        "peak_linear_rgb": 0.0,
+        "peak_normal_delta": 0.0
+      },
+      "distant": {
+        "receiver": 8243,
+        "rgb_changed": 0,
+        "finite_hit_pairs": 0,
+        "changed_hit_pairs": 0,
+        "peak_hit_texel_shift": 0,
+        "peak_confidence": 0.0,
+        "peak_linear_rgb": 0.0,
+        "peak_normal_delta": 0.0
+      },
+      "outside_ordinary_receiver": {
+        "pixels": 28160,
+        "changed": 0
+      }
+    },
+    {
+      "scene": "pool",
+      "inner": {
+        "receiver": 1856,
+        "rgb_changed": 0,
+        "finite_hit_pairs": 1856,
+        "changed_hit_pairs": 0,
+        "peak_hit_texel_shift": 0.0,
+        "peak_confidence": 1.0,
+        "peak_linear_rgb": 0.0,
+        "peak_normal_delta": 0.0
+      },
+      "outer": {
+        "receiver": 1228,
+        "rgb_changed": 0,
+        "finite_hit_pairs": 944,
+        "changed_hit_pairs": 0,
+        "peak_hit_texel_shift": 0.0,
+        "peak_confidence": 1.0,
+        "peak_linear_rgb": 0.0,
+        "peak_normal_delta": 0.0
+      },
+      "distant": {
+        "receiver": 8243,
+        "rgb_changed": 0,
+        "finite_hit_pairs": 0,
+        "changed_hit_pairs": 0,
+        "peak_hit_texel_shift": 0,
+        "peak_confidence": 0.0,
+        "peak_linear_rgb": 0.0,
+        "peak_normal_delta": 0.0
+      },
+      "outside_ordinary_receiver": {
+        "pixels": 28160,
+        "changed": 0
+      }
+    },
+    {
+      "scene": "contact",
+      "inner": {
+        "receiver": 1856,
+        "rgb_changed": 1851,
+        "finite_hit_pairs": 1856,
+        "changed_hit_pairs": 1613,
+        "peak_hit_texel_shift": 3.1622776601683795,
+        "peak_confidence": 1.0,
+        "peak_linear_rgb": 0.06620445847511292,
+        "peak_normal_delta": 0.040856242179870605
+      },
+      "outer": {
+        "receiver": 1228,
+        "rgb_changed": 1217,
+        "finite_hit_pairs": 857,
+        "changed_hit_pairs": 765,
+        "peak_hit_texel_shift": 4.123105625617661,
+        "peak_confidence": 1.0,
+        "peak_linear_rgb": 0.04922928661108017,
+        "peak_normal_delta": 0.029908299446105957
+      },
+      "distant": {
+        "receiver": 8243,
+        "rgb_changed": 0,
+        "finite_hit_pairs": 0,
+        "changed_hit_pairs": 0,
+        "peak_hit_texel_shift": 0,
+        "peak_confidence": 0.0,
+        "peak_linear_rgb": 0.0,
+        "peak_normal_delta": 0.0
+      },
+      "beauty_recompile_max_error": 0.0,
+      "central_pixel": {
+        "xy": [
+          160,
+          96
+        ],
+        "world": [
+          0.021689557571705945,
+          -5.863955247153996e-06,
+          0.14125718774008744
+        ],
+        "flat_hit": [
+          160.0,
+          117.0,
+          1.0,
+          16.0
+        ],
+        "animated_hit_17": [
+          160.0,
+          116.0,
+          1.0,
+          15.0
+        ],
+        "animated_hit_17_2": [
+          160.0,
+          118.0,
+          1.0,
+          16.0
+        ]
+      },
+      "fractional_scene_alpha_values": [
+        0.375,
+        0.75
+      ],
+      "lighting": {
+        "sun": {
+          "changed_glint_only": 1376,
+          "peak_glint_only": 2.6040288507938385,
+          "peak_exposure_delta": 2.304145097732544,
+          "same_glint_and_reflection_normal": 1856
+        },
+        "moon": {
+          "changed_glint_only": 1174,
+          "peak_glint_only": 0.24193523824214935,
+          "peak_exposure_delta": 2.304145097732544,
+          "same_glint_and_reflection_normal": 1856
+        },
+        "new": {
+          "changed_glint_only": 0,
+          "peak_glint_only": 0.0,
+          "peak_exposure_delta": 2.304145097732544,
+          "same_glint_and_reflection_normal": 1856
+        }
+      },
+      "outside_ordinary_receiver": {
+        "pixels": 28160,
+        "changed": 0
+      }
+    }
+  ]
+}

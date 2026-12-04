@@ -11,6 +11,9 @@ const bool colortex12Clear = false;
 const vec4 colortex12ClearColor = vec4(0.0);
 */
 uniform sampler2D colortex7,colortex8,colortex12,depthtex0;
+#ifdef AURORA_WATER_IMPACT_TEMPORAL_ACTIVE
+uniform sampler2D colortex9;
+#endif
 uniform mat4 gbufferProjection,gbufferPreviousProjection,gbufferPreviousModelView;
 uniform ivec3 cameraPositionInt,previousCameraPositionInt;
 uniform vec3 cameraPositionFract,previousCameraPositionFract;
@@ -133,6 +136,12 @@ vec3 resolveWaterTemporal(sampler2D currentScene,vec3 current,ivec2 pixel,ivec2 
        ||any(notEqual(size,textureSize(depthtex0,0))))return current;
     vec3 point;float packedDepth;
     if(!waterTemporalSurface(pixel,size,point,packedDepth))return current;
+#ifdef AURORA_WATER_IMPACT_TEMPORAL_ACTIVE
+    // Leave nextHistory at its invalid depth (2). When the contact disappears,
+    // reprojection refuses its previous moving frame and seeds fresh stationary history.
+    if (any(notEqual(textureSize(colortex9,0),size)) || texelFetch(colortex9,pixel,0).r == 1.0)
+        return current;
+#endif
     vec3 history;
     if(!waterTemporalPrevious(point,packedDepth,size,history)){nextHistory=vec4(current,packedDepth);return current;}
     vec3 low=current,high=current;
