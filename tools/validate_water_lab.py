@@ -272,9 +272,9 @@ def validate_cameras(functions, operations):
                 name+': documented sample has missing water')
     require(scene['standing_or_spectator_eye_height']==EYE_HEIGHT and abs(scene['expected_flat_source_surface_y']-SOURCE_SURFACE)<1e-12,
             'Wrong eye-height/surface calibration')
-    names = {'shallow_overhead','deep_grazing','cave','glass_ice','waterfall','underwater',
+    names = {'shallow_overhead','shallow_grazing','shallow_grazing_turn','deep_grazing','cave','glass_ice','waterfall','underwater',
              'waterline_above','waterline_center','waterline_below'}
-    require(set(scene['cameras'])==names,'Expected9 explicit camera views')
+    require(set(scene['cameras'])==names,'Unexpected fixed camera names')
     require(set(functions)=={'build','enter','status'}|{'view/'+name for name in names},'Function/camera set differs')
     views = {}
     for name,pose in scene['cameras'].items():
@@ -301,6 +301,24 @@ def validate_cameras(functions, operations):
         require(distance>0,name+': camera faces away from the water interface')
         x,z = eye[0]+direction[0]*distance,eye[2]+direction[2]*distance
         require(xmin<=x<xmax+1 and zmin<=z<zmax+1,name+': central ray misses intended water region')
+    # The westward center ray must see the striped bed through uninterrupted water.
+    # At the laboratory's 1.89-block depth a shallower ray can instead reach the far bank.
+    for name, yaw in (('shallow_grazing', 90.), ('shallow_grazing_turn', 91.)):
+        pose = scene['cameras'][name]
+        eye, direction = views[name]
+        require(pose['spectator'] and pose['yaw'] == yaw and pose['pitch'] == 5. and
+                eye == views['shallow_grazing'][0], name + ': grazing pair must rotate at a fixed eye')
+        require(abs(eye[1] - SOURCE_SURFACE - .25) < 1e-8 and eye_medium(operations, eye) == 'air',
+                name + ': expected eye 25 cm above water')
+        floor = scene['pools']['shallow']['floor_y']
+        travel = (floor + 1 - eye[1]) / direction[1]
+        bed = tuple(origin + travel*axis for origin, axis in zip(eye, direction))
+        for x in range(math.floor(bed[0]), math.floor(eye[0])+1):
+            for z in range(math.floor(min(eye[2], bed[2])), math.floor(max(eye[2], bed[2]))+1):
+                require(block_at(operations,(x,floor,z)) in ('minecraft:white_concrete','minecraft:gray_concrete')
+                        and all(is_water(block_at(operations,(x,y,z))) for y in (62,63))
+                        and block_at(operations,(x,64,z)) == 'minecraft:air',
+                        name + ': central ray should reach the striped bed before the bank')
     require(eye_medium(operations,views['underwater'][0])=='water','Underwater camera eye must be submerged')
     for name,offset,medium in (('waterline_above',.2,'air'),('waterline_below',-.2,'water'),('waterline_center',0,None)):
         eye,direction = views[name]
@@ -313,7 +331,7 @@ def validate_cameras(functions, operations):
     eye,direction = views['waterfall'];distance = (19-eye[2])/direction[2]
     x,y = eye[0]+direction[0]*distance,eye[1]+direction[1]*distance
     require(distance>0 and 18<=x<=25 and 64<y<73,'Waterfall camera does not face the falling-water corridor')
-    print('PASS:9 manifest-matched guarded cameras; water-interface/waterfall directions and spectator waterline center/above/below placement')
+    print(f'PASS: {len(names)} guarded camera poses, including a one-degree yaw pair over the striped shallow bed')
 
 
 def main():

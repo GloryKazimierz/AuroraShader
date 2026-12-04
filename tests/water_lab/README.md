@@ -69,7 +69,7 @@ into the catch basin. Wait for normal fluid updates before recording it. The
 sentinels verify source/trough geometry, not the yet-unobserved settled flow.
 These are real vanilla fluid inputs; they do not claim Aurora implements custom flow.
 
-## Nine fixed camera functions
+## Fixed camera functions
 
 Use first person, fixed FOV (suggested 70), 16:9 resolution and unchanged shader/
 resource settings for comparisons. Coordinates below are **feet**, yaw/pitch in
@@ -85,6 +85,8 @@ Prefix every name with `/function aurora_lab:view/`.
 | Name | Feet x,y,z | Yaw / pitch | Posture and purpose | Observed result |
 |---|---|---|---|---|
 | shallow_overhead | -21.5,82,-21.5 | 180 / 90 | Spectator; vertical depth/normal baseline | |
+| shallow_grazing | -8.5,62.518888889,-21.5 | 90 / 5 | Spectator, 25 cm above the striped shallow pool, facing west | |
+| shallow_grazing_turn | -8.5,62.518888889,-21.5 | 91 / 5 | Same eye position after one degree of yaw | |
 | deep_grazing | 21.5,64,-3.5 | 180 / 6 | Standing on ground; grazing reflection/depth | |
 | cave | -20.5,64,11.5 | 0 / 10 | Standing on dock; local torch light/no outdoor sky | |
 | glass_ice | 1.5,64,18.5 | -90 / 12 | Standing; glass/ice classification and overlap | |
@@ -93,6 +95,8 @@ Prefix every name with `/function aurora_lab:view/`.
 | waterline_above | 21.5,62.468888889,-21.5 | 180 / 0 | Spectator; nominal eye 0.20 blocks above surface | |
 | waterline_center | 21.5,62.268888889,-21.5 | 180 / 0 | Spectator; nominal eye at surface, then gentle vertical sweep | |
 | waterline_below | 21.5,62.068888889,-21.5 | 180 / 0 | Spectator; nominal eye 0.20 blocks below surface | |
+
+At sunset, compare the two shallow grazing views for bright seams that appear as the camera rotates. Toggle **Sun and Moon Glow** to isolate the broad reflected halo. Toggle screen-space reflections to distinguish the striped bed seen through the surface from an extra reflected image. The test pool is about 1.89 blocks deep. A 5° pitch keeps the central ray on that bed in both poses. [Native half-block lake comparison](https://github.com/GloryKazimierz/AuroraShader/blob/5c76d0a935b1b641d5ba733d7809642e0e0753d0/docs/WATER_LAKE_GRAZING.md)
 
 The above/below poses are medium controls; at a level view they are too far from
 a roughly 0.05-block near plane to guarantee a split waterline. Use **center plus a
@@ -131,7 +135,7 @@ unobserved; screenshots or FPS are not invented by the static checker.
 
 The [static validator](../../tools/validate_water_lab.py) passed: 36 loaded-chunk
 guards, 50 bounded block operations, 25 completion sentinels, five calibrated
-water columns and all nine camera poses. Nine in-memory negative controls rejected
+water columns and all eleven camera poses. Nine in-memory negative controls rejected
 missing guards, unsafe dimensions/bounds and forbidden automatic/world-state commands.
 Run from the repository with `python -B tools/validate_water_lab.py`.
 

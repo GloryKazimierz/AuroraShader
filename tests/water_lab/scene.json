@@ -107,6 +107,28 @@
       "spectator": true,
       "scene": "shallow"
     },
+    "shallow_grazing": {
+      "feet": [
+        -8.5,
+        62.518888889,
+        -21.5
+      ],
+      "yaw": 90.0,
+      "pitch": 5.0,
+      "spectator": true,
+      "scene": "shallow"
+    },
+    "shallow_grazing_turn": {
+      "feet": [
+        -8.5,
+        62.518888889,
+        -21.5
+      ],
+      "yaw": 91.0,
+      "pitch": 5.0,
+      "spectator": true,
+      "scene": "shallow"
+    },
     "deep_grazing": {
       "feet": [
         21.5,

@@ -10,6 +10,8 @@
 
 两排图都经过实际水面、合成和最终显示程序。泳姿画面中有 777 个最终显示像素受湖底误反射影响；在低岸场景中，800 个像素反射到合法的干岸。图上红色墙面是用来识别命中来源的测试材质。[最终显示对照与射线坐标](validation/WATER_LAKE_GRAZING_VIEWS.json)
 
+在游戏测试场里，`shallow_grazing` 和 `shallow_grazing_turn` 让眼睛保持在同一位置，仅向右转动一度。这个池子深约 1.89 格，因此使用 5° 俯角，使中央视线在两个镜头中都落在条纹池底。[测试场镜头](../tests/water_lab/README.zh-CN.md)
+
 ## What the fixed cameras establish
 
 The test renders the pack's forward water program at 8 seconds. A 160 × 96 crop preserves the pixel spacing of a 1280 × 720 camera with a 70° vertical field of view. Two diagnostic attachments record the real ray and the opaque texel it hit. A separate render with screen tracing disabled isolates the reflected color. The authored water mesh has finite bounds, so the reference can distinguish an underwater bed from dry ground at the same elevation.
@@ -27,6 +29,8 @@ The swimming camera's central ray reaches the bed after 13.66 m and the trace re
 In the top row, 777 final 8-bit pixels visibly acquire a second contribution from the submerged bed. The middle column retains the transmitted bed without that reflection. In the lower row, all 800 marked reflections reach a genuine dry wall. The orange and cyan overlays identify measured light paths. The bright wall is an authored marker material.
 
 Two trial corrections failed the controls. Shortening the ray's normal offset removed legitimate dry-ground reflections near the lip. Restricting removal to the certified interior of a single triangle preserved the bank but left bright lines along triangle and block boundaries in the continuous lake. The released pack retains its previous reflection path while those seams are being addressed.
+
+The in-game laboratory includes two spectator poses, `shallow_grazing` and `shallow_grazing_turn`, at the same eye position with one degree of yaw between them. In its deeper striped pool the center ray reaches the bed in both views at a 5° downward pitch. [Camera functions](../tests/water_lab/README.md)
 
 The table characterizes release `fce9ae6`. A second native run on the lake-halo release `0b34522` reproduced all five classifications, peak mirror differences and coverage alpha values. Use `python -B tools/validate_gpu_lake_mirror.py --report D:/MinecraftShaders/artifacts/local-lake.json` on Windows with a fresh output path. Add `--expect-known-issue` when reproducing the historical defect. The default check permits a later fix to remove wet-bed hits while retaining the dry wall and both open-air pool-edge cases. [Published baseline](validation/WATER_LAKE_MIRROR_BASELINE.json) · [Halo-release rerun](validation/WATER_LAKE_MIRROR.json). To regenerate the figure, run `python -B tools/render_lake_grazing_views.py --report D:/MinecraftShaders/artifacts/local-grazing-views.json --plate D:/MinecraftShaders/artifacts/local-grazing-views.png`.
 
