@@ -170,6 +170,13 @@ def cases(tree):
         if re.search(r'^#define WATER_AURORA_FILTER\s', settings.read_text(), re.M):
             for setting in (0,1):
                 yield f'aurora-filter-{setting}', 'composite1', 'COMPOSITE_AND_FINAL', 'graphics', dict(fantasy,WATER_AURORA_FILTER=setting)
+    if (tree / 'shaders/lib/water_falling_settings.glsl').is_file():
+        for level in range(4):
+            yield f'falling-water-{level}', 'gbuffers_water', 'GBUFFERS_AND_SHADOW', 'sodium', dict(
+                coastal, WATER_FLOW=1, WATER_FALLING_STREAKS=level)
+        for label, override in (('no-flow', {'WATER_FLOW':0}), ('diagnostic', {'WATER_DIAGNOSTIC':1})):
+            yield 'falling-water-'+label, 'gbuffers_water', 'GBUFFERS_AND_SHADOW', 'sodium', {
+                **coastal, 'WATER_FALLING_STREAKS':2, **override}
     for program in COMPUTE:
         yield program,program,"SETUP" if program=="setup" else "BEGIN","compute",ultra
     option_file=tree/"shaders/lib/water_diagnostic_settings.glsl"

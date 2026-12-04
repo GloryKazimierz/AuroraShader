@@ -52,6 +52,10 @@ class WaterProfileMenu {
         check(options.getStringOptions().containsKey(filter) && defaults.getStringValueOrDefault(filter).equals("0"),
               "Angular filtering must be a manual option with default 0");
         int filterChecks = 0;
+        String streaks = "WATER_FALLING_STREAKS";
+        check(options.getStringOptions().containsKey(streaks) && defaults.getStringValueOrDefault(streaks).equals("2"),
+              "Falling water intensity missing from Iris or unexpected default");
+        int streakChecks = 0;
         check(expected.equals(entries.get("WATER_AURORA").optionValues), "Coast inheritance differs");
 
         var transitions = new LinkedHashMap<String, List<String>>();
@@ -74,6 +78,15 @@ class WaterProfileMenu {
                           profiles.scan(options, manual).current.orElseThrow() == target,
                           "Manual filter lost in " + source.name + " -> " + target.name);
                     ++filterChecks;
+                }
+                for (String value : List.of("0", "1", "2", "3")) {
+                    var manual = base.mutableCopy();
+                    manual.addAll(Map.of(streaks, value));
+                    manual.addAll(target.optionValues);
+                    check(value.equals(manual.getStringValueOrDefault(streaks)) &&
+                          profiles.scan(options, manual).current.orElseThrow() == target,
+                          "Falling water intensity lost in " + source.name + " -> " + target.name);
+                    ++streakChecks;
                 }
                 recognized.add(result.name);
             }
@@ -98,6 +111,7 @@ class WaterProfileMenu {
         var report = new LinkedHashMap<String, Object>();
         report.put("default", start.name);
         report.put("manual_filter_transitions", filterChecks);
+        report.put("manual_falling_intensity_transitions", streakChecks);
         report.put("boolean_options", options.getBooleanOptions().size());
         report.put("string_options", options.getStringOptions().size());
         report.put("menu_cycles", cycles);

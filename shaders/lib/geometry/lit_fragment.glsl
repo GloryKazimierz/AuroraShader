@@ -8,6 +8,7 @@
 #include "/lib/water.glsl"
 #include "/lib/water_debug_capture.glsl"
 #include "/lib/water_interaction_settings.glsl"
+#include "/lib/water_falling_settings.glsl"
 #ifdef AURORA_WATER_INTERACTIONS
 #include "/lib/water_ripples.glsl"
 #endif
@@ -15,9 +16,15 @@
 #if WATER_FLOW == 1 && WATER_SURFACE_DETAIL == 1 && WATER_WAVES == 1
 #define AURORA_WATER_FLOW_ACTIVE
 #include "/lib/water_flow.glsl"
+#ifdef AURORA_WATER_FALLING_STREAKS_ACTIVE
+#include "/lib/water_falling_streaks.glsl"
+#endif
 #endif
 #endif
 flat in int waterSurface;
+#ifndef AURORA_WATER_FALLING_STREAKS_ACTIVE
+#define waterMask waterSurface
+#endif
 #ifdef AURORA_WATER_UNDERWATER_ACTIVE
 in float waterInterfaceHeight;
 #endif
@@ -62,6 +69,11 @@ layout(location = 0) out vec4 color;
 
 void main() {
 #ifdef APPLY_WATER_STYLE
+#ifdef AURORA_WATER_FALLING_STREAKS_ACTIVE
+    // Exterior falling faces use class 2 in this varying only. All existing
+    // capture, refraction and shadow consumers keep their binary water mask.
+    int waterMask = min(waterSurface, 1);
+#endif
     vec2 waterWorldDx = vec2(0.0);
     vec2 waterWorldDy = vec2(0.0);
 #if WATER_SURFACE_DETAIL == 1
@@ -82,7 +94,12 @@ void main() {
 #endif
 #endif
 	color = texture(gtexture, texcoord) * glcolor;
+#ifdef AURORA_WATER_FALLING_STREAKS_ACTIVE
+    vec4 localLight = texture(lightmap, lmcoord);
+    color *= localLight;
+#else
 	color *= texture(lightmap, lmcoord);
+#endif
 	if (color.a < alphaTestRef) {
 		discard;
 	}
@@ -106,24 +123,25 @@ void main() {
     // Nonwater in this shared translucent program overwrites debug metadata with
     // invalid data conservatively. The final depth check also rejects occluders.
     waterDebugSurface = captureWaterDebugSurface(fogView, normalView, waterWorldDx,
-        waterWorldDy, waterSurface, gl_FragCoord.z);
+        waterWorldDy, waterMask, gl_FragCoord.z);
 #endif
 #ifdef AURORA_WATER_OPTICS_ACTIVE
     captureWaterOpticsSurface(fogView, normalView, lmcoord, waterWorldDx, waterWorldDy,
-        waterSurface, blendFunc, color, gl_FragCoord.z, waterOpticsSurface, waterOpticsOwnership);
+        waterMask, blendFunc, color, gl_FragCoord.z, waterOpticsSurface, waterOpticsOwnership);
 #ifdef AURORA_WATER_UNDERWATER_ACTIVE
     captureWaterExitSurface(fogView, normalView, lmcoord, waterWorldDx, waterWorldDy,
-        waterSurface, waterInterfaceHeight, blendFunc, color, gl_FragCoord.z, waterOpticsSurface, waterOpticsOwnership);
+        waterMask, waterInterfaceHeight, blendFunc, color, gl_FragCoord.z, waterOpticsSurface, waterOpticsOwnership);
 #endif
 #endif
     // Use the water's own position; existing late fog still runs once afterward.
-    color.rgb = applyWaterStyle(color.rgb, fogView, normalView, lmcoord, waterSurface, blendFunc, fogColor, waterWorldDx, waterWorldDy);
+    color.rgb = applyWaterStyle(color.rgb, fogView, normalView, lmcoord, waterMask, blendFunc, fogColor, waterWorldDx, waterWorldDy);
 #ifdef AURORA_WATER_FLOW_ACTIVE
-    if (waterSurface == 1 && waterOpticsSurfaceBlend(blendFunc) && celestialEnvironmentWeight() > 0.0
+    if (waterMask == 1 && waterOpticsSurfaceBlend(blendFunc) && celestialEnvironmentWeight() > 0.0
         && WATER_WAVE_STRENGTH > 0.0) {
         vec3 ripple;
         float sideWeight;
-        if (waterFlowFrame(flowDx,flowDy,normalView,viewToPlayerPosition(fogView),ripple,sideWeight)) {
+        vec3 playerPosition = viewToPlayerPosition(fogView);
+        if (waterFlowFrame(flowDx,flowDy,normalView,playerPosition,ripple,sideWeight)) {
             if (abs(dot(waterOpticsSurface.xyz,waterOpticsSurface.xyz)-1.0)<0.001) {
                 waterOpticsSurface.xyz=celestialUnit(waterOpticsSurface.xyz-ripple);
             }
@@ -140,6 +158,13 @@ void main() {
                              *float(WATER_REFLECTION_STRENGTH)*waterFresnel(dot(sheetNormal,towardEye))
                              *smoothstep(-0.04,0.10,dot(ray,celestialUnit(upPosition)));
                 color.rgb=mix(color.rgb,auroraSkyLinear(ray,fogColor),clamp(skyWeight,0.0,1.0));
+            }
+#endif
+#ifdef AURORA_WATER_FALLING_STREAKS_ACTIVE
+            if (waterSurface == 2 && sideWeight > 0.99) {
+                float normalDotView = dot(celestialUnit(normalView), celestialUnit(-fogView));
+                color.rgb = waterFallingStreaks(color.rgb, waterFlowPosition(playerPosition),
+                                                flowDx, flowDy, lmcoord, localLight.rgb, normalDotView);
             }
 #endif
         }

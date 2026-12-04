@@ -20,6 +20,7 @@ from validate_settings_profiles import (option_definitions, parse_properties, pa
                                        load_profiles, menu_options)
 from validate_water_lab import main as test_lab
 from validate_water_temporal import restore_temporal_entry,test_temporal
+from validate_waterfall import check_falling_water, legacy_selection
 
 BASE = '648c5fcfb13dbe5d47bfbb07db3b903a882fe6bc'
 FEATURE = 'IRIS_FEATURE_PER_BUFFER_BLENDING'
@@ -237,12 +238,12 @@ def test_pack():
                 new_source = expand(SHADERS/(BLOOM.get(name,name)+ext))
                 for case in cases:
                     a, ma = select(old_source, case)
-                    b, mb = select(new_source, case)
+                    b, mb = legacy_selection(name+ext, new_source, case)
                     require(semantic_lines(a) == semantic_lines(b), f'Legacy stage differs: {name}{ext} {case}')
                     words = set(re.findall(r'\b\w+\b', a))
                     require(all(ma.get(k)==mb.get(k) for k in words), f'Legacy macro differs: {name}{ext} {case}')
                     checks += 1
-    print(f'PASS: {checks} live legacy-stage comparisons, bloom sources matched after isolating the opt-in temporal hook', flush=True)
+    print(f'PASS: {checks} legacy stages matched after adapting the tested water IDs, shared flow expressions and opt-in temporal hook', flush=True)
     for supported, enabled, style, hdr, debug in product((False,True),(0,1),(0,1),(0,1),(0,7,8,9)):
         case = {FEATURE:supported, 'WATER_OPTICS':enabled, 'WATER_STYLE':style, 'SCENE_COLOR_MODE':hdr, 'DEBUG_VIEW':debug}
         active = bool(supported and enabled and style and hdr and not debug)
@@ -405,6 +406,7 @@ if __name__ == '__main__':
     args = parser.parse_args()
     test_pack()
     test_reflected_aurora()
+    check_falling_water()
     test_foam_routes()
     test_underwater_routes()
     test_temporal()

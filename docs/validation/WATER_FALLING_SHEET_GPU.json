@@ -1,0 +1,192 @@
+{
+  "ok": true,
+  "shader_sha256": "0295389a994739034e1b90a048f992b0a5918029aeafa4ffda52f6ccc8ffa5cb",
+  "gl": {
+    "vendor": "Intel",
+    "renderer": "Intel(R) Iris(R) Xe Graphics",
+    "version": "3.3.0 - Build 31.0.101.3962",
+    "glsl_version": "3.30 - Build 31.0.101.3962",
+    "major": 3,
+    "minor": 3,
+    "profile_mask": 2,
+    "profile": "compatibility",
+    "max_texture_size": 16384,
+    "max_texture_units": 32,
+    "max_draw_buffers": 8,
+    "max_color_attachments": 8
+  },
+  "size": [
+    144,
+    144
+  ],
+  "options": {
+    "IRIS_FEATURE_PER_BUFFER_BLENDING": true,
+    "WATER_OPTICS": 1,
+    "WATER_FLOW": 1,
+    "WATER_STYLE": 1,
+    "WATER_WAVES": 1,
+    "WATER_SURFACE_DETAIL": 1,
+    "WATER_DEPTH_TINT": 0,
+    "WATER_SCREEN_REFLECTIONS": 0,
+    "WATER_WAVE_SPEED": 1,
+    "WATER_WAVE_STRENGTH": 0.6,
+    "WATER_FFT": 0,
+    "WATER_INTERACTIONS": 0,
+    "WATER_UNDERWATER": 0,
+    "FOG_ENABLED": 0
+  },
+  "cases": [
+    {
+      "label": "day",
+      "water_pixels": 16384,
+      "changed_pixels": 16377,
+      "luma_rms_change": 0.04897285090609998,
+      "luma_min": 0.0,
+      "luma_max": 0.14403673025853933,
+      "alpha_exact": true,
+      "surface_exact": true,
+      "owner_exact": true
+    },
+    {
+      "label": "torch",
+      "water_pixels": 16384,
+      "changed_pixels": 16377,
+      "luma_rms_change": 0.027657185721424032,
+      "luma_min": 0.0,
+      "luma_max": 0.08127635095547883,
+      "alpha_exact": true,
+      "surface_exact": true,
+      "owner_exact": true
+    },
+    {
+      "label": "rain",
+      "water_pixels": 16384,
+      "changed_pixels": 16377,
+      "luma_rms_change": 0.04901158066981453,
+      "luma_min": 0.0,
+      "luma_max": 0.14403673025853933,
+      "alpha_exact": true,
+      "surface_exact": true,
+      "owner_exact": true
+    },
+    {
+      "label": "unlit",
+      "water_pixels": 16384,
+      "changed_pixels": 0,
+      "luma_rms_change": 0.0,
+      "luma_min": 0.0,
+      "luma_max": 0.0,
+      "alpha_exact": true,
+      "surface_exact": true,
+      "owner_exact": true
+    },
+    {
+      "label": "ordinary-bank",
+      "water_pixels": 16384,
+      "changed_pixels": 0,
+      "luma_rms_change": 0.0,
+      "luma_min": 0.0,
+      "luma_max": 0.0,
+      "alpha_exact": true,
+      "surface_exact": true,
+      "owner_exact": true
+    },
+    {
+      "label": "fall-top",
+      "water_pixels": 16384,
+      "changed_pixels": 0,
+      "luma_rms_change": 0.0,
+      "luma_min": 0.0,
+      "luma_max": 0.0,
+      "alpha_exact": true,
+      "surface_exact": true,
+      "owner_exact": true
+    },
+    {
+      "label": "back-quad",
+      "water_pixels": 16384,
+      "changed_pixels": 0,
+      "luma_rms_change": 0.0,
+      "luma_min": 0.0,
+      "luma_max": 0.0,
+      "alpha_exact": true,
+      "surface_exact": true,
+      "owner_exact": true
+    },
+    {
+      "label": "inside-quad",
+      "water_pixels": 16384,
+      "changed_pixels": 0,
+      "luma_rms_change": 0.0,
+      "luma_min": 0.0,
+      "luma_max": 0.0,
+      "alpha_exact": true,
+      "surface_exact": true,
+      "owner_exact": true
+    },
+    {
+      "label": "glass",
+      "water_pixels": 16384,
+      "changed_pixels": 0,
+      "luma_rms_change": 0.0,
+      "luma_min": 0.0,
+      "luma_max": 0.0,
+      "alpha_exact": true,
+      "surface_exact": true,
+      "owner_exact": true
+    },
+    {
+      "label": "nonfluid",
+      "water_pixels": 16384,
+      "changed_pixels": 0,
+      "luma_rms_change": 0.0,
+      "luma_min": 0.0,
+      "luma_max": 0.0,
+      "alpha_exact": true,
+      "surface_exact": true,
+      "owner_exact": true
+    }
+  ],
+  "motion": {
+    "frame_separation_s": 0.09765625,
+    "world_descent_m": 0.25,
+    "pixels_down": 8,
+    "shift_rms": {
+      "-8": 0.041247785309891635,
+      "0": 0.024486201012054516,
+      "8": 2.3486521218355692e-05
+    },
+    "zero_speed_exact": true,
+    "clock_wrap_max": 0.0
+  },
+  "spatial": [
+    {
+      "label": "grazing",
+      "view_angle_degrees": 68.0,
+      "distance_m": 4.0,
+      "covered": 8160,
+      "changed": 8108,
+      "luma_rms_change": 0.0457763874928847
+    },
+    {
+      "label": "distant",
+      "view_angle_degrees": 0.0,
+      "distance_m": 32.0,
+      "covered": 256,
+      "changed": 256,
+      "luma_rms_change": 0.03442533573042065
+    }
+  ],
+  "far_reference": {
+    "distance_m": 32,
+    "pixels": 256,
+    "reference_8x_to_16x_rms": 2.9503160085980054e-05,
+    "dense_rms": 0.03770033653552506,
+    "coarse_rms_error": 0.014844348604904746,
+    "zero_scattering_rms_error": 0.03770033653552506,
+    "mean_coarse": 0.03342006928045448,
+    "mean_dense": 0.03350940234811608,
+    "max_error": 0.04045040589487031
+  },
+  "scope": "Native full vertex/fragment pair with per-block terrain triangles, material ID, fluid flag, packed mid-block, normals, two UV sets and camera matrices. Fixed materials/lightmap. Tests source radiance before native transparency blending. No Minecraft/Sodium frame, scene sorting or FPS claim."
+}

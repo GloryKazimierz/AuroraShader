@@ -71,6 +71,11 @@ def water_optics_configurations():
                     {'AURORA_ENABLED':0}, {'DEBUG_VIEW':7}, {'WATER_DIAGNOSTIC':2}):
         options = dict(enabled,WATER_AURORA_REFLECTION=1,WATER_AURORA_FILTER=1)
         yield 'composite1', {**options, **variant}
+    base_flow = dict(enabled, WATER_FLOW=1, WATER_FALLING_STREAKS=2)
+    for variant in ({'WATER_FALLING_STREAKS':0}, {}, {'WATER_FALLING_STREAKS':1}, {'WATER_FALLING_STREAKS':3},
+                    {'WATER_FLOW':0}, {'WATER_WAVES':0}, {'WATER_SURFACE_DETAIL':0}, {'WATER_DIAGNOSTIC':1},
+                    {'DEBUG_VIEW':7}, {'WATER_OPTICS':0}, {'IRIS_FEATURE_PER_BUFFER_BLENDING':False}):
+        yield 'gbuffers_water', {**base_flow, **variant}
     # Foam is an independent overlay after optical transport; local/history paths
     # are exercised with and without refraction and actual receiver shadows.
     for foam, refraction, shadows in product((1,2),(0,1,3),(False,True)):

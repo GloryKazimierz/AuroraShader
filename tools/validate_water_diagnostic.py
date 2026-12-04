@@ -3,10 +3,14 @@ import hashlib,json,re
 from itertools import product
 from compile_glsl import ROOT,SHADERS,expand
 
-def stage_fingerprint(source,options):
+def stage_fingerprint(source,options,legacy_program=None):
     from validate import select,semantic_lines
     starting={k:'1' for k,v in options.items() if k.startswith('IRIS_FEATURE_') and v}
-    selected,macros=select(source,options,starting)
+    if legacy_program:
+        from validate_waterfall import legacy_selection
+        selected,macros=legacy_selection(legacy_program,source,options,starting)
+    else:
+        selected,macros=select(source,options,starting)
     words=set(re.findall(r'\b\w+\b',selected))
     payload=dict(lines=semantic_lines(selected),macros={k:macros[k] for k in sorted(words) if k in macros})
     return hashlib.sha256(json.dumps(payload,sort_keys=True,separators=(',',':')).encode('utf-8')).hexdigest()
@@ -17,7 +21,7 @@ def diagnostic_tests():
     from validate_settings_profiles import option_definitions,parse_properties,load_profiles
     fixture=json.loads((ROOT/'tools/fixtures/water_diagnostic_baseline.json').read_text(encoding='utf-8'))
     for case in fixture['stages']:
-        require(stage_fingerprint(expand(SHADERS/case['program']),case['options'])==case['sha256'],
+        require(stage_fingerprint(expand(SHADERS/case['program']),case['options'],legacy_program=case['program'])==case['sha256'],
                 'Diagnostic changed normal/legacy stage '+case['program']+str(case['options']))
     options=option_definitions(ROOT);defaults={k:v['default'] for k,v in options.items()}
     require(defaults['WATER_DIAGNOSTIC']=='0','Diagnostic default must be off')
@@ -60,7 +64,7 @@ def diagnostic_tests():
         scheduled=bool(support and optics and style and not debug)
         require((props.get('program.composite1.enabled','true')=='true')==scheduled,'Diagnostic4 changed native scheduling')
         evidence_checks+=1
-    print(f'PASS: {len(fixture["stages"])} pinned actual normal/legacy stages and {checks} auxiliary scheduling and {evidence_checks} existing-evidence cases')
+    print(f'PASS: {len(fixture["stages"])} pinned normal/legacy stage comparisons, including the documented water ID adaptation; and {checks} auxiliary scheduling and {evidence_checks} existing-evidence cases')
     return dict(pinned_stages=len(fixture['stages']),routing_cases=checks,evidence_cases=evidence_checks)
 
 if __name__=='__main__':diagnostic_tests()

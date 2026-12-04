@@ -228,6 +228,12 @@ value.WATER_REFRACTION.2=水平池＋严格128（实验）
 value.WATER_REFRACTION.3=RGB 水平水池
 option.WATER_REFRACTION.comment=先确认水平水面与水底区块，再解析折射。普通／RGB无法确认时保留同射线透光；严格128可能非常耗时。
 
+option.WATER_FALLING_STREAKS=瀑布水丝
+option.WATER_FALLING_STREAKS.comment=天光和火把照亮下落水帘中的细股气泡。需要开启水流方向。
+value.WATER_FALLING_STREAKS.0=关闭
+value.WATER_FALLING_STREAKS.1=轻柔
+value.WATER_FALLING_STREAKS.2=标准
+value.WATER_FALLING_STREAKS.3=浓烈
 option.WATER_FLOW=水流方向
 option.WATER_FLOW.comment=根据实际水面坡度让细纹顺流移动，瀑布水纹沿重力方向下落。需开启水体光学和细节波形。
 option.WATER_INTERACTIONS=雨滴与涉水涟漪

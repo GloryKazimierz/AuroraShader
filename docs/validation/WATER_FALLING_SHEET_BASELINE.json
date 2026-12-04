@@ -1,0 +1,58 @@
+{
+  "ok": true,
+  "shader_sha256": "0295389a994739034e1b90a048f992b0a5918029aeafa4ffda52f6ccc8ffa5cb",
+  "baseline_shader_sha256": "da93a424eee3e9a34cb72f1a75af3889c612739edb0058cd097f3924685f6222",
+  "archive_sha256": "26a46a171d659422e7841546e755eec1ea3be5f64de3473e0f1bcf0bd407e3d6",
+  "archive": "AuroraShader-water-coast-bd65bb3.zip",
+  "size": [
+    144,
+    144
+  ],
+  "gl": {
+    "vendor": "Intel",
+    "renderer": "Intel(R) Iris(R) Xe Graphics",
+    "version": "3.3.0 - Build 31.0.101.3962",
+    "glsl_version": "3.30 - Build 31.0.101.3962",
+    "major": 3,
+    "minor": 3,
+    "profile_mask": 2,
+    "profile": "compatibility",
+    "max_texture_size": 16384,
+    "max_texture_units": 32,
+    "max_draw_buffers": 8,
+    "max_color_attachments": 8
+  },
+  "comparisons": [
+    {
+      "face": "fall-front",
+      "prior_material": 10001,
+      "current_material": 10006,
+      "exact_attachments": [
+        "scene_rgba16f",
+        "normal_depth_rgba32f",
+        "ownership_rgba8"
+      ]
+    },
+    {
+      "face": "fall-top",
+      "prior_material": 10001,
+      "current_material": 10006,
+      "exact_attachments": [
+        "scene_rgba16f",
+        "normal_depth_rgba32f",
+        "ownership_rgba8"
+      ]
+    },
+    {
+      "face": "glass",
+      "prior_material": -1,
+      "current_material": -1,
+      "exact_attachments": [
+        "scene_rgba16f",
+        "normal_depth_rgba32f",
+        "ownership_rgba8"
+      ]
+    }
+  ],
+  "scope": "Existing release vs new pack with waterfall streaks explicitly off. Same physical geometry and baked light, old/new fluid IDs. Compares all native values from the scene color, normal/depth and ownership attachments."
+}

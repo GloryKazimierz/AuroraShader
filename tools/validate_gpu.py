@@ -136,7 +136,7 @@ class Runner:
         return vertex, fragment
 
     def render(self, label, pair, width, height, textures=(), uniforms=(), storage='RGBA32F', optional=(),
-               extra_targets=(), read_target=0):
+               extra_targets=(), read_target=0, terrain_mesh=None):
         self.sequence += 1
         stem = 'render-{:05d}'.format(self.sequence)
         output = self.scratch/(stem+'.raw')
@@ -145,6 +145,8 @@ class Runner:
                  'target {} {} {} {}'.format(width, height, storage, quote(output))]
         lines += ['color_target {} {} {}'.format(slot, attachment, fmt) for slot,attachment,fmt in extra_targets]
         lines.append('read_target {}'.format(read_target))
+        if terrain_mesh is not None:
+            lines.append('terrain_mesh ' + quote(terrain_mesh))
         for index, (name, image, texture_storage) in enumerate(textures):
             tex_height, tex_width = len(image), len(image[0])
             require(all(len(row) == tex_width for row in image), 'Ragged input image')

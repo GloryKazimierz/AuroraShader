@@ -12,6 +12,7 @@ uniform mat4 shadowModelView;
 uniform mat4 shadowModelViewInverse;
 
 #ifdef AURORA_WATER_CAUSTICS_ACTIVE
+#include "/lib/water_material.glsl"
 out vec3 causticPlayerPosition;
 out vec3 causticNormalWorld;
 flat out int causticWaterMaterial;
@@ -29,7 +30,7 @@ void main() {
 #ifdef AURORA_WATER_CAUSTICS_ACTIVE
     causticPlayerPosition = (shadowModelViewInverse * gl_ModelViewMatrix * gl_Vertex).xyz;
     causticNormalWorld = transpose(mat3(shadowModelView)) * gl_NormalMatrix * gl_Normal;
-    causticWaterMaterial = mc_Entity.x == 10001.0 && mc_Entity.y == 1.0 ? 1 : 0;
+    causticWaterMaterial = waterMaterialClass(mc_Entity) != 0 ? 1 : 0;
 #endif
     texcoord = (gl_TextureMatrix[0] * gl_MultiTexCoord0).xy;
     glcolor = gl_Color;

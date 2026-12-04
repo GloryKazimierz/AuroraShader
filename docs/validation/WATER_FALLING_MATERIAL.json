@@ -1,0 +1,220 @@
+{
+  "ok": true,
+  "execution": "Offline Java registry/material mapping and installed fluid-dispatch bytecode",
+  "jars": {
+    "iris-fabric-1.10.5+mc1.21.11.jar": "616d64a2522a7c864835175fd929c675b8d00a7fa37c8cc3c601f6034b90a09e",
+    "sodium-fabric-0.8.4+mc1.21.11.jar": "96b81f512e032f0c3835b5bcfbb5f9778066b88725c40af9a8221c755a0d0a87",
+    "client-intermediary.jar": "21d31bff30685a92216b630afecc8d9693fa03649b042d54ad430d69e2c50349"
+  },
+  "block_properties_sha256": "f68206f5d9519f70acce031f7273572e116ec6261b455968dd4f22be178944c1",
+  "block_properties_lf_sha256": "f68206f5d9519f70acce031f7273572e116ec6261b455968dd4f22be178944c1",
+  "levels": [
+    {
+      "input": 0,
+      "fluid_amount": 8,
+      "fluid_falling": false,
+      "render_level": 0,
+      "original_id": 10001,
+      "proposed_id": 10001,
+      "comma_id": -1,
+      "overlap_id": 10001
+    },
+    {
+      "input": 1,
+      "fluid_amount": 7,
+      "fluid_falling": false,
+      "render_level": 1,
+      "original_id": 10001,
+      "proposed_id": 10001,
+      "comma_id": -1,
+      "overlap_id": 10001
+    },
+    {
+      "input": 2,
+      "fluid_amount": 6,
+      "fluid_falling": false,
+      "render_level": 2,
+      "original_id": 10001,
+      "proposed_id": 10001,
+      "comma_id": -1,
+      "overlap_id": 10001
+    },
+    {
+      "input": 3,
+      "fluid_amount": 5,
+      "fluid_falling": false,
+      "render_level": 3,
+      "original_id": 10001,
+      "proposed_id": 10001,
+      "comma_id": -1,
+      "overlap_id": 10001
+    },
+    {
+      "input": 4,
+      "fluid_amount": 4,
+      "fluid_falling": false,
+      "render_level": 4,
+      "original_id": 10001,
+      "proposed_id": 10001,
+      "comma_id": -1,
+      "overlap_id": 10001
+    },
+    {
+      "input": 5,
+      "fluid_amount": 3,
+      "fluid_falling": false,
+      "render_level": 5,
+      "original_id": 10001,
+      "proposed_id": 10001,
+      "comma_id": -1,
+      "overlap_id": 10001
+    },
+    {
+      "input": 6,
+      "fluid_amount": 2,
+      "fluid_falling": false,
+      "render_level": 6,
+      "original_id": 10001,
+      "proposed_id": 10001,
+      "comma_id": -1,
+      "overlap_id": 10001
+    },
+    {
+      "input": 7,
+      "fluid_amount": 1,
+      "fluid_falling": false,
+      "render_level": 7,
+      "original_id": 10001,
+      "proposed_id": 10001,
+      "comma_id": -1,
+      "overlap_id": 10001
+    },
+    {
+      "input": 8,
+      "fluid_amount": 8,
+      "fluid_falling": true,
+      "render_level": 8,
+      "original_id": 10001,
+      "proposed_id": 10006,
+      "comma_id": -1,
+      "overlap_id": 10001
+    },
+    {
+      "input": 9,
+      "fluid_amount": 8,
+      "fluid_falling": true,
+      "render_level": 8,
+      "original_id": 10001,
+      "proposed_id": 10006,
+      "comma_id": -1,
+      "overlap_id": 10001
+    },
+    {
+      "input": 10,
+      "fluid_amount": 8,
+      "fluid_falling": true,
+      "render_level": 8,
+      "original_id": 10001,
+      "proposed_id": 10006,
+      "comma_id": -1,
+      "overlap_id": 10001
+    },
+    {
+      "input": 11,
+      "fluid_amount": 8,
+      "fluid_falling": true,
+      "render_level": 8,
+      "original_id": 10001,
+      "proposed_id": 10006,
+      "comma_id": -1,
+      "overlap_id": 10001
+    },
+    {
+      "input": 12,
+      "fluid_amount": 8,
+      "fluid_falling": true,
+      "render_level": 8,
+      "original_id": 10001,
+      "proposed_id": 10006,
+      "comma_id": -1,
+      "overlap_id": 10001
+    },
+    {
+      "input": 13,
+      "fluid_amount": 8,
+      "fluid_falling": true,
+      "render_level": 8,
+      "original_id": 10001,
+      "proposed_id": 10006,
+      "comma_id": -1,
+      "overlap_id": 10001
+    },
+    {
+      "input": 14,
+      "fluid_amount": 8,
+      "fluid_falling": true,
+      "render_level": 8,
+      "original_id": 10001,
+      "proposed_id": 10006,
+      "comma_id": -1,
+      "overlap_id": 10001
+    },
+    {
+      "input": 15,
+      "fluid_amount": 8,
+      "fluid_falling": true,
+      "render_level": 8,
+      "original_id": 10001,
+      "proposed_id": 10006,
+      "comma_id": -1,
+      "overlap_id": 10001
+    }
+  ],
+  "controls": [
+    {
+      "material": "glass",
+      "block_model_id": -1,
+      "fluid_render_id": -1
+    },
+    {
+      "material": "glass_pane",
+      "block_model_id": -1,
+      "fluid_render_id": -1
+    },
+    {
+      "material": "tinted_glass",
+      "block_model_id": -1,
+      "fluid_render_id": -1
+    },
+    {
+      "material": "ice",
+      "block_model_id": -1,
+      "fluid_render_id": -1
+    },
+    {
+      "material": "packed_ice",
+      "block_model_id": -1,
+      "fluid_render_id": -1
+    },
+    {
+      "material": "slime_block",
+      "block_model_id": -1,
+      "fluid_render_id": -1
+    },
+    {
+      "material": "lava",
+      "block_model_id": -1,
+      "fluid_render_id": -1
+    },
+    {
+      "material": "oak_slab",
+      "block_model_id": -1,
+      "fluid_render_id": -1
+    },
+    {
+      "material": "waterlogged_oak_slab",
+      "block_model_id": -1,
+      "fluid_render_id": 10001
+    }
+  ]
+}

@@ -39,6 +39,11 @@ vec3 waterFlowGradient(vec3 position, vec3 velocity, float seconds, vec3 dx, vec
     }
     return gradient;
 }
+vec3 waterFlowPosition(vec3 playerPosition) {
+    vec3 anchor = vec3(uvec3(cameraPositionInt) & uvec3(127u));
+    return mod(anchor + cameraPositionFract + playerPosition, 128.0);
+}
+
 bool waterFlowFrame(vec3 dx, vec3 dy, vec3 faceView, vec3 playerPosition,
                     out vec3 rippleView, out float sideWeight) {
     rippleView=vec3(0.0);
@@ -57,8 +62,7 @@ bool waterFlowFrame(vec3 dx, vec3 dy, vec3 faceView, vec3 playerPosition,
     vec3 velocity=waterFlowVelocity(n);
     float speed=length(velocity);
     if (speed<=0.0) return false;
-    vec3 anchor=vec3(uvec3(cameraPositionInt)&uvec3(127u));
-    vec3 position=mod(anchor+cameraPositionFract+playerPosition,128.0);
+    vec3 position=waterFlowPosition(playerPosition);
     vec3 g=waterFlowGradient(position,velocity,frameTimeCounter*float(WATER_WAVE_SPEED),dx,dy);
     vec3 tangentSlope=g-dot(g,n)*n;
     float scale=length(normalToView*n);

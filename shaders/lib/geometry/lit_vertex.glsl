@@ -9,10 +9,14 @@ out vec4 glcolor;
 in vec2 mc_Entity;
 #endif
 #ifdef APPLY_WATER_STYLE
+#include "/lib/water_material.glsl"
 flat out int waterSurface;
 #include "/lib/water_underwater_settings.glsl"
-#ifdef AURORA_WATER_UNDERWATER_ACTIVE
+#include "/lib/water_falling_settings.glsl"
+#if defined(AURORA_WATER_UNDERWATER_ACTIVE) || defined(AURORA_WATER_FALLING_STREAKS_ACTIVE)
 in vec4 at_midBlock;
+#endif
+#ifdef AURORA_WATER_UNDERWATER_ACTIVE
 out float waterInterfaceHeight;
 #endif
 #endif
@@ -35,8 +39,16 @@ void main() {
 	lmcoord = (gl_TextureMatrix[1] * gl_MultiTexCoord1).xy;
 	glcolor = gl_Color;
 #ifdef APPLY_WATER_STYLE
-    // Block ID alone is insufficient: y==1 marks a fluid draw, not its host block.
-    waterSurface = (mc_Entity.x == 10001.0 && mc_Entity.y == 1.0) ? 1 : 0;
+    int material = waterMaterialClass(mc_Entity);
+    waterSurface = material != 0 ? 1 : 0;
+#ifdef AURORA_WATER_FALLING_STREAKS_ACTIVE
+    // Sodium can emit the reverse side of a fluid quad with a flipped normal.
+    // Only a cardinal normal pointing away from its own block center is exterior.
+    vec2 n = gl_Normal.xz;
+    float centerOffset = abs(n.x) > abs(n.y) ? -at_midBlock.x * n.x : -at_midBlock.z * n.y;
+    if (material == 2 && abs(gl_Normal.y) < 0.06 && max(abs(n.x), abs(n.y)) > 0.98
+        && centerOffset >= 30.0 && centerOffset <= 33.0) waterSurface = 2;
+#endif
 #ifdef AURORA_WATER_UNDERWATER_ACTIVE
     // Signed 1/64-block vertex->center offset: a real bottom is near height0.
     // This distinguishes Sodium's reversed top quad from a downward bottom face.

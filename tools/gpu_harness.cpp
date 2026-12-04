@@ -466,7 +466,7 @@ struct UniformSpec {
     std::array<int, 4> integers{};
 };
 struct RenderSpec {
-    std::string vertex, fragment;
+    std::string vertex, fragment, terrainMesh, sourceOverBackground;
     ImageSpec target;
     std::vector<ColorTargetSpec> colorTargets;
     int readTarget = 0;
@@ -492,6 +492,14 @@ RenderSpec readRender(const std::string& path) {
             hasShaders = true;
             result.vertex = quoted(line); result.fragment = quoted(line);
             absolutePath(result.vertex); absolutePath(result.fragment);
+        } else if (directive == "source_over_background") {
+            if (!result.sourceOverBackground.empty()) throw Failure("manifest", "Duplicate source-over background");
+            result.sourceOverBackground = quoted(line);
+            absolutePath(result.sourceOverBackground);
+        } else if (directive == "terrain_mesh") {
+            if (!result.terrainMesh.empty()) throw Failure("manifest", "Duplicate terrain mesh");
+            result.terrainMesh = quoted(line);
+            absolutePath(result.terrainMesh);
         } else if (directive == "target") {
             if (hasTarget) throw Failure("manifest", "Duplicate target directive");
             hasTarget = true; imageFields(line, result.target);
@@ -547,6 +555,9 @@ RenderSpec readRender(const std::string& path) {
     // readback, even for smaller R32F/RGBA16F storage. Input budget is separate.
     std::size_t targetBytes = pixels(result.target.width, result.target.height) * 4 * sizeof(float)
                             * (result.colorTargets.size() + 1);
+    if (!result.sourceOverBackground.empty())
+        inputBytes += pixels(result.target.width, result.target.height) * 4 * sizeof(float);
+    if (inputBytes > MAX_INPUT_BYTES) throw Failure("manifest", "Background exceeds total input budget");
     if (targetBytes > MAX_INPUT_BYTES)
         throw Failure("manifest", "Color target and readback budget exceeded (256 MiB)");
     fs::path output = absolutePath(result.target.path);
@@ -660,6 +671,48 @@ void setUniform(const GlApi& gl, GLuint program, const UniformSpec& value,
     checkGl("uniform " + value.name);
 }
 
+// External triangle list in fixed-function Minecraft terrain vertex format. The
+// ordinary fullscreen path and timer queries keep using their original geometry.
+void drawTerrainMesh(const std::string& path, GLuint program) {
+    std::array<GLfloat, 16> projection{}, modelView{};
+    bool haveProjection = false, haveView = false;
+    // Position(3), normal(3), atlas UV(2), light UV(2), material(2), mid-block(4).
+    std::vector<std::array<GLfloat, 16>> vertices;
+    manifestLines(path, [&](std::istringstream& line) {
+        std::string kind = token(line);
+        if (kind == "projection" || kind == "modelview") {
+            bool& present = kind == "projection" ? haveProjection : haveView;
+            if (present) throw Failure("mesh", "Duplicate fixed-function matrix");
+            auto& matrix = kind == "projection" ? projection : modelView;
+            for (auto& v : matrix) v = real(token(line));
+            present = true;
+        } else if (kind == "vertex") {
+            if (vertices.size() >= 65535) throw Failure("mesh", "Too many terrain vertices");
+            std::array<GLfloat, 16> vertex{};
+            for (auto& v : vertex) v = real(token(line));
+            vertices.push_back(vertex);
+        } else throw Failure("mesh", "Unknown terrain directive");
+    });
+    if (!haveProjection || !haveView || vertices.empty() || vertices.size() % 3 != 0)
+        throw Failure("mesh", "Missing matrices or incomplete triangle list");
+    auto location = Context::loadFunction<PFNGLGETATTRIBLOCATIONPROC>("glGetAttribLocation");
+    auto attr = Context::loadFunction<PFNGLVERTEXATTRIB4FPROC>("glVertexAttrib4f");
+    auto tex = Context::loadFunction<PFNGLMULTITEXCOORD2FPROC>("glMultiTexCoord2f");
+    GLint material = location(program, "mc_Entity"), midBlock = location(program, "at_midBlock");
+    glMatrixMode(GL_PROJECTION); glLoadMatrixf(projection.data());
+    glMatrixMode(GL_MODELVIEW); glLoadMatrixf(modelView.data());
+    glColor4f(1.f, 1.f, 1.f, 1.f);
+    glBegin(GL_TRIANGLES);
+    for (const auto& v : vertices) {
+        glNormal3f(v[3], v[4], v[5]);
+        tex(GL_TEXTURE0, v[6], v[7]); tex(GL_TEXTURE1, v[8], v[9]);
+        if (material >= 0) attr(static_cast<GLuint>(material), v[10], v[11], 0.f, 1.f);
+        if (midBlock >= 0) attr(static_cast<GLuint>(midBlock), v[12], v[13], v[14], v[15]);
+        glVertex3f(v[0], v[1], v[2]);
+    }
+    glEnd();
+}
+
 void drawFullscreenTriangle() {
     // Compatibility input matches pack ftransform/gl_MultiTexCoord0 fullscreen vertices.
     glBegin(GL_TRIANGLES);
@@ -743,7 +796,27 @@ std::vector<std::string> render(const GlApi& gl, const GlInfo& info, const Rende
     const GLfloat sentinel[] = {-11931.25f, -719.5f, -37.25f, -13.0f};
     for (const auto& target : spec.colorTargets) gl.ClearBufferfv(GL_COLOR, target.slot, sentinel);
     checkGl("render setup");
-    if (elapsedNanoseconds) {
+    if (!spec.sourceOverBackground.empty()) {
+        if (elapsedNanoseconds) throw Failure("render", "A background must be restored before each timed draw");
+        ImageSpec background = spec.target;
+        background.path = spec.sourceOverBackground;
+        const auto data = readPixelsFile(background);
+        GLint previous = 0;
+        glGetIntegerv(GL_TEXTURE_BINDING_2D, &previous);
+        glBindTexture(GL_TEXTURE_2D, objects.targets.front()); // Slot 0 is always first.
+        glTexSubImage2D(GL_TEXTURE_2D, 0, 0, 0, background.width, background.height,
+                        GL_RGBA, GL_FLOAT, data.data());
+        glBindTexture(GL_TEXTURE_2D, static_cast<GLuint>(previous));
+        auto enable = Context::loadFunction<PFNGLENABLEIPROC>("glEnablei");
+        auto factors = Context::loadFunction<PFNGLBLENDFUNCSEPARATEIPROC>("glBlendFuncSeparatei");
+        enable(GL_BLEND, 0);
+        factors(0, GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA, GL_ONE, GL_ONE_MINUS_SRC_ALPHA);
+        checkGl("source-over background");
+    }
+    if (!spec.terrainMesh.empty()) {
+        if (elapsedNanoseconds) throw Failure("timing", "Terrain mesh timing is unsupported");
+        drawTerrainMesh(spec.terrainMesh, program.id());
+    } else if (elapsedNanoseconds) {
         // Warmed fixed inputs; measure draws only, outside compilation, uploads and readback.
         auto gen = Context::loadFunction<PFNGLGENQUERIESPROC>("glGenQueries");
         auto release = Context::loadFunction<PFNGLDELETEQUERIESPROC>("glDeleteQueries");
