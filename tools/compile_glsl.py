@@ -67,6 +67,10 @@ def water_optics_configurations():
                     {'IRIS_FEATURE_PER_BUFFER_BLENDING':False}, {'DEBUG_VIEW':7},
                     {'WATER_OPTICS':0}, {'SCENE_COLOR_MODE':0}):
         yield 'composite1', dict(enabled,WATER_AURORA_REFLECTION=1,**variant)
+    for variant in ({}, {'WATER_SCREEN_REFLECTIONS':0}, {'WATER_AURORA_REFLECTION':0},
+                    {'AURORA_ENABLED':0}, {'DEBUG_VIEW':7}, {'WATER_DIAGNOSTIC':2}):
+        options = dict(enabled,WATER_AURORA_REFLECTION=1,WATER_AURORA_FILTER=1)
+        yield 'composite1', {**options, **variant}
     # Foam is an independent overlay after optical transport; local/history paths
     # are exercised with and without refraction and actual receiver shadows.
     for foam, refraction, shadows in product((1,2),(0,1,3),(False,True)):

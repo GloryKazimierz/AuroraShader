@@ -29,6 +29,9 @@ uniform vec3 shadowLightPosition;
 #include "/lib/water_refraction_settings.glsl"
 #include "/lib/water_refraction.glsl"
 #include "/lib/water_refraction_transport.glsl"
+#if defined(AURORA_WATER_RIBBON_REFLECTION_ACTIVE) && WATER_AURORA_FILTER == 1
+#include "/lib/water_ribbon_filter.glsl"
+#endif
 
 bool waterResolveScalar(float value) {
     return !isnan(value) && !isinf(value);
@@ -214,7 +217,11 @@ vec3 resolveWaterOptics(vec3 nativeScene, ivec2 pixel, ivec2 size) {
         // Add sky emission only to the open-sky fallback. A scene hit, even at
         // low confidence, or a known blocker takes priority along this ray.
         if (outcome == WATER_TRACE_UNRESOLVED && skyWeight > 0.0) {
+#if WATER_AURORA_FILTER == 1
+            vec3 ribbons = waterFilteredRibbon(reflectedDirection, pixel, size, ownership, surfaceView, surface.a, up);
+#else
             vec3 ribbons = applyNightAurora(reflectedDirection, vec3(0.0));
+#endif
             resolved += ribbons * (interfaceReflectance * ownership.b * reflectedAbove);
         }
 #endif

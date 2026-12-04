@@ -162,6 +162,11 @@ def test_reflected_aurora():
         require(stage_fingerprint(source,dict(opts,WATER_AURORA_REFLECTION=0))==
                 stage_fingerprint(source,dict(opts,WATER_AURORA_REFLECTION=1)),
                 f'Reflected ribbons changed a bypass stage {override}')
+    for override in (*bypass, {'WATER_AURORA_REFLECTION':0}):
+        opts={**base, 'WATER_AURORA_REFLECTION':1, **override}
+        require(stage_fingerprint(source,dict(opts,WATER_AURORA_FILTER=0))==
+                stage_fingerprint(source,dict(opts,WATER_AURORA_FILTER=1)),
+                f'Angular filter changed an inactive stage {override}')
     for ssr in (0,1):
         opts=dict(base,WATER_SCREEN_REFLECTIONS=ssr)
         for enabled in (0,1):
@@ -179,6 +184,8 @@ def test_pack():
     require(defaults['WATER_OPTICS'] == '0' and defaults['WATER_CLARITY'] == '1.0', 'Water defaults')
     require(options['WATER_AURORA_REFLECTION']['default']=='0' and
             options['WATER_AURORA_REFLECTION']['values']==('0','1'),'Reflected aurora must be opt-in')
+    require(options['WATER_AURORA_FILTER']['default']=='0' and
+            options['WATER_AURORA_FILTER']['values']==('0','1'),'Reflected sky filter option domain')
     props = (SHADERS/'shaders.properties').read_text(encoding='utf-8')
     # Ordinary property comments can contain English text starting with #.
     props = '\n'.join(line for line in props.splitlines() if not line.startswith('# '))
@@ -194,7 +201,7 @@ def test_pack():
         selected=dict(defaults,**profiles[before]);selected.update(profiles[after])
         require(matching_profiles(profiles,selected)==(after,),f'Ambiguous profile: {before} -> {after}')
     for name in expected[:-1]:
-        require({'WATER_BODY','WATER_CLARITY','WATER_BIOLUMINESCENCE','WATER_AURORA_REFLECTION'}.isdisjoint(profiles[name]),
+        require({'WATER_BODY','WATER_CLARITY','WATER_BIOLUMINESCENCE','WATER_AURORA_REFLECTION','WATER_AURORA_FILTER'}.isdisjoint(profiles[name]),
                 f'Quality profile {name} overwrites an artistic choice')
     require(profiles['WATER_AURORA']==dict(profiles['WATER_HIGH'],WATER_FFT='1',WATER_BODY='4',
                                            WATER_BIOLUMINESCENCE='1',WATER_AURORA_REFLECTION='1'),'Aurora Coast artistic preset')

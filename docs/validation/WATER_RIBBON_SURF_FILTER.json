@@ -1,0 +1,283 @@
+{
+  "ok": true,
+  "shader_sha256": "da93a424eee3e9a34cb72f1a75af3889c612739edb0058cd097f3924685f6222",
+  "gl": {
+    "vendor": "Intel",
+    "renderer": "Intel(R) Iris(R) Xe Graphics",
+    "version": "3.3.0 - Build 31.0.101.3962",
+    "glsl_version": "3.30 - Build 31.0.101.3962",
+    "major": 3,
+    "minor": 3,
+    "profile_mask": 2,
+    "profile": "compatibility",
+    "max_texture_size": 16384,
+    "max_texture_units": 32,
+    "max_draw_buffers": 8,
+    "max_color_attachments": 8
+  },
+  "compute": {
+    "vendor": "Intel",
+    "renderer": "Intel(R) Iris(R) Xe Graphics",
+    "version": "4.3.0 - Build 31.0.101.3962",
+    "glsl_version": "4.30 - Build 31.0.101.3962",
+    "major": 4,
+    "minor": 3,
+    "profile_mask": 2,
+    "profile": "compatibility",
+    "max_texture_size": 16384,
+    "max_texture_units": 32,
+    "max_draw_buffers": 8,
+    "max_color_attachments": 8
+  },
+  "surveys": [
+    {
+      "viewport": [
+        320,
+        180
+      ],
+      "sample_stride": 4,
+      "samples": 2844,
+      "p50_deg": 0.47594185498294816,
+      "p95_deg": 1.698348804424336,
+      "max_deg": 4.4507391351836905,
+      "above_half_deg": 1331,
+      "above_one_deg": 445,
+      "tiles": [
+        {
+          "centre": [
+            160,
+            90
+          ],
+          "median_deg": 0.5331746888180116,
+          "above_half_deg": 224
+        },
+        {
+          "centre": [
+            40,
+            112
+          ],
+          "median_deg": 1.1914718772060804,
+          "above_half_deg": 340
+        },
+        {
+          "centre": [
+            280,
+            112
+          ],
+          "median_deg": 0.34778350450105694,
+          "above_half_deg": 125
+        },
+        {
+          "centre": [
+            120,
+            135
+          ],
+          "median_deg": 0.3921401589290818,
+          "above_half_deg": 126
+        },
+        {
+          "centre": [
+            40,
+            135
+          ],
+          "median_deg": 0.30819091766498374,
+          "above_half_deg": 126
+        }
+      ]
+    },
+    {
+      "viewport": [
+        1280,
+        720
+      ],
+      "sample_stride": 4,
+      "samples": 46255,
+      "p50_deg": 0.13604705830150646,
+      "p95_deg": 1.0837382853801312,
+      "max_deg": 6.080000546094269,
+      "above_half_deg": 6514,
+      "above_one_deg": 2654,
+      "tiles": [
+        {
+          "centre": [
+            640,
+            360
+          ],
+          "median_deg": 0.10518786091322499,
+          "above_half_deg": 0
+        },
+        {
+          "centre": [
+            160,
+            450
+          ],
+          "median_deg": 0.5502089119106028,
+          "above_half_deg": 217
+        },
+        {
+          "centre": [
+            1120,
+            450
+          ],
+          "median_deg": 0.2877485738382329,
+          "above_half_deg": 87
+        },
+        {
+          "centre": [
+            480,
+            540
+          ],
+          "median_deg": 0.6257778686633668,
+          "above_half_deg": 253
+        },
+        {
+          "centre": [
+            160,
+            540
+          ],
+          "median_deg": 0.5892505044708427,
+          "above_half_deg": 245
+        }
+      ]
+    }
+  ],
+  "cases": [
+    {
+      "full": [
+        320,
+        180
+      ],
+      "centre": [
+        160,
+        90
+      ],
+      "samples": 1296,
+      "independent_times": 4,
+      "full_to_crop_normal_error": 1.3623033050145589e-05,
+      "full_to_crop_depth_error": 1.1920928955078125e-07,
+      "point_rms": 4.007824936138869e-05,
+      "filtered_rms": 3.973478682733442e-05,
+      "point_peak": 0.00020419134662661245,
+      "filtered_peak": 0.00019492678652459285,
+      "point_temporal_delta_rms": 1.524173614219756e-06,
+      "filtered_temporal_delta_rms": 1.5354771656089093e-06,
+      "reference_4x_to_8x_rms": 8.406938350055189e-08,
+      "changed_samples": 663,
+      "reflected_width_p50_deg": 0.5141681827752753,
+      "reflected_width_max_deg": 1.3570719260740096,
+      "reference_signal_peak": 0.0009077705510979286
+    },
+    {
+      "full": [
+        320,
+        180
+      ],
+      "centre": [
+        40,
+        112
+      ],
+      "samples": 1296,
+      "independent_times": 4,
+      "full_to_crop_normal_error": 5.3615463040702034e-05,
+      "full_to_crop_depth_error": 5.960464477539063e-08,
+      "point_rms": 0.008333502535567808,
+      "filtered_rms": 0.0074102221745628765,
+      "point_peak": 0.06128795573576935,
+      "filtered_peak": 0.06128795573576935,
+      "point_temporal_delta_rms": 0.004097939970264965,
+      "filtered_temporal_delta_rms": 0.002560047046895358,
+      "reference_4x_to_8x_rms": 0.0001610031707124887,
+      "changed_samples": 733,
+      "reflected_width_p50_deg": 1.179480479828538,
+      "reflected_width_max_deg": 4.298189851623345,
+      "reference_signal_peak": 0.06155251464560278
+    },
+    {
+      "full": [
+        1280,
+        720
+      ],
+      "centre": [
+        640,
+        360
+      ],
+      "samples": 1296,
+      "independent_times": 4,
+      "full_to_crop_normal_error": 3.5576546730475038e-06,
+      "full_to_crop_depth_error": 5.960464477539063e-08,
+      "point_rms": 2.7064072295154662e-08,
+      "filtered_rms": 2.7064072295154662e-08,
+      "point_peak": 1.6001479234548826e-07,
+      "filtered_peak": 1.6001479234548826e-07,
+      "point_temporal_delta_rms": 2.259650287121221e-08,
+      "filtered_temporal_delta_rms": 2.259650287121221e-08,
+      "reference_4x_to_8x_rms": 2.653103141257897e-09,
+      "changed_samples": 0,
+      "reflected_width_p50_deg": 0.11151100936187688,
+      "reflected_width_max_deg": 0.129612456507543,
+      "reference_signal_peak": 0.00029679116617771793
+    },
+    {
+      "full": [
+        1280,
+        720
+      ],
+      "centre": [
+        160,
+        450
+      ],
+      "samples": 1296,
+      "independent_times": 4,
+      "full_to_crop_normal_error": 3.769594598999268e-05,
+      "full_to_crop_depth_error": 5.960464477539063e-08,
+      "point_rms": 0.0002895096896925483,
+      "filtered_rms": 0.00024758391914480167,
+      "point_peak": 0.0025669638473715187,
+      "filtered_peak": 0.002565703617985124,
+      "point_temporal_delta_rms": 0.00027948791689665027,
+      "filtered_temporal_delta_rms": 0.0002375763304781287,
+      "reference_4x_to_8x_rms": 1.2224965292299488e-05,
+      "changed_samples": 588,
+      "reflected_width_p50_deg": 0.5049436644276746,
+      "reflected_width_max_deg": 1.3870054375105858,
+      "reference_signal_peak": 0.06509986902147939
+    },
+    {
+      "full": [
+        1280,
+        720
+      ],
+      "centre": [
+        552,
+        492
+      ],
+      "samples": 1296,
+      "independent_times": 4,
+      "full_to_crop_normal_error": 8.294613711768095e-05,
+      "full_to_crop_depth_error": 5.960464477539063e-08,
+      "point_rms": 0.0021561255152837294,
+      "filtered_rms": 0.0010152004841098104,
+      "point_peak": 0.013593976398688389,
+      "filtered_peak": 0.008062068997169256,
+      "point_temporal_delta_rms": 0.001372872597408588,
+      "filtered_temporal_delta_rms": 0.0007052100266710608,
+      "reference_4x_to_8x_rms": 7.193722721996592e-05,
+      "changed_samples": 778,
+      "reflected_width_p50_deg": 1.6772674513561823,
+      "reflected_width_max_deg": 3.370167280454985,
+      "reference_signal_peak": 0.059177294685022204
+    }
+  ],
+  "water_strength": 0.6,
+  "pitch_deg": 24.0,
+  "eye_height_m": 4.0,
+  "fov_y_deg": 70.0,
+  "frame_times": [
+    17.0,
+    17.03333282470703,
+    17.066667556762695,
+    17.100000381469727
+  ],
+  "selection": "Centre and left oblique at both resolutions. The additional 720p stress patch was chosen by the initial field: widest median ray footprint on a sparse grid of visibly emissive sky, before candidate comparisons.",
+  "scope": "Production GPU FFT, gbuffers_water and composite1. Authored open plane and constant bottom; sky fallback isolated, no SSR/foam/glints. Metrics compare isolated linear ribbon luma to unfiltered 8x8 actual subpixel draws; 4x4 convergence reported. Four successive frames, static camera. The strata are explicit angular crops; they do not represent all worlds or gameplay FPS. Plate shows the first instant, per-row normalized linear luma and paired absolute error."
+}

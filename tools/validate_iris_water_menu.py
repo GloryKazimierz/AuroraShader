@@ -48,6 +48,10 @@ class WaterProfileMenu {
         var expected = new HashMap<>(high.optionValues);
         expected.putAll(Map.of("WATER_FFT", "1", "WATER_BODY", "4", "WATER_BIOLUMINESCENCE", "1",
                                "WATER_AURORA_REFLECTION", "1"));
+        String filter = "WATER_AURORA_FILTER";
+        check(options.getStringOptions().containsKey(filter) && defaults.getStringValueOrDefault(filter).equals("0"),
+              "Angular filtering must be a manual option with default 0");
+        int filterChecks = 0;
         check(expected.equals(entries.get("WATER_AURORA").optionValues), "Coast inheritance differs");
 
         var transitions = new LinkedHashMap<String, List<String>>();
@@ -62,6 +66,15 @@ class WaterProfileMenu {
                 pending.addAll(target.optionValues);
                 var result = profiles.scan(options, pending).current.orElseThrow();
                 check(result == target && target.matches(options, pending), source.name + " -> " + target.name);
+                for (String value : List.of("0", "1")) {
+                    var manual = base.mutableCopy();
+                    manual.addAll(Map.of(filter, value));
+                    manual.addAll(target.optionValues);
+                    check(value.equals(manual.getStringValueOrDefault(filter)) &&
+                          profiles.scan(options, manual).current.orElseThrow() == target,
+                          "Manual filter lost in " + source.name + " -> " + target.name);
+                    ++filterChecks;
+                }
                 recognized.add(result.name);
             }
             transitions.put(source.name, recognized);
@@ -84,6 +97,7 @@ class WaterProfileMenu {
         }
         var report = new LinkedHashMap<String, Object>();
         report.put("default", start.name);
+        report.put("manual_filter_transitions", filterChecks);
         report.put("boolean_options", options.getBooleanOptions().size());
         report.put("string_options", options.getStringOptions().size());
         report.put("menu_cycles", cycles);

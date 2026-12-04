@@ -166,6 +166,10 @@ def cases(tree):
                                     ("aurora-reflection-off", {"WATER_AURORA_REFLECTION": 0}),
                                     ("aurora-ribbons-off", {"AURORA_ENABLED": 0})):
                 yield label, "composite1", "COMPOSITE_AND_FINAL", "graphics", dict(fantasy, **override)
+        settings=tree/'shaders/lib/water_optics_settings.glsl'
+        if re.search(r'^#define WATER_AURORA_FILTER\s', settings.read_text(), re.M):
+            for setting in (0,1):
+                yield f'aurora-filter-{setting}', 'composite1', 'COMPOSITE_AND_FINAL', 'graphics', dict(fantasy,WATER_AURORA_FILTER=setting)
     for program in COMPUTE:
         yield program,program,"SETUP" if program=="setup" else "BEGIN","compute",ultra
     option_file=tree/"shaders/lib/water_diagnostic_settings.glsl"
