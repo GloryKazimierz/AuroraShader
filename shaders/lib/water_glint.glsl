@@ -8,7 +8,10 @@
 #include "/lib/water_glint_model.glsl"
 #include "/lib/water_fft_dynamics.glsl"
 #include "/lib/water_interface_lighting.glsl"
+// The sky halo also reads the phase when both lighting effects are active.
+#ifndef AURORA_CELESTIAL_GLOW_INCLUDED
 uniform int moonPhase;
+#endif
 #ifdef AURORA_WATER_IMPACT_RIPPLES_ACTIVE
 vec3 applyWaterGlint(vec3 scene,ivec2 pixel,ivec2 size,vec3 impactNormal) {
 #else

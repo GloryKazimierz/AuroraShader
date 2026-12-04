@@ -1,0 +1,213 @@
+{
+  "ok": true,
+  "reference_commit": "fce9ae6a3c2eac0d7e7c94e465c3fc0e6db5af2d",
+  "reference_shader_sha256": "223694ef076bbbc92e1d1b332ce048e2b2de2c5cf86e316b9f1715b827407e31",
+  "shader_sha256": "e8907d254e514977653ffa7e8e5b16c7cece52f9e5ad40ee9edb05e6cdd10ea8",
+  "driver": {
+    "vendor": "Intel",
+    "renderer": "Intel(R) Iris(R) Xe Graphics",
+    "version": "3.3.0 - Build 31.0.101.3962",
+    "glsl_version": "3.30 - Build 31.0.101.3962",
+    "major": 3,
+    "minor": 3,
+    "profile_mask": 2,
+    "profile": "compatibility",
+    "max_texture_size": 16384,
+    "max_texture_units": 32,
+    "max_draw_buffers": 8,
+    "max_color_attachments": 8
+  },
+  "camera_pitch_degrees": 28.0,
+  "body_elevation_degrees": 10,
+  "rows": [
+    {
+      "scene": "LOW SUN",
+      "changed_pixels": 6636,
+      "water_peak": 0.01177971437573433,
+      "source_sky_peak": 0.3995622396469116,
+      "max_mirrored_sky_error": 3.4058180874898397e-06,
+      "water_rgb_rms": 0.001354464641246733,
+      "baseline_on_off_exact": true,
+      "display_rgb8": {
+        "compared_pixels": 11424,
+        "changed_pixels": 6323,
+        "at_least_three_levels": 1373,
+        "max_rgb8_level_difference": 10
+      }
+    },
+    {
+      "scene": "FULL MOON",
+      "changed_pixels": 5080,
+      "water_peak": 0.004417393356561661,
+      "source_sky_peak": 0.14983583614230156,
+      "max_mirrored_sky_error": 1.2756525214815267e-06,
+      "water_rgb_rms": 0.00046042479570986087,
+      "baseline_on_off_exact": true,
+      "display_rgb8": {
+        "compared_pixels": 11424,
+        "changed_pixels": 3544,
+        "at_least_three_levels": 88,
+        "max_rgb8_level_difference": 3
+      }
+    },
+    {
+      "scene": "HALF MOON",
+      "changed_pixels": 3980,
+      "water_peak": 0.0022086985409259796,
+      "source_sky_peak": 0.07491792365908623,
+      "max_mirrored_sky_error": 6.397550446225059e-07,
+      "water_rgb_rms": 0.00023021241595315602,
+      "baseline_on_off_exact": true
+    },
+    {
+      "scene": "NEW MOON",
+      "changed_pixels": 0,
+      "water_peak": 0.0,
+      "source_sky_peak": 0.0,
+      "max_mirrored_sky_error": 0.0,
+      "water_rgb_rms": 0.0,
+      "baseline_on_off_exact": true
+    },
+    {
+      "scene": "RAIN",
+      "changed_pixels": 0,
+      "water_peak": 0.0,
+      "source_sky_peak": 0.0,
+      "max_mirrored_sky_error": 0.0,
+      "water_rgb_rms": 0.0,
+      "baseline_on_off_exact": true
+    },
+    {
+      "scene": "PARTIAL RAIN",
+      "changed_pixels": 4430,
+      "water_peak": 0.002944929525256157,
+      "source_sky_peak": 0.0998905599117279,
+      "max_mirrored_sky_error": 8.510523091570694e-07,
+      "water_rgb_rms": 0.00033861614816837034,
+      "baseline_on_off_exact": true
+    },
+    {
+      "scene": "PARTIAL VISION",
+      "changed_pixels": 4430,
+      "water_peak": 0.002944929525256157,
+      "source_sky_peak": 0.09989054501056671,
+      "max_mirrored_sky_error": 8.505231992978445e-07,
+      "water_rgb_rms": 0.0003386161514040839,
+      "baseline_on_off_exact": true
+    },
+    {
+      "scene": "DARK CAVE",
+      "changed_pixels": 0,
+      "water_peak": 0.0,
+      "source_sky_peak": 0.3995622396469116,
+      "max_mirrored_sky_error": 0.0,
+      "water_rgb_rms": 0.0,
+      "baseline_on_off_exact": true
+    }
+  ],
+  "sloped_surfaces": [
+    {
+      "light": "sun",
+      "camera_yaw_degrees": 0.0,
+      "normal_tilt_degrees": -5.0,
+      "changed_from_flat": 3936,
+      "max_mirrored_sky_error": 5.204951782567663e-06
+    },
+    {
+      "light": "sun",
+      "camera_yaw_degrees": 0.0,
+      "normal_tilt_degrees": 5.0,
+      "changed_from_flat": 3028,
+      "max_mirrored_sky_error": 5.419145101487137e-07
+    },
+    {
+      "light": "moon",
+      "camera_yaw_degrees": 18.0,
+      "normal_tilt_degrees": -5.0,
+      "changed_from_flat": 1014,
+      "max_mirrored_sky_error": 3.439601665255858e-07
+    },
+    {
+      "light": "moon",
+      "camera_yaw_degrees": 18.0,
+      "normal_tilt_degrees": 5.0,
+      "changed_from_flat": 2923,
+      "max_mirrored_sky_error": 3.878974726483032e-07
+    }
+  ],
+  "trace_outcomes": [
+    {
+      "roof": "unknown",
+      "viewport": [
+        128,
+        72
+      ],
+      "hit": 187,
+      "low_confidence_hit": 18,
+      "occluded": 1401,
+      "invalid": 0,
+      "unresolved": 216,
+      "changed_unresolved": 216,
+      "raw_alpha_equal": 9216
+    },
+    {
+      "roof": "contaminated",
+      "viewport": [
+        128,
+        72
+      ],
+      "hit": 187,
+      "low_confidence_hit": 18,
+      "occluded": 0,
+      "invalid": 156,
+      "unresolved": 1461,
+      "changed_unresolved": 1382,
+      "raw_alpha_equal": 9216
+    },
+    {
+      "roof": "open",
+      "viewport": [
+        128,
+        72
+      ],
+      "hit": 187,
+      "low_confidence_hit": 18,
+      "occluded": 0,
+      "invalid": 0,
+      "unresolved": 1617,
+      "changed_unresolved": 1498,
+      "raw_alpha_equal": 9216
+    }
+  ],
+  "lighting": {
+    "max_visible_narrow_glint": 88.78061003051698,
+    "max_narrow_glint_change": 5.297362804412842e-06,
+    "max_single_fog_leg_error": 3.427765117797535e-08,
+    "capture_confidence_bins": [
+      {
+        "samples": 1570,
+        "peak_observed": 0.0
+      },
+      {
+        "samples": 906,
+        "peak_observed": 0.00877247005701065
+      },
+      {
+        "samples": 1156,
+        "peak_observed": 0.01177971437573433
+      },
+      {
+        "samples": 7792,
+        "peak_observed": 0.008279964327812195
+      }
+    ]
+  },
+  "layer_fallback": {
+    "missing_owner": 2856,
+    "multiple_water_layers": 2856,
+    "glass_or_translucent_blocker": 2856,
+    "depth_disagreement": 2856,
+    "all_rgba_exact": true
+  },
+  "scope": "Native sky, composite1 and final on synthetic planar lake and roof inputs. Matched up/down camera, sun or moon at 10 degrees, halo controls for air, Fresnel, local light, rough specular and SSR visibility. No Minecraft world, frame timing or inferred off-screen visibility."
+}

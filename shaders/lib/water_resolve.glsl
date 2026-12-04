@@ -6,6 +6,11 @@
 #include "/lib/water_settings.glsl"
 #include "/lib/lighting_settings.glsl"
 #include "/lib/fog.glsl"
+#include "/lib/celestial_glow_settings.glsl"
+#if CELESTIAL_GLOW == 1 && SKY_STYLE == 1 && WATER_DIAGNOSTIC == 0
+#define AURORA_WATER_SKY_GLOW_ACTIVE
+#include "/lib/celestial_glow.glsl"
+#endif
 #include "/lib/water_transport.glsl"
 #include "/lib/water_reflection_filter.glsl"
 #include "/lib/water_caustics.glsl"
@@ -194,8 +199,8 @@ vec3 resolveWaterOptics(vec3 nativeScene, ivec2 pixel, ivec2 size) {
 #endif
     vec3 reflectedDirection = reflect(-towardEye, normal);
     float reflectedAbove = smoothstep(-0.10, 0.0, dot(reflectedDirection, up));
-#ifdef AURORA_WATER_RIBBON_REFLECTION_ACTIVE
-    // The sky renderer already fades the ribbon with visibility and SKY_BLEND.
+#if defined(AURORA_WATER_RIBBON_REFLECTION_ACTIVE) || defined(AURORA_WATER_SKY_GLOW_ACTIVE)
+    // The sky renderer already fades its emission with visibility and SKY_BLEND.
     // Keep the interface reflectance separate so each fade is applied once.
     float interfaceReflectance = clamp(WATER_REFLECTION_STRENGTH, 0.0, 1.0)
                                * waterTransportFresnel(dot(normal, towardEye));
@@ -224,10 +229,16 @@ vec3 resolveWaterOptics(vec3 nativeScene, ivec2 pixel, ivec2 size) {
         if(hit)waterDiagnosticReflection=WATER_TRACE_INVALID; // q must also be usable below.
 #endif
 #endif
-#ifdef AURORA_WATER_RIBBON_REFLECTION_ACTIVE
-        // Add sky emission only to the open-sky fallback. A scene hit, even at
-        // low confidence, or a known blocker takes priority along this ray.
+#if defined(AURORA_WATER_RIBBON_REFLECTION_ACTIVE) || defined(AURORA_WATER_SKY_GLOW_ACTIVE)
+        // Even a low-confidence scene hit takes priority over the analytic sky.
         if (outcome == WATER_TRACE_UNRESOLVED && skyWeight > 0.0) {
+            float reflectedSkyShare = interfaceReflectance * ownership.b * reflectedAbove;
+#ifdef AURORA_WATER_SKY_GLOW_ACTIVE
+            // Broad atmospheric light from the same mirror direction as the sky.
+            // The surface glint has its own roughness, shadow and light direction.
+            resolved += applyCelestialGlow(reflectedDirection, vec3(0.0)) * reflectedSkyShare;
+#endif
+#ifdef AURORA_WATER_RIBBON_REFLECTION_ACTIVE
 #if WATER_AURORA_FILTER == 1
 #ifdef AURORA_WATER_IMPACT_RIPPLES_ACTIVE
             vec3 capturedRay = reflect(-towardEye, normalize(surface.xyz));
@@ -239,7 +250,8 @@ vec3 resolveWaterOptics(vec3 nativeScene, ivec2 pixel, ivec2 size) {
 #else
             vec3 ribbons = applyNightAurora(reflectedDirection, vec3(0.0));
 #endif
-            resolved += ribbons * (interfaceReflectance * ownership.b * reflectedAbove);
+            resolved += ribbons * reflectedSkyShare;
+#endif
         }
 #endif
         // A known opaque intersection or malformed source cannot reveal sky.

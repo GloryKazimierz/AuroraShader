@@ -21,7 +21,11 @@ def diagnostic_tests():
     from validate_settings_profiles import option_definitions,parse_properties,load_profiles
     fixture=json.loads((ROOT/'tools/fixtures/water_diagnostic_baseline.json').read_text(encoding='utf-8'))
     for case in fixture['stages']:
-        require(stage_fingerprint(expand(SHADERS/case['program']),case['options'],legacy_program=case['program'])==case['sha256'],
+        # This frozen resolve predates reflected sky halos. Compare its original light sources.
+        options = dict(case['options'])
+        if case['program'] == 'composite1.fsh':
+            options['CELESTIAL_GLOW'] = 0
+        require(stage_fingerprint(expand(SHADERS/case['program']),options,legacy_program=case['program'])==case['sha256'],
                 'Diagnostic changed normal/legacy stage '+case['program']+str(case['options']))
     options=option_definitions(ROOT);defaults={k:v['default'] for k,v in options.items()}
     require(defaults['WATER_DIAGNOSTIC']=='0','Diagnostic default must be off')

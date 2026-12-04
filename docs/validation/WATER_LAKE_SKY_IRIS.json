@@ -1,0 +1,3354 @@
+{
+  "ok": true,
+  "shader_sha256": "e8907d254e514977653ffa7e8e5b16c7cece52f9e5ad40ee9edb05e6cdd10ea8",
+  "reference_commit": "fce9ae6a3c2eac0d7e7c94e465c3fc0e6db5af2d",
+  "iris": {
+    "name": "iris-fabric-1.10.5+mc1.21.11.jar",
+    "version": "1.10.5+mc1.21.11",
+    "sha256": "616d64a2522a7c864835175fd929c675b8d00a7fa37c8cc3c601f6034b90a09e",
+    "game_version": "1.21.11",
+    "bundled": {
+      "antlr4-runtime-4.13.1.jar": "8e07b800ff81b68f1581af6d5fc3f2f376889ec99f4946bef957914a5b4b4631",
+      "glsl-transformer-3.0.0-pre3.jar": "92531f3ddada790c4be93fe45d9908709be5ee4ea065ad770511342758fd7447",
+      "jcpp-1.4.14.jar": "1d115a6fd07ee28db7c33b87c41e912361dd037fa8e5202ccfb4ed264d668d54"
+    }
+  },
+  "reference": {
+    "linked": [
+      {
+        "case": "coastal-water",
+        "entry": "gbuffers_water",
+        "patch": "sodium",
+        "output_sha256": {
+          "vert": "56d8a0b5063837d9f21a81c9f8dd531fd244e5bd745ab2454ece60699107dccd",
+          "frag": "3965d2e84871258b58154b3d729204c2a79e7963282b2fbde9f5b1db40f939e6"
+        }
+      },
+      {
+        "case": "coastal-resolve",
+        "entry": "composite1",
+        "patch": "graphics",
+        "output_sha256": {
+          "vert": "412e08bec9d45a4eb260e7139b29c69c10b424b6c5f71dc9d494d43de652a52e",
+          "frag": "571ec52bf529873319c47e15246a5c782c1739b051c4dad3de443d3a354a1007"
+        }
+      },
+      {
+        "case": "ultra-shadow",
+        "entry": "shadow",
+        "patch": "sodium",
+        "output_sha256": {
+          "vert": "773d20a5e89a4589e26e7d926f208ad7f1bde22f01f7ede01572990634d22bec",
+          "frag": "e188ceb5282756cd80702884c13d8b5ddddba9846d70225a7342847817b25680"
+        }
+      },
+      {
+        "case": "ultra-water",
+        "entry": "gbuffers_water",
+        "patch": "sodium",
+        "output_sha256": {
+          "vert": "9612a4f3b8eddcf2325c235d1ec16f2c77e12141c8d2aaf459f8c0f8ac223ce2",
+          "frag": "510fad3ff7699eee0d7f6509472c9ba0057f71fb0384843e4a17a78aa8d42085"
+        }
+      },
+      {
+        "case": "ultra-deferred",
+        "entry": "deferred",
+        "patch": "graphics",
+        "output_sha256": {
+          "vert": "412e08bec9d45a4eb260e7139b29c69c10b424b6c5f71dc9d494d43de652a52e",
+          "frag": "c6241c4d60c2ab296975f2298f12a15f73cb1205177661074ca4247eecca73eb"
+        }
+      },
+      {
+        "case": "ultra-bed-tiles",
+        "entry": "composite",
+        "patch": "graphics",
+        "output_sha256": {
+          "vert": "412e08bec9d45a4eb260e7139b29c69c10b424b6c5f71dc9d494d43de652a52e",
+          "frag": "4963ecbf86fa7831f8919889a7cf305e230877d0f1b95e31922ddaa093421f1f"
+        }
+      },
+      {
+        "case": "ultra-resolve",
+        "entry": "composite1",
+        "patch": "graphics",
+        "output_sha256": {
+          "vert": "412e08bec9d45a4eb260e7139b29c69c10b424b6c5f71dc9d494d43de652a52e",
+          "frag": "cff98b0c1a6e5c3fc4a540d7ed59fdc6a968248dbb58cc9a53ba3f831f3b0f28"
+        }
+      },
+      {
+        "case": "ultra-temporal",
+        "entry": "composite5",
+        "patch": "graphics",
+        "output_sha256": {
+          "vert": "412e08bec9d45a4eb260e7139b29c69c10b424b6c5f71dc9d494d43de652a52e",
+          "frag": "edd40709ca165e87d7700661558d200791f3d393a4cf9e49ed9f2208d75d5d11"
+        }
+      },
+      {
+        "case": "ultra-final",
+        "entry": "final",
+        "patch": "graphics",
+        "output_sha256": {
+          "vert": "412e08bec9d45a4eb260e7139b29c69c10b424b6c5f71dc9d494d43de652a52e",
+          "frag": "d3f269928546bc6c63f99e23b4f74576b22f8d7416a2f3f3ef17a66f86ed0880"
+        }
+      },
+      {
+        "case": "aurora-water",
+        "entry": "gbuffers_water",
+        "patch": "sodium",
+        "output_sha256": {
+          "vert": "0ba762441921d3c674a80bc3ff33f9bb371751038189936f0e1217c0deeab5fe",
+          "frag": "c1212a4ff116e204ecdb7d607b5640cec33a7747d871f207669f22167469990f"
+        }
+      },
+      {
+        "case": "manual-ripple-off-aurora-water",
+        "entry": "gbuffers_water",
+        "patch": "sodium",
+        "output_sha256": {
+          "vert": "9612a4f3b8eddcf2325c235d1ec16f2c77e12141c8d2aaf459f8c0f8ac223ce2",
+          "frag": "f7a64f2188812b854f1f1256b285243ca7d6977fccd8516c6c50eee345333a24"
+        }
+      },
+      {
+        "case": "aurora-resolve",
+        "entry": "composite1",
+        "patch": "graphics",
+        "output_sha256": {
+          "vert": "412e08bec9d45a4eb260e7139b29c69c10b424b6c5f71dc9d494d43de652a52e",
+          "frag": "8134d28422460aa6c636a76fd04cc623e6f27e99f212a4e96e843f652ca113d7"
+        }
+      },
+      {
+        "case": "manual-ripple-off-aurora-resolve",
+        "entry": "composite1",
+        "patch": "graphics",
+        "output_sha256": {
+          "vert": "412e08bec9d45a4eb260e7139b29c69c10b424b6c5f71dc9d494d43de652a52e",
+          "frag": "918e99e677610922f36599682c60ba56a29f9af5afddccbdbbcb88fa90521e83"
+        }
+      },
+      {
+        "case": "aurora-final",
+        "entry": "final",
+        "patch": "graphics",
+        "output_sha256": {
+          "vert": "412e08bec9d45a4eb260e7139b29c69c10b424b6c5f71dc9d494d43de652a52e",
+          "frag": "d3f269928546bc6c63f99e23b4f74576b22f8d7416a2f3f3ef17a66f86ed0880"
+        }
+      },
+      {
+        "case": "manual-ripple-off-aurora-final",
+        "entry": "final",
+        "patch": "graphics",
+        "output_sha256": {
+          "vert": "412e08bec9d45a4eb260e7139b29c69c10b424b6c5f71dc9d494d43de652a52e",
+          "frag": "d3f269928546bc6c63f99e23b4f74576b22f8d7416a2f3f3ef17a66f86ed0880"
+        }
+      },
+      {
+        "case": "aurora-analytic-sky",
+        "entry": "composite1",
+        "patch": "graphics",
+        "output_sha256": {
+          "vert": "412e08bec9d45a4eb260e7139b29c69c10b424b6c5f71dc9d494d43de652a52e",
+          "frag": "9a96b03eecf61529ea6eafcaf6db891242bfd0b7cca1275b2b43bf67c793b99e"
+        }
+      },
+      {
+        "case": "manual-ripple-off-aurora-analytic-sky",
+        "entry": "composite1",
+        "patch": "graphics",
+        "output_sha256": {
+          "vert": "412e08bec9d45a4eb260e7139b29c69c10b424b6c5f71dc9d494d43de652a52e",
+          "frag": "20769fec505253823afa125f87de67acfc42df8e1c79687efbfea857564f1e42"
+        }
+      },
+      {
+        "case": "aurora-reflection-off",
+        "entry": "composite1",
+        "patch": "graphics",
+        "output_sha256": {
+          "vert": "412e08bec9d45a4eb260e7139b29c69c10b424b6c5f71dc9d494d43de652a52e",
+          "frag": "cca095d3cef3a9a00757487e8bcf0e0a5a3c8886e1f8927d83e1a634ddb0eb91"
+        }
+      },
+      {
+        "case": "manual-ripple-off-aurora-reflection-off",
+        "entry": "composite1",
+        "patch": "graphics",
+        "output_sha256": {
+          "vert": "412e08bec9d45a4eb260e7139b29c69c10b424b6c5f71dc9d494d43de652a52e",
+          "frag": "113f759f8590ab98dcad746cd6d09e5f2f7f8e7ba376f89288ea2e96dd73130f"
+        }
+      },
+      {
+        "case": "aurora-ribbons-off",
+        "entry": "composite1",
+        "patch": "graphics",
+        "output_sha256": {
+          "vert": "412e08bec9d45a4eb260e7139b29c69c10b424b6c5f71dc9d494d43de652a52e",
+          "frag": "cca095d3cef3a9a00757487e8bcf0e0a5a3c8886e1f8927d83e1a634ddb0eb91"
+        }
+      },
+      {
+        "case": "manual-ripple-off-aurora-ribbons-off",
+        "entry": "composite1",
+        "patch": "graphics",
+        "output_sha256": {
+          "vert": "412e08bec9d45a4eb260e7139b29c69c10b424b6c5f71dc9d494d43de652a52e",
+          "frag": "113f759f8590ab98dcad746cd6d09e5f2f7f8e7ba376f89288ea2e96dd73130f"
+        }
+      },
+      {
+        "case": "aurora-filter-0",
+        "entry": "composite1",
+        "patch": "graphics",
+        "output_sha256": {
+          "vert": "412e08bec9d45a4eb260e7139b29c69c10b424b6c5f71dc9d494d43de652a52e",
+          "frag": "8134d28422460aa6c636a76fd04cc623e6f27e99f212a4e96e843f652ca113d7"
+        }
+      },
+      {
+        "case": "manual-ripple-off-aurora-filter-0",
+        "entry": "composite1",
+        "patch": "graphics",
+        "output_sha256": {
+          "vert": "412e08bec9d45a4eb260e7139b29c69c10b424b6c5f71dc9d494d43de652a52e",
+          "frag": "918e99e677610922f36599682c60ba56a29f9af5afddccbdbbcb88fa90521e83"
+        }
+      },
+      {
+        "case": "aurora-filter-1",
+        "entry": "composite1",
+        "patch": "graphics",
+        "output_sha256": {
+          "vert": "412e08bec9d45a4eb260e7139b29c69c10b424b6c5f71dc9d494d43de652a52e",
+          "frag": "2eda16ba727ba5e980eff3a5ccd92aa15b031559efae44db7c8f40d854b75cf0"
+        }
+      },
+      {
+        "case": "manual-ripple-off-aurora-filter-1",
+        "entry": "composite1",
+        "patch": "graphics",
+        "output_sha256": {
+          "vert": "412e08bec9d45a4eb260e7139b29c69c10b424b6c5f71dc9d494d43de652a52e",
+          "frag": "b8576b61ed4f0f0c878f9d6be10dc00abffebc6e84362f6cd31c61afeafe090d"
+        }
+      },
+      {
+        "case": "falling-water-0",
+        "entry": "gbuffers_water",
+        "patch": "sodium",
+        "output_sha256": {
+          "vert": "bda6f565e39bc60c2d1bdab3a33bc785853424038b4c2735809450d71bde47ad",
+          "frag": "216d2abcf6d17bc0b59fb623c4d287153bef207097bc286215ed0c8ec2dcda3f"
+        }
+      },
+      {
+        "case": "falling-water-1",
+        "entry": "gbuffers_water",
+        "patch": "sodium",
+        "output_sha256": {
+          "vert": "56d8a0b5063837d9f21a81c9f8dd531fd244e5bd745ab2454ece60699107dccd",
+          "frag": "57a6aadcf2cd6b0dbaa4a94003e54f5e825300601dfa39325a3103561c67edd7"
+        }
+      },
+      {
+        "case": "falling-water-2",
+        "entry": "gbuffers_water",
+        "patch": "sodium",
+        "output_sha256": {
+          "vert": "56d8a0b5063837d9f21a81c9f8dd531fd244e5bd745ab2454ece60699107dccd",
+          "frag": "3965d2e84871258b58154b3d729204c2a79e7963282b2fbde9f5b1db40f939e6"
+        }
+      },
+      {
+        "case": "falling-water-3",
+        "entry": "gbuffers_water",
+        "patch": "sodium",
+        "output_sha256": {
+          "vert": "56d8a0b5063837d9f21a81c9f8dd531fd244e5bd745ab2454ece60699107dccd",
+          "frag": "615169320b97705c7e066a99c7795bb534aca535e39b4f4f111deac880621cf4"
+        }
+      },
+      {
+        "case": "falling-water-no-flow",
+        "entry": "gbuffers_water",
+        "patch": "sodium",
+        "output_sha256": {
+          "vert": "bda6f565e39bc60c2d1bdab3a33bc785853424038b4c2735809450d71bde47ad",
+          "frag": "18f05e8540a85e707eaec022fc5a8192b25dcabaf1144ed4f94af04d423b3103"
+        }
+      },
+      {
+        "case": "falling-water-diagnostic",
+        "entry": "gbuffers_water",
+        "patch": "sodium",
+        "output_sha256": {
+          "vert": "bda6f565e39bc60c2d1bdab3a33bc785853424038b4c2735809450d71bde47ad",
+          "frag": "216d2abcf6d17bc0b59fb623c4d287153bef207097bc286215ed0c8ec2dcda3f"
+        }
+      },
+      {
+        "case": "impact-local-capture",
+        "entry": "gbuffers_water",
+        "patch": "sodium",
+        "output_sha256": {
+          "vert": "0ba762441921d3c674a80bc3ff33f9bb371751038189936f0e1217c0deeab5fe",
+          "frag": "8647f9507cbc29138c1344574989f3b901fbbfdad5b96a1b5d9fec937a2508ce"
+        },
+        "impact_path": {
+          "symbol": "heightInBlock",
+          "active": true
+        }
+      },
+      {
+        "case": "impact-local-resolve",
+        "entry": "composite1",
+        "patch": "graphics",
+        "output_sha256": {
+          "vert": "412e08bec9d45a4eb260e7139b29c69c10b424b6c5f71dc9d494d43de652a52e",
+          "frag": "ae07c13d44563d177a225cdabc30b5f1a489a8cb5a8bf939c9c495fd21e870ba"
+        },
+        "impact_path": {
+          "symbol": "waterImpactCoverage",
+          "active": true
+        }
+      },
+      {
+        "case": "impact-diagnostic-3-capture",
+        "entry": "gbuffers_water",
+        "patch": "sodium",
+        "output_sha256": {
+          "vert": "0ba762441921d3c674a80bc3ff33f9bb371751038189936f0e1217c0deeab5fe",
+          "frag": "1e2498bf435e4d46844d0815718cac8dc49cdc0b44c5b071e5e70dd1e1c091fe"
+        },
+        "impact_path": {
+          "symbol": "heightInBlock",
+          "active": true
+        }
+      },
+      {
+        "case": "impact-diagnostic-3-resolve",
+        "entry": "composite1",
+        "patch": "graphics",
+        "output_sha256": {
+          "vert": "412e08bec9d45a4eb260e7139b29c69c10b424b6c5f71dc9d494d43de652a52e",
+          "frag": "3edf4bd5f25e0351712282bca0e674ed46d26c29e46021589ab6bfbda55114bf"
+        },
+        "impact_path": {
+          "symbol": "waterImpactCoverage",
+          "active": true
+        }
+      },
+      {
+        "case": "impact-no-motion-capture",
+        "entry": "gbuffers_water",
+        "patch": "sodium",
+        "output_sha256": {
+          "vert": "0ba762441921d3c674a80bc3ff33f9bb371751038189936f0e1217c0deeab5fe",
+          "frag": "301a3734d17898312f7a4da1ed1f1258b5c800fd3808a204d4e8001f65b81647"
+        },
+        "impact_path": {
+          "symbol": "heightInBlock",
+          "active": true
+        }
+      },
+      {
+        "case": "impact-no-motion-resolve",
+        "entry": "composite1",
+        "patch": "graphics",
+        "output_sha256": {
+          "vert": "412e08bec9d45a4eb260e7139b29c69c10b424b6c5f71dc9d494d43de652a52e",
+          "frag": "319653a0560c39b6ed36f9a78a71672ab16b0bdba472b47025af8c59ce7ab7ce"
+        },
+        "impact_path": {
+          "symbol": "waterImpactCoverage",
+          "active": true
+        }
+      },
+      {
+        "case": "impact-off-capture",
+        "entry": "gbuffers_water",
+        "patch": "sodium",
+        "output_sha256": {
+          "vert": "9612a4f3b8eddcf2325c235d1ec16f2c77e12141c8d2aaf459f8c0f8ac223ce2",
+          "frag": "510fad3ff7699eee0d7f6509472c9ba0057f71fb0384843e4a17a78aa8d42085"
+        },
+        "impact_path": {
+          "symbol": "heightInBlock",
+          "active": false
+        }
+      },
+      {
+        "case": "impact-off-resolve",
+        "entry": "composite1",
+        "patch": "graphics",
+        "output_sha256": {
+          "vert": "412e08bec9d45a4eb260e7139b29c69c10b424b6c5f71dc9d494d43de652a52e",
+          "frag": "5ff8c0eca2429040f383eb3a13cebc2e44012b87340d321c252c53a3e3e25c6e"
+        },
+        "impact_path": {
+          "symbol": "waterImpactCoverage",
+          "active": false
+        }
+      },
+      {
+        "case": "impact-foam-off-capture",
+        "entry": "gbuffers_water",
+        "patch": "sodium",
+        "output_sha256": {
+          "vert": "9612a4f3b8eddcf2325c235d1ec16f2c77e12141c8d2aaf459f8c0f8ac223ce2",
+          "frag": "510fad3ff7699eee0d7f6509472c9ba0057f71fb0384843e4a17a78aa8d42085"
+        },
+        "impact_path": {
+          "symbol": "heightInBlock",
+          "active": false
+        }
+      },
+      {
+        "case": "impact-foam-off-resolve",
+        "entry": "composite1",
+        "patch": "graphics",
+        "output_sha256": {
+          "vert": "412e08bec9d45a4eb260e7139b29c69c10b424b6c5f71dc9d494d43de652a52e",
+          "frag": "4499309984e103b323ed1d1d38f45af88652a9cddbbacadf641087af2f8c9bb7"
+        },
+        "impact_path": {
+          "symbol": "waterImpactCoverage",
+          "active": false
+        }
+      },
+      {
+        "case": "impact-diagnostic-1-capture",
+        "entry": "gbuffers_water",
+        "patch": "sodium",
+        "output_sha256": {
+          "vert": "fc2a25d186d5f62a982f7f6d641999ca3ed855d553c40c1344662d53ff608c3b",
+          "frag": "15ae16cfe1563954ad2b4f996addd3d120c3349e92cc34218174b154352e90ea"
+        },
+        "impact_path": {
+          "symbol": "heightInBlock",
+          "active": false
+        }
+      },
+      {
+        "case": "impact-diagnostic-1-resolve",
+        "entry": "composite1",
+        "patch": "graphics",
+        "output_sha256": {
+          "vert": "412e08bec9d45a4eb260e7139b29c69c10b424b6c5f71dc9d494d43de652a52e",
+          "frag": "842fbd9c5fd7e0141e604cd9ef865e52b1a50c5ba7094460c1d70c5d1c47b55a"
+        },
+        "impact_path": {
+          "symbol": "waterImpactCoverage",
+          "active": false
+        }
+      },
+      {
+        "case": "impact-diagnostic-3-no-optics-capture",
+        "entry": "gbuffers_water",
+        "patch": "sodium",
+        "output_sha256": {
+          "vert": "fc2a25d186d5f62a982f7f6d641999ca3ed855d553c40c1344662d53ff608c3b",
+          "frag": "15ae16cfe1563954ad2b4f996addd3d120c3349e92cc34218174b154352e90ea"
+        },
+        "impact_path": {
+          "symbol": "heightInBlock",
+          "active": false
+        }
+      },
+      {
+        "case": "impact-diagnostic-3-no-optics-resolve",
+        "entry": "composite1",
+        "patch": "graphics",
+        "output_sha256": {
+          "vert": "412e08bec9d45a4eb260e7139b29c69c10b424b6c5f71dc9d494d43de652a52e",
+          "frag": "4b27024021b3b89b765d8baefc70b5c8291c3747f95598f28a861f9a12bfe57f"
+        },
+        "impact_path": {
+          "symbol": "waterImpactCoverage",
+          "active": false
+        }
+      },
+      {
+        "case": "impact-diagnostic-3-no-style-capture",
+        "entry": "gbuffers_water",
+        "patch": "sodium",
+        "output_sha256": {
+          "vert": "fc2a25d186d5f62a982f7f6d641999ca3ed855d553c40c1344662d53ff608c3b",
+          "frag": "4539af98852cc58bfe7991f62e0b8c026aa613f7efeb1b78962e514df046bf19"
+        },
+        "impact_path": {
+          "symbol": "heightInBlock",
+          "active": false
+        }
+      },
+      {
+        "case": "impact-diagnostic-3-no-style-resolve",
+        "entry": "composite1",
+        "patch": "graphics",
+        "output_sha256": {
+          "vert": "412e08bec9d45a4eb260e7139b29c69c10b424b6c5f71dc9d494d43de652a52e",
+          "frag": "4b27024021b3b89b765d8baefc70b5c8291c3747f95598f28a861f9a12bfe57f"
+        },
+        "impact_path": {
+          "symbol": "waterImpactCoverage",
+          "active": false
+        }
+      },
+      {
+        "case": "impact-no-indexed-blend-capture",
+        "entry": "gbuffers_water",
+        "patch": "sodium",
+        "output_sha256": {
+          "vert": "bda6f565e39bc60c2d1bdab3a33bc785853424038b4c2735809450d71bde47ad",
+          "frag": "fee64d20b9a737544f2017a5412d1e01299e0d324bb13d122dddc9f3e0220d32"
+        },
+        "impact_path": {
+          "symbol": "heightInBlock",
+          "active": false
+        }
+      },
+      {
+        "case": "impact-no-indexed-blend-resolve",
+        "entry": "composite1",
+        "patch": "graphics",
+        "output_sha256": {
+          "vert": "412e08bec9d45a4eb260e7139b29c69c10b424b6c5f71dc9d494d43de652a52e",
+          "frag": "1a54b4d9222f599e3448721cbf8d64d23c1427bedd3a87d03a5c63a489dc406b"
+        },
+        "impact_path": {
+          "symbol": "waterImpactCoverage",
+          "active": false
+        }
+      },
+      {
+        "case": "impact-ldr-capture",
+        "entry": "gbuffers_water",
+        "patch": "sodium",
+        "output_sha256": {
+          "vert": "bda6f565e39bc60c2d1bdab3a33bc785853424038b4c2735809450d71bde47ad",
+          "frag": "33122c84bd90d05557458dc093f71f9c06274c92333676abcaabd11427026f32"
+        },
+        "impact_path": {
+          "symbol": "heightInBlock",
+          "active": false
+        }
+      },
+      {
+        "case": "impact-ldr-resolve",
+        "entry": "composite1",
+        "patch": "graphics",
+        "output_sha256": {
+          "vert": "412e08bec9d45a4eb260e7139b29c69c10b424b6c5f71dc9d494d43de652a52e",
+          "frag": "1a54b4d9222f599e3448721cbf8d64d23c1427bedd3a87d03a5c63a489dc406b"
+        },
+        "impact_path": {
+          "symbol": "waterImpactCoverage",
+          "active": false
+        }
+      },
+      {
+        "case": "impact-history",
+        "entry": "composite1",
+        "patch": "graphics",
+        "output_sha256": {
+          "vert": "412e08bec9d45a4eb260e7139b29c69c10b424b6c5f71dc9d494d43de652a52e",
+          "frag": "58ab1e9a52db6f86aae7f2e10d5913257b2dae9f75c98bbecb11115825cdf0f4"
+        },
+        "impact_path": {
+          "symbol": "waterImpactCoverage",
+          "active": true
+        }
+      },
+      {
+        "case": "impact-refraction-tiles",
+        "entry": "composite",
+        "patch": "graphics",
+        "output_sha256": {
+          "vert": "412e08bec9d45a4eb260e7139b29c69c10b424b6c5f71dc9d494d43de652a52e",
+          "frag": "f81f13286e25e0933afe94ecf46365c0ce5577ed64e06bf44c1b9211e6f34f07"
+        },
+        "impact_path": {
+          "symbol": "waterImpactOpticalOwner",
+          "active": true
+        }
+      },
+      {
+        "case": "impact-refraction-resolve",
+        "entry": "composite1",
+        "patch": "graphics",
+        "output_sha256": {
+          "vert": "412e08bec9d45a4eb260e7139b29c69c10b424b6c5f71dc9d494d43de652a52e",
+          "frag": "911f92cbaf92fc40b740f3361cc008b746bcb3d44e63f82395ca27ce9e29acb8"
+        },
+        "impact_path": {
+          "symbol": "waterImpactCoverage",
+          "active": true
+        }
+      },
+      {
+        "case": "impact-temporal",
+        "entry": "composite5",
+        "patch": "graphics",
+        "output_sha256": {
+          "vert": "412e08bec9d45a4eb260e7139b29c69c10b424b6c5f71dc9d494d43de652a52e",
+          "frag": "df97679e60d504fd7cd49e2a1d86d4dbb40b14bf271982448a1276ab955adce9"
+        },
+        "impact_path": {
+          "symbol": "waterImpactOpticalOwner",
+          "active": true
+        }
+      },
+      {
+        "case": "impact-ribbon-filter",
+        "entry": "composite1",
+        "patch": "graphics",
+        "output_sha256": {
+          "vert": "412e08bec9d45a4eb260e7139b29c69c10b424b6c5f71dc9d494d43de652a52e",
+          "frag": "66ac62a7e66cda671faa27dcefcd49153780d58430e3cc347ff97a0629bc9f38"
+        },
+        "impact_path": {
+          "symbol": "waterImpactCoverage",
+          "active": true
+        }
+      },
+      {
+        "case": "impact-diagnostic-3-display",
+        "entry": "final",
+        "patch": "graphics",
+        "output_sha256": {
+          "vert": "412e08bec9d45a4eb260e7139b29c69c10b424b6c5f71dc9d494d43de652a52e",
+          "frag": "496785e62d282be53952ad1eeaf165d284d2ed7d521cd5476c1e2f09d9b4ec58"
+        }
+      },
+      {
+        "case": "setup",
+        "entry": "setup",
+        "patch": "compute",
+        "output_sha256": {
+          "comp": "6e0cd98dc3c222e3fad584b01dc0b887dbf14cac5ba26f7f0ca778cee14d6e23"
+        }
+      },
+      {
+        "case": "begin",
+        "entry": "begin",
+        "patch": "compute",
+        "output_sha256": {
+          "comp": "352f4278fcb44a63dfe8f238ef9898a1c1f9bfc3a44ae66153b5f90f543b374c"
+        }
+      },
+      {
+        "case": "begin1",
+        "entry": "begin1",
+        "patch": "compute",
+        "output_sha256": {
+          "comp": "d10a57e59c668d75ee01bfc9e4970baa25e16ce02d55e0701f45af6b0a29b671"
+        }
+      },
+      {
+        "case": "begin2",
+        "entry": "begin2",
+        "patch": "compute",
+        "output_sha256": {
+          "comp": "eb3ca9912dcb3fb053db6421bfb88090896d5521c6640e1d7662e1f6fb5df6e0"
+        }
+      },
+      {
+        "case": "diagnostic-1-composite1",
+        "entry": "composite1",
+        "patch": "graphics",
+        "output_sha256": {
+          "vert": "412e08bec9d45a4eb260e7139b29c69c10b424b6c5f71dc9d494d43de652a52e",
+          "frag": "5d7a4184675f46da2f16951bb5a6e3b46a529dad0221afa3e6f86b557de3a417"
+        }
+      },
+      {
+        "case": "diagnostic-1-final",
+        "entry": "final",
+        "patch": "graphics",
+        "output_sha256": {
+          "vert": "412e08bec9d45a4eb260e7139b29c69c10b424b6c5f71dc9d494d43de652a52e",
+          "frag": "496785e62d282be53952ad1eeaf165d284d2ed7d521cd5476c1e2f09d9b4ec58"
+        }
+      },
+      {
+        "case": "diagnostic-2-composite1",
+        "entry": "composite1",
+        "patch": "graphics",
+        "output_sha256": {
+          "vert": "412e08bec9d45a4eb260e7139b29c69c10b424b6c5f71dc9d494d43de652a52e",
+          "frag": "5ed2760088fc1fa373c7d1b6af513aca3bea88ef9d0ad5b82fee03dbeba828da"
+        }
+      },
+      {
+        "case": "diagnostic-2-final",
+        "entry": "final",
+        "patch": "graphics",
+        "output_sha256": {
+          "vert": "412e08bec9d45a4eb260e7139b29c69c10b424b6c5f71dc9d494d43de652a52e",
+          "frag": "496785e62d282be53952ad1eeaf165d284d2ed7d521cd5476c1e2f09d9b4ec58"
+        }
+      },
+      {
+        "case": "diagnostic-3-composite1",
+        "entry": "composite1",
+        "patch": "graphics",
+        "output_sha256": {
+          "vert": "412e08bec9d45a4eb260e7139b29c69c10b424b6c5f71dc9d494d43de652a52e",
+          "frag": "f0bd96bbd75b5b0fd20fb4484d6ca28fee0adabc7b6957410d744f94472916e7"
+        }
+      },
+      {
+        "case": "diagnostic-3-final",
+        "entry": "final",
+        "patch": "graphics",
+        "output_sha256": {
+          "vert": "412e08bec9d45a4eb260e7139b29c69c10b424b6c5f71dc9d494d43de652a52e",
+          "frag": "496785e62d282be53952ad1eeaf165d284d2ed7d521cd5476c1e2f09d9b4ec58"
+        }
+      },
+      {
+        "case": "diagnostic-4-composite1",
+        "entry": "composite1",
+        "patch": "graphics",
+        "output_sha256": {
+          "vert": "412e08bec9d45a4eb260e7139b29c69c10b424b6c5f71dc9d494d43de652a52e",
+          "frag": "577c095eb1a752da63371024d52d22410c1ec65079292217e6027abf7f86b549"
+        }
+      },
+      {
+        "case": "diagnostic-4-final",
+        "entry": "final",
+        "patch": "graphics",
+        "output_sha256": {
+          "vert": "412e08bec9d45a4eb260e7139b29c69c10b424b6c5f71dc9d494d43de652a52e",
+          "frag": "71d2ac7d8bb4fe56b53f6a1bd83d22d078ed95d62a3572c44ae0e279ca2e3e41"
+        }
+      },
+      {
+        "case": "diagnostic-5-composite1",
+        "entry": "composite1",
+        "patch": "graphics",
+        "output_sha256": {
+          "vert": "412e08bec9d45a4eb260e7139b29c69c10b424b6c5f71dc9d494d43de652a52e",
+          "frag": "77154073e5054364374bde1459b123dfc84aaf46704298277173aad30c73f953"
+        }
+      },
+      {
+        "case": "diagnostic-5-final",
+        "entry": "final",
+        "patch": "graphics",
+        "output_sha256": {
+          "vert": "412e08bec9d45a4eb260e7139b29c69c10b424b6c5f71dc9d494d43de652a52e",
+          "frag": "496785e62d282be53952ad1eeaf165d284d2ed7d521cd5476c1e2f09d9b4ec58"
+        }
+      },
+      {
+        "case": "diagnostic-6-composite1",
+        "entry": "composite1",
+        "patch": "graphics",
+        "output_sha256": {
+          "vert": "412e08bec9d45a4eb260e7139b29c69c10b424b6c5f71dc9d494d43de652a52e",
+          "frag": "cff98b0c1a6e5c3fc4a540d7ed59fdc6a968248dbb58cc9a53ba3f831f3b0f28"
+        }
+      },
+      {
+        "case": "diagnostic-6-final",
+        "entry": "final",
+        "patch": "graphics",
+        "output_sha256": {
+          "vert": "412e08bec9d45a4eb260e7139b29c69c10b424b6c5f71dc9d494d43de652a52e",
+          "frag": "019b6a61e2a2de180d1c64b40a41373acc74074c060b8df0895e339fae209be7"
+        }
+      },
+      {
+        "case": "diagnostic-7-composite1",
+        "entry": "composite1",
+        "patch": "graphics",
+        "output_sha256": {
+          "vert": "412e08bec9d45a4eb260e7139b29c69c10b424b6c5f71dc9d494d43de652a52e",
+          "frag": "cff98b0c1a6e5c3fc4a540d7ed59fdc6a968248dbb58cc9a53ba3f831f3b0f28"
+        }
+      },
+      {
+        "case": "diagnostic-7-final",
+        "entry": "final",
+        "patch": "graphics",
+        "output_sha256": {
+          "vert": "412e08bec9d45a4eb260e7139b29c69c10b424b6c5f71dc9d494d43de652a52e",
+          "frag": "89a71f329c8b31fbc7966a5338dd8a1336a4ff76d8efd70238470f0f4efa59be"
+        }
+      },
+      {
+        "case": "diagnostic-8-composite1",
+        "entry": "composite1",
+        "patch": "graphics",
+        "output_sha256": {
+          "vert": "412e08bec9d45a4eb260e7139b29c69c10b424b6c5f71dc9d494d43de652a52e",
+          "frag": "cff98b0c1a6e5c3fc4a540d7ed59fdc6a968248dbb58cc9a53ba3f831f3b0f28"
+        }
+      },
+      {
+        "case": "diagnostic-8-final",
+        "entry": "final",
+        "patch": "graphics",
+        "output_sha256": {
+          "vert": "412e08bec9d45a4eb260e7139b29c69c10b424b6c5f71dc9d494d43de652a52e",
+          "frag": "4a44b803ec07451feaf4f944f90407ca146b0f4337a7c5dbecfb8b6b11500a0e"
+        }
+      },
+      {
+        "case": "ripple-isolated-capture",
+        "entry": "gbuffers_water",
+        "patch": "sodium",
+        "output_sha256": {
+          "vert": "0ba762441921d3c674a80bc3ff33f9bb371751038189936f0e1217c0deeab5fe",
+          "frag": "2da2fa58bde2fb329b4d902d897fc8589b1740b418b5e56897b52d02bf931668"
+        },
+        "ripple_path": {
+          "symbol": "heightInBlock",
+          "active": true
+        }
+      },
+      {
+        "case": "ripple-isolated-resolve",
+        "entry": "composite1",
+        "patch": "graphics",
+        "output_sha256": {
+          "vert": "412e08bec9d45a4eb260e7139b29c69c10b424b6c5f71dc9d494d43de652a52e",
+          "frag": "0f31c85760ebb84d7b4fc21355e0d7edd2ab28e4d5270be551ebd3435b1ed7cb"
+        },
+        "ripple_path": {
+          "symbol": "impactNormal",
+          "active": true
+        }
+      },
+      {
+        "case": "ripple-history-capture",
+        "entry": "gbuffers_water",
+        "patch": "sodium",
+        "output_sha256": {
+          "vert": "0ba762441921d3c674a80bc3ff33f9bb371751038189936f0e1217c0deeab5fe",
+          "frag": "2da2fa58bde2fb329b4d902d897fc8589b1740b418b5e56897b52d02bf931668"
+        },
+        "ripple_path": {
+          "symbol": "heightInBlock",
+          "active": true
+        }
+      },
+      {
+        "case": "ripple-history-resolve",
+        "entry": "composite1",
+        "patch": "graphics",
+        "output_sha256": {
+          "vert": "412e08bec9d45a4eb260e7139b29c69c10b424b6c5f71dc9d494d43de652a52e",
+          "frag": "94721f57e9707aa78c172cba3b511bf6b44d837fb1658bbfd5664fd65a95125d"
+        },
+        "ripple_path": {
+          "symbol": "impactNormal",
+          "active": true
+        }
+      },
+      {
+        "case": "ripple-no-flow-waves-capture",
+        "entry": "gbuffers_water",
+        "patch": "sodium",
+        "output_sha256": {
+          "vert": "0ba762441921d3c674a80bc3ff33f9bb371751038189936f0e1217c0deeab5fe",
+          "frag": "f02d381539b87a81d39b9c34b20ca4b02678698cdb0bd99793b65e8cfac4a0d9"
+        },
+        "ripple_path": {
+          "symbol": "heightInBlock",
+          "active": true
+        }
+      },
+      {
+        "case": "ripple-no-flow-waves-resolve",
+        "entry": "composite1",
+        "patch": "graphics",
+        "output_sha256": {
+          "vert": "412e08bec9d45a4eb260e7139b29c69c10b424b6c5f71dc9d494d43de652a52e",
+          "frag": "c321a0c4b1bb194c7de2d765d4be74fea872ee793fe403c25829485e37c4b9fd"
+        },
+        "ripple_path": {
+          "symbol": "impactNormal",
+          "active": true
+        }
+      },
+      {
+        "case": "ripple-off-capture",
+        "entry": "gbuffers_water",
+        "patch": "sodium",
+        "output_sha256": {
+          "vert": "56d8a0b5063837d9f21a81c9f8dd531fd244e5bd745ab2454ece60699107dccd",
+          "frag": "3965d2e84871258b58154b3d729204c2a79e7963282b2fbde9f5b1db40f939e6"
+        },
+        "ripple_path": {
+          "symbol": "heightInBlock",
+          "active": false
+        }
+      },
+      {
+        "case": "ripple-off-resolve",
+        "entry": "composite1",
+        "patch": "graphics",
+        "output_sha256": {
+          "vert": "412e08bec9d45a4eb260e7139b29c69c10b424b6c5f71dc9d494d43de652a52e",
+          "frag": "bee53146fbb11099ca5d293003ac2c8c555abb18338c85cad8244b5d43714300"
+        },
+        "ripple_path": {
+          "symbol": "impactNormal",
+          "active": false
+        }
+      },
+      {
+        "case": "ripple-no-optics-capture",
+        "entry": "gbuffers_water",
+        "patch": "sodium",
+        "output_sha256": {
+          "vert": "bda6f565e39bc60c2d1bdab3a33bc785853424038b4c2735809450d71bde47ad",
+          "frag": "49ef249f653385ecb134ebb2b2f5fcb0c9c8b9268f151fa433e1302ce2d80f3b"
+        },
+        "ripple_path": {
+          "symbol": "heightInBlock",
+          "active": false
+        }
+      },
+      {
+        "case": "ripple-no-optics-resolve",
+        "entry": "composite1",
+        "patch": "graphics",
+        "output_sha256": {
+          "vert": "412e08bec9d45a4eb260e7139b29c69c10b424b6c5f71dc9d494d43de652a52e",
+          "frag": "1a54b4d9222f599e3448721cbf8d64d23c1427bedd3a87d03a5c63a489dc406b"
+        },
+        "ripple_path": {
+          "symbol": "impactNormal",
+          "active": false
+        }
+      },
+      {
+        "case": "ripple-no-style-capture",
+        "entry": "gbuffers_water",
+        "patch": "sodium",
+        "output_sha256": {
+          "vert": "bda6f565e39bc60c2d1bdab3a33bc785853424038b4c2735809450d71bde47ad",
+          "frag": "53a12a9c56e41aff9742240f645000fe66758e47fadf3e1a05660bac415c10bb"
+        },
+        "ripple_path": {
+          "symbol": "heightInBlock",
+          "active": false
+        }
+      },
+      {
+        "case": "ripple-no-style-resolve",
+        "entry": "composite1",
+        "patch": "graphics",
+        "output_sha256": {
+          "vert": "412e08bec9d45a4eb260e7139b29c69c10b424b6c5f71dc9d494d43de652a52e",
+          "frag": "1a54b4d9222f599e3448721cbf8d64d23c1427bedd3a87d03a5c63a489dc406b"
+        },
+        "ripple_path": {
+          "symbol": "impactNormal",
+          "active": false
+        }
+      },
+      {
+        "case": "ripple-ldr-capture",
+        "entry": "gbuffers_water",
+        "patch": "sodium",
+        "output_sha256": {
+          "vert": "bda6f565e39bc60c2d1bdab3a33bc785853424038b4c2735809450d71bde47ad",
+          "frag": "ada87851ea3bab3dc4b85633d6a5191cde626d7640f5b0665ef83c2517d722f8"
+        },
+        "ripple_path": {
+          "symbol": "heightInBlock",
+          "active": false
+        }
+      },
+      {
+        "case": "ripple-ldr-resolve",
+        "entry": "composite1",
+        "patch": "graphics",
+        "output_sha256": {
+          "vert": "412e08bec9d45a4eb260e7139b29c69c10b424b6c5f71dc9d494d43de652a52e",
+          "frag": "1a54b4d9222f599e3448721cbf8d64d23c1427bedd3a87d03a5c63a489dc406b"
+        },
+        "ripple_path": {
+          "symbol": "impactNormal",
+          "active": false
+        }
+      },
+      {
+        "case": "ripple-no-blend-capture",
+        "entry": "gbuffers_water",
+        "patch": "sodium",
+        "output_sha256": {
+          "vert": "bda6f565e39bc60c2d1bdab3a33bc785853424038b4c2735809450d71bde47ad",
+          "frag": "49ef249f653385ecb134ebb2b2f5fcb0c9c8b9268f151fa433e1302ce2d80f3b"
+        },
+        "ripple_path": {
+          "symbol": "heightInBlock",
+          "active": false
+        }
+      },
+      {
+        "case": "ripple-no-blend-resolve",
+        "entry": "composite1",
+        "patch": "graphics",
+        "output_sha256": {
+          "vert": "412e08bec9d45a4eb260e7139b29c69c10b424b6c5f71dc9d494d43de652a52e",
+          "frag": "1a54b4d9222f599e3448721cbf8d64d23c1427bedd3a87d03a5c63a489dc406b"
+        },
+        "ripple_path": {
+          "symbol": "impactNormal",
+          "active": false
+        }
+      },
+      {
+        "case": "ripple-diag3-capture",
+        "entry": "gbuffers_water",
+        "patch": "sodium",
+        "output_sha256": {
+          "vert": "bda6f565e39bc60c2d1bdab3a33bc785853424038b4c2735809450d71bde47ad",
+          "frag": "216d2abcf6d17bc0b59fb623c4d287153bef207097bc286215ed0c8ec2dcda3f"
+        },
+        "ripple_path": {
+          "symbol": "heightInBlock",
+          "active": false
+        }
+      },
+      {
+        "case": "ripple-diag3-resolve",
+        "entry": "composite1",
+        "patch": "graphics",
+        "output_sha256": {
+          "vert": "412e08bec9d45a4eb260e7139b29c69c10b424b6c5f71dc9d494d43de652a52e",
+          "frag": "b9abb02a02f7452e229071fa13a502a0627feaf2fbbd7cdc1913bacc261f67cf"
+        },
+        "ripple_path": {
+          "symbol": "impactNormal",
+          "active": false
+        }
+      },
+      {
+        "case": "ripple-ssr",
+        "entry": "composite1",
+        "patch": "graphics",
+        "output_sha256": {
+          "vert": "412e08bec9d45a4eb260e7139b29c69c10b424b6c5f71dc9d494d43de652a52e",
+          "frag": "bff08f5576155305307fd537d970942af61c51a753d4e45510fc5a3ce43dca9e"
+        },
+        "ripple_path": {
+          "symbol": "impactNormal",
+          "active": true
+        }
+      },
+      {
+        "case": "ripple-analytic",
+        "entry": "composite1",
+        "patch": "graphics",
+        "output_sha256": {
+          "vert": "412e08bec9d45a4eb260e7139b29c69c10b424b6c5f71dc9d494d43de652a52e",
+          "frag": "599cd0acc1b16f19e4cc36be72e32f7cde41d9a0550cf37a26477f189562ef6f"
+        },
+        "ripple_path": {
+          "symbol": "impactNormal",
+          "active": true
+        }
+      },
+      {
+        "case": "ripple-glint",
+        "entry": "composite1",
+        "patch": "graphics",
+        "output_sha256": {
+          "vert": "412e08bec9d45a4eb260e7139b29c69c10b424b6c5f71dc9d494d43de652a52e",
+          "frag": "0f31c85760ebb84d7b4fc21355e0d7edd2ab28e4d5270be551ebd3435b1ed7cb"
+        },
+        "ripple_path": {
+          "symbol": "impactNormal",
+          "active": true
+        }
+      },
+      {
+        "case": "ripple-temporal",
+        "entry": "composite5",
+        "patch": "graphics",
+        "output_sha256": {
+          "vert": "412e08bec9d45a4eb260e7139b29c69c10b424b6c5f71dc9d494d43de652a52e",
+          "frag": "79651f53d968e8b2fe25a9aefcc13b29082a97dbeb27f227a5f19e83891f3392"
+        }
+      },
+      {
+        "case": "ripple-bed-tiles",
+        "entry": "composite",
+        "patch": "graphics",
+        "output_sha256": {
+          "vert": "412e08bec9d45a4eb260e7139b29c69c10b424b6c5f71dc9d494d43de652a52e",
+          "frag": "f81f13286e25e0933afe94ecf46365c0ce5577ed64e06bf44c1b9211e6f34f07"
+        }
+      },
+      {
+        "case": "impact-history-route-0-0-0-1-composite1",
+        "entry": "composite1",
+        "patch": "graphics",
+        "output_sha256": {
+          "vert": "412e08bec9d45a4eb260e7139b29c69c10b424b6c5f71dc9d494d43de652a52e",
+          "frag": "8a9829848a2d0fb6420f4adeef26c4fe08f3a93d93a5c71cc67ba91b7662788a"
+        },
+        "ripple_temporal_route": {
+          "targets": [
+            0
+          ],
+          "uses_mask": false
+        }
+      },
+      {
+        "case": "impact-history-route-0-0-0-1-composite5",
+        "entry": "composite5",
+        "patch": "graphics",
+        "output_sha256": {
+          "vert": "412e08bec9d45a4eb260e7139b29c69c10b424b6c5f71dc9d494d43de652a52e",
+          "frag": "ba2a5005d8170d4529143de90e0e51e9b92c2af067dcf49ba552a860ac6fe5b3"
+        },
+        "ripple_temporal_route": {
+          "targets": [
+            0
+          ],
+          "uses_mask": false
+        }
+      },
+      {
+        "case": "impact-history-route-0-0-1-1-composite1",
+        "entry": "composite1",
+        "patch": "graphics",
+        "output_sha256": {
+          "vert": "412e08bec9d45a4eb260e7139b29c69c10b424b6c5f71dc9d494d43de652a52e",
+          "frag": "0f31c85760ebb84d7b4fc21355e0d7edd2ab28e4d5270be551ebd3435b1ed7cb"
+        },
+        "ripple_temporal_route": {
+          "targets": [
+            0
+          ],
+          "uses_mask": false
+        }
+      },
+      {
+        "case": "impact-history-route-0-0-1-1-composite5",
+        "entry": "composite5",
+        "patch": "graphics",
+        "output_sha256": {
+          "vert": "412e08bec9d45a4eb260e7139b29c69c10b424b6c5f71dc9d494d43de652a52e",
+          "frag": "ba2a5005d8170d4529143de90e0e51e9b92c2af067dcf49ba552a860ac6fe5b3"
+        },
+        "ripple_temporal_route": {
+          "targets": [
+            0
+          ],
+          "uses_mask": false
+        }
+      },
+      {
+        "case": "impact-history-route-0-1-0-1-composite1",
+        "entry": "composite1",
+        "patch": "graphics",
+        "output_sha256": {
+          "vert": "412e08bec9d45a4eb260e7139b29c69c10b424b6c5f71dc9d494d43de652a52e",
+          "frag": "8a9829848a2d0fb6420f4adeef26c4fe08f3a93d93a5c71cc67ba91b7662788a"
+        },
+        "ripple_temporal_route": {
+          "targets": [
+            0
+          ],
+          "uses_mask": false
+        }
+      },
+      {
+        "case": "impact-history-route-0-1-0-1-composite5",
+        "entry": "composite5",
+        "patch": "graphics",
+        "output_sha256": {
+          "vert": "412e08bec9d45a4eb260e7139b29c69c10b424b6c5f71dc9d494d43de652a52e",
+          "frag": "df97679e60d504fd7cd49e2a1d86d4dbb40b14bf271982448a1276ab955adce9"
+        },
+        "ripple_temporal_route": {
+          "targets": [
+            0,
+            12
+          ],
+          "uses_mask": false
+        }
+      },
+      {
+        "case": "impact-history-route-0-1-1-1-composite1",
+        "entry": "composite1",
+        "patch": "graphics",
+        "output_sha256": {
+          "vert": "412e08bec9d45a4eb260e7139b29c69c10b424b6c5f71dc9d494d43de652a52e",
+          "frag": "ff25cd062a93b3356bc872649e0c521dc2d44c4febeda0569b580c7585ae5ab6"
+        },
+        "ripple_temporal_route": {
+          "targets": [
+            0,
+            9
+          ],
+          "uses_mask": true
+        }
+      },
+      {
+        "case": "impact-history-route-0-1-1-1-composite5",
+        "entry": "composite5",
+        "patch": "graphics",
+        "output_sha256": {
+          "vert": "412e08bec9d45a4eb260e7139b29c69c10b424b6c5f71dc9d494d43de652a52e",
+          "frag": "79651f53d968e8b2fe25a9aefcc13b29082a97dbeb27f227a5f19e83891f3392"
+        },
+        "ripple_temporal_route": {
+          "targets": [
+            0,
+            12
+          ],
+          "uses_mask": true
+        }
+      },
+      {
+        "case": "impact-history-route-0-1-1-0-composite1",
+        "entry": "composite1",
+        "patch": "graphics",
+        "output_sha256": {
+          "vert": "412e08bec9d45a4eb260e7139b29c69c10b424b6c5f71dc9d494d43de652a52e",
+          "frag": "bee53146fbb11099ca5d293003ac2c8c555abb18338c85cad8244b5d43714300"
+        },
+        "ripple_temporal_route": {
+          "targets": [
+            0
+          ],
+          "uses_mask": false
+        }
+      },
+      {
+        "case": "impact-history-route-0-1-1-0-composite5",
+        "entry": "composite5",
+        "patch": "graphics",
+        "output_sha256": {
+          "vert": "412e08bec9d45a4eb260e7139b29c69c10b424b6c5f71dc9d494d43de652a52e",
+          "frag": "edd40709ca165e87d7700661558d200791f3d393a4cf9e49ed9f2208d75d5d11"
+        },
+        "ripple_temporal_route": {
+          "targets": [
+            0,
+            12
+          ],
+          "uses_mask": false
+        }
+      },
+      {
+        "case": "impact-history-route-2-0-0-1-composite1",
+        "entry": "composite1",
+        "patch": "graphics",
+        "output_sha256": {
+          "vert": "412e08bec9d45a4eb260e7139b29c69c10b424b6c5f71dc9d494d43de652a52e",
+          "frag": "98ccfd09f0f47b94220f4261346d102f8aec41024a6385e692e9c14892661664"
+        },
+        "ripple_temporal_route": {
+          "targets": [
+            0,
+            13,
+            14
+          ],
+          "uses_mask": false
+        }
+      },
+      {
+        "case": "impact-history-route-2-0-0-1-composite5",
+        "entry": "composite5",
+        "patch": "graphics",
+        "output_sha256": {
+          "vert": "412e08bec9d45a4eb260e7139b29c69c10b424b6c5f71dc9d494d43de652a52e",
+          "frag": "ba2a5005d8170d4529143de90e0e51e9b92c2af067dcf49ba552a860ac6fe5b3"
+        },
+        "ripple_temporal_route": {
+          "targets": [
+            0
+          ],
+          "uses_mask": false
+        }
+      },
+      {
+        "case": "impact-history-route-2-0-1-1-composite1",
+        "entry": "composite1",
+        "patch": "graphics",
+        "output_sha256": {
+          "vert": "412e08bec9d45a4eb260e7139b29c69c10b424b6c5f71dc9d494d43de652a52e",
+          "frag": "7c1d7b69cb5a77abc4079898b3d1e993256866af57ac4da3ee93533c69f2124e"
+        },
+        "ripple_temporal_route": {
+          "targets": [
+            0,
+            13,
+            14
+          ],
+          "uses_mask": false
+        }
+      },
+      {
+        "case": "impact-history-route-2-0-1-1-composite5",
+        "entry": "composite5",
+        "patch": "graphics",
+        "output_sha256": {
+          "vert": "412e08bec9d45a4eb260e7139b29c69c10b424b6c5f71dc9d494d43de652a52e",
+          "frag": "ba2a5005d8170d4529143de90e0e51e9b92c2af067dcf49ba552a860ac6fe5b3"
+        },
+        "ripple_temporal_route": {
+          "targets": [
+            0
+          ],
+          "uses_mask": false
+        }
+      },
+      {
+        "case": "impact-history-route-2-1-0-1-composite1",
+        "entry": "composite1",
+        "patch": "graphics",
+        "output_sha256": {
+          "vert": "412e08bec9d45a4eb260e7139b29c69c10b424b6c5f71dc9d494d43de652a52e",
+          "frag": "98ccfd09f0f47b94220f4261346d102f8aec41024a6385e692e9c14892661664"
+        },
+        "ripple_temporal_route": {
+          "targets": [
+            0,
+            13,
+            14
+          ],
+          "uses_mask": false
+        }
+      },
+      {
+        "case": "impact-history-route-2-1-0-1-composite5",
+        "entry": "composite5",
+        "patch": "graphics",
+        "output_sha256": {
+          "vert": "412e08bec9d45a4eb260e7139b29c69c10b424b6c5f71dc9d494d43de652a52e",
+          "frag": "df97679e60d504fd7cd49e2a1d86d4dbb40b14bf271982448a1276ab955adce9"
+        },
+        "ripple_temporal_route": {
+          "targets": [
+            0,
+            12
+          ],
+          "uses_mask": false
+        }
+      },
+      {
+        "case": "impact-history-route-2-1-1-1-composite1",
+        "entry": "composite1",
+        "patch": "graphics",
+        "output_sha256": {
+          "vert": "412e08bec9d45a4eb260e7139b29c69c10b424b6c5f71dc9d494d43de652a52e",
+          "frag": "ea912a0b1006e89bb5c971809d2d5e5aaa70f1c9d6248f1e96205b9218b6677d"
+        },
+        "ripple_temporal_route": {
+          "targets": [
+            0,
+            13,
+            14,
+            9
+          ],
+          "uses_mask": true
+        }
+      },
+      {
+        "case": "impact-history-route-2-1-1-1-composite5",
+        "entry": "composite5",
+        "patch": "graphics",
+        "output_sha256": {
+          "vert": "412e08bec9d45a4eb260e7139b29c69c10b424b6c5f71dc9d494d43de652a52e",
+          "frag": "79651f53d968e8b2fe25a9aefcc13b29082a97dbeb27f227a5f19e83891f3392"
+        },
+        "ripple_temporal_route": {
+          "targets": [
+            0,
+            12
+          ],
+          "uses_mask": true
+        }
+      },
+      {
+        "case": "impact-history-route-2-1-1-0-composite1",
+        "entry": "composite1",
+        "patch": "graphics",
+        "output_sha256": {
+          "vert": "412e08bec9d45a4eb260e7139b29c69c10b424b6c5f71dc9d494d43de652a52e",
+          "frag": "a4bf516258a87fe418ce50e46925c2ee31ca4419ed4b891efee893175c83dbac"
+        },
+        "ripple_temporal_route": {
+          "targets": [
+            0,
+            13,
+            14
+          ],
+          "uses_mask": false
+        }
+      },
+      {
+        "case": "impact-history-route-2-1-1-0-composite5",
+        "entry": "composite5",
+        "patch": "graphics",
+        "output_sha256": {
+          "vert": "412e08bec9d45a4eb260e7139b29c69c10b424b6c5f71dc9d494d43de652a52e",
+          "frag": "edd40709ca165e87d7700661558d200791f3d393a4cf9e49ed9f2208d75d5d11"
+        },
+        "ripple_temporal_route": {
+          "targets": [
+            0,
+            12
+          ],
+          "uses_mask": false
+        }
+      }
+    ],
+    "native_graphics_links": 116,
+    "graphics_driver": {
+      "vendor": "Intel",
+      "renderer": "Intel(R) Iris(R) Xe Graphics",
+      "version": "3.3.0 - Build 31.0.101.3962",
+      "glsl_version": "3.30 - Build 31.0.101.3962",
+      "major": 3,
+      "minor": 3,
+      "profile_mask": 2,
+      "profile": "compatibility",
+      "max_texture_size": 16384,
+      "max_texture_units": 32,
+      "max_draw_buffers": 8,
+      "max_color_attachments": 8
+    },
+    "compute": {
+      "gl": {
+        "vendor": "Intel",
+        "renderer": "Intel(R) Iris(R) Xe Graphics",
+        "version": "4.3.0 - Build 31.0.101.3962",
+        "glsl_version": "4.30 - Build 31.0.101.3962",
+        "major": 4,
+        "minor": 3,
+        "profile_mask": 2,
+        "profile": "compatibility",
+        "max_texture_size": 16384,
+        "max_texture_units": 32,
+        "max_draw_buffers": 8,
+        "max_color_attachments": 8
+      },
+      "frames": [
+        0,
+        17
+      ],
+      "component_max_abs_error": {
+        "seed": 0.0,
+        "field": 0.0,
+        "displacement": 0.0,
+        "previous": 0.0,
+        "moments": 0.0
+      },
+      "readback_sha256": {
+        "seed-0.raw": {
+          "original": "32cc6af314f6e63c757ee2583ea940cdb7f2c90a5d5556a8adc91bb7f535318c",
+          "patched": "32cc6af314f6e63c757ee2583ea940cdb7f2c90a5d5556a8adc91bb7f535318c"
+        },
+        "seed-1.raw": {
+          "original": "32cc6af314f6e63c757ee2583ea940cdb7f2c90a5d5556a8adc91bb7f535318c",
+          "patched": "32cc6af314f6e63c757ee2583ea940cdb7f2c90a5d5556a8adc91bb7f535318c"
+        },
+        "field-0.raw": {
+          "original": "28042cbc4a4cfeef21741b310e7ad6ddd73ece58873f6dfb8be4ab1fce30f2d9",
+          "patched": "28042cbc4a4cfeef21741b310e7ad6ddd73ece58873f6dfb8be4ab1fce30f2d9"
+        },
+        "field-1.raw": {
+          "original": "c3acc82fe1b8adb5613a4b356d2bc563223fa5fd73325ef564b6282a80fa3a54",
+          "patched": "c3acc82fe1b8adb5613a4b356d2bc563223fa5fd73325ef564b6282a80fa3a54"
+        },
+        "displacement-0.raw": {
+          "original": "d6a88d84b9fa7faf9f214d3892c4933f18ddf097528a75582b459ae425fe3a4f",
+          "patched": "d6a88d84b9fa7faf9f214d3892c4933f18ddf097528a75582b459ae425fe3a4f"
+        },
+        "displacement-1.raw": {
+          "original": "ea5a5a7308ccc9b6a98b1667e7be597ad7bb50096646ed76544334b299112ac7",
+          "patched": "ea5a5a7308ccc9b6a98b1667e7be597ad7bb50096646ed76544334b299112ac7"
+        },
+        "previous-0.raw": {
+          "original": "170e3348244ca998482410eb2dd662e12b35b3729361f33f67fcc0beabacb7d4",
+          "patched": "170e3348244ca998482410eb2dd662e12b35b3729361f33f67fcc0beabacb7d4"
+        },
+        "previous-1.raw": {
+          "original": "d6a88d84b9fa7faf9f214d3892c4933f18ddf097528a75582b459ae425fe3a4f",
+          "patched": "d6a88d84b9fa7faf9f214d3892c4933f18ddf097528a75582b459ae425fe3a4f"
+        },
+        "moments-0.raw": {
+          "original": "286bdccf18ceccf6bb78952cd5ee2fe599dbb2f97d8a84eeba0d56fd5687555f",
+          "patched": "286bdccf18ceccf6bb78952cd5ee2fe599dbb2f97d8a84eeba0d56fd5687555f"
+        },
+        "moments-1.raw": {
+          "original": "2526290e652a11040dc842a375ae90a572b1a20c9e4a8ccf1cf22e5215cce510",
+          "patched": "2526290e652a11040dc842a375ae90a572b1a20c9e4a8ccf1cf22e5215cce510"
+        }
+      },
+      "peak_height": 0.35981321334838867
+    }
+  },
+  "candidate": {
+    "linked": [
+      {
+        "case": "coastal-water",
+        "entry": "gbuffers_water",
+        "patch": "sodium",
+        "output_sha256": {
+          "vert": "56d8a0b5063837d9f21a81c9f8dd531fd244e5bd745ab2454ece60699107dccd",
+          "frag": "3965d2e84871258b58154b3d729204c2a79e7963282b2fbde9f5b1db40f939e6"
+        }
+      },
+      {
+        "case": "coastal-resolve",
+        "entry": "composite1",
+        "patch": "graphics",
+        "output_sha256": {
+          "vert": "412e08bec9d45a4eb260e7139b29c69c10b424b6c5f71dc9d494d43de652a52e",
+          "frag": "74bbba98eec4dbb4e074f704679200cee668e8299b4dcb1fd9becdbf652c7f7c"
+        }
+      },
+      {
+        "case": "ultra-shadow",
+        "entry": "shadow",
+        "patch": "sodium",
+        "output_sha256": {
+          "vert": "773d20a5e89a4589e26e7d926f208ad7f1bde22f01f7ede01572990634d22bec",
+          "frag": "e188ceb5282756cd80702884c13d8b5ddddba9846d70225a7342847817b25680"
+        }
+      },
+      {
+        "case": "ultra-water",
+        "entry": "gbuffers_water",
+        "patch": "sodium",
+        "output_sha256": {
+          "vert": "9612a4f3b8eddcf2325c235d1ec16f2c77e12141c8d2aaf459f8c0f8ac223ce2",
+          "frag": "510fad3ff7699eee0d7f6509472c9ba0057f71fb0384843e4a17a78aa8d42085"
+        }
+      },
+      {
+        "case": "ultra-deferred",
+        "entry": "deferred",
+        "patch": "graphics",
+        "output_sha256": {
+          "vert": "412e08bec9d45a4eb260e7139b29c69c10b424b6c5f71dc9d494d43de652a52e",
+          "frag": "c6241c4d60c2ab296975f2298f12a15f73cb1205177661074ca4247eecca73eb"
+        }
+      },
+      {
+        "case": "ultra-bed-tiles",
+        "entry": "composite",
+        "patch": "graphics",
+        "output_sha256": {
+          "vert": "412e08bec9d45a4eb260e7139b29c69c10b424b6c5f71dc9d494d43de652a52e",
+          "frag": "4963ecbf86fa7831f8919889a7cf305e230877d0f1b95e31922ddaa093421f1f"
+        }
+      },
+      {
+        "case": "ultra-resolve",
+        "entry": "composite1",
+        "patch": "graphics",
+        "output_sha256": {
+          "vert": "412e08bec9d45a4eb260e7139b29c69c10b424b6c5f71dc9d494d43de652a52e",
+          "frag": "83db6c8c64b0cb8ce43cc523add446643edcde3aa8c757bd2173070bad75eb92"
+        }
+      },
+      {
+        "case": "ultra-temporal",
+        "entry": "composite5",
+        "patch": "graphics",
+        "output_sha256": {
+          "vert": "412e08bec9d45a4eb260e7139b29c69c10b424b6c5f71dc9d494d43de652a52e",
+          "frag": "edd40709ca165e87d7700661558d200791f3d393a4cf9e49ed9f2208d75d5d11"
+        }
+      },
+      {
+        "case": "ultra-final",
+        "entry": "final",
+        "patch": "graphics",
+        "output_sha256": {
+          "vert": "412e08bec9d45a4eb260e7139b29c69c10b424b6c5f71dc9d494d43de652a52e",
+          "frag": "d3f269928546bc6c63f99e23b4f74576b22f8d7416a2f3f3ef17a66f86ed0880"
+        }
+      },
+      {
+        "case": "aurora-water",
+        "entry": "gbuffers_water",
+        "patch": "sodium",
+        "output_sha256": {
+          "vert": "0ba762441921d3c674a80bc3ff33f9bb371751038189936f0e1217c0deeab5fe",
+          "frag": "c1212a4ff116e204ecdb7d607b5640cec33a7747d871f207669f22167469990f"
+        }
+      },
+      {
+        "case": "manual-ripple-off-aurora-water",
+        "entry": "gbuffers_water",
+        "patch": "sodium",
+        "output_sha256": {
+          "vert": "9612a4f3b8eddcf2325c235d1ec16f2c77e12141c8d2aaf459f8c0f8ac223ce2",
+          "frag": "f7a64f2188812b854f1f1256b285243ca7d6977fccd8516c6c50eee345333a24"
+        }
+      },
+      {
+        "case": "aurora-resolve",
+        "entry": "composite1",
+        "patch": "graphics",
+        "output_sha256": {
+          "vert": "412e08bec9d45a4eb260e7139b29c69c10b424b6c5f71dc9d494d43de652a52e",
+          "frag": "a0091f98b6b49b6f6340131a6bb84f0edd6d5e9921abc10861572c8e46c4facf"
+        }
+      },
+      {
+        "case": "manual-ripple-off-aurora-resolve",
+        "entry": "composite1",
+        "patch": "graphics",
+        "output_sha256": {
+          "vert": "412e08bec9d45a4eb260e7139b29c69c10b424b6c5f71dc9d494d43de652a52e",
+          "frag": "0e2dee2eceb119442a3551a739a4860971fe0cd3f42510893e5aff5f89ba48fa"
+        }
+      },
+      {
+        "case": "aurora-final",
+        "entry": "final",
+        "patch": "graphics",
+        "output_sha256": {
+          "vert": "412e08bec9d45a4eb260e7139b29c69c10b424b6c5f71dc9d494d43de652a52e",
+          "frag": "d3f269928546bc6c63f99e23b4f74576b22f8d7416a2f3f3ef17a66f86ed0880"
+        }
+      },
+      {
+        "case": "manual-ripple-off-aurora-final",
+        "entry": "final",
+        "patch": "graphics",
+        "output_sha256": {
+          "vert": "412e08bec9d45a4eb260e7139b29c69c10b424b6c5f71dc9d494d43de652a52e",
+          "frag": "d3f269928546bc6c63f99e23b4f74576b22f8d7416a2f3f3ef17a66f86ed0880"
+        }
+      },
+      {
+        "case": "aurora-analytic-sky",
+        "entry": "composite1",
+        "patch": "graphics",
+        "output_sha256": {
+          "vert": "412e08bec9d45a4eb260e7139b29c69c10b424b6c5f71dc9d494d43de652a52e",
+          "frag": "e21dcc61e33334b2fb8e5065313eae352b64e023a3eecd404c909bd06cf8f0c9"
+        }
+      },
+      {
+        "case": "manual-ripple-off-aurora-analytic-sky",
+        "entry": "composite1",
+        "patch": "graphics",
+        "output_sha256": {
+          "vert": "412e08bec9d45a4eb260e7139b29c69c10b424b6c5f71dc9d494d43de652a52e",
+          "frag": "35c88e117636191b3ea452c583a7f8ebacfd495cea0a357f540add4568b8a06c"
+        }
+      },
+      {
+        "case": "aurora-reflection-off",
+        "entry": "composite1",
+        "patch": "graphics",
+        "output_sha256": {
+          "vert": "412e08bec9d45a4eb260e7139b29c69c10b424b6c5f71dc9d494d43de652a52e",
+          "frag": "56c3fbfa0aa0d5aac97a87dbdf850f63ffb3010fbdde5fa05f5a32c2aa438026"
+        }
+      },
+      {
+        "case": "manual-ripple-off-aurora-reflection-off",
+        "entry": "composite1",
+        "patch": "graphics",
+        "output_sha256": {
+          "vert": "412e08bec9d45a4eb260e7139b29c69c10b424b6c5f71dc9d494d43de652a52e",
+          "frag": "7704a7ac2bee15962f522e49143e7d17e5e423207f87a86f8a54acff73ddaa43"
+        }
+      },
+      {
+        "case": "aurora-ribbons-off",
+        "entry": "composite1",
+        "patch": "graphics",
+        "output_sha256": {
+          "vert": "412e08bec9d45a4eb260e7139b29c69c10b424b6c5f71dc9d494d43de652a52e",
+          "frag": "56c3fbfa0aa0d5aac97a87dbdf850f63ffb3010fbdde5fa05f5a32c2aa438026"
+        }
+      },
+      {
+        "case": "manual-ripple-off-aurora-ribbons-off",
+        "entry": "composite1",
+        "patch": "graphics",
+        "output_sha256": {
+          "vert": "412e08bec9d45a4eb260e7139b29c69c10b424b6c5f71dc9d494d43de652a52e",
+          "frag": "7704a7ac2bee15962f522e49143e7d17e5e423207f87a86f8a54acff73ddaa43"
+        }
+      },
+      {
+        "case": "aurora-filter-0",
+        "entry": "composite1",
+        "patch": "graphics",
+        "output_sha256": {
+          "vert": "412e08bec9d45a4eb260e7139b29c69c10b424b6c5f71dc9d494d43de652a52e",
+          "frag": "a0091f98b6b49b6f6340131a6bb84f0edd6d5e9921abc10861572c8e46c4facf"
+        }
+      },
+      {
+        "case": "manual-ripple-off-aurora-filter-0",
+        "entry": "composite1",
+        "patch": "graphics",
+        "output_sha256": {
+          "vert": "412e08bec9d45a4eb260e7139b29c69c10b424b6c5f71dc9d494d43de652a52e",
+          "frag": "0e2dee2eceb119442a3551a739a4860971fe0cd3f42510893e5aff5f89ba48fa"
+        }
+      },
+      {
+        "case": "aurora-filter-1",
+        "entry": "composite1",
+        "patch": "graphics",
+        "output_sha256": {
+          "vert": "412e08bec9d45a4eb260e7139b29c69c10b424b6c5f71dc9d494d43de652a52e",
+          "frag": "2a93d727bdf30d5a7bdae27536f7d971bb94381e6123966b7868638bb762c020"
+        }
+      },
+      {
+        "case": "manual-ripple-off-aurora-filter-1",
+        "entry": "composite1",
+        "patch": "graphics",
+        "output_sha256": {
+          "vert": "412e08bec9d45a4eb260e7139b29c69c10b424b6c5f71dc9d494d43de652a52e",
+          "frag": "0104ad2107891d20c43a57a15c011186659f1868414160e8c00287cc2d3ce6e9"
+        }
+      },
+      {
+        "case": "falling-water-0",
+        "entry": "gbuffers_water",
+        "patch": "sodium",
+        "output_sha256": {
+          "vert": "bda6f565e39bc60c2d1bdab3a33bc785853424038b4c2735809450d71bde47ad",
+          "frag": "216d2abcf6d17bc0b59fb623c4d287153bef207097bc286215ed0c8ec2dcda3f"
+        }
+      },
+      {
+        "case": "falling-water-1",
+        "entry": "gbuffers_water",
+        "patch": "sodium",
+        "output_sha256": {
+          "vert": "56d8a0b5063837d9f21a81c9f8dd531fd244e5bd745ab2454ece60699107dccd",
+          "frag": "57a6aadcf2cd6b0dbaa4a94003e54f5e825300601dfa39325a3103561c67edd7"
+        }
+      },
+      {
+        "case": "falling-water-2",
+        "entry": "gbuffers_water",
+        "patch": "sodium",
+        "output_sha256": {
+          "vert": "56d8a0b5063837d9f21a81c9f8dd531fd244e5bd745ab2454ece60699107dccd",
+          "frag": "3965d2e84871258b58154b3d729204c2a79e7963282b2fbde9f5b1db40f939e6"
+        }
+      },
+      {
+        "case": "falling-water-3",
+        "entry": "gbuffers_water",
+        "patch": "sodium",
+        "output_sha256": {
+          "vert": "56d8a0b5063837d9f21a81c9f8dd531fd244e5bd745ab2454ece60699107dccd",
+          "frag": "615169320b97705c7e066a99c7795bb534aca535e39b4f4f111deac880621cf4"
+        }
+      },
+      {
+        "case": "falling-water-no-flow",
+        "entry": "gbuffers_water",
+        "patch": "sodium",
+        "output_sha256": {
+          "vert": "bda6f565e39bc60c2d1bdab3a33bc785853424038b4c2735809450d71bde47ad",
+          "frag": "18f05e8540a85e707eaec022fc5a8192b25dcabaf1144ed4f94af04d423b3103"
+        }
+      },
+      {
+        "case": "falling-water-diagnostic",
+        "entry": "gbuffers_water",
+        "patch": "sodium",
+        "output_sha256": {
+          "vert": "bda6f565e39bc60c2d1bdab3a33bc785853424038b4c2735809450d71bde47ad",
+          "frag": "216d2abcf6d17bc0b59fb623c4d287153bef207097bc286215ed0c8ec2dcda3f"
+        }
+      },
+      {
+        "case": "impact-local-capture",
+        "entry": "gbuffers_water",
+        "patch": "sodium",
+        "output_sha256": {
+          "vert": "0ba762441921d3c674a80bc3ff33f9bb371751038189936f0e1217c0deeab5fe",
+          "frag": "8647f9507cbc29138c1344574989f3b901fbbfdad5b96a1b5d9fec937a2508ce"
+        },
+        "impact_path": {
+          "symbol": "heightInBlock",
+          "active": true
+        }
+      },
+      {
+        "case": "impact-local-resolve",
+        "entry": "composite1",
+        "patch": "graphics",
+        "output_sha256": {
+          "vert": "412e08bec9d45a4eb260e7139b29c69c10b424b6c5f71dc9d494d43de652a52e",
+          "frag": "f4b6bd4c85ba4ffb3518edaa819b15ec343fa6f3e384220ed8a59fb1b102f890"
+        },
+        "impact_path": {
+          "symbol": "waterImpactCoverage",
+          "active": true
+        }
+      },
+      {
+        "case": "impact-diagnostic-3-capture",
+        "entry": "gbuffers_water",
+        "patch": "sodium",
+        "output_sha256": {
+          "vert": "0ba762441921d3c674a80bc3ff33f9bb371751038189936f0e1217c0deeab5fe",
+          "frag": "1e2498bf435e4d46844d0815718cac8dc49cdc0b44c5b071e5e70dd1e1c091fe"
+        },
+        "impact_path": {
+          "symbol": "heightInBlock",
+          "active": true
+        }
+      },
+      {
+        "case": "impact-diagnostic-3-resolve",
+        "entry": "composite1",
+        "patch": "graphics",
+        "output_sha256": {
+          "vert": "412e08bec9d45a4eb260e7139b29c69c10b424b6c5f71dc9d494d43de652a52e",
+          "frag": "3edf4bd5f25e0351712282bca0e674ed46d26c29e46021589ab6bfbda55114bf"
+        },
+        "impact_path": {
+          "symbol": "waterImpactCoverage",
+          "active": true
+        }
+      },
+      {
+        "case": "impact-no-motion-capture",
+        "entry": "gbuffers_water",
+        "patch": "sodium",
+        "output_sha256": {
+          "vert": "0ba762441921d3c674a80bc3ff33f9bb371751038189936f0e1217c0deeab5fe",
+          "frag": "301a3734d17898312f7a4da1ed1f1258b5c800fd3808a204d4e8001f65b81647"
+        },
+        "impact_path": {
+          "symbol": "heightInBlock",
+          "active": true
+        }
+      },
+      {
+        "case": "impact-no-motion-resolve",
+        "entry": "composite1",
+        "patch": "graphics",
+        "output_sha256": {
+          "vert": "412e08bec9d45a4eb260e7139b29c69c10b424b6c5f71dc9d494d43de652a52e",
+          "frag": "2faca38976e7c7431f1c82c35944375d57e02ffd3c766fd38ad0c93dfc2b4a8f"
+        },
+        "impact_path": {
+          "symbol": "waterImpactCoverage",
+          "active": true
+        }
+      },
+      {
+        "case": "impact-off-capture",
+        "entry": "gbuffers_water",
+        "patch": "sodium",
+        "output_sha256": {
+          "vert": "9612a4f3b8eddcf2325c235d1ec16f2c77e12141c8d2aaf459f8c0f8ac223ce2",
+          "frag": "510fad3ff7699eee0d7f6509472c9ba0057f71fb0384843e4a17a78aa8d42085"
+        },
+        "impact_path": {
+          "symbol": "heightInBlock",
+          "active": false
+        }
+      },
+      {
+        "case": "impact-off-resolve",
+        "entry": "composite1",
+        "patch": "graphics",
+        "output_sha256": {
+          "vert": "412e08bec9d45a4eb260e7139b29c69c10b424b6c5f71dc9d494d43de652a52e",
+          "frag": "1b0cee378ad040ce8c6b318b9806b0626d3f9a7f913da8cf3b2c33b6e1d272c3"
+        },
+        "impact_path": {
+          "symbol": "waterImpactCoverage",
+          "active": false
+        }
+      },
+      {
+        "case": "impact-foam-off-capture",
+        "entry": "gbuffers_water",
+        "patch": "sodium",
+        "output_sha256": {
+          "vert": "9612a4f3b8eddcf2325c235d1ec16f2c77e12141c8d2aaf459f8c0f8ac223ce2",
+          "frag": "510fad3ff7699eee0d7f6509472c9ba0057f71fb0384843e4a17a78aa8d42085"
+        },
+        "impact_path": {
+          "symbol": "heightInBlock",
+          "active": false
+        }
+      },
+      {
+        "case": "impact-foam-off-resolve",
+        "entry": "composite1",
+        "patch": "graphics",
+        "output_sha256": {
+          "vert": "412e08bec9d45a4eb260e7139b29c69c10b424b6c5f71dc9d494d43de652a52e",
+          "frag": "a2e3ff442f6aa06786a319922123fa570049d1b0c9d5f287efed6fb46271eb4e"
+        },
+        "impact_path": {
+          "symbol": "waterImpactCoverage",
+          "active": false
+        }
+      },
+      {
+        "case": "impact-diagnostic-1-capture",
+        "entry": "gbuffers_water",
+        "patch": "sodium",
+        "output_sha256": {
+          "vert": "fc2a25d186d5f62a982f7f6d641999ca3ed855d553c40c1344662d53ff608c3b",
+          "frag": "15ae16cfe1563954ad2b4f996addd3d120c3349e92cc34218174b154352e90ea"
+        },
+        "impact_path": {
+          "symbol": "heightInBlock",
+          "active": false
+        }
+      },
+      {
+        "case": "impact-diagnostic-1-resolve",
+        "entry": "composite1",
+        "patch": "graphics",
+        "output_sha256": {
+          "vert": "412e08bec9d45a4eb260e7139b29c69c10b424b6c5f71dc9d494d43de652a52e",
+          "frag": "842fbd9c5fd7e0141e604cd9ef865e52b1a50c5ba7094460c1d70c5d1c47b55a"
+        },
+        "impact_path": {
+          "symbol": "waterImpactCoverage",
+          "active": false
+        }
+      },
+      {
+        "case": "impact-diagnostic-3-no-optics-capture",
+        "entry": "gbuffers_water",
+        "patch": "sodium",
+        "output_sha256": {
+          "vert": "fc2a25d186d5f62a982f7f6d641999ca3ed855d553c40c1344662d53ff608c3b",
+          "frag": "15ae16cfe1563954ad2b4f996addd3d120c3349e92cc34218174b154352e90ea"
+        },
+        "impact_path": {
+          "symbol": "heightInBlock",
+          "active": false
+        }
+      },
+      {
+        "case": "impact-diagnostic-3-no-optics-resolve",
+        "entry": "composite1",
+        "patch": "graphics",
+        "output_sha256": {
+          "vert": "412e08bec9d45a4eb260e7139b29c69c10b424b6c5f71dc9d494d43de652a52e",
+          "frag": "4b27024021b3b89b765d8baefc70b5c8291c3747f95598f28a861f9a12bfe57f"
+        },
+        "impact_path": {
+          "symbol": "waterImpactCoverage",
+          "active": false
+        }
+      },
+      {
+        "case": "impact-diagnostic-3-no-style-capture",
+        "entry": "gbuffers_water",
+        "patch": "sodium",
+        "output_sha256": {
+          "vert": "fc2a25d186d5f62a982f7f6d641999ca3ed855d553c40c1344662d53ff608c3b",
+          "frag": "4539af98852cc58bfe7991f62e0b8c026aa613f7efeb1b78962e514df046bf19"
+        },
+        "impact_path": {
+          "symbol": "heightInBlock",
+          "active": false
+        }
+      },
+      {
+        "case": "impact-diagnostic-3-no-style-resolve",
+        "entry": "composite1",
+        "patch": "graphics",
+        "output_sha256": {
+          "vert": "412e08bec9d45a4eb260e7139b29c69c10b424b6c5f71dc9d494d43de652a52e",
+          "frag": "4b27024021b3b89b765d8baefc70b5c8291c3747f95598f28a861f9a12bfe57f"
+        },
+        "impact_path": {
+          "symbol": "waterImpactCoverage",
+          "active": false
+        }
+      },
+      {
+        "case": "impact-no-indexed-blend-capture",
+        "entry": "gbuffers_water",
+        "patch": "sodium",
+        "output_sha256": {
+          "vert": "bda6f565e39bc60c2d1bdab3a33bc785853424038b4c2735809450d71bde47ad",
+          "frag": "fee64d20b9a737544f2017a5412d1e01299e0d324bb13d122dddc9f3e0220d32"
+        },
+        "impact_path": {
+          "symbol": "heightInBlock",
+          "active": false
+        }
+      },
+      {
+        "case": "impact-no-indexed-blend-resolve",
+        "entry": "composite1",
+        "patch": "graphics",
+        "output_sha256": {
+          "vert": "412e08bec9d45a4eb260e7139b29c69c10b424b6c5f71dc9d494d43de652a52e",
+          "frag": "1a54b4d9222f599e3448721cbf8d64d23c1427bedd3a87d03a5c63a489dc406b"
+        },
+        "impact_path": {
+          "symbol": "waterImpactCoverage",
+          "active": false
+        }
+      },
+      {
+        "case": "impact-ldr-capture",
+        "entry": "gbuffers_water",
+        "patch": "sodium",
+        "output_sha256": {
+          "vert": "bda6f565e39bc60c2d1bdab3a33bc785853424038b4c2735809450d71bde47ad",
+          "frag": "33122c84bd90d05557458dc093f71f9c06274c92333676abcaabd11427026f32"
+        },
+        "impact_path": {
+          "symbol": "heightInBlock",
+          "active": false
+        }
+      },
+      {
+        "case": "impact-ldr-resolve",
+        "entry": "composite1",
+        "patch": "graphics",
+        "output_sha256": {
+          "vert": "412e08bec9d45a4eb260e7139b29c69c10b424b6c5f71dc9d494d43de652a52e",
+          "frag": "1a54b4d9222f599e3448721cbf8d64d23c1427bedd3a87d03a5c63a489dc406b"
+        },
+        "impact_path": {
+          "symbol": "waterImpactCoverage",
+          "active": false
+        }
+      },
+      {
+        "case": "impact-history",
+        "entry": "composite1",
+        "patch": "graphics",
+        "output_sha256": {
+          "vert": "412e08bec9d45a4eb260e7139b29c69c10b424b6c5f71dc9d494d43de652a52e",
+          "frag": "484cec7eac48cebcc9aedd62786b4a29fb6b1541341bc9f43ae202508aa3ddb0"
+        },
+        "impact_path": {
+          "symbol": "waterImpactCoverage",
+          "active": true
+        }
+      },
+      {
+        "case": "impact-refraction-tiles",
+        "entry": "composite",
+        "patch": "graphics",
+        "output_sha256": {
+          "vert": "412e08bec9d45a4eb260e7139b29c69c10b424b6c5f71dc9d494d43de652a52e",
+          "frag": "f81f13286e25e0933afe94ecf46365c0ce5577ed64e06bf44c1b9211e6f34f07"
+        },
+        "impact_path": {
+          "symbol": "waterImpactOpticalOwner",
+          "active": true
+        }
+      },
+      {
+        "case": "impact-refraction-resolve",
+        "entry": "composite1",
+        "patch": "graphics",
+        "output_sha256": {
+          "vert": "412e08bec9d45a4eb260e7139b29c69c10b424b6c5f71dc9d494d43de652a52e",
+          "frag": "c5fa06a2a457837a446355f107fe06436fc5f14c19ccf3c41ab578a9302b4632"
+        },
+        "impact_path": {
+          "symbol": "waterImpactCoverage",
+          "active": true
+        }
+      },
+      {
+        "case": "impact-temporal",
+        "entry": "composite5",
+        "patch": "graphics",
+        "output_sha256": {
+          "vert": "412e08bec9d45a4eb260e7139b29c69c10b424b6c5f71dc9d494d43de652a52e",
+          "frag": "df97679e60d504fd7cd49e2a1d86d4dbb40b14bf271982448a1276ab955adce9"
+        },
+        "impact_path": {
+          "symbol": "waterImpactOpticalOwner",
+          "active": true
+        }
+      },
+      {
+        "case": "impact-ribbon-filter",
+        "entry": "composite1",
+        "patch": "graphics",
+        "output_sha256": {
+          "vert": "412e08bec9d45a4eb260e7139b29c69c10b424b6c5f71dc9d494d43de652a52e",
+          "frag": "ade781cd32a993abac24a7b4b4e10e1c29c4b9c09aac1494533928ae3bcba4bc"
+        },
+        "impact_path": {
+          "symbol": "waterImpactCoverage",
+          "active": true
+        }
+      },
+      {
+        "case": "impact-diagnostic-3-display",
+        "entry": "final",
+        "patch": "graphics",
+        "output_sha256": {
+          "vert": "412e08bec9d45a4eb260e7139b29c69c10b424b6c5f71dc9d494d43de652a52e",
+          "frag": "496785e62d282be53952ad1eeaf165d284d2ed7d521cd5476c1e2f09d9b4ec58"
+        }
+      },
+      {
+        "case": "setup",
+        "entry": "setup",
+        "patch": "compute",
+        "output_sha256": {
+          "comp": "6e0cd98dc3c222e3fad584b01dc0b887dbf14cac5ba26f7f0ca778cee14d6e23"
+        }
+      },
+      {
+        "case": "begin",
+        "entry": "begin",
+        "patch": "compute",
+        "output_sha256": {
+          "comp": "352f4278fcb44a63dfe8f238ef9898a1c1f9bfc3a44ae66153b5f90f543b374c"
+        }
+      },
+      {
+        "case": "begin1",
+        "entry": "begin1",
+        "patch": "compute",
+        "output_sha256": {
+          "comp": "d10a57e59c668d75ee01bfc9e4970baa25e16ce02d55e0701f45af6b0a29b671"
+        }
+      },
+      {
+        "case": "begin2",
+        "entry": "begin2",
+        "patch": "compute",
+        "output_sha256": {
+          "comp": "eb3ca9912dcb3fb053db6421bfb88090896d5521c6640e1d7662e1f6fb5df6e0"
+        }
+      },
+      {
+        "case": "diagnostic-1-composite1",
+        "entry": "composite1",
+        "patch": "graphics",
+        "output_sha256": {
+          "vert": "412e08bec9d45a4eb260e7139b29c69c10b424b6c5f71dc9d494d43de652a52e",
+          "frag": "5d7a4184675f46da2f16951bb5a6e3b46a529dad0221afa3e6f86b557de3a417"
+        }
+      },
+      {
+        "case": "diagnostic-1-final",
+        "entry": "final",
+        "patch": "graphics",
+        "output_sha256": {
+          "vert": "412e08bec9d45a4eb260e7139b29c69c10b424b6c5f71dc9d494d43de652a52e",
+          "frag": "496785e62d282be53952ad1eeaf165d284d2ed7d521cd5476c1e2f09d9b4ec58"
+        }
+      },
+      {
+        "case": "diagnostic-2-composite1",
+        "entry": "composite1",
+        "patch": "graphics",
+        "output_sha256": {
+          "vert": "412e08bec9d45a4eb260e7139b29c69c10b424b6c5f71dc9d494d43de652a52e",
+          "frag": "5ed2760088fc1fa373c7d1b6af513aca3bea88ef9d0ad5b82fee03dbeba828da"
+        }
+      },
+      {
+        "case": "diagnostic-2-final",
+        "entry": "final",
+        "patch": "graphics",
+        "output_sha256": {
+          "vert": "412e08bec9d45a4eb260e7139b29c69c10b424b6c5f71dc9d494d43de652a52e",
+          "frag": "496785e62d282be53952ad1eeaf165d284d2ed7d521cd5476c1e2f09d9b4ec58"
+        }
+      },
+      {
+        "case": "diagnostic-3-composite1",
+        "entry": "composite1",
+        "patch": "graphics",
+        "output_sha256": {
+          "vert": "412e08bec9d45a4eb260e7139b29c69c10b424b6c5f71dc9d494d43de652a52e",
+          "frag": "f0bd96bbd75b5b0fd20fb4484d6ca28fee0adabc7b6957410d744f94472916e7"
+        }
+      },
+      {
+        "case": "diagnostic-3-final",
+        "entry": "final",
+        "patch": "graphics",
+        "output_sha256": {
+          "vert": "412e08bec9d45a4eb260e7139b29c69c10b424b6c5f71dc9d494d43de652a52e",
+          "frag": "496785e62d282be53952ad1eeaf165d284d2ed7d521cd5476c1e2f09d9b4ec58"
+        }
+      },
+      {
+        "case": "diagnostic-4-composite1",
+        "entry": "composite1",
+        "patch": "graphics",
+        "output_sha256": {
+          "vert": "412e08bec9d45a4eb260e7139b29c69c10b424b6c5f71dc9d494d43de652a52e",
+          "frag": "577c095eb1a752da63371024d52d22410c1ec65079292217e6027abf7f86b549"
+        }
+      },
+      {
+        "case": "diagnostic-4-final",
+        "entry": "final",
+        "patch": "graphics",
+        "output_sha256": {
+          "vert": "412e08bec9d45a4eb260e7139b29c69c10b424b6c5f71dc9d494d43de652a52e",
+          "frag": "71d2ac7d8bb4fe56b53f6a1bd83d22d078ed95d62a3572c44ae0e279ca2e3e41"
+        }
+      },
+      {
+        "case": "diagnostic-5-composite1",
+        "entry": "composite1",
+        "patch": "graphics",
+        "output_sha256": {
+          "vert": "412e08bec9d45a4eb260e7139b29c69c10b424b6c5f71dc9d494d43de652a52e",
+          "frag": "77154073e5054364374bde1459b123dfc84aaf46704298277173aad30c73f953"
+        }
+      },
+      {
+        "case": "diagnostic-5-final",
+        "entry": "final",
+        "patch": "graphics",
+        "output_sha256": {
+          "vert": "412e08bec9d45a4eb260e7139b29c69c10b424b6c5f71dc9d494d43de652a52e",
+          "frag": "496785e62d282be53952ad1eeaf165d284d2ed7d521cd5476c1e2f09d9b4ec58"
+        }
+      },
+      {
+        "case": "diagnostic-6-composite1",
+        "entry": "composite1",
+        "patch": "graphics",
+        "output_sha256": {
+          "vert": "412e08bec9d45a4eb260e7139b29c69c10b424b6c5f71dc9d494d43de652a52e",
+          "frag": "cff98b0c1a6e5c3fc4a540d7ed59fdc6a968248dbb58cc9a53ba3f831f3b0f28"
+        }
+      },
+      {
+        "case": "diagnostic-6-final",
+        "entry": "final",
+        "patch": "graphics",
+        "output_sha256": {
+          "vert": "412e08bec9d45a4eb260e7139b29c69c10b424b6c5f71dc9d494d43de652a52e",
+          "frag": "019b6a61e2a2de180d1c64b40a41373acc74074c060b8df0895e339fae209be7"
+        }
+      },
+      {
+        "case": "diagnostic-7-composite1",
+        "entry": "composite1",
+        "patch": "graphics",
+        "output_sha256": {
+          "vert": "412e08bec9d45a4eb260e7139b29c69c10b424b6c5f71dc9d494d43de652a52e",
+          "frag": "cff98b0c1a6e5c3fc4a540d7ed59fdc6a968248dbb58cc9a53ba3f831f3b0f28"
+        }
+      },
+      {
+        "case": "diagnostic-7-final",
+        "entry": "final",
+        "patch": "graphics",
+        "output_sha256": {
+          "vert": "412e08bec9d45a4eb260e7139b29c69c10b424b6c5f71dc9d494d43de652a52e",
+          "frag": "89a71f329c8b31fbc7966a5338dd8a1336a4ff76d8efd70238470f0f4efa59be"
+        }
+      },
+      {
+        "case": "diagnostic-8-composite1",
+        "entry": "composite1",
+        "patch": "graphics",
+        "output_sha256": {
+          "vert": "412e08bec9d45a4eb260e7139b29c69c10b424b6c5f71dc9d494d43de652a52e",
+          "frag": "cff98b0c1a6e5c3fc4a540d7ed59fdc6a968248dbb58cc9a53ba3f831f3b0f28"
+        }
+      },
+      {
+        "case": "diagnostic-8-final",
+        "entry": "final",
+        "patch": "graphics",
+        "output_sha256": {
+          "vert": "412e08bec9d45a4eb260e7139b29c69c10b424b6c5f71dc9d494d43de652a52e",
+          "frag": "4a44b803ec07451feaf4f944f90407ca146b0f4337a7c5dbecfb8b6b11500a0e"
+        }
+      },
+      {
+        "case": "ripple-isolated-capture",
+        "entry": "gbuffers_water",
+        "patch": "sodium",
+        "output_sha256": {
+          "vert": "0ba762441921d3c674a80bc3ff33f9bb371751038189936f0e1217c0deeab5fe",
+          "frag": "2da2fa58bde2fb329b4d902d897fc8589b1740b418b5e56897b52d02bf931668"
+        },
+        "ripple_path": {
+          "symbol": "heightInBlock",
+          "active": true
+        }
+      },
+      {
+        "case": "ripple-isolated-resolve",
+        "entry": "composite1",
+        "patch": "graphics",
+        "output_sha256": {
+          "vert": "412e08bec9d45a4eb260e7139b29c69c10b424b6c5f71dc9d494d43de652a52e",
+          "frag": "aed1a8de0ba6e4f53a588c1aca3d7d872f1cf41e283c9c953331b99abeea1108"
+        },
+        "ripple_path": {
+          "symbol": "impactNormal",
+          "active": true
+        }
+      },
+      {
+        "case": "ripple-history-capture",
+        "entry": "gbuffers_water",
+        "patch": "sodium",
+        "output_sha256": {
+          "vert": "0ba762441921d3c674a80bc3ff33f9bb371751038189936f0e1217c0deeab5fe",
+          "frag": "2da2fa58bde2fb329b4d902d897fc8589b1740b418b5e56897b52d02bf931668"
+        },
+        "ripple_path": {
+          "symbol": "heightInBlock",
+          "active": true
+        }
+      },
+      {
+        "case": "ripple-history-resolve",
+        "entry": "composite1",
+        "patch": "graphics",
+        "output_sha256": {
+          "vert": "412e08bec9d45a4eb260e7139b29c69c10b424b6c5f71dc9d494d43de652a52e",
+          "frag": "a942feb9c4e56c0fcf6b148f42eb2571cd6f9b1a7af56e431e5a3897bb27ac04"
+        },
+        "ripple_path": {
+          "symbol": "impactNormal",
+          "active": true
+        }
+      },
+      {
+        "case": "ripple-no-flow-waves-capture",
+        "entry": "gbuffers_water",
+        "patch": "sodium",
+        "output_sha256": {
+          "vert": "0ba762441921d3c674a80bc3ff33f9bb371751038189936f0e1217c0deeab5fe",
+          "frag": "f02d381539b87a81d39b9c34b20ca4b02678698cdb0bd99793b65e8cfac4a0d9"
+        },
+        "ripple_path": {
+          "symbol": "heightInBlock",
+          "active": true
+        }
+      },
+      {
+        "case": "ripple-no-flow-waves-resolve",
+        "entry": "composite1",
+        "patch": "graphics",
+        "output_sha256": {
+          "vert": "412e08bec9d45a4eb260e7139b29c69c10b424b6c5f71dc9d494d43de652a52e",
+          "frag": "2d3e346d9538391b5fa583c2860462674cde0bd15eab801baf45cf35b1f50009"
+        },
+        "ripple_path": {
+          "symbol": "impactNormal",
+          "active": true
+        }
+      },
+      {
+        "case": "ripple-off-capture",
+        "entry": "gbuffers_water",
+        "patch": "sodium",
+        "output_sha256": {
+          "vert": "56d8a0b5063837d9f21a81c9f8dd531fd244e5bd745ab2454ece60699107dccd",
+          "frag": "3965d2e84871258b58154b3d729204c2a79e7963282b2fbde9f5b1db40f939e6"
+        },
+        "ripple_path": {
+          "symbol": "heightInBlock",
+          "active": false
+        }
+      },
+      {
+        "case": "ripple-off-resolve",
+        "entry": "composite1",
+        "patch": "graphics",
+        "output_sha256": {
+          "vert": "412e08bec9d45a4eb260e7139b29c69c10b424b6c5f71dc9d494d43de652a52e",
+          "frag": "b474193ac98505b1cc11c9b309e28426b5471625553e90a07d397b54ed442e58"
+        },
+        "ripple_path": {
+          "symbol": "impactNormal",
+          "active": false
+        }
+      },
+      {
+        "case": "ripple-no-optics-capture",
+        "entry": "gbuffers_water",
+        "patch": "sodium",
+        "output_sha256": {
+          "vert": "bda6f565e39bc60c2d1bdab3a33bc785853424038b4c2735809450d71bde47ad",
+          "frag": "49ef249f653385ecb134ebb2b2f5fcb0c9c8b9268f151fa433e1302ce2d80f3b"
+        },
+        "ripple_path": {
+          "symbol": "heightInBlock",
+          "active": false
+        }
+      },
+      {
+        "case": "ripple-no-optics-resolve",
+        "entry": "composite1",
+        "patch": "graphics",
+        "output_sha256": {
+          "vert": "412e08bec9d45a4eb260e7139b29c69c10b424b6c5f71dc9d494d43de652a52e",
+          "frag": "1a54b4d9222f599e3448721cbf8d64d23c1427bedd3a87d03a5c63a489dc406b"
+        },
+        "ripple_path": {
+          "symbol": "impactNormal",
+          "active": false
+        }
+      },
+      {
+        "case": "ripple-no-style-capture",
+        "entry": "gbuffers_water",
+        "patch": "sodium",
+        "output_sha256": {
+          "vert": "bda6f565e39bc60c2d1bdab3a33bc785853424038b4c2735809450d71bde47ad",
+          "frag": "53a12a9c56e41aff9742240f645000fe66758e47fadf3e1a05660bac415c10bb"
+        },
+        "ripple_path": {
+          "symbol": "heightInBlock",
+          "active": false
+        }
+      },
+      {
+        "case": "ripple-no-style-resolve",
+        "entry": "composite1",
+        "patch": "graphics",
+        "output_sha256": {
+          "vert": "412e08bec9d45a4eb260e7139b29c69c10b424b6c5f71dc9d494d43de652a52e",
+          "frag": "1a54b4d9222f599e3448721cbf8d64d23c1427bedd3a87d03a5c63a489dc406b"
+        },
+        "ripple_path": {
+          "symbol": "impactNormal",
+          "active": false
+        }
+      },
+      {
+        "case": "ripple-ldr-capture",
+        "entry": "gbuffers_water",
+        "patch": "sodium",
+        "output_sha256": {
+          "vert": "bda6f565e39bc60c2d1bdab3a33bc785853424038b4c2735809450d71bde47ad",
+          "frag": "ada87851ea3bab3dc4b85633d6a5191cde626d7640f5b0665ef83c2517d722f8"
+        },
+        "ripple_path": {
+          "symbol": "heightInBlock",
+          "active": false
+        }
+      },
+      {
+        "case": "ripple-ldr-resolve",
+        "entry": "composite1",
+        "patch": "graphics",
+        "output_sha256": {
+          "vert": "412e08bec9d45a4eb260e7139b29c69c10b424b6c5f71dc9d494d43de652a52e",
+          "frag": "1a54b4d9222f599e3448721cbf8d64d23c1427bedd3a87d03a5c63a489dc406b"
+        },
+        "ripple_path": {
+          "symbol": "impactNormal",
+          "active": false
+        }
+      },
+      {
+        "case": "ripple-no-blend-capture",
+        "entry": "gbuffers_water",
+        "patch": "sodium",
+        "output_sha256": {
+          "vert": "bda6f565e39bc60c2d1bdab3a33bc785853424038b4c2735809450d71bde47ad",
+          "frag": "49ef249f653385ecb134ebb2b2f5fcb0c9c8b9268f151fa433e1302ce2d80f3b"
+        },
+        "ripple_path": {
+          "symbol": "heightInBlock",
+          "active": false
+        }
+      },
+      {
+        "case": "ripple-no-blend-resolve",
+        "entry": "composite1",
+        "patch": "graphics",
+        "output_sha256": {
+          "vert": "412e08bec9d45a4eb260e7139b29c69c10b424b6c5f71dc9d494d43de652a52e",
+          "frag": "1a54b4d9222f599e3448721cbf8d64d23c1427bedd3a87d03a5c63a489dc406b"
+        },
+        "ripple_path": {
+          "symbol": "impactNormal",
+          "active": false
+        }
+      },
+      {
+        "case": "ripple-diag3-capture",
+        "entry": "gbuffers_water",
+        "patch": "sodium",
+        "output_sha256": {
+          "vert": "bda6f565e39bc60c2d1bdab3a33bc785853424038b4c2735809450d71bde47ad",
+          "frag": "216d2abcf6d17bc0b59fb623c4d287153bef207097bc286215ed0c8ec2dcda3f"
+        },
+        "ripple_path": {
+          "symbol": "heightInBlock",
+          "active": false
+        }
+      },
+      {
+        "case": "ripple-diag3-resolve",
+        "entry": "composite1",
+        "patch": "graphics",
+        "output_sha256": {
+          "vert": "412e08bec9d45a4eb260e7139b29c69c10b424b6c5f71dc9d494d43de652a52e",
+          "frag": "b9abb02a02f7452e229071fa13a502a0627feaf2fbbd7cdc1913bacc261f67cf"
+        },
+        "ripple_path": {
+          "symbol": "impactNormal",
+          "active": false
+        }
+      },
+      {
+        "case": "ripple-ssr",
+        "entry": "composite1",
+        "patch": "graphics",
+        "output_sha256": {
+          "vert": "412e08bec9d45a4eb260e7139b29c69c10b424b6c5f71dc9d494d43de652a52e",
+          "frag": "98e4757538769dbd18dcbee4d444ef66c154fe4596db797ddac597cb5d42335b"
+        },
+        "ripple_path": {
+          "symbol": "impactNormal",
+          "active": true
+        }
+      },
+      {
+        "case": "ripple-analytic",
+        "entry": "composite1",
+        "patch": "graphics",
+        "output_sha256": {
+          "vert": "412e08bec9d45a4eb260e7139b29c69c10b424b6c5f71dc9d494d43de652a52e",
+          "frag": "95f6f58ff16fd79d36de6ddfd811daf10aa836e6e1146f25af6d7d06d1fca414"
+        },
+        "ripple_path": {
+          "symbol": "impactNormal",
+          "active": true
+        }
+      },
+      {
+        "case": "ripple-glint",
+        "entry": "composite1",
+        "patch": "graphics",
+        "output_sha256": {
+          "vert": "412e08bec9d45a4eb260e7139b29c69c10b424b6c5f71dc9d494d43de652a52e",
+          "frag": "aed1a8de0ba6e4f53a588c1aca3d7d872f1cf41e283c9c953331b99abeea1108"
+        },
+        "ripple_path": {
+          "symbol": "impactNormal",
+          "active": true
+        }
+      },
+      {
+        "case": "ripple-temporal",
+        "entry": "composite5",
+        "patch": "graphics",
+        "output_sha256": {
+          "vert": "412e08bec9d45a4eb260e7139b29c69c10b424b6c5f71dc9d494d43de652a52e",
+          "frag": "79651f53d968e8b2fe25a9aefcc13b29082a97dbeb27f227a5f19e83891f3392"
+        }
+      },
+      {
+        "case": "ripple-bed-tiles",
+        "entry": "composite",
+        "patch": "graphics",
+        "output_sha256": {
+          "vert": "412e08bec9d45a4eb260e7139b29c69c10b424b6c5f71dc9d494d43de652a52e",
+          "frag": "f81f13286e25e0933afe94ecf46365c0ce5577ed64e06bf44c1b9211e6f34f07"
+        }
+      },
+      {
+        "case": "impact-history-route-0-0-0-1-composite1",
+        "entry": "composite1",
+        "patch": "graphics",
+        "output_sha256": {
+          "vert": "412e08bec9d45a4eb260e7139b29c69c10b424b6c5f71dc9d494d43de652a52e",
+          "frag": "5e96183bc199de66a5e5e96e6a781cceeb9f8bb219c6a4d5c847fb64c41cb3b2"
+        },
+        "ripple_temporal_route": {
+          "targets": [
+            0
+          ],
+          "uses_mask": false
+        }
+      },
+      {
+        "case": "impact-history-route-0-0-0-1-composite5",
+        "entry": "composite5",
+        "patch": "graphics",
+        "output_sha256": {
+          "vert": "412e08bec9d45a4eb260e7139b29c69c10b424b6c5f71dc9d494d43de652a52e",
+          "frag": "ba2a5005d8170d4529143de90e0e51e9b92c2af067dcf49ba552a860ac6fe5b3"
+        },
+        "ripple_temporal_route": {
+          "targets": [
+            0
+          ],
+          "uses_mask": false
+        }
+      },
+      {
+        "case": "impact-history-route-0-0-1-1-composite1",
+        "entry": "composite1",
+        "patch": "graphics",
+        "output_sha256": {
+          "vert": "412e08bec9d45a4eb260e7139b29c69c10b424b6c5f71dc9d494d43de652a52e",
+          "frag": "aed1a8de0ba6e4f53a588c1aca3d7d872f1cf41e283c9c953331b99abeea1108"
+        },
+        "ripple_temporal_route": {
+          "targets": [
+            0
+          ],
+          "uses_mask": false
+        }
+      },
+      {
+        "case": "impact-history-route-0-0-1-1-composite5",
+        "entry": "composite5",
+        "patch": "graphics",
+        "output_sha256": {
+          "vert": "412e08bec9d45a4eb260e7139b29c69c10b424b6c5f71dc9d494d43de652a52e",
+          "frag": "ba2a5005d8170d4529143de90e0e51e9b92c2af067dcf49ba552a860ac6fe5b3"
+        },
+        "ripple_temporal_route": {
+          "targets": [
+            0
+          ],
+          "uses_mask": false
+        }
+      },
+      {
+        "case": "impact-history-route-0-1-0-1-composite1",
+        "entry": "composite1",
+        "patch": "graphics",
+        "output_sha256": {
+          "vert": "412e08bec9d45a4eb260e7139b29c69c10b424b6c5f71dc9d494d43de652a52e",
+          "frag": "5e96183bc199de66a5e5e96e6a781cceeb9f8bb219c6a4d5c847fb64c41cb3b2"
+        },
+        "ripple_temporal_route": {
+          "targets": [
+            0
+          ],
+          "uses_mask": false
+        }
+      },
+      {
+        "case": "impact-history-route-0-1-0-1-composite5",
+        "entry": "composite5",
+        "patch": "graphics",
+        "output_sha256": {
+          "vert": "412e08bec9d45a4eb260e7139b29c69c10b424b6c5f71dc9d494d43de652a52e",
+          "frag": "df97679e60d504fd7cd49e2a1d86d4dbb40b14bf271982448a1276ab955adce9"
+        },
+        "ripple_temporal_route": {
+          "targets": [
+            0,
+            12
+          ],
+          "uses_mask": false
+        }
+      },
+      {
+        "case": "impact-history-route-0-1-1-1-composite1",
+        "entry": "composite1",
+        "patch": "graphics",
+        "output_sha256": {
+          "vert": "412e08bec9d45a4eb260e7139b29c69c10b424b6c5f71dc9d494d43de652a52e",
+          "frag": "eaf84f4458c6beed36802c2fc088a775bf73366e668191410b094cb3bb035886"
+        },
+        "ripple_temporal_route": {
+          "targets": [
+            0,
+            9
+          ],
+          "uses_mask": true
+        }
+      },
+      {
+        "case": "impact-history-route-0-1-1-1-composite5",
+        "entry": "composite5",
+        "patch": "graphics",
+        "output_sha256": {
+          "vert": "412e08bec9d45a4eb260e7139b29c69c10b424b6c5f71dc9d494d43de652a52e",
+          "frag": "79651f53d968e8b2fe25a9aefcc13b29082a97dbeb27f227a5f19e83891f3392"
+        },
+        "ripple_temporal_route": {
+          "targets": [
+            0,
+            12
+          ],
+          "uses_mask": true
+        }
+      },
+      {
+        "case": "impact-history-route-0-1-1-0-composite1",
+        "entry": "composite1",
+        "patch": "graphics",
+        "output_sha256": {
+          "vert": "412e08bec9d45a4eb260e7139b29c69c10b424b6c5f71dc9d494d43de652a52e",
+          "frag": "b474193ac98505b1cc11c9b309e28426b5471625553e90a07d397b54ed442e58"
+        },
+        "ripple_temporal_route": {
+          "targets": [
+            0
+          ],
+          "uses_mask": false
+        }
+      },
+      {
+        "case": "impact-history-route-0-1-1-0-composite5",
+        "entry": "composite5",
+        "patch": "graphics",
+        "output_sha256": {
+          "vert": "412e08bec9d45a4eb260e7139b29c69c10b424b6c5f71dc9d494d43de652a52e",
+          "frag": "edd40709ca165e87d7700661558d200791f3d393a4cf9e49ed9f2208d75d5d11"
+        },
+        "ripple_temporal_route": {
+          "targets": [
+            0,
+            12
+          ],
+          "uses_mask": false
+        }
+      },
+      {
+        "case": "impact-history-route-2-0-0-1-composite1",
+        "entry": "composite1",
+        "patch": "graphics",
+        "output_sha256": {
+          "vert": "412e08bec9d45a4eb260e7139b29c69c10b424b6c5f71dc9d494d43de652a52e",
+          "frag": "bf3db5bf8b6051091f34f01fcf5b3fd337447df3e54046fc8c6a5407f0487c49"
+        },
+        "ripple_temporal_route": {
+          "targets": [
+            0,
+            13,
+            14
+          ],
+          "uses_mask": false
+        }
+      },
+      {
+        "case": "impact-history-route-2-0-0-1-composite5",
+        "entry": "composite5",
+        "patch": "graphics",
+        "output_sha256": {
+          "vert": "412e08bec9d45a4eb260e7139b29c69c10b424b6c5f71dc9d494d43de652a52e",
+          "frag": "ba2a5005d8170d4529143de90e0e51e9b92c2af067dcf49ba552a860ac6fe5b3"
+        },
+        "ripple_temporal_route": {
+          "targets": [
+            0
+          ],
+          "uses_mask": false
+        }
+      },
+      {
+        "case": "impact-history-route-2-0-1-1-composite1",
+        "entry": "composite1",
+        "patch": "graphics",
+        "output_sha256": {
+          "vert": "412e08bec9d45a4eb260e7139b29c69c10b424b6c5f71dc9d494d43de652a52e",
+          "frag": "4679de299f86c3a1792a3c97e590c2c9f55e86f3f09753ba32e38314004508cf"
+        },
+        "ripple_temporal_route": {
+          "targets": [
+            0,
+            13,
+            14
+          ],
+          "uses_mask": false
+        }
+      },
+      {
+        "case": "impact-history-route-2-0-1-1-composite5",
+        "entry": "composite5",
+        "patch": "graphics",
+        "output_sha256": {
+          "vert": "412e08bec9d45a4eb260e7139b29c69c10b424b6c5f71dc9d494d43de652a52e",
+          "frag": "ba2a5005d8170d4529143de90e0e51e9b92c2af067dcf49ba552a860ac6fe5b3"
+        },
+        "ripple_temporal_route": {
+          "targets": [
+            0
+          ],
+          "uses_mask": false
+        }
+      },
+      {
+        "case": "impact-history-route-2-1-0-1-composite1",
+        "entry": "composite1",
+        "patch": "graphics",
+        "output_sha256": {
+          "vert": "412e08bec9d45a4eb260e7139b29c69c10b424b6c5f71dc9d494d43de652a52e",
+          "frag": "bf3db5bf8b6051091f34f01fcf5b3fd337447df3e54046fc8c6a5407f0487c49"
+        },
+        "ripple_temporal_route": {
+          "targets": [
+            0,
+            13,
+            14
+          ],
+          "uses_mask": false
+        }
+      },
+      {
+        "case": "impact-history-route-2-1-0-1-composite5",
+        "entry": "composite5",
+        "patch": "graphics",
+        "output_sha256": {
+          "vert": "412e08bec9d45a4eb260e7139b29c69c10b424b6c5f71dc9d494d43de652a52e",
+          "frag": "df97679e60d504fd7cd49e2a1d86d4dbb40b14bf271982448a1276ab955adce9"
+        },
+        "ripple_temporal_route": {
+          "targets": [
+            0,
+            12
+          ],
+          "uses_mask": false
+        }
+      },
+      {
+        "case": "impact-history-route-2-1-1-1-composite1",
+        "entry": "composite1",
+        "patch": "graphics",
+        "output_sha256": {
+          "vert": "412e08bec9d45a4eb260e7139b29c69c10b424b6c5f71dc9d494d43de652a52e",
+          "frag": "9bd26d7a32855b2c6547297a08df1db70b1c59ea2ca53bfb6f0ede1bbb1f96c9"
+        },
+        "ripple_temporal_route": {
+          "targets": [
+            0,
+            13,
+            14,
+            9
+          ],
+          "uses_mask": true
+        }
+      },
+      {
+        "case": "impact-history-route-2-1-1-1-composite5",
+        "entry": "composite5",
+        "patch": "graphics",
+        "output_sha256": {
+          "vert": "412e08bec9d45a4eb260e7139b29c69c10b424b6c5f71dc9d494d43de652a52e",
+          "frag": "79651f53d968e8b2fe25a9aefcc13b29082a97dbeb27f227a5f19e83891f3392"
+        },
+        "ripple_temporal_route": {
+          "targets": [
+            0,
+            12
+          ],
+          "uses_mask": true
+        }
+      },
+      {
+        "case": "impact-history-route-2-1-1-0-composite1",
+        "entry": "composite1",
+        "patch": "graphics",
+        "output_sha256": {
+          "vert": "412e08bec9d45a4eb260e7139b29c69c10b424b6c5f71dc9d494d43de652a52e",
+          "frag": "09fc540577966525a505e178e06b00af66d96865194bcdad4752ea2866bbbd3f"
+        },
+        "ripple_temporal_route": {
+          "targets": [
+            0,
+            13,
+            14
+          ],
+          "uses_mask": false
+        }
+      },
+      {
+        "case": "impact-history-route-2-1-1-0-composite5",
+        "entry": "composite5",
+        "patch": "graphics",
+        "output_sha256": {
+          "vert": "412e08bec9d45a4eb260e7139b29c69c10b424b6c5f71dc9d494d43de652a52e",
+          "frag": "edd40709ca165e87d7700661558d200791f3d393a4cf9e49ed9f2208d75d5d11"
+        },
+        "ripple_temporal_route": {
+          "targets": [
+            0,
+            12
+          ],
+          "uses_mask": false
+        }
+      }
+    ],
+    "native_graphics_links": 116,
+    "graphics_driver": {
+      "vendor": "Intel",
+      "renderer": "Intel(R) Iris(R) Xe Graphics",
+      "version": "3.3.0 - Build 31.0.101.3962",
+      "glsl_version": "3.30 - Build 31.0.101.3962",
+      "major": 3,
+      "minor": 3,
+      "profile_mask": 2,
+      "profile": "compatibility",
+      "max_texture_size": 16384,
+      "max_texture_units": 32,
+      "max_draw_buffers": 8,
+      "max_color_attachments": 8
+    },
+    "compute": {
+      "gl": {
+        "vendor": "Intel",
+        "renderer": "Intel(R) Iris(R) Xe Graphics",
+        "version": "4.3.0 - Build 31.0.101.3962",
+        "glsl_version": "4.30 - Build 31.0.101.3962",
+        "major": 4,
+        "minor": 3,
+        "profile_mask": 2,
+        "profile": "compatibility",
+        "max_texture_size": 16384,
+        "max_texture_units": 32,
+        "max_draw_buffers": 8,
+        "max_color_attachments": 8
+      },
+      "frames": [
+        0,
+        17
+      ],
+      "component_max_abs_error": {
+        "seed": 0.0,
+        "field": 0.0,
+        "displacement": 0.0,
+        "previous": 0.0,
+        "moments": 0.0
+      },
+      "readback_sha256": {
+        "seed-0.raw": {
+          "original": "32cc6af314f6e63c757ee2583ea940cdb7f2c90a5d5556a8adc91bb7f535318c",
+          "patched": "32cc6af314f6e63c757ee2583ea940cdb7f2c90a5d5556a8adc91bb7f535318c"
+        },
+        "seed-1.raw": {
+          "original": "32cc6af314f6e63c757ee2583ea940cdb7f2c90a5d5556a8adc91bb7f535318c",
+          "patched": "32cc6af314f6e63c757ee2583ea940cdb7f2c90a5d5556a8adc91bb7f535318c"
+        },
+        "field-0.raw": {
+          "original": "28042cbc4a4cfeef21741b310e7ad6ddd73ece58873f6dfb8be4ab1fce30f2d9",
+          "patched": "28042cbc4a4cfeef21741b310e7ad6ddd73ece58873f6dfb8be4ab1fce30f2d9"
+        },
+        "field-1.raw": {
+          "original": "c3acc82fe1b8adb5613a4b356d2bc563223fa5fd73325ef564b6282a80fa3a54",
+          "patched": "c3acc82fe1b8adb5613a4b356d2bc563223fa5fd73325ef564b6282a80fa3a54"
+        },
+        "displacement-0.raw": {
+          "original": "d6a88d84b9fa7faf9f214d3892c4933f18ddf097528a75582b459ae425fe3a4f",
+          "patched": "d6a88d84b9fa7faf9f214d3892c4933f18ddf097528a75582b459ae425fe3a4f"
+        },
+        "displacement-1.raw": {
+          "original": "ea5a5a7308ccc9b6a98b1667e7be597ad7bb50096646ed76544334b299112ac7",
+          "patched": "ea5a5a7308ccc9b6a98b1667e7be597ad7bb50096646ed76544334b299112ac7"
+        },
+        "previous-0.raw": {
+          "original": "170e3348244ca998482410eb2dd662e12b35b3729361f33f67fcc0beabacb7d4",
+          "patched": "170e3348244ca998482410eb2dd662e12b35b3729361f33f67fcc0beabacb7d4"
+        },
+        "previous-1.raw": {
+          "original": "d6a88d84b9fa7faf9f214d3892c4933f18ddf097528a75582b459ae425fe3a4f",
+          "patched": "d6a88d84b9fa7faf9f214d3892c4933f18ddf097528a75582b459ae425fe3a4f"
+        },
+        "moments-0.raw": {
+          "original": "286bdccf18ceccf6bb78952cd5ee2fe599dbb2f97d8a84eeba0d56fd5687555f",
+          "patched": "286bdccf18ceccf6bb78952cd5ee2fe599dbb2f97d8a84eeba0d56fd5687555f"
+        },
+        "moments-1.raw": {
+          "original": "2526290e652a11040dc842a375ae90a572b1a20c9e4a8ccf1cf22e5215cce510",
+          "patched": "2526290e652a11040dc842a375ae90a572b1a20c9e4a8ccf1cf22e5215cce510"
+        }
+      },
+      "peak_height": 0.35981321334838867
+    }
+  },
+  "scope": "Public Iris patchSodium, patchComposite and patchCompute on real pack sources after option selection and Iris Jcpp preprocessing. Empty texture-rename overrides, Sodium AlphaTest.ALWAYS. Only the Iris application host is replaced with real IrisLogging and a default uninitialized IrisConfig (no config disk I/O). glslang link and native driver link for each pair; two persistent compute frames compared before/after patching. Game scheduling, buffer binding and world visuals require an actual Iris runtime.",
+  "shared_cases": {
+    "aurora-analytic-sky": {
+      "patched_sources_identical": false
+    },
+    "aurora-filter-0": {
+      "patched_sources_identical": false
+    },
+    "aurora-filter-1": {
+      "patched_sources_identical": false
+    },
+    "aurora-final": {
+      "patched_sources_identical": true
+    },
+    "aurora-reflection-off": {
+      "patched_sources_identical": false
+    },
+    "aurora-resolve": {
+      "patched_sources_identical": false
+    },
+    "aurora-ribbons-off": {
+      "patched_sources_identical": false
+    },
+    "aurora-water": {
+      "patched_sources_identical": true
+    },
+    "begin": {
+      "patched_sources_identical": true
+    },
+    "begin1": {
+      "patched_sources_identical": true
+    },
+    "begin2": {
+      "patched_sources_identical": true
+    },
+    "coastal-resolve": {
+      "patched_sources_identical": false
+    },
+    "coastal-water": {
+      "patched_sources_identical": true
+    },
+    "diagnostic-1-composite1": {
+      "patched_sources_identical": true
+    },
+    "diagnostic-1-final": {
+      "patched_sources_identical": true
+    },
+    "diagnostic-2-composite1": {
+      "patched_sources_identical": true
+    },
+    "diagnostic-2-final": {
+      "patched_sources_identical": true
+    },
+    "diagnostic-3-composite1": {
+      "patched_sources_identical": true
+    },
+    "diagnostic-3-final": {
+      "patched_sources_identical": true
+    },
+    "diagnostic-4-composite1": {
+      "patched_sources_identical": true
+    },
+    "diagnostic-4-final": {
+      "patched_sources_identical": true
+    },
+    "diagnostic-5-composite1": {
+      "patched_sources_identical": true
+    },
+    "diagnostic-5-final": {
+      "patched_sources_identical": true
+    },
+    "diagnostic-6-composite1": {
+      "patched_sources_identical": true
+    },
+    "diagnostic-6-final": {
+      "patched_sources_identical": true
+    },
+    "diagnostic-7-composite1": {
+      "patched_sources_identical": true
+    },
+    "diagnostic-7-final": {
+      "patched_sources_identical": true
+    },
+    "diagnostic-8-composite1": {
+      "patched_sources_identical": true
+    },
+    "diagnostic-8-final": {
+      "patched_sources_identical": true
+    },
+    "falling-water-0": {
+      "patched_sources_identical": true
+    },
+    "falling-water-1": {
+      "patched_sources_identical": true
+    },
+    "falling-water-2": {
+      "patched_sources_identical": true
+    },
+    "falling-water-3": {
+      "patched_sources_identical": true
+    },
+    "falling-water-diagnostic": {
+      "patched_sources_identical": true
+    },
+    "falling-water-no-flow": {
+      "patched_sources_identical": true
+    },
+    "impact-diagnostic-1-capture": {
+      "patched_sources_identical": true
+    },
+    "impact-diagnostic-1-resolve": {
+      "patched_sources_identical": true
+    },
+    "impact-diagnostic-3-capture": {
+      "patched_sources_identical": true
+    },
+    "impact-diagnostic-3-display": {
+      "patched_sources_identical": true
+    },
+    "impact-diagnostic-3-no-optics-capture": {
+      "patched_sources_identical": true
+    },
+    "impact-diagnostic-3-no-optics-resolve": {
+      "patched_sources_identical": true
+    },
+    "impact-diagnostic-3-no-style-capture": {
+      "patched_sources_identical": true
+    },
+    "impact-diagnostic-3-no-style-resolve": {
+      "patched_sources_identical": true
+    },
+    "impact-diagnostic-3-resolve": {
+      "patched_sources_identical": true
+    },
+    "impact-foam-off-capture": {
+      "patched_sources_identical": true
+    },
+    "impact-foam-off-resolve": {
+      "patched_sources_identical": false
+    },
+    "impact-history": {
+      "patched_sources_identical": false
+    },
+    "impact-history-route-0-0-0-1-composite1": {
+      "patched_sources_identical": false
+    },
+    "impact-history-route-0-0-0-1-composite5": {
+      "patched_sources_identical": true
+    },
+    "impact-history-route-0-0-1-1-composite1": {
+      "patched_sources_identical": false
+    },
+    "impact-history-route-0-0-1-1-composite5": {
+      "patched_sources_identical": true
+    },
+    "impact-history-route-0-1-0-1-composite1": {
+      "patched_sources_identical": false
+    },
+    "impact-history-route-0-1-0-1-composite5": {
+      "patched_sources_identical": true
+    },
+    "impact-history-route-0-1-1-0-composite1": {
+      "patched_sources_identical": false
+    },
+    "impact-history-route-0-1-1-0-composite5": {
+      "patched_sources_identical": true
+    },
+    "impact-history-route-0-1-1-1-composite1": {
+      "patched_sources_identical": false
+    },
+    "impact-history-route-0-1-1-1-composite5": {
+      "patched_sources_identical": true
+    },
+    "impact-history-route-2-0-0-1-composite1": {
+      "patched_sources_identical": false
+    },
+    "impact-history-route-2-0-0-1-composite5": {
+      "patched_sources_identical": true
+    },
+    "impact-history-route-2-0-1-1-composite1": {
+      "patched_sources_identical": false
+    },
+    "impact-history-route-2-0-1-1-composite5": {
+      "patched_sources_identical": true
+    },
+    "impact-history-route-2-1-0-1-composite1": {
+      "patched_sources_identical": false
+    },
+    "impact-history-route-2-1-0-1-composite5": {
+      "patched_sources_identical": true
+    },
+    "impact-history-route-2-1-1-0-composite1": {
+      "patched_sources_identical": false
+    },
+    "impact-history-route-2-1-1-0-composite5": {
+      "patched_sources_identical": true
+    },
+    "impact-history-route-2-1-1-1-composite1": {
+      "patched_sources_identical": false
+    },
+    "impact-history-route-2-1-1-1-composite5": {
+      "patched_sources_identical": true
+    },
+    "impact-ldr-capture": {
+      "patched_sources_identical": true
+    },
+    "impact-ldr-resolve": {
+      "patched_sources_identical": true
+    },
+    "impact-local-capture": {
+      "patched_sources_identical": true
+    },
+    "impact-local-resolve": {
+      "patched_sources_identical": false
+    },
+    "impact-no-indexed-blend-capture": {
+      "patched_sources_identical": true
+    },
+    "impact-no-indexed-blend-resolve": {
+      "patched_sources_identical": true
+    },
+    "impact-no-motion-capture": {
+      "patched_sources_identical": true
+    },
+    "impact-no-motion-resolve": {
+      "patched_sources_identical": false
+    },
+    "impact-off-capture": {
+      "patched_sources_identical": true
+    },
+    "impact-off-resolve": {
+      "patched_sources_identical": false
+    },
+    "impact-refraction-resolve": {
+      "patched_sources_identical": false
+    },
+    "impact-refraction-tiles": {
+      "patched_sources_identical": true
+    },
+    "impact-ribbon-filter": {
+      "patched_sources_identical": false
+    },
+    "impact-temporal": {
+      "patched_sources_identical": true
+    },
+    "manual-ripple-off-aurora-analytic-sky": {
+      "patched_sources_identical": false
+    },
+    "manual-ripple-off-aurora-filter-0": {
+      "patched_sources_identical": false
+    },
+    "manual-ripple-off-aurora-filter-1": {
+      "patched_sources_identical": false
+    },
+    "manual-ripple-off-aurora-final": {
+      "patched_sources_identical": true
+    },
+    "manual-ripple-off-aurora-reflection-off": {
+      "patched_sources_identical": false
+    },
+    "manual-ripple-off-aurora-resolve": {
+      "patched_sources_identical": false
+    },
+    "manual-ripple-off-aurora-ribbons-off": {
+      "patched_sources_identical": false
+    },
+    "manual-ripple-off-aurora-water": {
+      "patched_sources_identical": true
+    },
+    "ripple-analytic": {
+      "patched_sources_identical": false
+    },
+    "ripple-bed-tiles": {
+      "patched_sources_identical": true
+    },
+    "ripple-diag3-capture": {
+      "patched_sources_identical": true
+    },
+    "ripple-diag3-resolve": {
+      "patched_sources_identical": true
+    },
+    "ripple-glint": {
+      "patched_sources_identical": false
+    },
+    "ripple-history-capture": {
+      "patched_sources_identical": true
+    },
+    "ripple-history-resolve": {
+      "patched_sources_identical": false
+    },
+    "ripple-isolated-capture": {
+      "patched_sources_identical": true
+    },
+    "ripple-isolated-resolve": {
+      "patched_sources_identical": false
+    },
+    "ripple-ldr-capture": {
+      "patched_sources_identical": true
+    },
+    "ripple-ldr-resolve": {
+      "patched_sources_identical": true
+    },
+    "ripple-no-blend-capture": {
+      "patched_sources_identical": true
+    },
+    "ripple-no-blend-resolve": {
+      "patched_sources_identical": true
+    },
+    "ripple-no-flow-waves-capture": {
+      "patched_sources_identical": true
+    },
+    "ripple-no-flow-waves-resolve": {
+      "patched_sources_identical": false
+    },
+    "ripple-no-optics-capture": {
+      "patched_sources_identical": true
+    },
+    "ripple-no-optics-resolve": {
+      "patched_sources_identical": true
+    },
+    "ripple-no-style-capture": {
+      "patched_sources_identical": true
+    },
+    "ripple-no-style-resolve": {
+      "patched_sources_identical": true
+    },
+    "ripple-off-capture": {
+      "patched_sources_identical": true
+    },
+    "ripple-off-resolve": {
+      "patched_sources_identical": false
+    },
+    "ripple-ssr": {
+      "patched_sources_identical": false
+    },
+    "ripple-temporal": {
+      "patched_sources_identical": true
+    },
+    "setup": {
+      "patched_sources_identical": true
+    },
+    "ultra-bed-tiles": {
+      "patched_sources_identical": true
+    },
+    "ultra-deferred": {
+      "patched_sources_identical": true
+    },
+    "ultra-final": {
+      "patched_sources_identical": true
+    },
+    "ultra-resolve": {
+      "patched_sources_identical": false
+    },
+    "ultra-shadow": {
+      "patched_sources_identical": true
+    },
+    "ultra-temporal": {
+      "patched_sources_identical": true
+    },
+    "ultra-water": {
+      "patched_sources_identical": true
+    }
+  },
+  "candidate_only_cases": []
+}

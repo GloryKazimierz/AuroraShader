@@ -179,6 +179,30 @@ def test_reflected_aurora():
           flush=True)
 
 
+def test_water_sky_glow():
+    from validate_water_diagnostic import stage_fingerprint
+    source = expand(SHADERS/'composite1.fsh')
+    base = {FEATURE: True, 'WATER_OPTICS': 1, 'WATER_STYLE': 1, 'SCENE_COLOR_MODE': 1,
+            'SKY_STYLE': 1, 'DEBUG_VIEW': 0, 'WATER_DIAGNOSTIC': 0}
+    bypass = [{FEATURE: False}, {'WATER_OPTICS': 0}, {'WATER_STYLE': 0}, {'SCENE_COLOR_MODE': 0},
+              {'SKY_STYLE': 0}, {'DEBUG_VIEW': 7}, *({'WATER_DIAGNOSTIC': mode} for mode in range(1, 9))]
+    for override in bypass:
+        options = {**base, **override}
+        require(stage_fingerprint(source, dict(options, CELESTIAL_GLOW=0)) ==
+                stage_fingerprint(source, dict(options, CELESTIAL_GLOW=1)),
+                f'Inactive water sky glow changed the stage: {override}')
+    for glow, glint, ribbons, ssr in product((0, 1), repeat=4):
+        options = dict(base, CELESTIAL_GLOW=glow, WATER_CELESTIAL_GLINT=glint,
+                       WATER_AURORA_REFLECTION=ribbons, AURORA_ENABLED=1, WATER_SCREEN_REFLECTIONS=ssr)
+        body, macros = select(source, options)
+        require(('AURORA_WATER_SKY_GLOW_ACTIVE' in macros) == bool(glow), 'Reflected sky glow gate')
+        require(('AURORA_WATER_GLINT_ACTIVE' in macros) == bool(glint), 'Surface glint gate')
+        require(('AURORA_WATER_RIBBON_REFLECTION_ACTIVE' in macros) == bool(ribbons), 'Reflected ribbon gate')
+        require(body.count('uniform int moonPhase;') == int(bool(glow or glint)), 'Moon phase uniform ownership')
+    print(f'PASS: {len(bypass)} unchanged water halo bypasses and 16 independent light/trace selections',
+          flush=True)
+
+
 def test_pack():
     options = option_definitions(ROOT)
     defaults = {key: spec['default'] for key, spec in options.items()}
@@ -448,6 +472,7 @@ if __name__ == '__main__':
     args = parser.parse_args()
     test_pack()
     test_reflected_aurora()
+    test_water_sky_glow()
     check_falling_water()
     test_foam_routes()
     test_underwater_routes()
