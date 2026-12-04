@@ -1,0 +1,357 @@
+{
+  "shader_sha256_before": "e8907d254e514977653ffa7e8e5b16c7cece52f9e5ad40ee9edb05e6cdd10ea8",
+  "shader_sha256_after": "e8907d254e514977653ffa7e8e5b16c7cece52f9e5ad40ee9edb05e6cdd10ea8",
+  "require_historical": true,
+  "gl": {
+    "vendor": "Intel",
+    "renderer": "Intel(R) Iris(R) Xe Graphics",
+    "version": "3.3.0 - Build 31.0.101.3962",
+    "glsl_version": "3.30 - Build 31.0.101.3962",
+    "major": 3,
+    "minor": 3,
+    "profile_mask": 2,
+    "profile": "compatibility",
+    "max_texture_size": 16384,
+    "max_texture_units": 32,
+    "max_draw_buffers": 8,
+    "max_color_attachments": 8
+  },
+  "width": 160,
+  "height": 96,
+  "equivalent_full_viewport": [
+    1280,
+    720
+  ],
+  "vertical_fov_deg": 70,
+  "seconds": 8,
+  "scope": "Characterization of actual forward terrain shaders on analytic opaque depths. Cases record the current wet-bed mirror and legitimate below-horizon dry shore. Counts may vary across drivers. No Minecraft runtime frame is claimed.",
+  "cases": [
+    {
+      "scene": "shallow-lake",
+      "eye_xyz": [
+        36.770284171932055,
+        0.25,
+        80.0
+      ],
+      "source_xyz": [
+        32.0,
+        0.0,
+        80.0
+      ],
+      "pitch_deg": 3.0,
+      "azimuth_from_positive_z_deg": 90.0,
+      "strict_wet_bed_hits": 782,
+      "verified_dry_bank_hits": 0,
+      "classification": {
+        "wet_bed_after_water": 782,
+        "wet_bed_without_proven_crossing": 0,
+        "dry_floor_after_water": 25,
+        "dry_floor_with_open_ray": 0,
+        "dry_bank_air_side": 0,
+        "unclassified": 3
+      },
+      "finite_water_bounds_xz": [
+        -32.0,
+        42.0,
+        70.0,
+        90.0
+      ],
+      "alpha_error": 0.0,
+      "peak_mirror_delta_linear_rgb": 0.2562422826886177,
+      "lake_wet_hits_by_source_edge_distance_m": {
+        "<.002": 137,
+        ".002-.01": 19,
+        ".01-.04": 120,
+        ">=.04": 506
+      },
+      "center": {
+        "valid": true,
+        "world_classification": {
+          "category": "wet_bed_after_water",
+          "endpoint_world_xyz": [
+            18.348418377759305,
+            -0.5000048812282017,
+            80.0
+          ],
+          "endpoint_footprint": "water",
+          "actual_crossing_world_xz": [
+            31.72396230303557,
+            79.99995990657408
+          ],
+          "crossing_footprint": "water"
+        },
+        "ray_world_up": -0.036200352013111115,
+        "ray_geometric_normal": -0.036200352013111115,
+        "distance_m": 13.661371231079102,
+        "confidence": 1.0,
+        "opaque_texel": [
+          80.0,
+          54.0
+        ],
+        "opaque_y_relative_to_water": -0.5000060200691223,
+        "with_mirror": [
+          0.13258744776248932,
+          0.11990106850862503,
+          0.09654794633388519,
+          0.699999988079071
+        ],
+        "without_mirror": [
+          0.010830245912075043,
+          0.040098562836647034,
+          0.056510940194129944,
+          0.699999988079071
+        ]
+      }
+    },
+    {
+      "scene": "standing",
+      "eye_xyz": [
+        56.39822221460025,
+        1.6,
+        56.39822221460025
+      ],
+      "source_xyz": [
+        24.0,
+        0.0,
+        24.0
+      ],
+      "pitch_deg": 2.0,
+      "azimuth_from_positive_z_deg": 45.0,
+      "strict_wet_bed_hits": 102,
+      "verified_dry_bank_hits": 0,
+      "classification": {
+        "wet_bed_after_water": 102,
+        "wet_bed_without_proven_crossing": 0,
+        "dry_floor_after_water": 0,
+        "dry_floor_with_open_ray": 0,
+        "dry_bank_air_side": 0,
+        "unclassified": 0
+      },
+      "finite_water_bounds_xz": [
+        -40.0,
+        34.0,
+        -40.0,
+        34.0
+      ],
+      "alpha_error": 0.0,
+      "peak_mirror_delta_linear_rgb": 0.25164956599473953,
+      "lake_wet_hits_by_source_edge_distance_m": null,
+      "center": {
+        "valid": true,
+        "world_classification": {
+          "category": "wet_bed_after_water",
+          "endpoint_world_xyz": [
+            8.538813105033768,
+            -0.49998067082641207,
+            8.538813105033768
+          ],
+          "endpoint_footprint": "water",
+          "actual_crossing_world_xz": [
+            23.70813584985416,
+            23.7081091469733
+          ],
+          "crossing_footprint": "water"
+        },
+        "ray_world_up": -0.02414887025952339,
+        "ray_geometric_normal": -0.024148866534233093,
+        "distance_m": 21.87236213684082,
+        "confidence": 1.0,
+        "opaque_texel": [
+          80.0,
+          50.0
+        ],
+        "opaque_y_relative_to_water": -0.5000227093696594,
+        "with_mirror": [
+          0.05852784216403961,
+          0.07482331991195679,
+          0.07361558079719543,
+          0.699999988079071
+        ],
+        "without_mirror": [
+          0.010830245912075043,
+          0.040098562836647034,
+          0.056510940194129944,
+          0.699999988079071
+        ]
+      }
+    },
+    {
+      "scene": "low-dry-bank",
+      "eye_xyz": [
+        36.770284171932055,
+        0.25,
+        80.0
+      ],
+      "source_xyz": [
+        32.0,
+        0.0,
+        80.0
+      ],
+      "pitch_deg": 3.0,
+      "azimuth_from_positive_z_deg": 90.0,
+      "strict_wet_bed_hits": 0,
+      "verified_dry_bank_hits": 800,
+      "classification": {
+        "wet_bed_after_water": 0,
+        "wet_bed_without_proven_crossing": 0,
+        "dry_floor_after_water": 0,
+        "dry_floor_with_open_ray": 0,
+        "dry_bank_air_side": 800,
+        "unclassified": 0
+      },
+      "finite_water_bounds_xz": [
+        31.96,
+        42.0,
+        70.0,
+        90.0
+      ],
+      "alpha_error": 0.0,
+      "peak_mirror_delta_linear_rgb": 0.9609906449913979,
+      "lake_wet_hits_by_source_edge_distance_m": null,
+      "center": {
+        "valid": true,
+        "world_classification": {
+          "category": "dry_bank_air_side",
+          "endpoint_world_xyz": [
+            23.999980061951224,
+            -0.12074766987465396,
+            80.0
+          ],
+          "endpoint_footprint": "dry",
+          "actual_crossing_world_xz": null,
+          "crossing_footprint": null
+        },
+        "ray_world_up": -0.017610661685466766,
+        "ray_geometric_normal": 0.017373275011777878,
+        "distance_m": 8.00040054321289,
+        "confidence": 1.0,
+        "opaque_texel": [
+          80.0,
+          60.0
+        ],
+        "opaque_y_relative_to_water": -0.12074881047010422,
+        "with_mirror": [
+          0.971018373966217,
+          0.16210630536079407,
+          0.08007962256669998,
+          0.699999988079071
+        ],
+        "without_mirror": [
+          0.010830245912075043,
+          0.040098562836647034,
+          0.056510940194129944,
+          0.699999988079071
+        ]
+      }
+    },
+    {
+      "scene": "exact-lip",
+      "eye_xyz": [
+        36.770284171932055,
+        0.25,
+        80.0
+      ],
+      "source_xyz": [
+        32.0,
+        0.0,
+        80.0
+      ],
+      "pitch_deg": 3.0,
+      "azimuth_from_positive_z_deg": 90.0,
+      "strict_wet_bed_hits": 0,
+      "verified_dry_bank_hits": 0,
+      "classification": {
+        "wet_bed_after_water": 0,
+        "wet_bed_without_proven_crossing": 0,
+        "dry_floor_after_water": 0,
+        "dry_floor_with_open_ray": 96,
+        "dry_bank_air_side": 0,
+        "unclassified": 0
+      },
+      "finite_water_bounds_xz": [
+        32.0,
+        42.0,
+        70.0,
+        90.0
+      ],
+      "alpha_error": 0.0,
+      "peak_mirror_delta_linear_rgb": 0.23426922410726547,
+      "lake_wet_hits_by_source_edge_distance_m": null,
+      "center": {
+        "valid": false
+      }
+    },
+    {
+      "scene": "five-cm-lip",
+      "eye_xyz": [
+        36.770284171932055,
+        0.25,
+        80.0
+      ],
+      "source_xyz": [
+        32.0,
+        0.0,
+        80.0
+      ],
+      "pitch_deg": 3.0,
+      "azimuth_from_positive_z_deg": 90.0,
+      "strict_wet_bed_hits": 0,
+      "verified_dry_bank_hits": 0,
+      "classification": {
+        "wet_bed_after_water": 0,
+        "wet_bed_without_proven_crossing": 0,
+        "dry_floor_after_water": 0,
+        "dry_floor_with_open_ray": 228,
+        "dry_bank_air_side": 0,
+        "unclassified": 0
+      },
+      "finite_water_bounds_xz": [
+        31.95,
+        42.0,
+        70.0,
+        90.0
+      ],
+      "alpha_error": 0.0,
+      "peak_mirror_delta_linear_rgb": 0.2466747835278511,
+      "lake_wet_hits_by_source_edge_distance_m": null,
+      "center": {
+        "valid": true,
+        "world_classification": {
+          "category": "dry_floor_with_open_ray",
+          "endpoint_world_xyz": [
+            18.348418377759305,
+            -0.5000048812282017,
+            80.0
+          ],
+          "endpoint_footprint": "dry",
+          "actual_crossing_world_xz": [
+            31.7238593062094,
+            79.99995986915383
+          ],
+          "crossing_footprint": "dry"
+        },
+        "ray_world_up": -0.036186784505844116,
+        "ray_geometric_normal": -0.036186784505844116,
+        "distance_m": 13.66137409210205,
+        "confidence": 1.0,
+        "opaque_texel": [
+          80.0,
+          54.0
+        ],
+        "opaque_y_relative_to_water": -0.5000060200691223,
+        "with_mirror": [
+          0.1325833946466446,
+          0.11989840865135193,
+          0.09654661267995834,
+          0.699999988079071
+        ],
+        "without_mirror": [
+          0.010830245912075043,
+          0.040098562836647034,
+          0.056510940194129944,
+          0.699999988079071
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,220 @@
+{
+  "ok": true,
+  "reference_commit": "fce9ae6a3c2eac0d7e7c94e465c3fc0e6db5af2d",
+  "shader_sha256": "223694ef076bbbc92e1d1b332ce048e2b2de2c5cf86e316b9f1715b827407e31",
+  "gl": {
+    "vendor": "Intel",
+    "renderer": "Intel(R) Iris(R) Xe Graphics",
+    "version": "3.3.0 - Build 31.0.101.3962",
+    "glsl_version": "3.30 - Build 31.0.101.3962",
+    "major": 3,
+    "minor": 3,
+    "profile_mask": 2,
+    "profile": "compatibility",
+    "max_texture_size": 16384,
+    "max_texture_units": 32,
+    "max_draw_buffers": 8,
+    "max_color_attachments": 8
+  },
+  "full_frame": [
+    1280,
+    720
+  ],
+  "source_pixel_crop": [
+    160,
+    96
+  ],
+  "vertical_fov_degrees": 70,
+  "frame_seconds": 8,
+  "cases": [
+    {
+      "case": "shallow-lake",
+      "eye_xyz": [
+        36.770284171932055,
+        0.25,
+        80.0
+      ],
+      "source_xyz": [
+        32.0,
+        0.0,
+        80.0
+      ],
+      "downward_pitch_degrees": 3.0,
+      "azimuth_from_positive_z_degrees": 90.0,
+      "water_depth_at_target_m": 0.5,
+      "camera_height_above_reference_water_m": 0.25,
+      "camera_height_above_local_surface_m": 0.25,
+      "slope": 0,
+      "actual_water_xz_limits": [
+        -32.0,
+        42.0,
+        70.0,
+        90.0
+      ],
+      "hit_pixels_in_final_comparison": {
+        "lake_bed": 777,
+        "dry_wall": 0,
+        "mixed": 0
+      },
+      "peak_linear_difference": {
+        "lake_bed": 0.18125498294830322,
+        "dry_wall": 0.0,
+        "mixed": 0.0
+      },
+      "center": {
+        "source": "lake_bed",
+        "composite_weight": 0.15092623233795166,
+        "forward": {
+          "ray": [
+            0.372802734375,
+            -0.036200352013111115,
+            13.661371231079102,
+            1.0
+          ],
+          "endpoint_world": [
+            18.348416801326586,
+            -0.500004768371582,
+            79.99999993139136
+          ],
+          "endpoint_footprint": "water",
+          "cross_world_xz": [
+            31.72396230303557,
+            79.99995990657408
+          ],
+          "crossing_footprint": "water",
+          "geometric_normal_dot": -0.036200348287820816
+        },
+        "composite": {
+          "ray": [
+            0.372802734375,
+            -0.036200352013111115,
+            13.661373138427734,
+            1.0
+          ],
+          "endpoint_world": [
+            18.348416801326586,
+            -0.500004768371582,
+            79.99999993139136
+          ],
+          "endpoint_footprint": "water",
+          "cross_world_xz": [
+            31.723964210384203,
+            79.99995990655589
+          ],
+          "crossing_footprint": "water",
+          "geometric_normal_dot": -0.036200348287820816
+        },
+        "on_rgb": [
+          0.2200600951910019,
+          0.18522992730140686,
+          0.13065221905708313
+        ],
+        "transmission_rgb": [
+          0.13723480701446533,
+          0.13523384928703308,
+          0.10622204840183258
+        ],
+        "delta": 0.08282528817653656
+      },
+      "alpha_equal": true,
+      "uninstrumented_display_exact": true,
+      "hit_pixels_in_linear_hdr": {
+        "lake_bed": 782,
+        "dry_wall": 0,
+        "mixed": 0
+      }
+    },
+    {
+      "case": "low-dry-bank",
+      "eye_xyz": [
+        36.770284171932055,
+        0.25,
+        80.0
+      ],
+      "source_xyz": [
+        32.0,
+        0.0,
+        80.0
+      ],
+      "downward_pitch_degrees": 3.0,
+      "azimuth_from_positive_z_degrees": 90.0,
+      "water_depth_at_target_m": 0.5,
+      "camera_height_above_reference_water_m": 0.25,
+      "camera_height_above_local_surface_m": 0.08304005398237807,
+      "slope": 0.035,
+      "actual_water_xz_limits": [
+        31.96,
+        42.0,
+        70.0,
+        90.0
+      ],
+      "hit_pixels_in_final_comparison": {
+        "lake_bed": 0,
+        "dry_wall": 800,
+        "mixed": 0
+      },
+      "peak_linear_difference": {
+        "lake_bed": 0.0,
+        "dry_wall": 0.7170000709593296,
+        "mixed": 0.0
+      },
+      "center": {
+        "source": "dry_wall",
+        "composite_weight": 0.15092623233795166,
+        "forward": {
+          "ray": [
+            3.0,
+            -0.017610661685466766,
+            8.00040054321289,
+            1.0
+          ],
+          "endpoint_world": [
+            23.99997949206145,
+            -0.12074759602546692,
+            79.99999995246856
+          ],
+          "endpoint_footprint": "dry",
+          "cross_world_xz": null,
+          "crossing_footprint": null,
+          "geometric_normal_dot": 0.017373278737068176
+        },
+        "composite": {
+          "ray": [
+            3.0,
+            -0.01761065423488617,
+            8.000752449035645,
+            1.0
+          ],
+          "endpoint_world": [
+            23.99997949206145,
+            -0.12074759602546692,
+            79.99999995246856
+          ],
+          "endpoint_footprint": "dry",
+          "cross_world_xz": null,
+          "crossing_footprint": null,
+          "geometric_normal_dot": 0.017373286187648773
+        },
+        "on_rgb": [
+          0.8495618104934692,
+          0.21972231566905975,
+          0.1199495941400528
+        ],
+        "transmission_rgb": [
+          0.13723480701446533,
+          0.13523384928703308,
+          0.10622204840183258
+        ],
+        "delta": 0.7123270034790039
+      },
+      "alpha_equal": true,
+      "uninstrumented_display_exact": true,
+      "hit_pixels_in_linear_hdr": {
+        "lake_bed": 0,
+        "dry_wall": 800,
+        "mixed": 0
+      }
+    }
+  ],
+  "scope": "Actual gbuffers_water, composite1 and final. Authored opaque radiance, projected lakebed and wall depth, CPU-equivalent source-alpha blending. The no-SSR control keeps water optics, sky and direct glints are disabled in both. Panel three requires wet endpoints AND an earlier ray crossing within the finite mesh, or an air-side ray to the dry wall outside it. Marked paths must affect the HDR blend and change an 8-bit display code after final. No Minecraft world."
+}
