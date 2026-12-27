@@ -44,6 +44,10 @@ void main() {
     color.rgb = sceneFromDisplay(color.rgb);
 #ifdef AURORA_WATER_OPTICS_ACTIVE
     waterOpticsOwnership = vec4(1.0, 0.0, 0.0, 0.0);
+#if defined(AURORA_NATIVE_CLOUD_CELLS) && defined(AURORA_SKY_TEXTURE_DRAW)
+    // One celestial overlay may add to the sky tag. This alone is not a sky.
+    waterOpticsOwnership = vec4(16.0, 0.0, 1.0, 0.0) / 255.0;
+#endif
 #endif
 #ifdef APPLY_CLOUD_ATMOSPHERE
     // Cloud source color changes only after its original coverage/discard decision.

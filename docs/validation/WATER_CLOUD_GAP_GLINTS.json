@@ -1,0 +1,207 @@
+{
+  "ok": true,
+  "shader_sha256": "7a1a63c627a132c447b98608df49a0fae65d155abb48fd727a4b674694272c8b",
+  "baseline_sha256": "df293fd1e492d97b339d20e9dbf396b7bdca4630fe11a585d2b6bf7bee814e7e",
+  "driver": {
+    "vendor": "Intel",
+    "renderer": "Intel(R) Iris(R) Xe Graphics",
+    "version": "3.3.0 - Build 31.0.101.3962",
+    "glsl_version": "3.30 - Build 31.0.101.3962",
+    "major": 3,
+    "minor": 3,
+    "profile_mask": 2,
+    "profile": "compatibility",
+    "max_texture_size": 16384,
+    "max_texture_units": 32,
+    "max_draw_buffers": 8,
+    "max_color_attachments": 8
+  },
+  "scope": "Solar glint under a cloud gap: prove an empty camera ray never implies an empty light ray.\n\nA fixed analytic lake lies four metres below the camera. Draw the sky, sun tag,\nindexed native grid and an isolated glass cover with the production programs.\nUse a common rasterized cloud layer for both shader trees. The two open rows\nare fixed in world space. The water and terrain shadow inputs are controlled.\n",
+  "display": [
+    1280,
+    720
+  ],
+  "crop": [
+    572,
+    237,
+    136,
+    405
+  ],
+  "origin_z": -529.4230832267315,
+  "seed": [
+    68,
+    362
+  ],
+  "cases": [
+    {
+      "name": "old",
+      "lit": 20966,
+      "real_cloud": 14228,
+      "real_gap": 6738,
+      "shadowed": 0,
+      "false_shadows": 0,
+      "unobserved_targets": 0,
+      "clear_center": 0,
+      "source_rgb": [
+        66736.45168680031,
+        193299.74200036254
+      ],
+      "gap_retained": 0.9999999991694009,
+      "cloud_retained": 1.0000000000953262,
+      "max_error": 3.3043324947357178e-06
+    },
+    {
+      "name": "certified",
+      "lit": 20966,
+      "real_cloud": 14228,
+      "real_gap": 6738,
+      "shadowed": 14010,
+      "false_shadows": 0,
+      "unobserved_targets": 0,
+      "clear_center": 644,
+      "source_rgb": [
+        66736.45168680031,
+        193299.74200036254
+      ],
+      "gap_retained": 0.9999999992087546,
+      "cloud_retained": 0.012713977083536429,
+      "max_error": 1.8514692783355713e-06,
+      "residual_rows": [
+        {
+          "y_from_bottom": 46,
+          "rays": 130,
+          "distance_to_opening_m": 0.006575991711770257,
+          "closest_cell_edge_m": 0.006575991711770257,
+          "glint_rgb_sum": 1797.5500343775493
+        },
+        {
+          "y_from_bottom": 166,
+          "rays": 78,
+          "distance_to_opening_m": 60.04432582016375,
+          "closest_cell_edge_m": 0.044325820163749086,
+          "glint_rgb_sum": 658.2648704800231
+        },
+        {
+          "y_from_bottom": 176,
+          "rays": 2,
+          "distance_to_opening_m": 93.25147300121534,
+          "closest_cell_edge_m": 0.029101433046036185,
+          "glint_rgb_sum": 0.0016378590662498027
+        },
+        {
+          "y_from_bottom": 178,
+          "rays": 2,
+          "distance_to_opening_m": 103.67703544963956,
+          "closest_cell_edge_m": 0.027586062053076787,
+          "glint_rgb_sum": 0.007526198634877801
+        },
+        {
+          "y_from_bottom": 182,
+          "rays": 2,
+          "distance_to_opening_m": 131.86112232376252,
+          "closest_cell_edge_m": 0.02348946314789835,
+          "glint_rgb_sum": 0.1202002577483654
+        },
+        {
+          "y_from_bottom": 184,
+          "rays": 2,
+          "distance_to_opening_m": 151.56719942855352,
+          "closest_cell_edge_m": 0.020625155559949704,
+          "glint_rgb_sum": 0.41111891716718674
+        },
+        {
+          "y_from_bottom": 186,
+          "rays": 2,
+          "distance_to_opening_m": 177.3084240264668,
+          "closest_cell_edge_m": 0.016883630316403497,
+          "glint_rgb_sum": 1.2530891448259354
+        }
+      ]
+    },
+    {
+      "name": "early glass",
+      "lit": 20966,
+      "real_cloud": 14228,
+      "real_gap": 6738,
+      "shadowed": 0,
+      "false_shadows": 0,
+      "unobserved_targets": 0,
+      "clear_center": 0,
+      "source_rgb": [
+        66736.45168680031,
+        193299.74200036254
+      ],
+      "gap_retained": 0.9999999992087546,
+      "cloud_retained": 1.0000000000214369,
+      "max_error": 3.3043324947357178e-06
+    },
+    {
+      "name": "late cover",
+      "lit": 20966,
+      "real_cloud": 14228,
+      "real_gap": 6738,
+      "shadowed": 0,
+      "false_shadows": 0,
+      "unobserved_targets": 0,
+      "clear_center": 0,
+      "source_rgb": [
+        66736.45168680031,
+        193299.74200036254
+      ],
+      "gap_retained": 0.9999999992087546,
+      "cloud_retained": 1.0000000000214369,
+      "max_error": 3.3043324947357178e-06
+    },
+    {
+      "name": "late depth",
+      "lit": 20966,
+      "real_cloud": 14228,
+      "real_gap": 6738,
+      "shadowed": 0,
+      "false_shadows": 0,
+      "unobserved_targets": 0,
+      "clear_center": 0,
+      "source_rgb": [
+        66736.45168680031,
+        193299.74200036254
+      ],
+      "gap_retained": 0.9999999992087546,
+      "cloud_retained": 1.0000000000214369,
+      "max_error": 3.3043324947357178e-06
+    },
+    {
+      "name": "late target depth",
+      "lit": 20966,
+      "real_cloud": 14228,
+      "real_gap": 6738,
+      "shadowed": 13366,
+      "false_shadows": 0,
+      "unobserved_targets": 0,
+      "clear_center": 0,
+      "source_rgb": [
+        66736.45168680031,
+        193299.74200036254
+      ],
+      "gap_retained": 0.9999999991694009,
+      "cloud_retained": 0.06019583074154402,
+      "max_error": 1.8551945686340332e-06
+    },
+    {
+      "name": "no supporting height",
+      "lit": 20966,
+      "real_cloud": 14228,
+      "real_gap": 6738,
+      "shadowed": 0,
+      "false_shadows": 0,
+      "unobserved_targets": 0,
+      "clear_center": 0,
+      "source_rgb": [
+        66736.45168680031,
+        193299.74200036254
+      ],
+      "gap_retained": 0.9999999991820163,
+      "cloud_retained": 1.0000000000199916,
+      "max_error": 3.3043324947357178e-06
+    }
+  ]
+}

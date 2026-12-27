@@ -42,6 +42,11 @@ void main() {
     // A later sky draw is not proof of an opaque background. Known opaque
     // geometry can overwrite this flag only when it also overwrites scene RGB.
     waterOpticsOwnership = vec4(1.0, 0.0, 0.0, 0.0);
+#ifdef AURORA_NATIVE_CLOUD_CELLS
+    // Only one actual sky background may start a clear direction.
+    if (renderStage == MC_RENDER_STAGE_SKY)
+        waterOpticsOwnership = vec4(64.0, 1.0, 0.0, 0.0) / 255.0;
+#endif
 #endif
 	if (renderStage == MC_RENDER_STAGE_STARS) {
 		color = vec4(sceneFromDisplay(glcolor.rgb), glcolor.a);

@@ -20,11 +20,18 @@ if out.exists():
     raise FileExistsError(out)
 shaders = args.shaders.resolve()
 compile_glsl.SHADERS = shaders
-cloud_call = '''spec[3].equals("cloud")
-                    ? TransformPatcher.patchVanilla(program,vertex,null,null,null,fragment,AlphaTest.ALWAYS,
-                        false,true,true,new net.irisshaders.iris.gl.state.ShaderAttributeInputs(false,false,false,false,false),
+# Mirror the installed 1.10.5 CLOUDS and four SKY_* input layouts.
+# ShaderAttributeInputs order: color, UV0, UV1, UV2, normal.
+cloud_call = """(spec[3].equals("cloud") || spec[3].startsWith("sky-"))
+                    ? TransformPatcher.patchVanilla(program,vertex,null,null,null,fragment,
+                        spec[3].equals("cloud") ? net.irisshaders.iris.gl.blending.AlphaTests.ONE_TENTH_ALPHA :
+                        spec[3].equals("sky-basic-color") ? net.irisshaders.iris.gl.blending.AlphaTests.NON_ZERO_ALPHA : AlphaTest.ALWAYS,
+                        false,spec[3].equals("cloud"),true,
+                        new net.irisshaders.iris.gl.state.ShaderAttributeInputs(
+                            spec[3].equals("cloud") || spec[3].endsWith("-color"),
+                            spec[3].startsWith("sky-textured"),false,false,false),
                         new Object2ObjectOpenHashMap<>())
-                    : spec[3].equals("sodium")'''
+                    : spec[3].equals("sodium")"""
 iris.JAVA = iris.JAVA.replace('spec[3].equals("sodium")', cloud_call)
 variants = [('off', 0, 12111, 11005), ('observed', 1, 12111, 11005),
             ('native', 2, 12111, 11005), ('unknown', 2, 12110, 11005),
@@ -39,10 +46,15 @@ with tempfile.TemporaryDirectory(dir=out.parent, prefix='iris-cloud-patch-') as 
     for variant, level, mc, iris_version in variants:
         options = {**base, 'WATER_REFLECTED_CLOUDS': level,
                    'WATER_CELESTIAL_GLINT': int(variant.endswith('-glint'))}
-        for program, texture_stage, kind in [('gbuffers_clouds','GBUFFERS_AND_SHADOW','cloud'),
-                                             ('deferred','DEFERRED','graphics'),
-                                             ('composite1','COMPOSITE_AND_FINAL','graphics')]:
-            label = variant + '-' + program
+        routes = [('gbuffers_clouds','GBUFFERS_AND_SHADOW','cloud'),
+                  ('deferred','DEFERRED','graphics'),
+                  ('composite1','COMPOSITE_AND_FINAL','graphics')]
+        if not variant.endswith('-glint'):
+            for layout in ('basic','textured'):
+                for color in ('','-color'):
+                    routes.append(('gbuffers_sky'+layout,'GBUFFERS_AND_SHADOW','sky-'+layout+color))
+        for program, texture_stage, kind in routes:
+            label = variant + '-' + (kind if kind.startswith('sky-') else program)
             folder = root / label
             folder.mkdir()
             for stage, ext in [('VERTEX','vsh'),('FRAGMENT','fsh')]:
@@ -62,8 +74,12 @@ with tempfile.TemporaryDirectory(dir=out.parent, prefix='iris-cloud-patch-') as 
             require(all(s in source for s in ('iris_cloudsMain','CloudFaces','iris_cloudPos')), 'Native cloud fetch missing')
             require(('cloudQuadUV' in source) == label.startswith('native-'), 'Unexpected vertex coverage path')
             require(('cloudActualView' in source) == label.startswith('native-'), 'Unexpected measured-plane capture')
+        if program == 'deferred':
+            require(('skyCode' in frag.read_text(encoding='utf8')) == label.startswith('native-'),
+                    'Unexpected clear-sky marker path')
         if program == 'composite1':
             water = frag.read_text(encoding='utf8')
+            require(('cloudNearbyPlane' in water) == label.startswith('native-'), 'Unexpected cloud height recovery')
             require(('cloudObservedCell' in water) == label.startswith('native-'), 'Unexpected cell intersection path')
             require(('applyWaterGlint' in water) == ('-glint-' in label), 'Unexpected glint path')
             if '-glint-' in label:

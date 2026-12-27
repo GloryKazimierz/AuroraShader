@@ -85,6 +85,8 @@ def run(r, camera, mode, fov, wrong_size=False):
                 ('colortex7',[[record]*W]*H,'RGBA32F'),
                 ('colortex8',[[empty]*W]*H,'RGBA8'),
                 ('colortex5',[[empty]*(W-1 if wrong_size else W)]*H,'RGBA16F')]
+    if mode == 2:
+        textures.append(('depthtex0',[[(1.,0.,0.,1.)]*W]*H,'R32F'))
     source = o.cg.expand(o.cg.SHADERS/'composite1.fsh')
     require(source.count('void main() {') == 1, 'Composite entry changed')
     source = source.split('void main() {')[0]+SOURCE

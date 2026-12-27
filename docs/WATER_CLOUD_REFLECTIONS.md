@@ -8,7 +8,7 @@
 | --- | --- |
 | Off | Keeps the analytic sky, halo and aurora on a scene-trace miss. |
 | Screen samples | Intersects the reflected ray with an observed cloud plane and checks four source pixels. Narrow holes visible only from a reflected viewpoint can disappear. |
-| Native cloud cells | On Minecraft 1.21.11 with Iris 1.10.5, looks for the intersection inside an observed 12 m cell. If that cannot be established, the four-sample path needs full face coverage at the projected pixel. Unknown versions keep the sky fallback with this setting. |
+| Native cloud cells | On Minecraft 1.21.11 with Iris 1.10.5, looks for the intersection inside an observed 12 m cell. A measured starting cloud also permits a four-sample fallback if the projected pixel has full face coverage. A direction through clear sky requires geometric evidence from a native cell. Unknown versions keep the sky fallback with this setting. |
 
 ## Why the reflection moves · 倒影为什么会移动
 
@@ -21,6 +21,12 @@ The camera sees the cloud from the eye. Each wave sees it from its own position,
 3. `composite1` 用实测高度重建云底交点。12 米分为 253 段，四舍五入误差最多约 2.37 厘米。每条边再向内收至 4.5 厘米，给变换误差留空间。如果交点所在的像素已经被玻璃或其他材质遮住，就不能用旁边的云格把它补回来。
 
 The packing uses the existing RGBA32F surface buffer. Native red and green radiance at or above 1.9999 is rejected to prevent rounding into another cell. Unrecognized dimensions use the whole-pixel check. Offscreen clouds, occlusion visible only to the mirror, cloud sides and ambiguous overlapping layers remain limitations.
+
+### A ray through clear sky · 从云缝里重新找交点
+
+眼睛看见太阳时，湖面上仍可能有云影。相机离水面 4 米、太阳仰角 14° 时，最亮的水面反光与相机朝向太阳的光线穿过云层的位置可相差约 32 米。原生云格模式允许借用邻近的实测高度，沿水面的光线重新找交点。当天空像素被玻璃或实体遮住时，这条路径就会关闭。[前后对照、光路图与复现方法](WATER_CLOUD_GAPS.md)
+
+An observed sky pixel may help locate a nearby cloud plane. The new intersection must lie inside a measured cloud cell even when its projected pixel center sees clear sky. The 720p and 1080p fixtures below intentionally omit sky tags to test the original fallback. The [gap experiment](WATER_CLOUD_GAPS.md) enables them.
 
 ## Mirror comparison · 独立镜像相机对照
 
@@ -87,7 +93,7 @@ float effectiveOpacity = observedOpacity * support;
 
 Half a texel leaves room for the portable four-sample check. The width is 3.5% of focal length in pixels, about two degrees near the optical axis. It has a 4 px floor and a cap of 96 px or one eighth of the shorter viewport side, whichever is smaller, subject to that floor. In this narrow test viewport the transition spans 17 pixels. The plot connects the measured samples only. Its horizontal axis measures distance into the viewport, and its vertical axis measures the fraction of the original direct glint that survives.
 
-这里减弱的是屏幕边缘的云层遮挡。云的直接画面、水面透明度和内部区域的云色保持原值。云层完全离开屏幕后仍会回到无遮云的高光。云缝或前景物体挡住画面内部的高度采样点时，仍可能发生突然变化。这个测试没有测量游戏内转动镜头的帧时间。
+这里减弱的是屏幕边缘的云层遮挡。云的直接画面、水面透明度和内部区域的云色保持原值。云层完全离开屏幕后仍会回到无遮云的高光。画面内较宽的云缝缺少邻近的高度依据，或者前景物体遮住采样点时，高光仍有可能突变。这个测试没有测量游戏内转动镜头的帧时间。
 
 The separate sampler check swept the four sides and four corners, moving the direction, the intersection and both together. Across 13,968 samples at three fields of view in two modes, the maximum absolute opacity error was below 0.000006. Another 2,328 native queries verified that a mismatched scene texture is rejected. These controlled queries isolate the sampler. The moving-viewport test uses actual cloud draws and the optical water pass.
 
@@ -103,13 +109,11 @@ For the native path, orientation comes from derivatives of interpolated view-spa
 
 [Cloud sampling](validation/WATER_CLOUD_CAPTURE.json) · [Slit](validation/WATER_CLOUD_FACES.json) · [720p](validation/WATER_CLOUD_CELLS_720.json) · [1080p](validation/WATER_CLOUD_CELLS_1080.json) · [Glass](validation/WATER_CLOUD_CELLS_GLASS.json) · [Geometry](validation/WATER_CLOUD_CELLS_GEOMETRY.json) · [Iris](validation/WATER_CLOUD_CELLS_IRIS.json)
 
-Use fresh output paths and the repository's Windows OpenGL toolchain. The matched original capture used shaders from commit `0bc9a15` and the current glint edge tool with `--expect-pop`. Compare captures from the same driver and camera.
+Use fresh output paths and the repository's Windows OpenGL toolchain. The extended tests read `e027ba3` from local Git. For a shallow clone supply `--baseline` with that revision's extracted `shaders` directory. The matched original capture used shaders from commit `0bc9a15` and the current glint edge tool with `--expect-pop`. Compare captures from the same driver and camera.
 
 ```powershell
-python -B tools/validate_gpu_cloud_suite.py --out ../cloud-results
-python -B tools/validate_gpu_cloud_edges.py --report ../edge-sweep.json
-python -B tools/validate_gpu_cloud_glint_edge.py --report ../edge-after.json
-python -B tools/plot_cloud_edge.py docs/validation/WATER_CLOUD_EDGE_BEFORE.json ../edge-after.json ../glint.svg
+python -B tools/validate_gpu_cloud_suite.py --out ../cloud-results --extended
+python -B tools/plot_cloud_edge.py docs/validation/WATER_CLOUD_EDGE_BEFORE.json ../cloud-results/pan.json ../glint.svg
 python -B tools/validate_gpu_cloud_glints.py --report ../glints.json --plate ../glints.png
 python -B tools/validate_iris_cloud_routes.py --iris-jar $irisJar --report ../iris-clouds.json
 ```

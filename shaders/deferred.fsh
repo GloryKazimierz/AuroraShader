@@ -78,6 +78,17 @@ void main() {
     if (surface.a == 0.0 && all(equal(textureSize(colortex7, 0), textureSize(colortex0, 0)))
         && all(equal(textureSize(colortex8, 0), textureSize(colortex0, 0)))) {
         vec4 owner = texelFetch(colortex8, pixel, 0);
+#ifdef AURORA_NATIVE_CLOUD_CELLS
+        // Additive tags distinguish one clear background, optionally with
+        // one celestial overlay, from uninitialized data or an early blocker.
+        vec4 skyCode = floor(owner * 255.0 + 0.5);
+        if ((all(equal(skyCode, vec4(64.0, 1.0, 0.0, 0.0))) ||
+             all(equal(skyCode, vec4(80.0, 1.0, 1.0, 0.0)))) &&
+            all(equal(textureSize(depthtex1, 0), textureSize(colortex0, 0))) &&
+            all(equal(textureSize(depthtex2, 0), textureSize(colortex0, 0))) &&
+            texelFetch(depthtex1, pixel, 0).r == 1.0 && texelFetch(depthtex2, pixel, 0).r == 1.0)
+            waterOpticsSurfaceReset = vec4(0.0, 0.0, 0.0, -4096.0);
+#endif
         if (abs(owner.r * 255.0 - 128.0) < 0.01 && abs(owner.a * 255.0 - 1.0) < 0.01) {
             vec4 raw = texelFetch(colortex7, pixel, 0);
 #ifdef AURORA_NATIVE_CLOUD_CELLS

@@ -232,12 +232,22 @@ def test_cloud_capture():
         require(routing(stage) == ((0, 8, 7) if active else (0, 8) if support else (0,)), 'Cloud MRT')
         require((targets.get('blend.gbuffers_clouds.colortex8') == 'ONE ZERO ONE ONE') == bool(active),
                 'Cloud material and layer-count blending')
+        # A sky tag is meaningful only under additive ownership blending.
+        native_cells = active and mode == 2
+        for key,code in (('skybasic','64.0, 1.0, 0.0, 0.0'),('skytextured','16.0, 0.0, 1.0, 0.0')):
+            program = 'gbuffers_' + key
+            body, _ = select(expand(SHADERS / (program+'.fsh')), case, versions)
+            require((code in body) == bool(native_cells), 'Sky ownership marker '+program)
+            if native_cells:
+                require(targets.get('blend.' + program + '.colortex8') == 'ONE ONE ONE ONE',
+                        'Sky observations require additive material tags')
         for program in ('deferred.fsh', 'composite1.fsh'):
             body, macros = select(expand(SHADERS / program), case, versions)
             require(('AURORA_WATER_CLOUD_CAPTURE' in macros) == bool(active), f'Cloud reader {program}')
             require(('sampleReflectedCloud(' in body) == bool(active and program == 'composite1.fsh'),
                     'Cloud sampling stage')
-            native_cells = active and mode == 2
+            tag = 'skyCode' if program=='deferred.fsh' else 'cloudNearbyPlane'
+            require((tag in body) == bool(native_cells), 'Clear-sky height recovery gate')
             require(('AURORA_NATIVE_CLOUD_CELLS' in macros) == bool(native_cells),
                     'Native cloud cells escaped their version gate')
             if program == 'composite1.fsh':
