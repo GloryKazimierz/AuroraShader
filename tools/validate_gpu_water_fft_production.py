@@ -3,6 +3,7 @@ Synthetic fullscreen geometry establishes precise world derivatives; this is
 not a Minecraft vertex attribute, program scheduling or runtime acceptance test.
 """
 import math
+from pathlib import Path
 import struct
 from compile_glsl import SHADERS,expand
 from validate_gpu import require,write_text,compare
@@ -22,10 +23,11 @@ glcolor=vec4(1,1,1,.55);normalView=vec3(0,0,1);waterSurface=1;}
 """
 SHADOW_VERTEX="""#version 330 compatibility
 uniform vec2 positionOffset;
+uniform float pixelSpan;
 out vec2 texcoord;out vec4 glcolor;out vec3 causticPlayerPosition,causticNormalWorld;
 flat out int causticWaterMaterial;
 void main(){gl_Position=gl_Vertex;texcoord=gl_MultiTexCoord0.xy;glcolor=vec4(1);
-causticPlayerPosition=vec3(gl_Vertex.x*16.0+positionOffset.x,-4.0,-gl_Vertex.y*8.0+positionOffset.y);
+causticPlayerPosition=vec3(gl_Vertex.x*32.0*pixelSpan+positionOffset.x,-4.0,-gl_Vertex.y*16.0*pixelSpan+positionOffset.y);
 causticNormalWorld=vec3(0,1,0);causticWaterMaterial=1;}
 """
 
@@ -37,8 +39,10 @@ def normalized(v):
 
 def sampled_gradient(field,world,footprint=.5):
  result=[0.,0.]
- for cascade,period,shortest in ((0,16.,1.5),(1,64.,8.)):
+ for cascade,period,shortest in ((0,16.,1.5),(1,64.,8.),(2,64.,64/math.sqrt(10))):
   weight=1-smooth(.25,.5,footprint/shortest)
+  if cascade==2:weight-=1-smooth(.25,.5,footprint/8.)
+  if weight<=0.:continue
   location=[(v%period)*64/period for v in world];first=[int(math.floor(v)) for v in location]
   fraction=[v-int(math.floor(v)) for v in location]
   for y in (0,1):
@@ -58,8 +62,8 @@ def production_tests(runner,field,seconds=17.5,check_legacy_foam=False):
  textures=[('gtexture',constant((.25,.5,.75,1),1,1),'RGBA32F'),
            ('lightmap',constant((1,1,1,1),1,1),'RGBA32F'),
            ('waterFftOutputSampler',field,'RGBA32F')]
- def uniforms(anchor=(16777217,64,-16777217),offset=(0.,0.)):
-  inv=((16,0,0,offset[0]),(0,8,0,-offset[1]),(0,0,1,-4),(0,0,0,1))
+ def uniforms(anchor=(16777217,64,-16777217),offset=(0.,0.),footprint=.5):
+  inv=((32*footprint,0,0,offset[0]),(0,16*footprint,0,-offset[1]),(0,0,1,-4),(0,0,0,1))
   return [('gbufferProjectionInverse','m4',matrix_uniform(inv)),
           ('gbufferModelViewInverse','m4',matrix_uniform(INV_VIEW)),
           ('cameraPositionInt','i3',anchor),('cameraPositionFract','f3',(.125,0,.375)),
@@ -73,43 +77,48 @@ def production_tests(runner,field,seconds=17.5,check_legacy_foam=False):
  optional=['frameTimeCounter','cameraPositionInt','cameraPositionFract','gbufferModelViewInverse',
            'waterFftOutputSampler','sunPosition','eyeBrightnessSmooth','fogColor']
  _,fragment=runner.pair('gbuffers_water',ACTIVE)
- base=runner.render('FFT actual water normals',(vertex,fragment),width,height,textures,uniforms(),
-                    optional=optional,extra_targets=WATER_TARGETS,read_target=1)
- counts=runner.render('FFT actual water ownership',(vertex,fragment),width,height,textures,uniforms(),
-                      optional=optional,extra_targets=WATER_TARGETS,read_target=2)
- error=0.;changed=0
- for y in range(height):
-  for x in range(width):
-   world=(1+.125+32*((x+.5)/width-.5),127+.375-16*((y+.5)/height-.5))
-   slope=sampled_gradient(field,world)
-   expected=normalized((-.6*slope[0],.6*slope[1],1.))
-   actual=base[y][x];delta=max(abs(a-b) for a,b in zip(actual[:3],expected));error=max(error,delta)
-   require(delta<2e-6,'Actual water did not consume FFT slopes: '+str((x,y,delta)))
-   require(actual[3]==.5,'FFT changed native water raster depth')
-   require(abs(counts[y][x][0]-1/255)<1e-9 and counts[y][x][1:]==(1,1,0),'FFT changed eligible water ownership')
-   changed+=max(abs(v) for v in actual[:2])>1e-4
- require(changed>4000,'FFT wave field was not spatially varied')
- shifted=runner.render('FFT anchor movement',(vertex,fragment),width,height,textures,
-                      uniforms((16777218,64,-16777218),(-1.,1.)),optional=optional,
-                      extra_targets=WATER_TARGETS,read_target=1)
- anchor_error=max(abs(a-b) for ar,br in zip(base,shifted) for ap,bp in zip(ar,br) for a,b in zip(ap,bp))
- require(anchor_error<2e-6,'FFT normals swim when camera integer anchor changes')
- shadow_uniforms=[v for v in uniforms() if v[0] in ('gbufferModelViewInverse','cameraPositionInt','cameraPositionFract','frameTimeCounter')]
- shadow_uniforms += [('gbufferModelView','m4',matrix_uniform(VIEW)),('positionOffset','f2',(0.,0.))]
  _,shadow_fragment=runner.pair('shadow',ACTIVE)
- shadow=runner.render('FFT actual packed shadow normals',(shadow_vertex,shadow_fragment),width,height,
-     [textures[0],textures[2]],shadow_uniforms,storage='RGBA16',optional=['frameTimeCounter'])
- shadow_error=0.
- for y in range(height):
-  for x in range(width):
-   record=shadow[y][x];code=[int(math.floor(v*65535+.5)) for v in record]
-   require(code[0]>0 and code[1]>0,'Actual FFT shadow capture was invalid')
-   depth=struct.unpack('<f',struct.pack('<I',((code[2]<<16)|code[3])-1))[0]
-   require(depth==.5,'Actual FFT shadow record lost source depth')
-   normal=normalized(((code[0]-32768)/65534.,1.,(code[1]-32768)/65534.))
-   view=base[y][x][:3];expected=(view[0],view[2],-view[1])
-   delta=max(abs(a-b) for a,b in zip(normal,expected));shadow_error=max(shadow_error,delta)
-   require(delta<1.6e-5,'Water and packed shadow normals disagree: '+str((x,y,delta)))
+ from validate_gpu_water_fft_dynamics import read
+ band_cases=[]
+ for footprint in (.5,3.,4.,6.,8.,12.):
+  params=uniforms(footprint=footprint)
+  base=runner.render('FFT actual water normals',(vertex,fragment),width,height,textures,params,
+                     optional=optional,extra_targets=WATER_TARGETS,read_target=1,capture_all=True)
+  counts=read(Path(str(runner.last_output)+'.slot2'),width,height)
+  shadow_uniforms=[v for v in params if v[0] in ('gbufferModelViewInverse','cameraPositionInt','cameraPositionFract','frameTimeCounter')]
+  shadow_uniforms += [('gbufferModelView','m4',matrix_uniform(VIEW)),('positionOffset','f2',(0.,0.)),('pixelSpan','f1',(footprint,))]
+  shadow=runner.render('FFT actual packed shadow normals',(shadow_vertex,shadow_fragment),width,height,
+      [textures[0],textures[2]],shadow_uniforms,storage='RGBA16',optional=['frameTimeCounter'])
+  error=shadow_error=0.;changed=0
+  for y in range(height):
+   for x in range(width):
+    world=(1+.125+64*footprint*((x+.5)/width-.5),127+.375-32*footprint*((y+.5)/height-.5))
+    slope=sampled_gradient(field,world,footprint)
+    expected=normalized((-.6*slope[0],.6*slope[1],1.))
+    actual=base[y][x];delta=max(abs(a-b) for a,b in zip(actual[:3],expected));error=max(error,delta)
+    require(delta<2e-6,'Actual water did not consume FFT slopes: '+str((footprint,x,y,delta)))
+    require(actual[3]==.5,'FFT changed native water raster depth')
+    require(abs(counts[y][x][0]-1/255)<1e-9 and counts[y][x][1:]==(1,1,0),'FFT changed eligible water ownership')
+    changed+=max(abs(v) for v in actual[:2])>1e-4
+    record=shadow[y][x];code=[int(math.floor(v*65535+.5)) for v in record]
+    require(code[0]>0 and code[1]>0,'Actual FFT shadow capture was invalid')
+    depth=struct.unpack('<f',struct.pack('<I',((code[2]<<16)|code[3])-1))[0]
+    require(depth==.5,'Actual FFT shadow record lost source depth')
+    normal=normalized(((code[0]-32768)/65534.,1.,(code[1]-32768)/65534.))
+    expected=(actual[0],actual[2],-actual[1])
+    delta=max(abs(a-b) for a,b in zip(normal,expected));shadow_error=max(shadow_error,delta)
+    require(delta<1.6e-5,'Water and packed shadow normals disagree: '+str((footprint,x,y,delta)))
+  if footprint==12.:require(changed==0 and error==0.,'Coarsest FFT footprint was not exactly flat')
+  else:require(changed>4000 if footprint==.5 else changed>0,'FFT wave field was not spatially varied')
+  case=dict(footprint=footprint,varied_water_pixels=changed,water_error=error,shadow_error=shadow_error)
+  if footprint in (.5,6.):
+   shifted=runner.render('FFT anchor movement',(vertex,fragment),width,height,textures,
+                         uniforms((16777218,64,-16777218),(-1.,1.),footprint),optional=optional,
+                         extra_targets=WATER_TARGETS,read_target=1)
+   anchor_error=max(abs(a-b) for ar,br in zip(base,shifted) for ap,bp in zip(ar,br) for a,b in zip(ap,bp))
+   require(anchor_error<2e-6,'FFT normals swim when camera integer anchor changes')
+   case['anchor_error']=anchor_error
+  band_cases.append(case)
  # Off and each absent capability must use the exact same pre-existing source
  # path, not an empty compute substitute or an uninitialized image.
  comparisons=[]
@@ -131,9 +140,10 @@ def production_tests(runner,field,seconds=17.5,check_legacy_foam=False):
  flat=runner.render('FFT zero strength',(vertex,flat_fragment),width,height,textures,uniforms(),
                     optional=optional,extra_targets=WATER_TARGETS,read_target=1)
  require(all(p==(0,0,1,.5) for row in flat for p in row),'FFT strength0 is not exact flat baseline')
- return dict(resolution=[width,height],actual_water_max_normal_error=error,
-             actual_shadow_quantized_max_normal_error=shadow_error,camera_anchor_max_error=anchor_error,
-             varied_water_pixels=changed,exact_fallbacks=comparisons,zero_strength_exact=True,
+ return dict(resolution=[width,height],band_cases=band_cases,actual_water_max_normal_error=max(c['water_error'] for c in band_cases),
+             actual_shadow_quantized_max_normal_error=max(c['shadow_error'] for c in band_cases),
+             camera_anchor_max_error=max(c.get('anchor_error',0.) for c in band_cases),
+             varied_water_pixels=band_cases[0]['varied_water_pixels'],exact_fallbacks=comparisons,zero_strength_exact=True,
              spectral_foam_checked_in_consumer_suite=True,
              scope='Actual water/shadow fragment programs on authored geometry, with actual native compute output; no Iris scheduling or Minecraft runtime claim')
 

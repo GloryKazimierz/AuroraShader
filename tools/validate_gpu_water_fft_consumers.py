@@ -1,9 +1,10 @@
 """Native sampled-map/Jacobian/history/missing-power consumers; actual FFT inputs."""
 import math
+from pathlib import Path
 from compile_glsl import SHADERS,expand
 from validate_gpu import require
 from validate_gpu_water_fft_production import ACTIVE,smooth
-from validate_water_fft_choppy import sample_derivative,retained_energy
+from validate_water_fft_choppy import sample_derivative,retained_energy,sample
 
 
 def reference(frame,q,dx,dy,previous=False):
@@ -20,12 +21,33 @@ def reference(frame,q,dx,dy,previous=False):
  return d,j,j[0][0]*j[1][1]-j[0][1]*j[1][0]
 
 def variance(frame,q,dx,dy):
+ # Independently partition the 64 m spectrum into disjoint bands. Summing
+ # squared weights of the overlapping full and swell slots would lose a cross term.
  footprint=max(math.hypot(*dx),math.hypot(*dy));missing=0.
- for cascade,period,shortest in ((0,16.,1.5),(1,64.,8.)):
+ short,full,swell=frame['moments'][64]
+ mid=[a-b for a,b in zip(full,swell)]
+ for moments,period,shortest in ((short,16.,1.5),(mid,64.,8.),(swell,64.,64/math.sqrt(10))):
   f=[((value%period)*64/period)%1 for value in q[:2]]
-  moments=frame['moments'][64][cascade];weight=1-smooth(.25,.5,footprint/shortest)
+  weight=1-smooth(.25,.5,footprint/shortest)
   missing+=moments[0]-retained_energy(moments,f[0],f[1],weight)
- return missing*max(0.,min(1.,q[2]))**2
+ return max(0.,missing)*max(0.,min(1.,q[2]))**2
+
+def mixed_power(frame):
+ # Spatial mean on real GPU slopes, including the overlap interval at 3 m/px.
+ samples=[]
+ for channel in (1,2):
+  for band in (1,2):
+   field=[[pixel[channel] for pixel in row[64*band:64*(band+1)]] for row in frame['field']]
+   samples.append([sample(field,x+.25,y+.75,64.) for y in range(64) for x in range(64)])
+ total=sum(m[0] for m in frame['moments'][64][:2]);errors={}
+ for footprint in (3.,4.,6.,8.,12.):
+  a=1-smooth(.25,.5,footprint/8.)
+  b=1-smooth(.25,.5,footprint*math.sqrt(10)/64)
+  measured=sum((a*h+(b-a)*l)**2 for i in (0,2) for h,l in zip(samples[i],samples[i+1]))/(64*64)
+  expected=total-variance(frame,(.25,.75,1.),(footprint,0.),(0.,0.))
+  errors[str(footprint)]=abs(measured-expected)
+  require(abs(measured-expected)<2e-8,'Blended field power disagrees with disjoint spectrum at '+str(footprint))
+ return errors
 
 def consumer_tests(runner,native,times):
  source='#version 330 compatibility\n'+expand(SHADERS/'lib/water_foam_model.glsl')+"""
@@ -48,15 +70,20 @@ void main(){
  import struct
  queries=[tuple(struct.unpack('<f',struct.pack('<f',v))[0] for v in q) for q in queries]
  pair=runner.pair('composite1',ACTIVE,wrapper=source);targets=((1,1,'RGBA32F'),(2,2,'RGBA32F'),(3,3,'RGBA32F'))
- reports=[]
- for frame_index,previous,footprint in ((2,False,0.),(3,False,0.),(3,True,0.),(3,False,.5),(3,False,4.),(7,False,0.),(7,True,0.)):
+ from validate_gpu_water_fft_dynamics import read
+ def capture(label,textures,uniforms):
+  first=runner.render(label,pair,len(queries),1,textures,uniforms,extra_targets=targets,capture_all=True)[0]
+  return [first]+[read(Path(str(runner.last_output)+'.slot'+str(slot)),len(queries),1)[0] for slot in (1,2,3)]
+ reports=[];power_errors=mixed_power(native[3])
+ for frame_index,previous,footprint in ((2,False,0.),(3,False,0.),(3,True,0.),(3,False,.5),(3,False,3.),(3,False,4.),
+                                        (3,False,6.),(3,False,8.),(3,False,12.),(7,False,0.),(7,True,0.)):
   frame=native[frame_index];now=times[frame_index];requested=times[frame_index-1] if previous else now
   dx=(footprint,0.);dy=(0.,footprint*.5)
   textures=[('queries',[queries],'RGBA32F'),('waterFftDisplacementSampler',frame['displacement'],'RG32F'),
             ('waterFftPreviousDisplacementSampler',frame['previous'],'RG32F'),('waterFftMomentSampler',frame['moments'],'RGBA32F')]
   uniforms=[('frameTimeCounter','f1',(now,)),('requestedTime','f1',(requested,)),('testDx','f2',dx),('testDy','f2',dy),
             ('cameraPositionInt','i3',(0,0,0)),('cameraPositionFract','f3',(0,0,0))]
-  images=[runner.render('FFT consumer slot'+str(slot),pair,len(queries),1,textures,uniforms,extra_targets=targets,read_target=slot)[0] for slot in range(4)]
+  images=capture('FFT consumer footprint '+str(footprint),textures,uniforms)
   max_d=max_j=max_area=max_velocity=max_variance=max_inverse=0.
   for index,q in enumerate(queries):
    d,j,area=reference(frame,q,dx,dy,previous);flat=(j[0][0],j[1][0],j[0][1],j[1][1])
@@ -80,28 +107,29 @@ void main(){
  import copy
  invalid=[]
  for label in ('stale-time','invalid-current','wrong-moment-size','missing-previous','wrong-current-size',
-               'wrong-previous-size','oversized-D','nonmodel-J','invalid-power','extreme-footprint','unavailable-time'):
+               'wrong-previous-size','oversized-D','nonmodel-J','invalid-power','invalid-swell-power','extreme-footprint','unavailable-time'):
   frame=copy.deepcopy(native[3]);requested=times[2] if label in ('missing-previous','wrong-previous-size') else times[3]
-  expected_flow=label=='invalid-power';expected_zero_power=label in ('stale-time','invalid-current','wrong-moment-size','invalid-power','extreme-footprint')
+  expected_flow=label in ('invalid-power','invalid-swell-power')
+  expected_zero_power=expected_flow or label in ('stale-time','invalid-current','wrong-moment-size','extreme-footprint')
   dx,dy=(0.,0.),(0.,0.)
   if label in ('stale-time','invalid-current','missing-previous'):
    state=list(frame['moments'][65][0]);state[0 if label=='stale-time' else 2 if label=='invalid-current' else 3]+=1. if label=='stale-time' else -1.;frame['moments'][65][0]=tuple(state)
-  if label=='wrong-moment-size':frame['moments']=[[(0,0,0,0)]]
+  if label=='wrong-moment-size':frame['moments']=[row[:2] for row in frame['moments']]
   if label=='wrong-current-size':frame['displacement']=[[(0,0,0,1)]]
   if label=='wrong-previous-size':frame['previous']=[[(0,0,0,1)]]
   if label=='oversized-D':frame['displacement']=[[(3,3,0,1)]*128 for _ in range(64)]
   if label=='nonmodel-J':frame['displacement']=[[(.4 if x%2 else -.4,0,0,1) for x in range(128)] for _ in range(64)]
   if label=='invalid-power':frame['moments'][64][0]=(-.1,0,0,0)
+  if label=='invalid-swell-power':frame['moments'][64][2]=(-.1,0,0,0);dx=(3.,0.)
   if label=='extreme-footprint':dx=(65537.,0.)
   if label=='unavailable-time':requested=42.
   textures=[('queries',[queries],'RGBA32F'),('waterFftDisplacementSampler',frame['displacement'],'RG32F'),
             ('waterFftPreviousDisplacementSampler',frame['previous'],'RG32F'),('waterFftMomentSampler',frame['moments'],'RGBA32F')]
   uniforms=[('frameTimeCounter','f1',(times[3],)),('requestedTime','f1',(requested,)),('testDx','f2',dx),('testDy','f2',dy),
             ('cameraPositionInt','i3',(0,0,0)),('cameraPositionFract','f3',(0,0,0))]
-  result=runner.render('FFT rejection '+label,pair,len(queries),1,textures,uniforms,extra_targets=targets)[0]
-  power=runner.render('FFT rejection power '+label,pair,len(queries),1,textures,uniforms,extra_targets=targets,read_target=2)[0]
+  result,_,power,_=capture('FFT rejection '+label,textures,uniforms)
   require(all(p[3]==float(expected_flow) for p in result),'Incorrect invalid-data material fallback: '+label)
   require(all(math.isfinite(v) for p in result+power for v in p),'Invalid data escaped finite guards: '+label)
   if expected_zero_power:require(all(p[2]==0. for p in power),'Invalid power did not preserve base roughness: '+label)
   invalid.append(label)
- return dict(cases=reports,rejections=invalid,gl=runner.gl,scope='Native exact bilinear material mapping, Jacobian, previous-field advection and global filtered spectral power; not full resolved-water visual test')
+ return dict(cases=reports,mixed_power_errors=power_errors,rejections=invalid,gl=runner.gl,scope='Native exact bilinear material mapping, Jacobian, previous-field advection and global filtered spectral power; not full resolved-water visual test')

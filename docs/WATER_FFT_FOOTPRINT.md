@@ -1,5 +1,7 @@
 # 水面为何会随镜头闪动 · Why a still lake can flicker
 
+> 本文记录当时的实现。[远浪更新](WATER_SWELL.md)已把 12 对长波接入正式管线。The [integrated swell](WATER_SWELL.md) now preserves the long subset of the 64 m tile.
+
 [中文](#水面上的一行像素) · [English](#one-row-of-water) · [Reproduce / 复现](#reproduce)
 
 ## 水面上的一行像素

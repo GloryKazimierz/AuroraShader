@@ -137,17 +137,43 @@ def capture(r,name,shift,seconds,field,camera):
     return dict(surface=record,scene=scene,shift=shift,seconds=seconds)
 
 
+def paired_fields(runner, compiler, baseline, candidate):
+    # The old and new graphs may use different layouts. Always run the
+    # candidate in the caller's scratch directory for subsequent readback.
+    from copy import copy
+    bind(baseline)
+    original = compute_sources()
+    bind(candidate)
+    same = original == compute_sources()
+    frames, times, driver = gallery.native_frames(runner, compiler, times=TIMES)
+    require(frames[0]['field'] != frames[1]['field'], 'Animated FFT field stopped')
+    if same:
+        return dict(baseline=frames, candidate=frames), times, driver, driver
+    previous = copy(runner)
+    previous.scratch = runner.scratch/'prior-graph'
+    previous.scratch.mkdir()
+    bind(baseline)
+    old, stamps, old_driver = gallery.native_frames(previous, compiler, times=TIMES)
+    bind(candidate)
+    require(times == stamps and driver['gl'] == old_driver['gl'], 'Mismatched clock or device')
+    for a, b in zip(old, frames):
+        for kind in ('seed', 'displacement', 'previous'):
+            require(a[kind] == b[kind], 'Swell changed '+kind)
+        for key, width in (('field', 128), ('moments', 2)):
+            require(len(a[key]) == len(b[key]) and
+                    all(left[:width] == right[:width] for left, right in zip(a[key], b[key])),
+                    'Swell changed an original '+key+' sample')
+    return dict(baseline=old, candidate=frames), times, driver, old_driver
+
+
 def acquire(r,cxx,baseline,candidate,camera):
     old=bind(baseline)
-    programs=compute_sources()
     new=bind(candidate)
-    require(compute_sources()==programs,'This test requires identical compute sources across builds')
-    fields,times,compute=gallery.native_frames(r,cxx,times=TIMES)
-    require(fields[0]['field']!=fields[1]['field'],'Animated FFT field stopped')
+    fields,times,compute,prior=paired_fields(r,cxx,baseline,candidate)
     frames={}
     for key,directory,digest in [('baseline',baseline,old),('candidate',candidate,new)]:
         require(bind(directory)==digest,'Shaders changed before capture')
-        frames[key]=[capture(r,key+'-'+label,shift,times[index],fields[index],camera)
+        frames[key]=[capture(r,key+'-'+label,shift,times[index],fields[key][index],camera)
                      for label,shift,index in (('start',0,0),('pan',1,0),('later',0,1))]
         require(gpu.shader_digest()==digest,'Shaders changed during capture')
     # Run all six frames through the same display transform without bloom.
@@ -159,7 +185,8 @@ def acquire(r,cxx,baseline,candidate,camera):
     for i,frame in enumerate(frame for group in frames.values() for frame in group):
         frame['display']=[row[i*W:i*W+W] for row in display]
     info=dict(baseline_sha256=old,shader_sha256=new,driver=r.gl,compute_driver=compute,
-              fft_times=times,variance=[[state['moments'][64][i][0] for i in (0,1)] for state in fields])
+              fft_times=times,baseline_compute=prior,
+              variance=[[m[0] for m in state['moments'][64]] for state in fields['candidate']])
     return frames,info
 
 # Discard the outer two rows/columns so neighboring samples never see a

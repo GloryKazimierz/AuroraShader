@@ -31,13 +31,22 @@ int main(int argc,char** argv){
         GLint invocations=0,shared=0,images=0,stageImages=0;
         glGetIntegerv(GL_MAX_COMPUTE_WORK_GROUP_INVOCATIONS,&invocations);glGetIntegerv(GL_MAX_COMPUTE_SHARED_MEMORY_SIZE,&shared);
         glGetIntegerv(GL_MAX_IMAGE_UNITS,&images);glGetIntegerv(GL_MAX_COMPUTE_IMAGE_UNIFORMS,&stageImages);
-        if(invocations<64 || shared<1536 || images<5 || stageImages<5 || info.maxTextureSize<128)throw Failure("limits","Insufficient spectral dynamics limits");
+        Program setup(gl),rows(gl),columns(gl),moments(gl);setup.buildCompute(argv[2]);rows.buildCompute(argv[3]);columns.buildCompute(argv[4]);moments.buildCompute(argv[5]);
+        // Both the archived two-band graph and the swell graph run through
+        // this harness. Inspect the linked program, including Iris-patched GLSL.
+        const bool swell = gl.GetUniformLocation(moments.id(),"waterFftOutput") >= 0;
+        const int fieldWidth = swell ? 192 : 128;
+        const int momentWidth = swell ? 3 : 2;
+        const GLuint momentGroups = swell ? 67u : 2u;
+        if(invocations<64 || shared<1536 || images<5 || stageImages<5 || info.maxTextureSize<fieldWidth)throw Failure("limits","Insufficient spectral dynamics limits");
         RenderObjects objects(gl);objects.inputs.resize(7);glGenTextures(7,objects.inputs.data());
         const GLenum formats[7]={GL_RG32F,GL_RGBA32F,GL_RGBA32F,GL_RG32F,GL_RG32F,GL_RG32F,GL_RGBA32F};
-        const int widths[7]={128,128,128,128,128,128,2},heights[7]={64,64,64,64,64,64,66};
+        const int widths[7]={128,128,fieldWidth,128,128,128,momentWidth},heights[7]={64,64,64,64,64,64,66};
+        size_t imageBytes = 0;
+        for(int i=0;i<7;++i)
+            imageBytes += static_cast<size_t>(widths[i])*heights[i]*(formats[i]==GL_RG32F ? 8 : 16);
         for(int i=0;i<7;++i){std::vector<float> zero(static_cast<size_t>(widths[i])*heights[i]*4,0.f);glBindTexture(GL_TEXTURE_2D,objects.inputs[i]);textureParameters();glTexImage2D(GL_TEXTURE_2D,0,formats[i],widths[i],heights[i],0,GL_RGBA,GL_FLOAT,zero.data());}
         glBindTexture(GL_TEXTURE_2D,0);checkGl("dynamics allocation");
-        Program setup(gl),rows(gl),columns(gl),moments(gl);setup.buildCompute(argv[2]);rows.buildCompute(argv[3]);columns.buildCompute(argv[4]);moments.buildCompute(argv[5]);
         auto image=[&](GLuint program,const char* name,int unit,int index,GLenum access){
             GLint location=gl.GetUniformLocation(program,name);if(location<0 || uniformType(gl,program,name)!=GL_IMAGE_2D)throw Failure("image",std::string("Missing/mistyped image: ")+name);
             bind(unit,objects.inputs[index],0,GL_FALSE,0,access,formats[index]);gl.Uniform1i(location,unit);
@@ -60,7 +69,8 @@ int main(int argc,char** argv){
             image(columns.id(),"waterFftDisplacementRows",2,3,GL_READ_ONLY);image(columns.id(),"waterFftDisplacement",3,4,GL_READ_WRITE);
             image(columns.id(),"waterFftPreviousDisplacement",4,5,GL_WRITE_ONLY);dispatch(2,64,1);sync();
             gl.UseProgram(moments.id());image(moments.id(),"waterFftMomentAtlas",0,6,GL_READ_WRITE);
-            time=gl.GetUniformLocation(moments.id(),"frameTimeCounter");if(time<0)throw Failure("uniform","Missing moment frame time");gl.Uniform1f(time,seconds);dispatch(2,1,1);sync();
+            if(swell)image(moments.id(),"waterFftOutput",1,2,GL_WRITE_ONLY);
+            time=gl.GetUniformLocation(moments.id(),"frameTimeCounter");if(time<0)throw Failure("uniform","Missing moment frame time");gl.Uniform1f(time,seconds);dispatch(momentGroups,1,1);sync();
         };
         std::vector<GLuint64> samples;
         if(timing){
@@ -91,10 +101,23 @@ int main(int argc,char** argv){
                 samples.push_back(ns);
             }
             // Check the last pass published a fresh frame after the timer stops.
-            std::vector<float> atlas(2*66*4);
+            const int stride = momentWidth*4;
+            std::vector<float> atlas(stride*66);
             glBindTexture(GL_TEXTURE_2D,objects.inputs[6]);glGetTexImage(GL_TEXTURE_2D,0,GL_RGBA,GL_FLOAT,atlas.data());
-            if(atlas[65*8]!=times[0]+30.f/60.f || atlas[65*8+2]!=1.f || atlas[64*8]<=0.f)
-                throw Failure("timing","The timed moment reduction did not publish the final field");
+            if(atlas[65*stride]!=times[0]+30.f/60.f || atlas[65*stride+2]!=1.f)
+                throw Failure("timing","The timed moment reduction did not publish the final frame");
+            for(int i=0;i<momentWidth;++i){
+                float power=atlas[64*stride+i*4];
+                if(!std::isfinite(power) || power<=0.f)
+                    throw Failure("timing","Missing slope power in band "+std::to_string(i));
+            }
+            // Reject a silent no-op in the extra 64 groups even if the first
+            // three groups successfully reduced the moments. Read outside queries.
+            std::vector<float> field(fieldWidth*64*4);
+            glBindTexture(GL_TEXTURE_2D,objects.inputs[2]);
+            glGetTexImage(GL_TEXTURE_2D,0,GL_RGBA,GL_FLOAT,field.data());
+            for(size_t i=3;i<field.size();i+=4)
+                if(field[i]!=1.f)throw Failure("timing","Incomplete spectral field");
             checkGl("timed spectral update");
         }
         if(!timing)for(size_t frame=0;frame<times.size();++frame){
@@ -107,7 +130,9 @@ int main(int argc,char** argv){
             }
         }
         gl.UseProgram(0);
-        std::cout<<"{\"ok\":true,\"gl\":"<<info.json()<<",\"frames\":"<<times.size()<<",\"image_bytes\":526400,\"peak_bound_images\":5,\"shared_bytes_per_fft_group\":1536,\"elapsed_nanoseconds\":[";
+        std::cout<<"{\"ok\":true,\"gl\":"<<info.json()<<",\"frames\":"<<times.size()<<",\"image_bytes\":"<<imageBytes
+                 <<",\"field_width\":"<<fieldWidth<<",\"moment_width\":"<<momentWidth<<",\"begin2_groups\":"<<momentGroups
+                 <<",\"peak_bound_images\":5,\"shared_bytes_per_fft_group\":1536,\"elapsed_nanoseconds\":[";
         for(size_t i=0;i<samples.size();++i){if(i)std::cout<<",";std::cout<<samples[i];}
         std::cout<<"]}"<<std::endl;
         return 0;

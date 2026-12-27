@@ -1,34 +1,39 @@
 """Production diagnostic scheduling and unchanged normal/legacy stages."""
 import hashlib,json,re
+import subprocess
+from functools import lru_cache
+from io import BytesIO
+from zipfile import ZipFile
 from itertools import product
 from compile_glsl import ROOT,SHADERS,expand
 
 # These are the only two existing diagnostic snapshots compiled with FFT.
-# Verify the full new stages first, then remove only the additive helper
-# and its call sites to keep both of the earlier golden checks intact.
+# Keep pre-centering, centered and swell signatures independently verifiable.
+# Read archived inputs directly instead of editing the selected GLSL backwards.
+PRE_CENTER = '8b5ab3e4f2f496ab680a0c50dd3f6e73b3480496'
+PRE_SWELL = '983975e659b16c7329af5b982f3a496951ca3349'
+SWELL_STAGES = {
+    'gbuffers_water.fsh': '85792f8d7decac829b3ea0d92b9ec21087934b4bb76c61c74c5537aad199c0d7',
+    'composite1.fsh': '29c97d1dea8090fb302ec399d86e7c11c22b54379d243fe70a212084ce221c2d',
+}
 CENTERED_STAGES = {
     'gbuffers_water.fsh': '35beba7f1145f05af56d3111c385c5e7efd38a87bf0257b90802b4825edc63eb',
     'composite1.fsh': '150f142a2c206c12ef440ac37e489db0fba3d077662296c22178c5349a97f7d4',
 }
 
 
-def previous_footprint(selected, program):
-    lines=selected.splitlines()
-    def remove(start,end):
-        if lines.count(start)!=1:
-            raise ValueError('Missing or repeated FFT footprint block in '+program)
-        i=lines.index(start)
-        del lines[i:lines.index(end,i)+1]
-    remove('bool waterFftCenteredFootprint(vec3 viewPoint, vec2 size, out vec2 dx, out vec2 dy) {','}')
-    if program=='gbuffers_water.fsh':
-        remove('vec2 centeredDx, centeredDy;','}')
-    else:
-        call='if (!waterFftCenteredFootprint(point, vec2(size), dx, dy))'
-        remove('if ((mat3(gbufferModelViewInverse) * point).y >= 0.0) return scene;',call)
-    return '\n'.join(lines)
+@lru_cache(maxsize=2)
+def archived_fft(revision):
+    data=subprocess.check_output(['git','-C',str(ROOT),'archive','--format=zip',revision,'shaders'])
+    with ZipFile(BytesIO(data)) as tree:
+        @lru_cache(None)
+        def resolve(path):
+            text=tree.read('shaders/'+path).decode('utf8').replace('\r\n','\n')
+            return re.sub(r'^#include "([^"]+)"\s*$',lambda m:resolve(m[1].lstrip('/')),text,flags=re.M)
+        return {program:resolve(program) for program in SWELL_STAGES}
 
 
-def stage_fingerprint(source,options,legacy_program=None,restore_footprint=False):
+def stage_fingerprint(source,options,legacy_program=None):
     from validate import select,semantic_lines
     starting={k:'1' for k,v in options.items() if k.startswith('IRIS_FEATURE_') and v}
     if legacy_program:
@@ -36,8 +41,6 @@ def stage_fingerprint(source,options,legacy_program=None,restore_footprint=False
         selected,macros=legacy_selection(legacy_program,source,options,starting)
     else:
         selected,macros=select(source,options,starting)
-    if restore_footprint:
-        selected=previous_footprint(selected,legacy_program)
     words=set(re.findall(r'\b\w+\b',selected))
     payload=dict(lines=semantic_lines(selected),macros={k:macros[k] for k in sorted(words) if k in macros})
     return hashlib.sha256(json.dumps(payload,sort_keys=True,separators=(',',':')).encode('utf-8')).hexdigest()
@@ -57,9 +60,11 @@ def diagnostic_tests():
         source=expand(SHADERS/name)
         live=stage_fingerprint(source,options,legacy_program=name)
         if name in CENTERED_STAGES and options.get('WATER_FFT') and options.get('IRIS_FEATURE_COMPUTE_SHADERS') and options.get('IRIS_FEATURE_CUSTOM_IMAGES'):
-            require(live==CENTERED_STAGES[name],'Centered FFT stage changed: '+name)
+            require(live==SWELL_STAGES[name],'Swell FFT stage changed: '+name)
+            centered=stage_fingerprint(archived_fft(PRE_SWELL)[name],options,name)
+            require(centered==CENTERED_STAGES[name],'Centered FFT stage changed: '+name)
             checked.add(name)
-            live=stage_fingerprint(source,options,legacy_program=name,restore_footprint=True)
+            live=stage_fingerprint(archived_fft(PRE_CENTER)[name],options,name)
         require(live==case['sha256'],'Diagnostic changed normal/legacy stage '+name+str(case['options']))
     require(checked==set(CENTERED_STAGES),'Missing centered spectral diagnostic cases')
     options=option_definitions(ROOT);defaults={k:v['default'] for k,v in options.items()}
@@ -103,7 +108,7 @@ def diagnostic_tests():
         scheduled=bool(support and optics and style and not debug)
         require((props.get('program.composite1.enabled','true')=='true')==scheduled,'Diagnostic4 changed native scheduling')
         evidence_checks+=1
-    print(f'PASS: {len(fixture["stages"])} pinned normal/legacy stage comparisons, plus two centered FFT stages, {checks} auxiliary scheduling and {evidence_checks} existing-evidence cases')
+    print(f'PASS: {len(fixture["stages"])} pinned normal/legacy stage comparisons, plus two centered and two swell FFT stages, {checks} auxiliary scheduling and {evidence_checks} existing-evidence cases')
     return dict(pinned_stages=len(fixture['stages']),routing_cases=checks,evidence_cases=evidence_checks)
 
 if __name__=='__main__':diagnostic_tests()

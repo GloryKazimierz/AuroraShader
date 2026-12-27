@@ -1,0 +1,192 @@
+{
+  "ok": true,
+  "shader_digest": "fb9901cf2aabf82d12ce2b0924637925077baa4b2804880f8e21858a0e4ad2f5",
+  "temporary_begin_sha256": "00fb695302f5cbade2b20951878200300f8698bf916a47d01170cc2aa55c9024",
+  "field_tiles": 3,
+  "production_band_checked": true,
+  "scope": "Native full and masked FFT. CPU slope mixing and variance. No draw, Iris or timing.",
+  "device": {
+    "vendor": "Intel",
+    "renderer": "Intel(R) Iris(R) Xe Graphics",
+    "version": "4.3.0 - Build 31.0.101.3962",
+    "glsl_version": "4.30 - Build 31.0.101.3962",
+    "major": 4,
+    "minor": 3,
+    "profile_mask": 2,
+    "profile": "compatibility",
+    "max_texture_size": 16384,
+    "max_texture_units": 32,
+    "max_draw_buffers": 8,
+    "max_color_attachments": 8
+  },
+  "mask": "cascade 1, 4 < nx^2+nz^2 <= 10, 12 Hermitian pairs",
+  "footprints_m_per_pixel": [
+    2.0,
+    3.0,
+    3.5,
+    4.0,
+    6.0,
+    8.0,
+    12.0
+  ],
+  "bilinear_phases": [
+    [
+      0.0,
+      0.0
+    ],
+    [
+      0.19,
+      0.76
+    ],
+    [
+      0.5,
+      0.5
+    ]
+  ],
+  "frames": [
+    {
+      "seconds": 0.0,
+      "max_short_cascade_delta": 0.0,
+      "raw_power": 0.0016648636665195227,
+      "band_power": 0.0006288277800194919,
+      "full": {
+        "max_height_error": 6.390366757980118e-08,
+        "max_slope_vector_error": 3.5013942468560726e-08,
+        "max_moment_error": 9.38341615779742e-11
+      },
+      "band": {
+        "max_height_error": 4.0903839482187056e-08,
+        "max_slope_vector_error": 1.740262033760636e-08,
+        "max_moment_error": 2.6571615242311497e-11
+      },
+      "production_band": {
+        "max_height_error": 6.144261631424452e-08,
+        "max_slope_vector_error": 1.317196297044116e-08,
+        "max_moment_error": 2.6571615242311497e-11,
+        "max_masked_height_delta": 6.146728992462158e-08,
+        "max_masked_slope_vector_delta": 2.1741944420950026e-08,
+        "max_masked_moment_delta": 6.366462912410498e-12
+      },
+      "production_power": {
+        "max_retained_and_missing_power_error": 1.1062504059501654e-10,
+        "max_error_if_cross_term_omitted": 0.00031441386358543964,
+        "retained_fraction_by_footprint": {
+          "2.0": 0.9723889495260958,
+          "3.0": 0.5233391129258655,
+          "3.5": 0.3882733496722832,
+          "4.0": 0.3736558476975106,
+          "6.0": 0.30889024557375144,
+          "8.0": 0.05377434284341071,
+          "12.0": 0.0
+        }
+      },
+      "max_retained_and_missing_power_error": 1.1062504059501654e-10,
+      "max_error_if_cross_term_omitted": 0.0003144138376192611,
+      "retained_fraction_by_footprint": {
+        "2.0": 0.9723889495260958,
+        "3.0": 0.5233390975024198,
+        "3.5": 0.38827332286444455,
+        "4.0": 0.37365581550463867,
+        "6.0": 0.3088902189608556,
+        "8.0": 0.053774338210402686,
+        "12.0": 0.0
+      }
+    },
+    {
+      "seconds": 17.0,
+      "max_short_cascade_delta": 0.0,
+      "raw_power": 0.0020420271903276443,
+      "band_power": 0.001048426958732307,
+      "full": {
+        "max_height_error": 4.975356709679968e-07,
+        "max_slope_vector_error": 1.7377744448685146e-07,
+        "max_moment_error": 1.7790457371158475e-09
+      },
+      "band": {
+        "max_height_error": 3.6663211863685596e-07,
+        "max_slope_vector_error": 9.3390798366508e-08,
+        "max_moment_error": 1.406945468766449e-09
+      },
+      "production_band": {
+        "max_height_error": 3.964344410245513e-07,
+        "max_slope_vector_error": 9.503945750349405e-08,
+        "max_moment_error": 1.406945468766449e-09,
+        "max_masked_height_delta": 8.940696716308594e-08,
+        "max_masked_slope_vector_delta": 2.7690210840326745e-08,
+        "max_masked_moment_delta": 1.4551915228366852e-11
+      },
+      "production_power": {
+        "max_retained_and_missing_power_error": 1.140079775377445e-10,
+        "max_error_if_cross_term_omitted": 0.000524213494862409,
+        "retained_fraction_by_footprint": {
+          "2.0": 0.9758231782426958,
+          "3.0": 0.6245975597283888,
+          "3.5": 0.5189554813499997,
+          "4.0": 0.5075223573329399,
+          "6.0": 0.41955373255031103,
+          "8.0": 0.07303962031396137,
+          "12.0": 0.0
+        }
+      },
+      "max_retained_and_missing_power_error": 1.140079775377445e-10,
+      "max_error_if_cross_term_omitted": 0.000524213474009032,
+      "retained_fraction_by_footprint": {
+        "2.0": 0.9758231782426958,
+        "3.0": 0.6245975496646623,
+        "3.5": 0.5189554653526648,
+        "4.0": 0.5075223389038862,
+        "6.0": 0.4195537173155574,
+        "8.0": 0.07303961766176062,
+        "12.0": 0.0
+      }
+    },
+    {
+      "seconds": 113.0,
+      "max_short_cascade_delta": 0.0,
+      "raw_power": 0.001676448155194521,
+      "band_power": 0.0006797962123528123,
+      "full": {
+        "max_height_error": 1.844793292108196e-06,
+        "max_slope_vector_error": 7.234127353462665e-07,
+        "max_moment_error": 1.2661615293556305e-09
+      },
+      "band": {
+        "max_height_error": 9.094737062897984e-07,
+        "max_slope_vector_error": 2.2765491981671508e-07,
+        "max_moment_error": 2.7923528231419553e-09
+      },
+      "production_band": {
+        "max_height_error": 9.20144358262931e-07,
+        "max_slope_vector_error": 2.3155215570093418e-07,
+        "max_moment_error": 2.7923528231419553e-09,
+        "max_masked_height_delta": 8.940696716308594e-08,
+        "max_masked_slope_vector_delta": 2.7120522742273353e-08,
+        "max_masked_moment_delta": 1.2732925824820995e-11
+      },
+      "production_power": {
+        "max_retained_and_missing_power_error": 4.204238053615722e-11,
+        "max_error_if_cross_term_omitted": 0.000339898138556731,
+        "retained_fraction_by_footprint": {
+          "2.0": 0.9747222556123685,
+          "3.0": 0.5444265731270108,
+          "3.5": 0.41500170141944276,
+          "4.0": 0.40099468162000496,
+          "6.0": 0.3314904515548859,
+          "8.0": 0.05770878636235022,
+          "12.0": 0.0
+        }
+      },
+      "max_retained_and_missing_power_error": 3.3941273294528507e-11,
+      "max_error_if_cross_term_omitted": 0.00033989813606164073,
+      "retained_fraction_by_footprint": {
+        "2.0": 0.9747222556123685,
+        "3.0": 0.5444265716411578,
+        "3.5": 0.4150016978646437,
+        "4.0": 0.40099467684264334,
+        "6.0": 0.3314904476055823,
+        "8.0": 0.05770878567482035,
+        "12.0": 0.0
+      }
+    }
+  ]
+}

@@ -1,7 +1,8 @@
-"""Validate a possible FFT long-wave split on the native seven-image graph.
+"""Validate the native long-wave field against an independently masked FFT.
 
-This is a feasibility test. Only the second, temporary GPU run masks H(k,t).
-The first run uses untouched production compute programs. Mixing and the
+Only the second, temporary GPU run masks H(k,t). The first run uses
+untouched production compute programs. With the old two-tile layout,
+the masked pass alone supplies the low band. Mixing and the
 missing-power check use CPU arithmetic on native GPU fields. No material draw,
 live Iris test, temporal stability check or performance measurement is made.
 """
@@ -35,7 +36,24 @@ MASK = """// Test only. Preserve C0 and mask conjugate pairs of C1 together.
     """
 
 
+def tile_count(driver):
+    # Match the declared dimensions as well as the size actually allocated by
+    # the driver harness. A missing third tile must not silently pass as legacy.
+    sizes = {}
+    for line in (glsl.SHADERS/'shaders.properties').read_text(encoding='utf8').splitlines():
+        key, _, value = line.partition('=')
+        if key.strip() in ('image.waterFftOutput', 'image.waterFftMomentAtlas'):
+            sizes[key.strip()] = tuple(map(int, value.split()[-2:]))
+    for tiles, size in ((2, 526400), (3, 592992)):
+        if (sizes.get('image.waterFftOutput') == (N*tiles, N) and
+                sizes.get('image.waterFftMomentAtlas') == (tiles, N+2)):
+            gpu.require(driver['image_bytes'] == size, 'FFT allocation differs from pack layout')
+            return tiles
+    raise RuntimeError('Unexpected spectral atlas layout')
+
+
 def masked_run(context, times, driver):
+    tiles = tile_count(driver)
     scratch = context.scratch
     source = (scratch/'begin.comp').read_text(encoding='utf-8')
     gpu.require(source.count(ANCHOR) == 1, 'Review the H(k,t) injection point')
@@ -52,14 +70,20 @@ def masked_run(context, times, driver):
     info = json.loads(result.stdout)
     gpu.require(info['ok'] and info['frames'] == len(times) and info['gl'] == driver['gl'],
                 'Unexpected filtered compute device or frame count')
+    gpu.require(info['image_bytes'] == driver['image_bytes'], 'Different masked FFT layout')
+    shapes = (('seed', 2*N, N), ('field', tiles*N, N), ('moments', tiles, N+2))
     frames = [{name: gallery.read_field(images/f'{name}-{i}.raw', w, h)
-               for name,w,h in (('seed',128,64), ('field',128,64), ('moments',2,66))}
+               for name,w,h in shapes}
               for i in range(len(times))]
     return frames, hashlib.sha256(masked.encode()).hexdigest()
 
 
-def slopes(field):
-    return [[complex(pixel[1],pixel[2]) for pixel in row[N:]] for row in field]
+def tile(field, index):
+    return [row[index*N:(index+1)*N] for row in field]
+
+
+def slopes(image):
+    return [[complex(pixel[1], pixel[2]) for pixel in row] for row in image]
 
 
 def power_check(full, low, moment, cut):
@@ -91,11 +115,27 @@ def power_check(full, low, moment, cut):
                 retained_fraction_by_footprint=power)
 
 
+def dft_check(image, field, moments, oracle, height_oracle, expected):
+    error = max(abs(a-b) for u,v in zip(field,oracle) for a,b in zip(u,v))
+    height_error = max(abs(p[0]-z) for u,v in zip(image,height_oracle) for p,z in zip(u,v))
+    moment_error = max(abs(a-b) for a,b in zip(moments,expected))
+    gpu.require(error < 2.e-5 and height_error < 2.e-5 and moment_error < 2.e-7,
+                'Independent DFT mismatch: '+str((height_error,error,moment_error)))
+    return dict(max_height_error=height_error, max_slope_vector_error=error,
+                max_moment_error=moment_error)
+
+
 def inspect_frame(seconds, base, masked):
     gpu.require(base['seed'] == masked['seed'], 'Native seed differs between runs')
-    gpu.require(all(gallery.finite_image(image) for image in masked.values()),
-                'Nonfinite filtered field')
-    gpu.require(all(v[3] == 1. for row in masked['field'] for v in row), 'Invalid slope tag')
+    tiles = len(base['moments'][64])
+    gpu.require(tiles in (2, 3), 'Unexpected moment count')
+    for frame in (base, masked):
+        for name, w, h in (('seed', 2*N, N), ('field', tiles*N, N), ('moments', tiles, N+2)):
+            image = frame[name]
+            gpu.require(len(image) == h and all(len(row) == w for row in image),
+                        'Wrong atlas dimensions for '+name)
+            gpu.require(gallery.finite_image(image), 'Nonfinite '+name+' image')
+        gpu.require(all(v[3] == 1. for row in frame['field'] for v in row), 'Invalid slope tag')
     c0_delta = max(abs(v-w) for a,b in zip(base['field'],masked['field'])
                    for u,t in zip(a[:N],b[:N]) for v,w in zip(u,t))
     gpu.require(c0_delta < 1.e-6, 'C0 changed during C1 isolation')
@@ -108,18 +148,37 @@ def inspect_frame(seconds, base, masked):
         return [[v if 4 < min(x,N-x)**2+min(y,N-y)**2 <= 10 else 0j
                  for x,v in enumerate(row)] for y,row in enumerate(matrix)]
 
-    raw, band = slopes(base['field']), slopes(masked['field'])
+    full_tile = tile(base['field'], 1)
+    low_tile = tile(masked['field'], 1)
+    raw, band = slopes(full_tile), slopes(low_tile)
     m0, m1 = base['moments'][64][1], masked['moments'][64][1]
     result = dict(seconds=seconds, max_short_cascade_delta=c0_delta, raw_power=m0[0],
                   band_power=m1[0])
     gpu.require(0 < m1[0] < m0[0], 'Missing or empty isolated band')
-    for name,field,moments,coeff,ht in (('full',raw,m0,frequency,heights),
-                                        ('band',band,m1,select(frequency),select(heights))):
+    for name, image, field, moments, coeff, ht in (
+            ('full', full_tile, raw, m0, frequency, heights),
+            ('band', low_tile, band, m1, select(frequency), select(heights))):
         oracle = fft.inverse_dft2(coeff)
-        error = max(abs(a-b) for u,v in zip(field,oracle) for a,b in zip(u,v))
-        moment_error = max(abs(a-b) for a,b in zip(moments,spectral_moments(ht,1)))
-        gpu.require(error < 2.e-5 and moment_error < 2.e-7, 'Independent DFT mismatch')
-        result[name] = dict(max_slope_vector_error=error,max_moment_error=moment_error)
+        height_oracle = fft.inverse_dft2(ht)
+        expected = spectral_moments(ht, 1)
+        result[name] = dft_check(image, field, moments, oracle, height_oracle, expected)
+        if name == 'band' and tiles == 3:
+            # Compare the unmodified production atlas against the ordinary
+            # long cascade of the second run, never its own auxiliary tile.
+            stored = tile(base['field'], 2)
+            sparse = slopes(stored)
+            summary = base['moments'][64][2]
+            gpu.require(0 < summary[0] < m0[0], 'Empty or invalid production low-band energy')
+            checks = dft_check(stored, sparse, summary, oracle, height_oracle, expected)
+            h_delta = max(abs(a[0]-b[0]) for u,v in zip(stored, low_tile) for a,b in zip(u,v))
+            s_delta = max(abs(a-b) for u,v in zip(sparse, band) for a,b in zip(u,v))
+            m_delta = max(abs(a-b) for a,b in zip(summary, m1))
+            gpu.require(h_delta < 2.e-6 and s_delta < 2.e-6 and m_delta < 1.e-8,
+                        'Production swell differs from masked GPU FFT: '+str((h_delta, s_delta, m_delta)))
+            checks.update(max_masked_height_delta=h_delta, max_masked_slope_vector_delta=s_delta,
+                          max_masked_moment_delta=m_delta)
+            result['production_band'] = checks
+            result['production_power'] = power_check(raw, sparse, m0, summary)
     result.update(power_check(raw,band,m0,m1))
     return result
 
@@ -144,10 +203,17 @@ def main():
             os.environ, TMP=scratch, TEMP=scratch, TMPDIR=scratch))
         full, times, driver = gallery.native_frames(context,compiler,times=TIMES)
         band, patch_hash = masked_run(context,times,driver)
+        tiles = tile_count(driver)
+        gpu.require(len(times) == len(full) == len(band) == len(TIMES), 'Incomplete FFT captures')
         data = [inspect_frame(t,a,b) for t,a,b in zip(times,full,band)]
-        gpu.require(band[0]['field'] != band[1]['field'], 'Isolated field stopped moving')
+        gpu.require(all(('production_band' in row) == (tiles == 3) for row in data),
+                    'Wrong production atlas readback')
+        gpu.require(tile(band[0]['field'], 1) != tile(band[1]['field'], 1), 'Isolated field stopped moving')
+        if tiles == 3:
+            gpu.require(tile(full[0]['field'], 2) != tile(full[1]['field'], 2), 'Production swell stopped moving')
         gpu.require(digest == gpu.shader_digest(), 'Shader sources changed during capture')
     report = dict(ok=True, shader_digest=digest, temporary_begin_sha256=patch_hash,
+                  field_tiles=tiles, production_band_checked=tiles == 3,
                   scope='Native full and masked FFT. CPU slope mixing and variance. No draw, Iris or timing.',
                   device=driver['gl'], mask='cascade 1, 4 < nx^2+nz^2 <= 10, 12 Hermitian pairs',
                   footprints_m_per_pixel=PITCHES, bilinear_phases=PHASES, frames=data)

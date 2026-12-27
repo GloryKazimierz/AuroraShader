@@ -7,7 +7,7 @@ import tempfile
 
 from compile_glsl import ROOT
 import render_water_bench as bench
-from render_water_fft_gallery import native_frames
+from render_water_fft_gallery import native_frames, read_field
 from validate_gpu import Runner, half, require, shader_digest, write_text
 from validate_gpu_depth import matrix_uniform
 from validate_gpu_water_transport import FORMATS
@@ -42,13 +42,13 @@ def capture(runner, scene, options, common, frame, bound, vertex):
               ('depthtex2',scene['depth'],'R32F'),('colortex15',[[(0.,)*4]*16 for _ in range(2)],'RGBA32F'),
               ('waterFftOutputSampler',frame['field'],'RGBA32F'),*bound]
     _,fragment=runner.pair('gbuffers_water',options)
-    draws=[runner.render('Aurora Coast water capture',(vertex,fragment),WIDTH,HEIGHT,textures,common,
+    native=runner.render('Aurora Coast water capture',(vertex,fragment),WIDTH,HEIGHT,textures,common,
                          optional=[k for k,_,_ in common],storage='RGBA16F',
-                         extra_targets=((1,1,'RGBA32F'),(2,2,'RGBA8')),read_target=slot) for slot in range(3)]
-    native,record,owner=draws
+                         extra_targets=((1,1,'RGBA32F'),(2,2,'RGBA8')),capture_all=True)
+    record,owner=[read_field(Path(str(runner.last_output)+'.slot'+str(i)),WIDTH,HEIGHT) for i in (1,2)]
     # A valid zero-gradient FFT field, with all other capture inputs unchanged.
     # This catches silent fallback to the independent six-wave approximation.
-    zero_spectral=[[(0.,0.,0.,1.)]*128 for _ in range(64)]
+    zero_spectral=[[(0.,0.,0.,1.)]*len(row) for row in frame['field']]
     calm_textures=[(k,zero_spectral if k=='waterFftOutputSampler' else v,fmt) for k,v,fmt in textures]
     calm=runner.render('zero FFT slope control',(vertex,fragment),WIDTH,HEIGHT,calm_textures,common,
                        optional=[k for k,_,_ in common],extra_targets=((1,1,'RGBA32F'),(2,2,'RGBA8')),read_target=1)
@@ -100,9 +100,12 @@ def compare(runner,cxx):
     bounds=runner.render('Reflection bounds',runner.pair('deferred1',options),WIDTH//8,HEIGHT//8,bound,
                          [('gbufferProjectionInverse',*common['gbufferProjectionInverse'])],storage='R32F')
     bound.append(('colortex10',bounds,'R32F'))
+    # The overhead fixture has opaque geometry only, no marked waterfall contacts.
+    blank=[[(0.,)*4]*len(row) for row in shadow[1]]
+    bound.extend([shadow,('shadowtex0',shadow[1],'R32F'),('shadowcolor0',blank,'R32F')])
     vertex=runner.scratch/'water-plane.vert'
-    declarations='out vec2 lmcoord,texcoord;out vec4 glcolor;out vec3 normalView;flat out int waterSurface;out float waterInterfaceHeight;'
-    assignments='texcoord=gl_MultiTexCoord0.xy;lmcoord=vec2(.5/16.,15.5/16.);glcolor=vec4(1);normalView=benchNormal;waterSurface=1;waterInterfaceHeight=.875;'
+    declarations='out vec2 lmcoord,texcoord;out vec4 glcolor;out vec3 normalView;flat out int waterSurface;out float waterInterfaceHeight;out vec2 waterImpactEvidence;'
+    assignments='texcoord=gl_MultiTexCoord0.xy;lmcoord=vec2(.5/16.,15.5/16.);glcolor=vec4(1);normalView=benchNormal;waterSurface=1;waterInterfaceHeight=.875;waterImpactEvidence=vec2(0.0);'
     write_text(vertex,bench.WATER_VERTEX.replace('void main() {',declarations+'\nvoid main() {'+assignments))
     results=[]; effects=[]; normals=[]; sheet=[]
     water=[(x,y) for y,row in enumerate(scene['mask']) for x,p in enumerate(row) if p[0]]
@@ -112,7 +115,7 @@ def compare(runner,cxx):
         bindings=[(k,typ,v) for k,(typ,v) in common.items()]
         base,front,record,owner,flat=capture(runner,scene,options,bindings,frame,bound,vertex)
         normals.append([record[y][x][:3] for x,y in water])
-        fields=[*bound,shadow,('colortex0',base,'RGBA16F'),('depthtex0',front,'R32F'),('colortex8',owner,'RGBA8'),
+        fields=[*bound,('colortex0',base,'RGBA16F'),('depthtex0',front,'R32F'),('colortex8',owner,'RGBA8'),
                 ('colortex9',[[(.25,0.,0.,1.)]*WIDTH for _ in range(HEIGHT)],FORMATS['colortex9']),
                 ('waterFftMomentSampler',frame['moments'],'RGBA32F'),('waterFftPreviousDisplacementSampler',frame['previous'],'RG32F'),
                 ('waterFftDisplacementSampler',frame['displacement'],'RG32F')]

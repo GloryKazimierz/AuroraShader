@@ -1,0 +1,51 @@
+{
+  "size": [
+    33,
+    33
+  ],
+  "probe": [
+    16,
+    30
+  ],
+  "draws": 5,
+  "cases": {
+    "flat": {
+      "pitch_deg": 28.0,
+      "surface_tilt_deg": 0.0,
+      "probe_height_m": -3.9999290679067254,
+      "probe_rgb_delta": 124.86407294869423,
+      "below_eye_pixels": 1089,
+      "above_eye_pixels": 0,
+      "below_eye_max_delta": 213.61275306344032,
+      "above_eye_max_delta": 0.0
+    },
+    "incline": {
+      "pitch_deg": 18.3,
+      "surface_tilt_deg": 9.7,
+      "probe_height_m": 2.052839155521445,
+      "probe_rgb_delta": 0.0,
+      "below_eye_pixels": 924,
+      "above_eye_pixels": 165,
+      "below_eye_max_delta": 37.912973552942276,
+      "above_eye_max_delta": 0.0,
+      "unguarded_probe_rgb_delta": 110.71577277779579
+    }
+  },
+  "scope": "Native composite1, synthetic perspective depths and FFT moments. One in-memory guard removal. No Minecraft or Iris execution.",
+  "ok": true,
+  "shader_sha256": "fb9901cf2aabf82d12ce2b0924637925077baa4b2804880f8e21858a0e4ad2f5",
+  "gl": {
+    "vendor": "Intel",
+    "renderer": "Intel(R) Iris(R) Xe Graphics",
+    "version": "3.3.0 - Build 31.0.101.3962",
+    "glsl_version": "3.30 - Build 31.0.101.3962",
+    "major": 3,
+    "minor": 3,
+    "profile_mask": 2,
+    "profile": "compatibility",
+    "max_texture_size": 16384,
+    "max_texture_units": 32,
+    "max_draw_buffers": 8,
+    "max_color_attachments": 8
+  }
+}

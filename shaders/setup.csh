@@ -13,7 +13,7 @@ void main(){
     if(any(notEqual(imageSize(waterSpectrumSeed),ivec2(128,64)))
        || any(notEqual(imageSize(waterFftDisplacement),ivec2(128,64)))
        || any(notEqual(imageSize(waterFftPreviousDisplacement),ivec2(128,64)))
-       || any(notEqual(imageSize(waterFftMomentAtlas),ivec2(2,66)))
+       || any(notEqual(imageSize(waterFftMomentAtlas),ivec2(3,66)))
        || any(greaterThanEqual(atlas,ivec2(128,64))))return;
     int cascade=atlas.x/64;ivec2 pixel=ivec2(atlas.x&63,atlas.y);
     // Independent CPU normalization targets height RMS .035/.12m before the
@@ -23,7 +23,7 @@ void main(){
     imageStore(waterSpectrumSeed,atlas,vec4(seed,0,1));
     imageStore(waterFftDisplacement,atlas,vec4(0));
     imageStore(waterFftPreviousDisplacement,atlas,vec4(0));
-    if(atlas.x<2){
+    if(atlas.x<3){
         imageStore(waterFftMomentAtlas,atlas,vec4(0));
         if(atlas.y==0){imageStore(waterFftMomentAtlas,ivec2(atlas.x,64),vec4(0));imageStore(waterFftMomentAtlas,ivec2(atlas.x,65),vec4(0));}
     }

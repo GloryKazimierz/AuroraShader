@@ -15,7 +15,7 @@ void main(){
     if(any(notEqual(imageSize(waterSpectrumSeed),ivec2(128,64)))
         || any(notEqual(imageSize(waterFftRows),ivec2(128,64)))
         || any(notEqual(imageSize(waterFftDisplacementRows),ivec2(128,64)))
-        || any(notEqual(imageSize(waterFftMomentAtlas),ivec2(2,66))))return;
+        || any(notEqual(imageSize(waterFftMomentAtlas),ivec2(3,66))))return;
     int lane=int(gl_LocalInvocationID.x),cascade=int(gl_WorkGroupID.x),row=int(gl_WorkGroupID.y);
     int source=int(bitfieldReverse(uint(lane))>>26u);ivec2 p=ivec2(source,row);
     ivec2 offset=ivec2(cascade*64,0),opposite=ivec2((-source)&63,(-row)&63);
@@ -38,6 +38,12 @@ void main(){
     vec2 displacementZ=length(wave)>0.0?slopeZ/length(wave):vec2(0);
     fftDisplacement[lane]=displacementX+vec2(-displacementZ.y,displacementZ.x);
     float energy=dot(wave,wave)*dot(height,height)/16777216.0;
+    // Keep the long layer intact. The spare column holds its lowest signed
+    // modes for begin2, using the exact same seed, phase and time as the FFT.
+    // One writer per slot. Z accounts for both members of a conjugate pair.
+    int mx = source < 32 ? source : source - 64;
+    if (cascade == 1 && row < 4 && abs(mx) <= 3)
+        imageStore(waterFftMomentAtlas, ivec2(2, 7*row+mx+3), vec4(height, 2.0*energy, 0.0));
     vec2 attenuation=vec2(1)-cos(WATER_FFT_TAU*vec2(p)/64.0);
     vec4 moment=energy*vec4(1,attenuation,attenuation.x*attenuation.y);
     fftValues[lane]=vec4(height,slopeX+vec2(-slopeZ.y,slopeZ.x));barrier();

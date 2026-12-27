@@ -13,7 +13,7 @@ shared vec4 fftValues[64];
 shared vec2 fftDisplacement[64];
 void main(){
     if(any(notEqual(imageSize(waterFftRows),ivec2(128,64)))
-        || any(notEqual(imageSize(waterFftOutput),ivec2(128,64)))
+        || any(notEqual(imageSize(waterFftOutput),ivec2(192,64)))
         || any(notEqual(imageSize(waterFftDisplacementRows),ivec2(128,64)))
         || any(notEqual(imageSize(waterFftDisplacement),ivec2(128,64)))
         || any(notEqual(imageSize(waterFftPreviousDisplacement),ivec2(128,64))))return;

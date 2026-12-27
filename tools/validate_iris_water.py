@@ -22,6 +22,11 @@ class WaterDirectives {
     public static void main(String[] args) throws Exception {
         Path root = Path.of(args[0]);
         String properties = Files.readString(Path.of(args[1]));
+        // The same parser exercises the original graph and the same-frame swell extension.
+        String begin2 = JcppProcessor.glslPreprocessSource(Files.readString(root.resolve("begin2.csh")),List.of());
+        boolean swell = java.util.regex.Pattern.compile("\\bimage2D\\s+waterFftOutput\\b").matcher(begin2).find();
+        var dispatch = Map.of("setup.csh","ivec3(16,8,1)", "begin.csh","ivec3(2,64,1)",
+                              "begin1.csh","ivec3(2,64,1)", "begin2.csh",swell?"ivec3(67,1,1)":"ivec3(2,1,1)");
         int programs = 0, settings = 0;
         for (String line : Files.readAllLines(root.resolve("cases.tsv"))) {
             String[] c = line.split("\t");
@@ -59,7 +64,9 @@ class WaterDirectives {
                                       "waterFftPreviousDisplacement","rg rg32f","waterFftMomentAtlas","rgba rgba32f").entrySet()) {
                     boolean moments=image.getKey().equals("waterFftMomentAtlas");
                     var sampler=moments?"waterFftMomentSampler":image.getKey()+"Sampler";
-                    var required=sampler+" "+image.getValue()+" float false false "+(moments?"2 66":"128 64");
+                    String extent = moments ? (swell?"3 66":"2 66")
+                                            : (swell && image.getKey().equals("waterFftOutput")?"192 64":"128 64");
+                    var required=sampler+" "+image.getValue()+" float false false "+extent;
                     if (!Objects.equals(props.getProperty("image."+image.getKey()),active?required:null))
                         throw new AssertionError("Compute image declaration "+line+" "+image.getKey());
                 }
@@ -70,7 +77,7 @@ class WaterDirectives {
                 var source=JcppProcessor.glslPreprocessSource(Files.readString(root.resolve(c[1])),List.of());
                 var groups=ConstDirectiveParser.findDirectives(source).stream()
                     .filter(d->d.getKey().equals("workGroups")).map(d->d.getValue().replaceAll("\\s+","")).toList();
-                if (!groups.equals(List.of(c[2])) || !source.contains("imageStore("))
+                if (!groups.equals(List.of(dispatch.get(c[1]))) || !source.contains("imageStore("))
                     throw new AssertionError("Iris FFT workGroups or output missing: "+c[1]+" "+groups);
                 programs++;
                 continue;
@@ -315,10 +322,10 @@ def verify(work, iris_jar, slf4j_jar, fastutil_jar):
         active=bool(compute and images and fft and detail and waves)
         lines.append(['fft_settings',str(int(active)),*(f'{k}={v}' for k,v in opts.items())])
         if active:
-            for program,groups in [('setup','ivec3(16,8,1)'),('begin','ivec3(2,64,1)'),('begin1','ivec3(2,64,1)'),('begin2','ivec3(2,1,1)')]:
+            for program in ('setup','begin','begin1','begin2'):
                 name=program+'.csh'
                 (work/name).write_text(configure(expand(SHADERS/name),opts),encoding='utf-8')
-                lines.append(['fft_compute',name,groups])
+                lines.append(['fft_compute',name])
     for mode,support,optics,style,hdr,debug in product((0,1),repeat=6):
         opts=dict(WATER_TEMPORAL=mode,WATER_OPTICS=optics,WATER_STYLE=style,SCENE_COLOR_MODE=hdr,DEBUG_VIEW=debug*8)
         opts[FEATURE]=bool(support)

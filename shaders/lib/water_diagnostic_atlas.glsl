@@ -40,8 +40,8 @@ vec3 waterDiagnosticAtlas(vec2 uv) {
 #if WATER_FFT == 0 || WATER_WAVES == 0 || WATER_SURFACE_DETAIL == 0
     return disabled;
 #elif defined(AURORA_WATER_FFT_ACTIVE)
-    if (any(notEqual(textureSize(waterFftOutputSampler,0),ivec2(128,64))) ||
-        any(notEqual(textureSize(waterFftMomentSampler,0),ivec2(2,66)))) return missing;
+    if (any(notEqual(textureSize(waterFftOutputSampler,0),ivec2(192,64))) ||
+        any(notEqual(textureSize(waterFftMomentSampler,0),ivec2(3,66)))) return missing;
     vec4 stamp = texelFetch(waterFftMomentSampler,ivec2(0,65),0);
     if (stamp.z != 1.0 || stamp.x != frameTimeCounter || isnan(stamp.x) || isinf(stamp.x) || stamp.x < 0.0) return missing;
     ivec2 point = min(ivec2(uv * 64.0),ivec2(63));

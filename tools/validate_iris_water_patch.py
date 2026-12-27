@@ -305,7 +305,15 @@ def compute_comparison(location, binary, environment):
     field=(fields["patched"]/"field-1.raw").read_bytes()
     pixels=list(struct.iter_unpack("<4f",field))
     require(max(abs(p[0]) for p in pixels)>1e-3 and all(p[3]==1 for p in pixels),"Patched field inactive")
-    return dict(gl=driver["gl"],frames=[0,17],component_max_abs_error=maxima,readback_sha256=readbacks,peak_height=max(abs(p[0]) for p in pixels))
+    width = driver["field_width"]
+    require(len(pixels) == width*64, "Wrong patched water atlas size")
+    if width == 192:
+        require(max(abs(p[1]) for i,p in enumerate(pixels) if i % width >= 128) > .001,
+                "No long-wave slopes after Iris transformation")
+    return dict(gl=driver["gl"],frames=[0,17],component_max_abs_error=maxima,
+                readback_sha256=readbacks,peak_height=max(abs(p[0]) for p in pixels),
+                field_width=width, moment_width=driver["moment_width"],
+                begin2_groups=driver["begin2_groups"], image_bytes=driver["image_bytes"])
 
 
 def footprint_cases(tree):
@@ -322,13 +330,19 @@ def footprint_cases(tree):
 
 def compare_footprint(reference, candidate):
     expected = {"ultra-water", "ultra-resolve", "aurora-water", "aurora-resolve"}
+    swell = reference["compute"]["field_width"] == 128 and candidate["compute"]["field_width"] == 192
+    if swell:
+        expected.add("ultra-shadow")
     old = {entry["case"]: entry["output_sha256"] for entry in reference["linked"]}
     new = {entry["case"]: entry["output_sha256"] for entry in candidate["linked"]}
     require(old.keys() == new.keys() and len(old) == 13, "Incomplete FFT profile checks")
     for label, hashes in old.items():
         require(hashes.keys() == new[label].keys(), "Transformed stage set changed: "+label)
         changed = {stage for stage in hashes if hashes[stage] != new[label][stage]}
-        require(changed == ({"frag"} if label in expected else set()),
+        allowed = {"frag"} if label in expected else set()
+        if swell and label in COMPUTE:
+            allowed = {"comp"}
+        require(changed == allowed,
                 "Unexpected transformed footprint changes: "+label)
     return sorted(expected)
 
@@ -390,6 +404,11 @@ def validate_tree(location,tree,runner,cp,compiler,binary,footprint=False,worker
             calls = fragment.count("waterFftCenteredFootprint")
             require(calls >= 2 if active else calls == 0, "Wrong footprint path after Iris patch: "+label)
             record["centered_footprint"] = active
+            if (tree/"shaders/lib/water_fft_filter.glsl").exists():
+                use_swell = active or label == "ultra-shadow"
+                hits = fragment.count("waterFftBandWeights")
+                require(hits >= 2 if use_swell else hits == 0, "Wrong swell path after Iris patch: "+label)
+                record["swell_filter"] = use_swell
         if label.startswith("impact-history-route-"):
             foam,temporal,speed,ripples = map(int,label.split("-")[3:7])
             moving = bool(temporal and speed and ripples)
@@ -473,7 +492,7 @@ def main():
     parser.add_argument("--link-workers", type=int, choices=(1, 2, 3), default=1,
                         help="Maximum parallel native link batches (each uses a separate context)")
     parser.add_argument("--fft-footprint", action="store_true",
-                        help="Check the focused FFT profile matrix against the pre-centering commit")
+                        help="Check FFT profiles against the pre-centering or pre-swell commit")
     parser.add_argument("--expected-digest", help="Require this normalized shader SHA-256 before running")
     args=parser.parse_args()
     target=(ROOT/args.report).resolve()
@@ -506,7 +525,7 @@ def main():
                             for name in sorted(old)}
     info["candidate_only_cases"] = sorted(new.keys() - old.keys())
     if args.fft_footprint:
-        info["centered_fragments"] = compare_footprint(info["reference"], info["candidate"])
+        info["changed_fft_fragments"] = compare_footprint(info["reference"], info["candidate"])
     if "manual-ripple-off-aurora-water" in new and baseline.startswith("4274e4a"):
         for name in old:
             equivalent = "manual-ripple-off-"+name if name.startswith("aurora-") else name

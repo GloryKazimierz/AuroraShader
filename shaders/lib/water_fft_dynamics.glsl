@@ -2,6 +2,7 @@
 #define AURORA_WATER_FFT_DYNAMICS_INCLUDED
 #include "/lib/water_fft_settings.glsl"
 #ifdef AURORA_WATER_FFT_ACTIVE
+#include "/lib/water_fft_filter.glsl"
 uniform sampler2D waterFftDisplacementSampler;
 uniform sampler2D waterFftPreviousDisplacementSampler;
 uniform sampler2D waterFftMomentSampler;
@@ -11,7 +12,7 @@ uniform sampler2D waterFftMomentSampler;
 const float WATER_FFT_HORIZONTAL_SCALE=0.5;
 bool waterFftState(out vec4 state){
     state=vec4(0);
-    if(any(notEqual(textureSize(waterFftMomentSampler,0),ivec2(2,66))))return false;
+    if(any(notEqual(textureSize(waterFftMomentSampler,0),ivec2(3,66))))return false;
     state=texelFetch(waterFftMomentSampler,ivec2(0,65),0);
     return !any(isnan(state))&&!any(isinf(state))&&state.z==1.0
         &&state.x==frameTimeCounter&&state.x>=0.0;
@@ -88,17 +89,24 @@ float waterFftMissingSlopeVariance(vec3 playerPosition,vec2 dx,vec2 dy,float str
     vec2 anchor=vec2(uvec2(cameraPositionInt.xz)&uvec2(127u));
     vec2 world=mod(anchor+cameraPositionFract.xz+playerPosition.xz,128.0);
     float footprint=max(length(dx),length(dy)),missing=0.0;
-    for(int cascade=0;cascade<2;++cascade){
+    vec3 weights = waterFftBandWeights(footprint);
+    for(int cascade=0;cascade<3;++cascade){
+        // No change in retained power when both weights are equal.
+        if (cascade == 2 && weights.z == weights.y) continue;
         vec4 moments=texelFetch(waterFftMomentSampler,ivec2(cascade,64),0);
         if(any(isnan(moments))||any(isinf(moments))||moments.x<=0.0||moments.x>.1
            ||any(lessThan(moments,vec4(0)))||any(greaterThan(moments.yz,vec2(2.0*moments.x)))
            ||moments.w>4.0*moments.x)return 0.0;
-        float period=cascade==0?16.0:64.0,shortest=cascade==0?1.5:8.0;
+        float period=cascade==0?16.0:64.0;
         vec2 fraction=fract(fract(world/period)*64.0);
         vec2 t=2.0*fraction*(1.0-fraction);
         float retained=clamp(moments.x-t.x*moments.y-t.y*moments.z+t.x*t.y*moments.w,0.0,moments.x);
-        float weight=1.0-smoothstep(.25,.5,footprint/shortest);
-        missing+=moments.x-weight*weight*retained;
+        // The low modes share phase with the full field. Account for
+        // their cross term, without counting their raw energy twice.
+        if (cascade == 2)
+            missing -= (weights.z*weights.z - weights.y*weights.y)*retained;
+        else
+            missing += moments.x - weights[cascade]*weights[cascade]*retained;
     }
     // Measured, untruncated spectrum; the normal's .12 artistic slope cap is
     // nonlinear. This is global missing power, not local/clamp-corrected variance.

@@ -1,5 +1,7 @@
 # 双尺度频谱水面
 
+> 本文记录当时的实现。[远浪更新](WATER_SWELL.md)已把 12 对长波接入正式管线。The [integrated swell](WATER_SWELL.md) now preserves the long subset of the 64 m tile.
+
 [为什么镜头移动一行，水面就会闪动？查看高低机位对照和修复原理](WATER_FFT_FOOTPRINT.md)
 
 打开「水面 → 波浪、流动与泡沫 → 双尺度频谱波」后，水面会叠加两组不同尺度的运动。小波在近处打散日月的亮带，大波在远处仍能改变倒影方向。现有的浪高与速度控制仍然生效；速度为零会冻结波形，浪高为零会恢复几何法线。

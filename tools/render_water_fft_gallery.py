@@ -117,7 +117,13 @@ def native_frames(runner,cxx,times=(0.,2.,17.,17.+1/60.,48.,600.,3599.984375,0.)
  result=subprocess.run([str(executable),'--run']+list(map(str,paths))+[str(output)]+list(map(str,times)),stdout=subprocess.PIPE,stderr=subprocess.PIPE,encoding='utf-8',timeout=90,env=runner.environment)
  require(result.returncode==0 and not result.stderr.strip(),result.stdout+result.stderr)
  driver=json.loads(result.stdout);require(driver['ok'] and driver['frames']==len(times),'Incomplete compute frames')
- frames=[{kind:read_field(output/(kind+'-{}.raw'.format(i)),2 if kind=='moments' else 128,66 if kind=='moments' else 64) for kind in ('seed','field','displacement','previous','moments')} for i in range(len(times))]
+ layout = {526400:(128,2), 592992:(192,3)}
+ require(driver['image_bytes'] in layout, 'Unknown spectral atlas layout')
+ field_width, moment_width = layout[driver['image_bytes']]
+ sizes = {'seed': (128,64), 'field': (field_width,64), 'displacement': (128,64),
+          'previous': (128,64), 'moments': (moment_width,66)}
+ frames = [{kind:read_field(output/(kind+'-{}.raw'.format(i)),*shape)
+            for kind,shape in sizes.items()} for i in range(len(times))]
  for i,frame in enumerate(frames):
   require(all(finite_image(frame[k]) for k in frame),'Nonfinite compute field')
   require(frame['moments'][65][0]==(times[i],times[i-1] if i else 0.,1.,1. if i else 0.),'Compute timestamp differs')

@@ -1,6 +1,8 @@
 # 远处的水为什么突然变平？ · Where did the swell go?
 
-**实验记录。** 这份研究使用与游戏包相同的种子和时钟，单独重建了 12 对长波。游戏包仍使用已经验证的[中心像素投影](WATER_FFT_FOOTPRINT.md)和原有的两个频段。实验没有改变玩家设置或游戏内计算图。
+> 本文记录当时的实现。[远浪更新](WATER_SWELL.md)已把 12 对长波接入正式管线。The [integrated swell](WATER_SWELL.md) now preserves the long subset of the 64 m tile.
+
+**实验记录。** 这份研究使用与游戏包相同的种子和时钟，单独重建了 12 对长波。实验时的游戏包使用已经验证的[中心像素投影](WATER_FFT_FOOTPRINT.md)和原有的两个频段。实验没有改变玩家设置或游戏内计算图。
 
 ## 一个像素能看见多长的波？
 
@@ -21,7 +23,7 @@
 
 ## Preserving phase and glint energy
 
-This is a research fixture. The shipped filter fades the entire long cascade between 2 and 4 metres per pixel. The table measures mean squared slope relative to raw long-band power, before strength scaling and the artistic slope cap. The reference applies pixel-box averaging, a per-axis Nyquist gate and a soft taper for each projected frequency. The CPU calculation uses the deterministic loop mean and 16 headings. It does not measure a change in brightness or FPS.
+This is a research fixture. The filter at `983975e` faded the entire long cascade between 2 and 4 metres per pixel. The table measures mean squared slope relative to raw long-band power, before strength scaling and the artistic slope cap. The reference applies pixel-box averaging, a per-axis Nyquist gate and a soft taper for each projected frequency. The CPU calculation uses the deterministic loop mean and 16 headings. It does not measure a change in brightness or FPS.
 
 The experiment selects the 12 conjugate frequency pairs satisfying `4 < nx² + nz² ≤ 10` on the 64 m tile. Their shortest wavelength is `64 / √10` metres. A whole-layer stretch to a 16 m cutoff left 1.73% of raw long-band power above Nyquist at 6 m/px. The split keeps that primary leakage at zero for the sampled cases. Bilinear reconstruction still has residual image energy. Across 4–10 m/px, the row-weighted slope MSE fell 49.99% against the smooth reference, and 44.47% against a hard limit with box averaging.
 

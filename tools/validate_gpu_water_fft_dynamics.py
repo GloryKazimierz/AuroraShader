@@ -7,6 +7,12 @@ from validate_gpu_water_fft import OPTIONS
 from validate_water_fft import N,evolved,inverse_dft2,seeds,wavevector
 from validate_water_fft_choppy import spectral_fields,spectral_moments,retained_energy,sample
 
+# Signed Fourier bins selected independently of the GPU's packed mode order.
+SWELL_MODES={(x%N,z%N) for z in range(-3,4) for x in range(-3,4) if 4<x*x+z*z<=10}
+def swell_heights(height):
+ require(len(SWELL_MODES)==24 and all((-x%N,-z%N) in SWELL_MODES for x,z in SWELL_MODES),'Expected 12 conjugate pairs')
+ return [[value if (x,z) in SWELL_MODES else 0j for x,value in enumerate(row)] for z,row in enumerate(height)]
+
 def f32(v):return struct.unpack('<f',struct.pack('<f',v))[0]
 def read(path,width,height):
  values=struct.unpack('<{}f'.format(width*height*4),path.read_bytes())
@@ -24,40 +30,49 @@ def dynamics_tests(runner,cxx):
  result=subprocess.run([str(executable),'--run']+list(map(str,paths))+[str(output)]+list(map(str,times)),stdout=subprocess.PIPE,stderr=subprocess.PIPE,encoding='utf-8',timeout=90,env=runner.environment)
  require(result.returncode==0 and not result.stderr.strip(),result.stdout+result.stderr)
  driver=json.loads(result.stdout);require(driver['ok'] and driver['frames']==len(times),'Incomplete persistent native frames')
+ require((driver['image_bytes'],driver['peak_bound_images'],driver['shared_bytes_per_fft_group'])==(592992,5,1536),'Unexpected FFT resource budget')
  reports=[];frames=[];bounds=[]
  for index,seconds in enumerate(times):
-  frame={kind:read(output/(kind+'-{}.raw'.format(index)),2 if kind=='moments' else 128,66 if kind=='moments' else 64) for kind in ('seed','field','displacement','previous','moments')}
-  maximum=0.;moment_error=0.;sample_power_error=0.
-  for cascade in (0,1):
-   actual_seed=[[complex(frame['seed'][y][x+64*cascade][0],frame['seed'][y][x+64*cascade][1]) for x in range(N)] for y in range(N)]
-   if index==0:
+  frame={kind:read(output/(kind+'-{}.raw'.format(index)),3 if kind=='moments' else 192 if kind=='field' else 128,66 if kind=='moments' else 64) for kind in ('seed','field','displacement','previous','moments')}
+  maximum=0.;swell_error=0.;moment_error=0.;sample_power_error=0.
+  for band,cascade in enumerate((0,1,1)):
+   actual_seed=[[complex(*frame['seed'][y][x+64*cascade][:2]) for x in range(N)] for y in range(N)]
+   if index==0 and band<2:
     expected=seeds(cascade)
     require(all(abs(a-b)<.0002+abs(b)*.00002 for ar,br in zip(actual_seed,expected) for a,b in zip(ar,br)),'Actual seed formula differs')
     bounds.append([sum(abs(wavevector(x,y,cascade)[axis])*(abs(actual_seed[y][x])+abs(actual_seed[-y%N][-x%N])) for y in range(N) for x in range(N))/(N*N) for axis in (0,1)])
-   h,_=evolved(actual_seed,cascade,seconds);spectral=spectral_fields(h,cascade)
-   truth={key:inverse_dft2(spectral[key]) for key in ('height','sx','sz','dx','dz')}
+   h,_=evolved(actual_seed,cascade,seconds)
+   if band==2:h=swell_heights(h)
+   spectral=spectral_fields(h,cascade)
+   keys=('height','sx','sz')+(('dx','dz') if band<2 else ())
+   truth={key:inverse_dft2(spectral[key]) for key in keys}
    for y in range(N):
     for x in range(N):
-     a=frame['field'][y][x+64*cascade];d=frame['displacement'][y][x+64*cascade]
-     values=(a[0],a[1],a[2],d[0],d[1]);expected=tuple(truth[key][y][x].real for key in ('height','sx','sz','dx','dz'))
-     error=max(abs(v-e) for v,e in zip(values,expected));maximum=max(maximum,error)
-     require(error<.00002,'Actual dynamics differs from full independent DFT: '+str((index,cascade,x,y,error)))
-     require(a[3]==1. and d[2:]==(0,1),'Dynamics channel/validity layout differs')
-   actual_moment=frame['moments'][64][cascade];expected_moment=spectral_moments(h,cascade)
+     a=frame['field'][y][x+64*band];values=a[:3]
+     require(a[3]==1.,'Invalid spectral field tag')
+     if band<2:
+      d=frame['displacement'][y][x+64*band]
+      require(d[2:]==(0,1),'Dynamics channel/validity layout differs')
+      values+=d[:2]
+     error=max(abs(v-truth[key][y][x].real) for v,key in zip(values,keys));maximum=max(maximum,error)
+     if band==2:swell_error=max(swell_error,error)
+     require(error<.00002,'Actual dynamics differs from full independent DFT: '+str((index,band,x,y,error)))
+   actual_moment=frame['moments'][64][band];expected_moment=spectral_moments(h,cascade)
    moment_error=max(moment_error,max(abs(a-b) for a,b in zip(actual_moment,expected_moment)))
    require(all(abs(a-b)<2e-7 for a,b in zip(actual_moment,expected_moment)),'Spectral moments differ from independent power sum')
-   sx=[[frame['field'][y][x+64*cascade][1] for x in range(N)] for y in range(N)]
-   sz=[[frame['field'][y][x+64*cascade][2] for x in range(N)] for y in range(N)]
+   sx=[[frame['field'][y][x+64*band][1] for x in range(N)] for y in range(N)]
+   sz=[[frame['field'][y][x+64*band][2] for x in range(N)] for y in range(N)]
    for fx,fz in ((0.,0.),(.25,.75),(.5,.5)):
     measured=sum(sample(sx,x+fx,y+fz,64.)**2+sample(sz,x+fx,y+fz,64.)**2 for y in range(N) for x in range(N))/(N*N)
     expected=retained_energy(actual_moment,fx,fz);error=abs(measured-expected);sample_power_error=max(sample_power_error,error)
     require(error<2e-8,'Published moments do not match the actual native field after bilinear filtering')
+  require(0.<frame['moments'][64][2][0]<frame['moments'][64][1][0],'Swell energy must be a proper subset of cascade 1')
   require(frame['moments'][65][0]==(seconds,times[index-1] if index else 0.,1.,1. if index else 0.),'Current/previous frame stamp differs')
   if index:
    require(frame['previous']==frames[-1]['displacement'],'Previous D was not copied bit-exact before current overwrite')
   else:
    require(all(pixel==(0,0,0,1) for row in frame['previous'] for pixel in row),'First-frame previous displacement was not reset')
-  reports.append(dict(seconds=seconds,max_full_dft_error=maximum,max_spectral_moment_error=moment_error,max_actual_field_bilinear_power_error=sample_power_error,previous_displacement_exact=True))
+  reports.append(dict(seconds=seconds,max_full_dft_error=maximum,max_swell_dft_error=swell_error,swell_mode_pairs=len(SWELL_MODES)//2,max_spectral_moment_error=moment_error,max_actual_field_bilinear_power_error=sample_power_error,previous_displacement_exact=True))
   frames.append(frame)
   print('PASS native dynamics t={} DFT={} actual-field-moments={}'.format(seconds,maximum,sample_power_error),flush=True)
  column=[sum(c[axis] for c in bounds) for axis in (0,1)];bound=math.hypot(*column)

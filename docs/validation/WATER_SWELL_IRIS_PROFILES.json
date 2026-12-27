@@ -1,0 +1,478 @@
+{
+  "ok": true,
+  "shader_sha256": "fb9901cf2aabf82d12ce2b0924637925077baa4b2804880f8e21858a0e4ad2f5",
+  "reference_commit": "983975e659b16c7329af5b982f3a496951ca3349",
+  "iris": {
+    "name": "iris-fabric-1.10.5+mc1.21.11.jar",
+    "version": "1.10.5+mc1.21.11",
+    "sha256": "616d64a2522a7c864835175fd929c675b8d00a7fa37c8cc3c601f6034b90a09e",
+    "game_version": "1.21.11",
+    "bundled": {
+      "antlr4-runtime-4.13.1.jar": "8e07b800ff81b68f1581af6d5fc3f2f376889ec99f4946bef957914a5b4b4631",
+      "glsl-transformer-3.0.0-pre3.jar": "92531f3ddada790c4be93fe45d9908709be5ee4ea065ad770511342758fd7447",
+      "jcpp-1.4.14.jar": "1d115a6fd07ee28db7c33b87c41e912361dd037fa8e5202ccfb4ed264d668d54"
+    }
+  },
+  "reference": {
+    "linked": [
+      {
+        "case": "coastal-water",
+        "entry": "gbuffers_water",
+        "patch": "sodium",
+        "output_sha256": {
+          "vert": "56d8a0b5063837d9f21a81c9f8dd531fd244e5bd745ab2454ece60699107dccd",
+          "frag": "3965d2e84871258b58154b3d729204c2a79e7963282b2fbde9f5b1db40f939e6"
+        }
+      },
+      {
+        "case": "coastal-resolve",
+        "entry": "composite1",
+        "patch": "graphics",
+        "output_sha256": {
+          "vert": "412e08bec9d45a4eb260e7139b29c69c10b424b6c5f71dc9d494d43de652a52e",
+          "frag": "74bbba98eec4dbb4e074f704679200cee668e8299b4dcb1fd9becdbf652c7f7c"
+        }
+      },
+      {
+        "case": "ultra-shadow",
+        "entry": "shadow",
+        "patch": "sodium",
+        "output_sha256": {
+          "vert": "f8cf41d740209dc89c28ab188fd926883e6181593a1233def17d3a768f83069e",
+          "frag": "92ffaf36b8a0259661b80e0f16fad3d5fb38cfd6bf12a35f83b54f7c3d1ebc4d"
+        }
+      },
+      {
+        "case": "ultra-water",
+        "entry": "gbuffers_water",
+        "patch": "sodium",
+        "output_sha256": {
+          "vert": "9612a4f3b8eddcf2325c235d1ec16f2c77e12141c8d2aaf459f8c0f8ac223ce2",
+          "frag": "86c32fbc77834dd7e85f6e487dfa2623f3ab932eb986d2dae23474fdcf93cc30"
+        }
+      },
+      {
+        "case": "ultra-resolve",
+        "entry": "composite1",
+        "patch": "graphics",
+        "output_sha256": {
+          "vert": "412e08bec9d45a4eb260e7139b29c69c10b424b6c5f71dc9d494d43de652a52e",
+          "frag": "818bc9061c2a4056e154ecdc6b626ea78777775338ba7adf4cc2fcfdb827c3e9"
+        }
+      },
+      {
+        "case": "aurora-water",
+        "entry": "gbuffers_water",
+        "patch": "sodium",
+        "output_sha256": {
+          "vert": "0ba762441921d3c674a80bc3ff33f9bb371751038189936f0e1217c0deeab5fe",
+          "frag": "9cb01122482bcd9d958c765766019d5361abe561411260f8235e699e3c1784ce"
+        }
+      },
+      {
+        "case": "no-images-aurora-water",
+        "entry": "gbuffers_water",
+        "patch": "sodium",
+        "output_sha256": {
+          "vert": "0ba762441921d3c674a80bc3ff33f9bb371751038189936f0e1217c0deeab5fe",
+          "frag": "235a011c4a510b3d4a3dbed9e3870f2d9dc9fc9362edef005b7c328eaedcd68f"
+        }
+      },
+      {
+        "case": "aurora-resolve",
+        "entry": "composite1",
+        "patch": "graphics",
+        "output_sha256": {
+          "vert": "412e08bec9d45a4eb260e7139b29c69c10b424b6c5f71dc9d494d43de652a52e",
+          "frag": "b1838b54d823ff7eba75e22cc4744ee3b0b373d5ffc466a8ce472bc986461f37"
+        }
+      },
+      {
+        "case": "no-images-aurora-resolve",
+        "entry": "composite1",
+        "patch": "graphics",
+        "output_sha256": {
+          "vert": "412e08bec9d45a4eb260e7139b29c69c10b424b6c5f71dc9d494d43de652a52e",
+          "frag": "872c26e815e66727b6562fb0de5fe483cc4e8962debd3ede9af05474b6683f77"
+        }
+      },
+      {
+        "case": "setup",
+        "entry": "setup",
+        "patch": "compute",
+        "output_sha256": {
+          "comp": "6e0cd98dc3c222e3fad584b01dc0b887dbf14cac5ba26f7f0ca778cee14d6e23"
+        }
+      },
+      {
+        "case": "begin",
+        "entry": "begin",
+        "patch": "compute",
+        "output_sha256": {
+          "comp": "352f4278fcb44a63dfe8f238ef9898a1c1f9bfc3a44ae66153b5f90f543b374c"
+        }
+      },
+      {
+        "case": "begin1",
+        "entry": "begin1",
+        "patch": "compute",
+        "output_sha256": {
+          "comp": "d10a57e59c668d75ee01bfc9e4970baa25e16ce02d55e0701f45af6b0a29b671"
+        }
+      },
+      {
+        "case": "begin2",
+        "entry": "begin2",
+        "patch": "compute",
+        "output_sha256": {
+          "comp": "eb3ca9912dcb3fb053db6421bfb88090896d5521c6640e1d7662e1f6fb5df6e0"
+        }
+      }
+    ],
+    "native_graphics_links": 9,
+    "graphics_driver": {
+      "vendor": "Intel",
+      "renderer": "Intel(R) Iris(R) Xe Graphics",
+      "version": "3.3.0 - Build 31.0.101.3962",
+      "glsl_version": "3.30 - Build 31.0.101.3962",
+      "major": 3,
+      "minor": 3,
+      "profile_mask": 2,
+      "profile": "compatibility",
+      "max_texture_size": 16384,
+      "max_texture_units": 32,
+      "max_draw_buffers": 8,
+      "max_color_attachments": 8
+    },
+    "compute": {
+      "gl": {
+        "vendor": "Intel",
+        "renderer": "Intel(R) Iris(R) Xe Graphics",
+        "version": "4.3.0 - Build 31.0.101.3962",
+        "glsl_version": "4.30 - Build 31.0.101.3962",
+        "major": 4,
+        "minor": 3,
+        "profile_mask": 2,
+        "profile": "compatibility",
+        "max_texture_size": 16384,
+        "max_texture_units": 32,
+        "max_draw_buffers": 8,
+        "max_color_attachments": 8
+      },
+      "frames": [
+        0,
+        17
+      ],
+      "component_max_abs_error": {
+        "seed": 0.0,
+        "field": 0.0,
+        "displacement": 0.0,
+        "previous": 0.0,
+        "moments": 0.0
+      },
+      "readback_sha256": {
+        "seed-0.raw": {
+          "original": "32cc6af314f6e63c757ee2583ea940cdb7f2c90a5d5556a8adc91bb7f535318c",
+          "patched": "32cc6af314f6e63c757ee2583ea940cdb7f2c90a5d5556a8adc91bb7f535318c"
+        },
+        "seed-1.raw": {
+          "original": "32cc6af314f6e63c757ee2583ea940cdb7f2c90a5d5556a8adc91bb7f535318c",
+          "patched": "32cc6af314f6e63c757ee2583ea940cdb7f2c90a5d5556a8adc91bb7f535318c"
+        },
+        "field-0.raw": {
+          "original": "28042cbc4a4cfeef21741b310e7ad6ddd73ece58873f6dfb8be4ab1fce30f2d9",
+          "patched": "28042cbc4a4cfeef21741b310e7ad6ddd73ece58873f6dfb8be4ab1fce30f2d9"
+        },
+        "field-1.raw": {
+          "original": "c3acc82fe1b8adb5613a4b356d2bc563223fa5fd73325ef564b6282a80fa3a54",
+          "patched": "c3acc82fe1b8adb5613a4b356d2bc563223fa5fd73325ef564b6282a80fa3a54"
+        },
+        "displacement-0.raw": {
+          "original": "d6a88d84b9fa7faf9f214d3892c4933f18ddf097528a75582b459ae425fe3a4f",
+          "patched": "d6a88d84b9fa7faf9f214d3892c4933f18ddf097528a75582b459ae425fe3a4f"
+        },
+        "displacement-1.raw": {
+          "original": "ea5a5a7308ccc9b6a98b1667e7be597ad7bb50096646ed76544334b299112ac7",
+          "patched": "ea5a5a7308ccc9b6a98b1667e7be597ad7bb50096646ed76544334b299112ac7"
+        },
+        "previous-0.raw": {
+          "original": "170e3348244ca998482410eb2dd662e12b35b3729361f33f67fcc0beabacb7d4",
+          "patched": "170e3348244ca998482410eb2dd662e12b35b3729361f33f67fcc0beabacb7d4"
+        },
+        "previous-1.raw": {
+          "original": "d6a88d84b9fa7faf9f214d3892c4933f18ddf097528a75582b459ae425fe3a4f",
+          "patched": "d6a88d84b9fa7faf9f214d3892c4933f18ddf097528a75582b459ae425fe3a4f"
+        },
+        "moments-0.raw": {
+          "original": "286bdccf18ceccf6bb78952cd5ee2fe599dbb2f97d8a84eeba0d56fd5687555f",
+          "patched": "286bdccf18ceccf6bb78952cd5ee2fe599dbb2f97d8a84eeba0d56fd5687555f"
+        },
+        "moments-1.raw": {
+          "original": "2526290e652a11040dc842a375ae90a572b1a20c9e4a8ccf1cf22e5215cce510",
+          "patched": "2526290e652a11040dc842a375ae90a572b1a20c9e4a8ccf1cf22e5215cce510"
+        }
+      },
+      "peak_height": 0.35981321334838867,
+      "field_width": 128,
+      "moment_width": 2,
+      "begin2_groups": 2,
+      "image_bytes": 526400
+    }
+  },
+  "candidate": {
+    "linked": [
+      {
+        "case": "coastal-water",
+        "entry": "gbuffers_water",
+        "patch": "sodium",
+        "output_sha256": {
+          "vert": "56d8a0b5063837d9f21a81c9f8dd531fd244e5bd745ab2454ece60699107dccd",
+          "frag": "3965d2e84871258b58154b3d729204c2a79e7963282b2fbde9f5b1db40f939e6"
+        }
+      },
+      {
+        "case": "coastal-resolve",
+        "entry": "composite1",
+        "patch": "graphics",
+        "output_sha256": {
+          "vert": "412e08bec9d45a4eb260e7139b29c69c10b424b6c5f71dc9d494d43de652a52e",
+          "frag": "74bbba98eec4dbb4e074f704679200cee668e8299b4dcb1fd9becdbf652c7f7c"
+        }
+      },
+      {
+        "case": "ultra-shadow",
+        "entry": "shadow",
+        "patch": "sodium",
+        "output_sha256": {
+          "vert": "f8cf41d740209dc89c28ab188fd926883e6181593a1233def17d3a768f83069e",
+          "frag": "ab00c831969fa693d41c01c9218c97cad28a832842e0844470ff5daa7937ed11"
+        }
+      },
+      {
+        "case": "ultra-water",
+        "entry": "gbuffers_water",
+        "patch": "sodium",
+        "output_sha256": {
+          "vert": "9612a4f3b8eddcf2325c235d1ec16f2c77e12141c8d2aaf459f8c0f8ac223ce2",
+          "frag": "555e9877a80d98d05471f171bb68bfb6b289c3019f5bd0072a712511264e621b"
+        }
+      },
+      {
+        "case": "ultra-resolve",
+        "entry": "composite1",
+        "patch": "graphics",
+        "output_sha256": {
+          "vert": "412e08bec9d45a4eb260e7139b29c69c10b424b6c5f71dc9d494d43de652a52e",
+          "frag": "eaaa84cf7e98239fab8ba9075551c7d0d2357eddbb607c5d58b92f8847820180"
+        }
+      },
+      {
+        "case": "aurora-water",
+        "entry": "gbuffers_water",
+        "patch": "sodium",
+        "output_sha256": {
+          "vert": "0ba762441921d3c674a80bc3ff33f9bb371751038189936f0e1217c0deeab5fe",
+          "frag": "1b302756c468be0ad4b8a17eb46dde07d6920d3681da8736f32e24bc9a0a76b5"
+        }
+      },
+      {
+        "case": "no-images-aurora-water",
+        "entry": "gbuffers_water",
+        "patch": "sodium",
+        "output_sha256": {
+          "vert": "0ba762441921d3c674a80bc3ff33f9bb371751038189936f0e1217c0deeab5fe",
+          "frag": "235a011c4a510b3d4a3dbed9e3870f2d9dc9fc9362edef005b7c328eaedcd68f"
+        }
+      },
+      {
+        "case": "aurora-resolve",
+        "entry": "composite1",
+        "patch": "graphics",
+        "output_sha256": {
+          "vert": "412e08bec9d45a4eb260e7139b29c69c10b424b6c5f71dc9d494d43de652a52e",
+          "frag": "dcd1e05ea126044544e70bf27398e7b0ecc22e65841a7bea7b233a6707552ba8"
+        }
+      },
+      {
+        "case": "no-images-aurora-resolve",
+        "entry": "composite1",
+        "patch": "graphics",
+        "output_sha256": {
+          "vert": "412e08bec9d45a4eb260e7139b29c69c10b424b6c5f71dc9d494d43de652a52e",
+          "frag": "872c26e815e66727b6562fb0de5fe483cc4e8962debd3ede9af05474b6683f77"
+        }
+      },
+      {
+        "case": "setup",
+        "entry": "setup",
+        "patch": "compute",
+        "output_sha256": {
+          "comp": "4c78e91412b4457d88e6c1eb224ff208fb06fb26ce0de0512dc8730cf3b7d6d8"
+        }
+      },
+      {
+        "case": "begin",
+        "entry": "begin",
+        "patch": "compute",
+        "output_sha256": {
+          "comp": "3ab03b24abbb6a00af9580a9295457de0a5e4aaf85758521866fc2bb32ae6744"
+        }
+      },
+      {
+        "case": "begin1",
+        "entry": "begin1",
+        "patch": "compute",
+        "output_sha256": {
+          "comp": "8832178c891c89ae4b09dc4c15072c5028e4153b51fa48ea43dadc8865a4c3d8"
+        }
+      },
+      {
+        "case": "begin2",
+        "entry": "begin2",
+        "patch": "compute",
+        "output_sha256": {
+          "comp": "6430dd27814a59c1e0af0ef289e88c3ddebdf923433e9079a6707008fdce423c"
+        }
+      }
+    ],
+    "native_graphics_links": 9,
+    "graphics_driver": {
+      "vendor": "Intel",
+      "renderer": "Intel(R) Iris(R) Xe Graphics",
+      "version": "3.3.0 - Build 31.0.101.3962",
+      "glsl_version": "3.30 - Build 31.0.101.3962",
+      "major": 3,
+      "minor": 3,
+      "profile_mask": 2,
+      "profile": "compatibility",
+      "max_texture_size": 16384,
+      "max_texture_units": 32,
+      "max_draw_buffers": 8,
+      "max_color_attachments": 8
+    },
+    "compute": {
+      "gl": {
+        "vendor": "Intel",
+        "renderer": "Intel(R) Iris(R) Xe Graphics",
+        "version": "4.3.0 - Build 31.0.101.3962",
+        "glsl_version": "4.30 - Build 31.0.101.3962",
+        "major": 4,
+        "minor": 3,
+        "profile_mask": 2,
+        "profile": "compatibility",
+        "max_texture_size": 16384,
+        "max_texture_units": 32,
+        "max_draw_buffers": 8,
+        "max_color_attachments": 8
+      },
+      "frames": [
+        0,
+        17
+      ],
+      "component_max_abs_error": {
+        "seed": 0.0,
+        "field": 0.0,
+        "displacement": 0.0,
+        "previous": 0.0,
+        "moments": 0.0
+      },
+      "readback_sha256": {
+        "seed-0.raw": {
+          "original": "32cc6af314f6e63c757ee2583ea940cdb7f2c90a5d5556a8adc91bb7f535318c",
+          "patched": "32cc6af314f6e63c757ee2583ea940cdb7f2c90a5d5556a8adc91bb7f535318c"
+        },
+        "seed-1.raw": {
+          "original": "32cc6af314f6e63c757ee2583ea940cdb7f2c90a5d5556a8adc91bb7f535318c",
+          "patched": "32cc6af314f6e63c757ee2583ea940cdb7f2c90a5d5556a8adc91bb7f535318c"
+        },
+        "field-0.raw": {
+          "original": "e2a5cf33aaa9ee055e3e9696c5ef2d6ecdf4a3a2da05e8535131c56d04ec2e63",
+          "patched": "e2a5cf33aaa9ee055e3e9696c5ef2d6ecdf4a3a2da05e8535131c56d04ec2e63"
+        },
+        "field-1.raw": {
+          "original": "2a501b93f588a53017a068a2980223753ac8c418b9aee4ad9f83c28091787b8a",
+          "patched": "2a501b93f588a53017a068a2980223753ac8c418b9aee4ad9f83c28091787b8a"
+        },
+        "displacement-0.raw": {
+          "original": "d6a88d84b9fa7faf9f214d3892c4933f18ddf097528a75582b459ae425fe3a4f",
+          "patched": "d6a88d84b9fa7faf9f214d3892c4933f18ddf097528a75582b459ae425fe3a4f"
+        },
+        "displacement-1.raw": {
+          "original": "ea5a5a7308ccc9b6a98b1667e7be597ad7bb50096646ed76544334b299112ac7",
+          "patched": "ea5a5a7308ccc9b6a98b1667e7be597ad7bb50096646ed76544334b299112ac7"
+        },
+        "previous-0.raw": {
+          "original": "170e3348244ca998482410eb2dd662e12b35b3729361f33f67fcc0beabacb7d4",
+          "patched": "170e3348244ca998482410eb2dd662e12b35b3729361f33f67fcc0beabacb7d4"
+        },
+        "previous-1.raw": {
+          "original": "d6a88d84b9fa7faf9f214d3892c4933f18ddf097528a75582b459ae425fe3a4f",
+          "patched": "d6a88d84b9fa7faf9f214d3892c4933f18ddf097528a75582b459ae425fe3a4f"
+        },
+        "moments-0.raw": {
+          "original": "722f670ef46e57cfad6476f4ceee863881eb4486112622075e850768bcfdbb09",
+          "patched": "722f670ef46e57cfad6476f4ceee863881eb4486112622075e850768bcfdbb09"
+        },
+        "moments-1.raw": {
+          "original": "7534fafc93d1432c6cdd5f4c3134b423a4ceb589c3d76c30a917f7f7d45897e9",
+          "patched": "7534fafc93d1432c6cdd5f4c3134b423a4ceb589c3d76c30a917f7f7d45897e9"
+        }
+      },
+      "peak_height": 0.35981321334838867,
+      "field_width": 192,
+      "moment_width": 3,
+      "begin2_groups": 67,
+      "image_bytes": 592992
+    }
+  },
+  "scope": "Public Iris patchSodium, patchComposite and patchCompute on real pack sources after option selection and Iris Jcpp preprocessing. Empty texture-rename overrides, Sodium AlphaTest.ALWAYS. Only the Iris application host is replaced with real IrisLogging and a default uninitialized IrisConfig (no config disk I/O). glslang link and native driver link for each pair; two persistent compute frames compared before/after patching. Game scheduling, buffer binding and world visuals require an actual Iris runtime.",
+  "shared_cases": {
+    "aurora-resolve": {
+      "patched_sources_identical": false
+    },
+    "aurora-water": {
+      "patched_sources_identical": false
+    },
+    "begin": {
+      "patched_sources_identical": false
+    },
+    "begin1": {
+      "patched_sources_identical": false
+    },
+    "begin2": {
+      "patched_sources_identical": false
+    },
+    "coastal-resolve": {
+      "patched_sources_identical": true
+    },
+    "coastal-water": {
+      "patched_sources_identical": true
+    },
+    "no-images-aurora-resolve": {
+      "patched_sources_identical": true
+    },
+    "no-images-aurora-water": {
+      "patched_sources_identical": true
+    },
+    "setup": {
+      "patched_sources_identical": false
+    },
+    "ultra-resolve": {
+      "patched_sources_identical": false
+    },
+    "ultra-shadow": {
+      "patched_sources_identical": false
+    },
+    "ultra-water": {
+      "patched_sources_identical": false
+    }
+  },
+  "candidate_only_cases": [],
+  "changed_fft_fragments": [
+    "aurora-resolve",
+    "aurora-water",
+    "ultra-resolve",
+    "ultra-shadow",
+    "ultra-water"
+  ]
+}

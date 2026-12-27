@@ -34,15 +34,14 @@ class Timer(Runner):
 
 def elapsed(runner, baseline, cxx):
     before = lake.bind(baseline)
-    programs = lake.compute_sources()
     after = lake.bind(SHADERS)
-    require(before != after and programs == lake.compute_sources(), 'Expected a graphics-only change')
-    fields, times, _ = lake.gallery.native_frames(runner, cxx, times=lake.TIMES)
+    require(before != after, 'Choose an independent baseline')
+    fields, times, _, _ = lake.paired_fields(runner, cxx, baseline, SHADERS)
     inputs = {}
     for label, tree, digest in (('baseline', baseline, before), ('candidate', SHADERS, after)):
         require(lake.bind(tree) == digest, 'Shader source changed')
         runner.draws = []
-        lake.capture(runner, label, 0, times[0], fields[0], lake.LOW)
+        lake.capture(runner, label, 0, times[0], fields[label][0], lake.LOW)
         require(len(runner.draws) == 2, 'Expected capture followed by resolve')
         inputs[label] = runner.draws
     stages = {}

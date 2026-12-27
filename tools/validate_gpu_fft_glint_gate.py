@@ -35,9 +35,9 @@ def exercise(runner):
     light = tuple(2*dot(normal, view)*n-v for n, v in zip(normal, view))
     require(dot(normal, view) > .05, 'Expected a front-facing water surface')
     textures = [(k, img, FORMATS[k]) for k, img in scene['textures'].items()]
-    # Valid current-frame moments at both atlas addresses, no simulation needed.
-    moments = [[(0.,)*4]*2 for _ in range(66)]
-    moments[64] = [(.001, .0002, .0002, .00004), (.0006, .0001, .0001, .00002)]
+    # Valid current-frame moments at all three atlas addresses, no simulation needed.
+    moments = [[(0.,)*4]*3 for _ in range(66)]
+    moments[64] = [(.001, .0002, .0002, .00004), (.0006, .0001, .0001, .00002), (.00025, .000004, .000004, .00000005)]
     moments[65][0] = (17., 0., 1., 0.)
     textures.append(('waterFftMomentSampler', moments, 'RGBA32F'))
     flags = dict(IRIS_FEATURE_COMPUTE_SHADERS=True, IRIS_FEATURE_CUSTOM_IMAGES=True,
