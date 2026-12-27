@@ -4,6 +4,8 @@ Example on Windows:
   python -B tools/validate_iris_water_patch.py --iris-jar <installed Iris jar> --report docs/validation/NEW.json
 """
 import argparse
+from concurrent.futures import ThreadPoolExecutor
+from copy import copy
 from hashlib import sha256
 from io import BytesIO
 import json
@@ -306,10 +308,58 @@ def compute_comparison(location, binary, environment):
     return dict(gl=driver["gl"],frames=[0,17],component_max_abs_error=maxima,readback_sha256=readbacks,peak_height=max(abs(p[0]) for p in pixels))
 
 
-def validate_tree(location,tree,runner,cp,compiler,binary):
+def footprint_cases(tree):
+    # Exercise the three real profiles and a partially supported FFT profile.
+    for item in core_cases(tree):
+        label, program, stage, kind, options = item
+        if kind == "compute" or label in ("coastal-water", "coastal-resolve",
+                                        "ultra-water", "ultra-resolve", "ultra-shadow",
+                                        "aurora-water", "aurora-resolve"):
+            yield item
+        if label in ("aurora-water", "aurora-resolve"):
+            yield "no-images-"+label, program, stage, kind, dict(options, IRIS_FEATURE_CUSTOM_IMAGES=False)
+
+
+def compare_footprint(reference, candidate):
+    expected = {"ultra-water", "ultra-resolve", "aurora-water", "aurora-resolve"}
+    old = {entry["case"]: entry["output_sha256"] for entry in reference["linked"]}
+    new = {entry["case"]: entry["output_sha256"] for entry in candidate["linked"]}
+    require(old.keys() == new.keys() and len(old) == 13, "Incomplete FFT profile checks")
+    for label, hashes in old.items():
+        require(hashes.keys() == new[label].keys(), "Transformed stage set changed: "+label)
+        changed = {stage for stage in hashes if hashes[stage] != new[label][stage]}
+        require(changed == ({"frag"} if label in expected else set()),
+                "Unexpected transformed footprint changes: "+label)
+    return sorted(expected)
+
+
+def link_batches(location, runner, pairs, workers):
+    # A single large matrix can exceed the harness deadline on integrated
+    # graphics. Give every batch a fresh GL context and the same timeout.
+    def link(start):
+        chunk = pairs[start:start+12]
+        manifest = location/f"native-links-{start:03d}.txt"
+        manifest.write_text("\n".join(chunk)+"\n", encoding="utf8")
+        result = copy(runner).call("--compile-batch", manifest)
+        require(result["compiled"] == result["case_count"] == len(chunk),
+                f"Incomplete native Iris links from pair {start}")
+        return result
+
+    total = 0
+    with ThreadPoolExecutor(max_workers=workers) as pool:
+        for result in pool.map(link, range(0, len(pairs), 12)):
+            if runner.gl is None:
+                runner.gl = result["gl"]
+            require(result["gl"] == runner.gl, "Driver changed between batches")
+            total += result["compiled"]
+    require(total == len(pairs), "Incomplete native Iris matrix")
+    return total
+
+
+def validate_tree(location,tree,runner,cp,compiler,binary,footprint=False,workers=1):
     location.mkdir()
     items=[]
-    for label,program,stage,kind,options in cases(tree):
+    for label,program,stage,kind,options in (footprint_cases if footprint else cases)(tree):
         folder=location/label
         folder.mkdir()
         compute=kind=="compute"
@@ -334,6 +384,12 @@ def validate_tree(location,tree,runner,cp,compiler,binary):
             native_pairs.append(" ".join(map(quote, (label,*outputs))))
         record = dict(case=label, entry=program, patch=kind,
                       output_sha256={out.suffix[1:]: sha256(out.read_bytes()).hexdigest() for out in outputs})
+        if footprint and location.name == "candidate" and not compute:
+            fragment = outputs[-1].read_text(encoding="utf8")
+            active = label in ("ultra-water", "ultra-resolve", "aurora-water", "aurora-resolve")
+            calls = fragment.count("waterFftCenteredFootprint")
+            require(calls >= 2 if active else calls == 0, "Wrong footprint path after Iris patch: "+label)
+            record["centered_footprint"] = active
         if label.startswith("impact-history-route-"):
             foam,temporal,speed,ripples = map(int,label.split("-")[3:7])
             moving = bool(temporal and speed and ripples)
@@ -370,13 +426,8 @@ def validate_tree(location,tree,runner,cp,compiler,binary):
             require(active != rejected, "Unexpected optical ripple path in "+label)
             record["ripple_path"] = {"symbol": symbol, "active": active}
         linked.append(record)
-    # Each transformed pair is still built and linked separately. Reuse the
-    # driver's context, just as the existing full-pack compile matrix does.
-    manifest = location/"native-links.txt"
-    manifest.write_text("\n".join(native_pairs)+"\n", encoding="utf8")
-    native = runner.call("--compile-batch", manifest)
-    require(native["compiled"] == native["case_count"] == len(native_pairs), "Incomplete native Iris links")
-    return dict(linked=linked, native_graphics_links=native["compiled"], graphics_driver=runner.gl,
+    count = link_batches(location, runner, native_pairs, workers)
+    return dict(linked=linked, native_graphics_links=count, graphics_driver=runner.gl,
                 compute=compute_comparison(location,binary,runner.environment))
 
 
@@ -419,6 +470,10 @@ def main():
     parser.add_argument("--reference",default="cab4f4b15637dbc6cbaab2c482c3098025f03e59")
     parser.add_argument("--compiler",default=shutil.which("glslangValidator"))
     parser.add_argument("--cxx",default=shutil.which("g++"))
+    parser.add_argument("--link-workers", type=int, choices=(1, 2, 3), default=1,
+                        help="Maximum parallel native link batches (each uses a separate context)")
+    parser.add_argument("--fft-footprint", action="store_true",
+                        help="Check the focused FFT profile matrix against the pre-centering commit")
     parser.add_argument("--expected-digest", help="Require this normalized shader SHA-256 before running")
     args=parser.parse_args()
     target=(ROOT/args.report).resolve()
@@ -434,8 +489,8 @@ def main():
         checked([args.cxx,"-std=c++17","-O2","-static",ROOT/"tools/gpu_fft_dynamics_harness.cpp",
                  "-lopengl32","-lgdi32","-luser32","-o",binary],work)
         info=dict(ok=True,shader_sha256=before,reference_commit=baseline,iris=iris,
-                  reference=validate_tree(work/"previous",tree,runner,cp,args.compiler,binary),
-                  candidate=validate_tree(work/"candidate",ROOT,runner,cp,args.compiler,binary),
+                  reference=validate_tree(work/"previous",tree,runner,cp,args.compiler,binary,args.fft_footprint,args.link_workers),
+                  candidate=validate_tree(work/"candidate",ROOT,runner,cp,args.compiler,binary,args.fft_footprint,args.link_workers),
                   scope="Public Iris patchSodium, patchComposite and patchCompute on real pack sources after "
                         "option selection and Iris Jcpp preprocessing. Empty texture-rename overrides, Sodium "
                         "AlphaTest.ALWAYS. Only the Iris application host is replaced with real IrisLogging "
@@ -450,6 +505,8 @@ def main():
     info["shared_cases"] = {name: {"patched_sources_identical": old[name]["output_sha256"] == new[name]["output_sha256"]}
                             for name in sorted(old)}
     info["candidate_only_cases"] = sorted(new.keys() - old.keys())
+    if args.fft_footprint:
+        info["centered_fragments"] = compare_footprint(info["reference"], info["candidate"])
     if "manual-ripple-off-aurora-water" in new and baseline.startswith("4274e4a"):
         for name in old:
             equivalent = "manual-ripple-off-"+name if name.startswith("aurora-") else name

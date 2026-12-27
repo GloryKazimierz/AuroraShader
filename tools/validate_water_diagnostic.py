@@ -3,7 +3,32 @@ import hashlib,json,re
 from itertools import product
 from compile_glsl import ROOT,SHADERS,expand
 
-def stage_fingerprint(source,options,legacy_program=None):
+# These are the only two existing diagnostic snapshots compiled with FFT.
+# Verify the full new stages first, then remove only the additive helper
+# and its call sites to keep both of the earlier golden checks intact.
+CENTERED_STAGES = {
+    'gbuffers_water.fsh': '35beba7f1145f05af56d3111c385c5e7efd38a87bf0257b90802b4825edc63eb',
+    'composite1.fsh': '150f142a2c206c12ef440ac37e489db0fba3d077662296c22178c5349a97f7d4',
+}
+
+
+def previous_footprint(selected, program):
+    lines=selected.splitlines()
+    def remove(start,end):
+        if lines.count(start)!=1:
+            raise ValueError('Missing or repeated FFT footprint block in '+program)
+        i=lines.index(start)
+        del lines[i:lines.index(end,i)+1]
+    remove('bool waterFftCenteredFootprint(vec3 viewPoint, vec2 size, out vec2 dx, out vec2 dy) {','}')
+    if program=='gbuffers_water.fsh':
+        remove('vec2 centeredDx, centeredDy;','}')
+    else:
+        call='if (!waterFftCenteredFootprint(point, vec2(size), dx, dy))'
+        remove('if ((mat3(gbufferModelViewInverse) * point).y >= 0.0) return scene;',call)
+    return '\n'.join(lines)
+
+
+def stage_fingerprint(source,options,legacy_program=None,restore_footprint=False):
     from validate import select,semantic_lines
     starting={k:'1' for k,v in options.items() if k.startswith('IRIS_FEATURE_') and v}
     if legacy_program:
@@ -11,6 +36,8 @@ def stage_fingerprint(source,options,legacy_program=None):
         selected,macros=legacy_selection(legacy_program,source,options,starting)
     else:
         selected,macros=select(source,options,starting)
+    if restore_footprint:
+        selected=previous_footprint(selected,legacy_program)
     words=set(re.findall(r'\b\w+\b',selected))
     payload=dict(lines=semantic_lines(selected),macros={k:macros[k] for k in sorted(words) if k in macros})
     return hashlib.sha256(json.dumps(payload,sort_keys=True,separators=(',',':')).encode('utf-8')).hexdigest()
@@ -20,13 +47,21 @@ def diagnostic_tests():
     from validate import select,routing,require,FEATURE
     from validate_settings_profiles import option_definitions,parse_properties,load_profiles
     fixture=json.loads((ROOT/'tools/fixtures/water_diagnostic_baseline.json').read_text(encoding='utf-8'))
+    checked=set()
     for case in fixture['stages']:
         # This frozen resolve predates reflected sky halos. Compare its original light sources.
         options = dict(case['options'])
         if case['program'] == 'composite1.fsh':
             options['CELESTIAL_GLOW'] = 0
-        require(stage_fingerprint(expand(SHADERS/case['program']),options,legacy_program=case['program'])==case['sha256'],
-                'Diagnostic changed normal/legacy stage '+case['program']+str(case['options']))
+        name=case['program']
+        source=expand(SHADERS/name)
+        live=stage_fingerprint(source,options,legacy_program=name)
+        if name in CENTERED_STAGES and options.get('WATER_FFT') and options.get('IRIS_FEATURE_COMPUTE_SHADERS') and options.get('IRIS_FEATURE_CUSTOM_IMAGES'):
+            require(live==CENTERED_STAGES[name],'Centered FFT stage changed: '+name)
+            checked.add(name)
+            live=stage_fingerprint(source,options,legacy_program=name,restore_footprint=True)
+        require(live==case['sha256'],'Diagnostic changed normal/legacy stage '+name+str(case['options']))
+    require(checked==set(CENTERED_STAGES),'Missing centered spectral diagnostic cases')
     options=option_definitions(ROOT);defaults={k:v['default'] for k,v in options.items()}
     require(defaults['WATER_DIAGNOSTIC']=='0','Diagnostic default must be off')
     require(all('WATER_DIAGNOSTIC' not in p for p in load_profiles(ROOT).values()),'Unrequested profile override')
@@ -68,7 +103,7 @@ def diagnostic_tests():
         scheduled=bool(support and optics and style and not debug)
         require((props.get('program.composite1.enabled','true')=='true')==scheduled,'Diagnostic4 changed native scheduling')
         evidence_checks+=1
-    print(f'PASS: {len(fixture["stages"])} pinned normal/legacy stage comparisons, including the documented water ID adaptation; and {checks} auxiliary scheduling and {evidence_checks} existing-evidence cases')
+    print(f'PASS: {len(fixture["stages"])} pinned normal/legacy stage comparisons, plus two centered FFT stages, {checks} auxiliary scheduling and {evidence_checks} existing-evidence cases')
     return dict(pinned_stages=len(fixture['stages']),routing_cases=checks,evidence_cases=evidence_checks)
 
 if __name__=='__main__':diagnostic_tests()

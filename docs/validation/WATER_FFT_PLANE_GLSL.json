@@ -1,0 +1,160 @@
+{
+  "compilations": 91,
+  "exact_disabled_stage_comparisons": 54,
+  "compiler": "glslangValidator",
+  "variants": [
+    {
+      "WATER_OPTICS": 1,
+      "IRIS_FEATURE_PER_BUFFER_BLENDING": true,
+      "WATER_CAUSTICS": 1,
+      "WATER_FOAM": 2,
+      "WATER_CELESTIAL_GLINT": 1,
+      "WATER_REFRACTION": 2,
+      "IRIS_FEATURE_COMPUTE_SHADERS": false,
+      "IRIS_FEATURE_CUSTOM_IMAGES": false,
+      "WATER_FFT": 0
+    },
+    {
+      "WATER_OPTICS": 1,
+      "IRIS_FEATURE_PER_BUFFER_BLENDING": true,
+      "WATER_CAUSTICS": 1,
+      "WATER_FOAM": 2,
+      "WATER_CELESTIAL_GLINT": 1,
+      "WATER_REFRACTION": 2,
+      "IRIS_FEATURE_COMPUTE_SHADERS": false,
+      "IRIS_FEATURE_CUSTOM_IMAGES": false,
+      "WATER_FFT": 1
+    },
+    {
+      "WATER_OPTICS": 1,
+      "IRIS_FEATURE_PER_BUFFER_BLENDING": true,
+      "WATER_CAUSTICS": 1,
+      "WATER_FOAM": 2,
+      "WATER_CELESTIAL_GLINT": 1,
+      "WATER_REFRACTION": 2,
+      "IRIS_FEATURE_COMPUTE_SHADERS": false,
+      "IRIS_FEATURE_CUSTOM_IMAGES": true,
+      "WATER_FFT": 0
+    },
+    {
+      "WATER_OPTICS": 1,
+      "IRIS_FEATURE_PER_BUFFER_BLENDING": true,
+      "WATER_CAUSTICS": 1,
+      "WATER_FOAM": 2,
+      "WATER_CELESTIAL_GLINT": 1,
+      "WATER_REFRACTION": 2,
+      "IRIS_FEATURE_COMPUTE_SHADERS": false,
+      "IRIS_FEATURE_CUSTOM_IMAGES": true,
+      "WATER_FFT": 1
+    },
+    {
+      "WATER_OPTICS": 1,
+      "IRIS_FEATURE_PER_BUFFER_BLENDING": true,
+      "WATER_CAUSTICS": 1,
+      "WATER_FOAM": 2,
+      "WATER_CELESTIAL_GLINT": 1,
+      "WATER_REFRACTION": 2,
+      "IRIS_FEATURE_COMPUTE_SHADERS": true,
+      "IRIS_FEATURE_CUSTOM_IMAGES": false,
+      "WATER_FFT": 0
+    },
+    {
+      "WATER_OPTICS": 1,
+      "IRIS_FEATURE_PER_BUFFER_BLENDING": true,
+      "WATER_CAUSTICS": 1,
+      "WATER_FOAM": 2,
+      "WATER_CELESTIAL_GLINT": 1,
+      "WATER_REFRACTION": 2,
+      "IRIS_FEATURE_COMPUTE_SHADERS": true,
+      "IRIS_FEATURE_CUSTOM_IMAGES": false,
+      "WATER_FFT": 1
+    },
+    {
+      "WATER_OPTICS": 1,
+      "IRIS_FEATURE_PER_BUFFER_BLENDING": true,
+      "WATER_CAUSTICS": 1,
+      "WATER_FOAM": 2,
+      "WATER_CELESTIAL_GLINT": 1,
+      "WATER_REFRACTION": 2,
+      "IRIS_FEATURE_COMPUTE_SHADERS": true,
+      "IRIS_FEATURE_CUSTOM_IMAGES": true,
+      "WATER_FFT": 0
+    },
+    {
+      "WATER_OPTICS": 1,
+      "IRIS_FEATURE_PER_BUFFER_BLENDING": true,
+      "WATER_CAUSTICS": 1,
+      "WATER_FOAM": 2,
+      "WATER_CELESTIAL_GLINT": 1,
+      "WATER_REFRACTION": 2,
+      "IRIS_FEATURE_COMPUTE_SHADERS": true,
+      "IRIS_FEATURE_CUSTOM_IMAGES": true,
+      "WATER_FFT": 1
+    },
+    {
+      "WATER_OPTICS": 1,
+      "IRIS_FEATURE_PER_BUFFER_BLENDING": true,
+      "WATER_CAUSTICS": 1,
+      "WATER_FOAM": 2,
+      "WATER_CELESTIAL_GLINT": 1,
+      "WATER_REFRACTION": 2,
+      "IRIS_FEATURE_COMPUTE_SHADERS": true,
+      "IRIS_FEATURE_CUSTOM_IMAGES": true,
+      "WATER_FFT": 1,
+      "WATER_SURFACE_DETAIL": 0
+    },
+    {
+      "WATER_OPTICS": 1,
+      "IRIS_FEATURE_PER_BUFFER_BLENDING": true,
+      "WATER_CAUSTICS": 1,
+      "WATER_FOAM": 2,
+      "WATER_CELESTIAL_GLINT": 1,
+      "WATER_REFRACTION": 2,
+      "IRIS_FEATURE_COMPUTE_SHADERS": true,
+      "IRIS_FEATURE_CUSTOM_IMAGES": true,
+      "WATER_FFT": 1,
+      "WATER_WAVES": 0
+    },
+    {
+      "WATER_OPTICS": 1,
+      "IRIS_FEATURE_PER_BUFFER_BLENDING": true,
+      "WATER_CAUSTICS": 1,
+      "WATER_FOAM": 2,
+      "WATER_CELESTIAL_GLINT": 1,
+      "WATER_REFRACTION": 2,
+      "IRIS_FEATURE_COMPUTE_SHADERS": true,
+      "IRIS_FEATURE_CUSTOM_IMAGES": true,
+      "WATER_FFT": 1,
+      "WATER_WAVE_STRENGTH": 0.0
+    },
+    {
+      "WATER_OPTICS": 1,
+      "IRIS_FEATURE_PER_BUFFER_BLENDING": true,
+      "WATER_CAUSTICS": 1,
+      "WATER_FOAM": 2,
+      "WATER_CELESTIAL_GLINT": 1,
+      "WATER_REFRACTION": 2,
+      "IRIS_FEATURE_COMPUTE_SHADERS": true,
+      "IRIS_FEATURE_CUSTOM_IMAGES": true,
+      "WATER_FFT": 1,
+      "WATER_WAVE_SPEED": 0
+    },
+    {
+      "WATER_OPTICS": 1,
+      "IRIS_FEATURE_PER_BUFFER_BLENDING": true,
+      "WATER_CAUSTICS": 1,
+      "WATER_FOAM": 2,
+      "WATER_CELESTIAL_GLINT": 1,
+      "WATER_REFRACTION": 2,
+      "IRIS_FEATURE_COMPUTE_SHADERS": true,
+      "IRIS_FEATURE_CUSTOM_IMAGES": true,
+      "WATER_FFT": 1,
+      "WATER_WAVE_SPEED": 2
+    }
+  ],
+  "scope": "Offline GLSL compile/link and exact preprocessed disabled paths; actual Iris properties parser checked separately",
+  "shader_sha256": "a02169266cad8386b20a81a8c2b280f98c8899cf9fc11d294c95465b872c9837",
+  "reference_commit": "8b5ab3e4f2f496ab680a0c50dd3f6e73b3480496",
+  "reference_shader_sha256": "4f9374c771087c66b4c9ce58ab5096da10eb52cedc4345a4041abc74197042e7",
+  "ok": true
+}

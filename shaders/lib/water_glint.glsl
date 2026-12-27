@@ -7,6 +7,9 @@
 #define AURORA_WATER_GLINT_ACTIVE
 #include "/lib/water_glint_model.glsl"
 #include "/lib/water_fft_dynamics.glsl"
+#ifdef AURORA_WATER_FFT_ACTIVE
+#include "/lib/water_fft_footprint.glsl"
+#endif
 #include "/lib/water_interface_lighting.glsl"
 // The sky halo also reads the phase when both lighting effects are active.
 #ifndef AURORA_CELESTIAL_GLOW_INCLUDED
@@ -45,6 +48,14 @@ vec3 applyWaterGlint(vec3 scene,ivec2 pixel,ivec2 size) {
     // Even the widest calibrated lobe is negligible outside this range.
     if(nh<=.70) return scene;
     vec2 dx,dy;
+#ifdef AURORA_WATER_FFT_ACTIVE
+    // Match the visible normal's centered pixel width. Retain the legacy
+    // plane query for unsupported projections and near-horizon cases.
+    // A tilted top can face the viewer above eye level. The old plane
+    // query rejected those points; never create a horizontal glint there.
+    if ((mat3(gbufferModelViewInverse) * point).y >= 0.0) return scene;
+    if (!waterFftCenteredFootprint(point, vec2(size), dx, dy))
+#endif
     if(!waterInterfaceFootprint(pixel,size,viewToPlayerPosition(point),dx,dy)) return scene;
     float roughness=mix(.060,.135,clamp(rainStrength,0.0,1.0));
     float alpha2=roughness*roughness;

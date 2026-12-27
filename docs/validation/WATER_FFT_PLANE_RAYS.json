@@ -1,0 +1,110 @@
+{
+  "cameras": [
+    {
+      "size": [
+        1920,
+        1080
+      ],
+      "fov_y": 60,
+      "yaw": 0,
+      "pitch": 0,
+      "roll": 0,
+      "shift": [
+        0,
+        0
+      ],
+      "above": 44,
+      "below": 32,
+      "max_relative_error": 1.8378099634711816e-07
+    },
+    {
+      "size": [
+        1280,
+        720
+      ],
+      "fov_y": 70,
+      "yaw": 47,
+      "pitch": -8,
+      "roll": 0,
+      "shift": [
+        0.07,
+        -0.018
+      ],
+      "above": 60,
+      "below": 24,
+      "max_relative_error": 3.9052327127166484e-07
+    },
+    {
+      "size": [
+        3840,
+        2160
+      ],
+      "fov_y": 95,
+      "yaw": 133,
+      "pitch": 14,
+      "roll": 17,
+      "shift": [
+        -0.11,
+        0.09
+      ],
+      "above": 30,
+      "below": 54,
+      "max_relative_error": 9.751274647109612e-07
+    },
+    {
+      "size": [
+        2560,
+        1080
+      ],
+      "fov_y": 45,
+      "yaw": 201,
+      "pitch": -87,
+      "roll": -3,
+      "shift": [
+        0,
+        0
+      ],
+      "above": 84,
+      "below": 0,
+      "max_relative_error": 1.686289999314405e-07
+    },
+    {
+      "size": [
+        1024,
+        1024
+      ],
+      "fov_y": 100,
+      "yaw": 22,
+      "pitch": 77,
+      "roll": 34,
+      "shift": [
+        0.03,
+        -0.05
+      ],
+      "above": 0,
+      "below": 84,
+      "max_relative_error": 2.904518171839425e-07
+    }
+  ],
+  "valid_pixels": 412,
+  "rejected": 10,
+  "tolerance": 0.0001,
+  "inverse_residual": 1.1102230246251565e-16,
+  "ok": true,
+  "shader_sha256": "a02169266cad8386b20a81a8c2b280f98c8899cf9fc11d294c95465b872c9837",
+  "gl": {
+    "vendor": "Intel",
+    "renderer": "Intel(R) Iris(R) Xe Graphics",
+    "version": "3.3.0 - Build 31.0.101.3962",
+    "glsl_version": "3.30 - Build 31.0.101.3962",
+    "major": 3,
+    "minor": 3,
+    "profile_mask": 2,
+    "profile": "compatibility",
+    "max_texture_size": 16384,
+    "max_texture_units": 32,
+    "max_draw_buffers": 8,
+    "max_color_attachments": 8
+  },
+  "scope": "OpenGL helper readback against double-precision ray/plane intersections"
+}

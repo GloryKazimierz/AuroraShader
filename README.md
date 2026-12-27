@@ -4,6 +4,8 @@ AuroraShader pairs azure days, coral sunsets and indigo nights with world-anchor
 
 **Water / Coastal (Medium)** keeps currents, wakes, local foam and sun/moon glints at a lower rendering cost. **Water → Water Body** offers freshwater, glacial turquoise, amber woodland streams, blue open sea and a smooth automatic camera-biome selection. Use **Water / Caustics (Ultra)** for illuminated beds, planar refraction, persistent foam and dual-cascade spectral normals on supported hardware.
 
+On Aurora Coast and Caustics (Ultra), horizontal spectral waves and sun or moon glints share the same estimate of how much water one pixel covers. This reduces shimmer as the view moves. [Low and high camera comparisons · 水面随镜头闪动的原因与修复](docs/WATER_FFT_FOOTPRINT.md)
+
 Aurora Coast and Caustics (Ultra) enable **Shallow Lake Reflection Correction**. It checks the water crossing and the submerged surface separately to reduce doubled patterns over slabs and flat full blocks. [Camera comparisons and limits · 浅湖倒影修正](docs/WATER_LAKE_GRAZING.md)
 
 A cloud crossing the sun can shade the bright streak on a lake as well as its reflected halo. In **Water Surface and Reflections → Reflection and Refraction**, switch **Observed Cloud Reflections** to **Native cloud cells** on Minecraft 1.21.11 with Iris 1.10.5. Use **Screen samples** for a portable approximation. The option starts off. A low sun can shine through a gap while a neighboring cloud shades the lake. Cloud cover fades near the edge of the view. [Sunlight through cloud gaps · 云缝下面的水光](docs/WATER_CLOUD_GAPS.md) · [Measured glint transition](docs/validation/WATER_CLOUD_EDGE.svg) · [How to read the mirror tests · 湖面的云影](docs/WATER_CLOUD_REFLECTIONS.md)

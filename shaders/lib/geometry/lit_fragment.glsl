@@ -6,6 +6,9 @@
 #endif
 #ifdef APPLY_WATER_STYLE
 #include "/lib/water.glsl"
+#ifdef AURORA_WATER_FFT_ACTIVE
+#include "/lib/water_fft_footprint.glsl"
+#endif
 #include "/lib/water_debug_capture.glsl"
 #include "/lib/water_interaction_settings.glsl"
 #include "/lib/water_falling_settings.glsl"
@@ -86,11 +89,28 @@ void main() {
     // this before alpha discard and every material/environment/reflection gate.
     vec2 waterScreenUV = gl_FragCoord.xy / vec2(viewWidth, viewHeight);
     vec3 waterViewPosition = reconstructViewPosition(waterScreenUV, gl_FragCoord.z);
-#ifdef AURORA_WATER_FLOW_ACTIVE
+#if defined(AURORA_WATER_FLOW_ACTIVE) || defined(AURORA_WATER_FFT_ACTIVE)
     vec3 flowDx = mat3(gbufferModelViewInverse) * dFdx(waterViewPosition);
     vec3 flowDy = mat3(gbufferModelViewInverse) * dFdy(waterViewPosition);
     waterWorldDx = flowDx.xz;
     waterWorldDy = flowDy.xz;
+#ifdef AURORA_WATER_FFT_ACTIVE
+    // Only horizontal sheets have the same plane in capture and resolve.
+    // Keep raw derivatives for currents and waterfalls. For the flatness
+    // test use interpolated reciprocal clip W: differencing reconstructed
+    // window depth can turn a distant horizontal plane into a false slope.
+    vec2 centeredDx, centeredDy;
+    vec3 ray = (gbufferProjectionInverse * vec4(waterScreenUV * 2.0 - 1.0, 0.0, 1.0)).xyz;
+    float sheetHeight = (mat3(gbufferModelViewInverse) * ray).y / gl_FragCoord.w;
+    vec2 rise = abs(vec2(dFdx(sheetHeight), dFdy(sheetHeight)));
+    vec2 run = vec2(length(waterWorldDx), length(waterWorldDy));
+    if (waterMask == 1 && abs(dot(normalView, celestialUnit(upPosition))) >= 0.9999 * length(normalView)
+        && all(lessThanEqual(rise, 0.0002 + 0.01 * run))
+        && waterFftCenteredFootprint(waterViewPosition, vec2(viewWidth, viewHeight), centeredDx, centeredDy)) {
+        waterWorldDx = centeredDx;
+        waterWorldDy = centeredDy;
+    }
+#endif
 #else
     waterWorldDx = (mat3(gbufferModelViewInverse) * dFdx(waterViewPosition)).xz;
     waterWorldDy = (mat3(gbufferModelViewInverse) * dFdy(waterViewPosition)).xz;
