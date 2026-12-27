@@ -30,6 +30,8 @@ def make_runner(work):
     obs.gpu.ROOT=work
     try:r=obs.gpu.Runner(work,shutil.which('g++'))
     finally:obs.gpu.ROOT=root
+    r.full_pixel_reference=False
+    r.reference_bypasses=0
     orig=r.pair
 
     def pair(program,options=None,wrapper=None):
@@ -37,6 +39,11 @@ def make_runner(work):
         for file in (v,f):
             text=file.read_text(encoding='utf8')
             header,body=text.split('\n',1)
+            if r.full_pixel_reference and program=='composite1' and file==f:
+                anchor='if (cloudObservedCell(origin, containing, size, up, cloudView, y, record))'
+                obs.gpu.require(body.count(anchor)==1,'Release cell-intersection entry changed')
+                body=body.replace(anchor,'if (false && cloudObservedCell(origin, containing, size, up, cloudView, y, record))')
+                r.reference_bypasses+=1
             obs.gpu.require(header.startswith('#version'),'GLSL preamble changed')
             file.write_text(header+'\n#define MC_VERSION 12111\n#define IRIS_VERSION 11005\n'+body,encoding='utf8')
         return v,f
@@ -90,11 +97,13 @@ def mesh_factory(gap,keep,reverse):
 def assessment(r,c,v,case,gap,keep,reverse,skies):
     obs.cloud_sheet_mesh=mesh_factory(gap,keep,reverse)
     faces=borders(gap,keep)
+    _,direct_depth,_=obs.cloud_draw(r,c,128.,1.,'unpacked-window-depth-'+case)
     rows={};full_count=0;oracle_count=0
     for mode in (1,2):
         chain.OPTIONS['WATER_REFLECTED_CLOUDS']=mode
         rgb,raw,tag=chain.capture(r,c,128.,1.,case+str(mode))
         carried,owner=chain.certify(r,c,rgb,raw,tag)
+        fifth=obs.extract(r,1)
         if mode==2:
             for y in range(H):
                 for x in range(W):
@@ -108,11 +117,13 @@ def assessment(r,c,v,case,gap,keep,reverse,skies):
                         obs.gpu.require(carried[y][x][0]==raw[y][x][0] and carried[y][x][2]<-1.,'Full-pixel flag lost')
                     full_count+=int(complete);oracle_count+=int(within)
             obs.gpu.require(full_count>250 and abs(full_count-oracle_count)<4,(case,full_count,oracle_count))
-        depth=[[(max(-p[3],0.),0.,0.,1.) for p in row] for row in raw]
+        depth=direct_depth
         data,wet=obs.water_scene(c,skies[0],rgb,depth,owner,True,True)
         for y in range(H):
             for x in range(W):
-                if not wet[y][x]:data['textures']['colortex7'][y][x]=carried[y][x]
+                if not wet[y][x]:
+                    data['textures']['colortex7'][y][x]=carried[y][x]
+                    data['textures']['colortex5'][y][x]=fifth[y][x]
         options=dict(chain.OPTIONS,CELESTIAL_GLOW=1)
         on,probe=chain.draw_probe(r,data,options)
         if mode==1:off=obs.render_resolve(r,data,dict(options,WATER_REFLECTED_CLOUDS=0))
@@ -143,7 +154,7 @@ def assessment(r,c,v,case,gap,keep,reverse,skies):
         if mode==2:obs.gpu.require(leaks==0,(case,'strict reflection jumped into empty slit',leaks))
         flags[mode]=list(reversed(pixels))
         report[str(mode)]=dict(accepted=accepts,empty_mirror_false_cloud=leaks,changed=changes,max_mirror_rgb_error=error)
-    obs.gpu.require(rows[1][2:]==rows[2][2:],'Mode must preserve real color, depth and tag')
+    obs.gpu.require(rows[1][2:]==rows[2][2:],'Non-12m faces must retain the same real color, depth and generic cloud tag')
     print(case,report,'full',full_count,oracle_count,flush=True)
     return dict(name=case,mode=report,gpu_full_pixel_sources=full_count,independent_full_pixel_sources=oracle_count),flags,(rows[1][2:],oracle)
 

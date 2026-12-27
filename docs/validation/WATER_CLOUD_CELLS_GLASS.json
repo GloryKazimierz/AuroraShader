@@ -1,0 +1,27 @@
+{
+  "before_cloud_hits": 3146,
+  "after_cloud_hits": 2856,
+  "isolated_early_glass_pixels": 189,
+  "tested_receiver_rays": 189,
+  "receiver_rays_still_reading_through_early_glass": 0,
+  "blocked_after_losing_early_source": 189,
+  "all_glass_rejected_at_deferred": true,
+  "shader_sha256": "49daea801a6139b3d9cbd26357b11084878fca833605e7cbb90f0c355e03d41d",
+  "driver": {
+    "vendor": "Intel",
+    "renderer": "Intel(R) Iris(R) Xe Graphics",
+    "version": "3.3.0 - Build 31.0.101.3962",
+    "glsl_version": "3.30 - Build 31.0.101.3962",
+    "major": 3,
+    "minor": 3,
+    "profile_mask": 2,
+    "profile": "compatibility",
+    "max_texture_size": 16384,
+    "max_texture_units": 32,
+    "max_draw_buffers": 8,
+    "max_color_attachments": 8
+  },
+  "mode": 2,
+  "negative_control": false,
+  "scope": "Native cloud rectangles and actual transparent non-water gbuffers_water geometry projected onto isolated single source texels. Known shaderpack blend factors applied to GPU fragment outputs before the real deferred pass; positive and blocked water reflections evaluated by production composite1."
+}

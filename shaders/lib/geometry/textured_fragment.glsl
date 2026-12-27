@@ -31,6 +31,9 @@ void main() {
     bool usableFace = waterCloudUnderside();
 #ifdef AURORA_NATIVE_CLOUD_QUADS
     bool fullPixel = waterCloudFullPixel();
+#ifdef AURORA_NATIVE_CLOUD_CELLS
+    vec2 cellBytes = waterCloudCellBytes();
+#endif
 #endif
 #endif
 	color = texture(gtexture, texcoord) * glcolor;
@@ -51,7 +54,11 @@ void main() {
 #ifdef AURORA_NATIVE_CLOUD_QUADS
     if (fullPixel && cloudSurfaceRecord.a < 0.0) cloudSurfaceRecord.r = -(1.0 + cloudSurfaceRecord.r);
 #endif
+#ifdef AURORA_NATIVE_CLOUD_CELLS
+    waterOpticsOwnership = vec4(128.0 / 255.0, cellBytes, 1.0 / 255.0);
+#else
     waterOpticsOwnership = vec4(128.0 / 255.0, 0.0, 0.0, 1.0 / 255.0);
+#endif
 #else
     color.rgb = applyCloudAtmosphere(color.rgb);
 #endif

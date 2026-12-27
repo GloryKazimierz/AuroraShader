@@ -70,7 +70,29 @@ def certify(r,camera,rgb,first,tag,opaque=False):
     r.render('Production deferred',r.pair('deferred',OPTIONS),o.W,o.H,tex,u,
              extra_targets=((1,1,'RGBA16F'),(2,2,'R32F'),(3,3,'RGBA32F'),(4,4,'RGBA8'),(5,5,'R16F')),
              optional=[n for n,_,_ in tex+u],capture_all=True)
-    return o.extract(r,3),o.extract(r,4)
+    carried=o.extract(r,3)
+    if OPTIONS['WATER_REFLECTED_CLOUDS']==2 and not opaque:
+        check_native_carry(first,tag,carried,o.extract(r,1))
+    return carried,o.extract(r,4)
+
+
+def check_native_carry(first,tag,carried,w1):
+    # No opaque geometry in this fixture. Native clouds must leave all W1 channels clear.
+    for y,row in enumerate(carried):
+        for x,value in enumerate(row):
+            o.gpu.require(w1[y][x]==(0.,0.,0.,0.),('Nonempty cloud W1',x,y))
+            if value[2]>=-1.:continue
+            raw=first[y][x]
+            code=tuple(round(c*255.) for c in tag[y][x][1:3])
+            o.gpu.require(code==(0,0) or all(1<=b<=254 for b in code),('Invalid cell bytes',code))
+            full=raw[0]<=-1.
+            o.gpu.require((value[0]<=-1.)==full and value[2:]==(-(1.+raw[2]),raw[3]),'Native record flags or plane changed')
+            rg=(-1.-value[0] if full else value[0],value[1])
+            source=(-1.-raw[0] if full else raw[0],raw[1])
+            for i,c in enumerate(rg):
+                # At most one float32 ULP at the upper end of the encoded range.
+                o.gpu.require(math.floor(c*.5)==code[i] and abs((c-2.*code[i])-source[i])<=3.1e-5,
+                              ('Native cell byte or radiance changed',x,y,i,c,code,source))
 
 
 def check_sources(r,camera,alt,alpha,objects):

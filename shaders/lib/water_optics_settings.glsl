@@ -31,6 +31,7 @@
 // This Iris build generates cyclic groups of four native cloud vertices.
 #define AURORA_WATER_CLOUD_CAPTURE
 #define AURORA_NATIVE_CLOUD_QUADS
+#define AURORA_NATIVE_CLOUD_CELLS
 #endif
 #endif
 #endif

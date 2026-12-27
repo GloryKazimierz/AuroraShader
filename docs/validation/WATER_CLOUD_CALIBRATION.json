@@ -1,0 +1,180 @@
+{
+  "shader_sha256": "49daea801a6139b3d9cbd26357b11084878fca833605e7cbb90f0c355e03d41d",
+  "window_depth_shader": "eb54c98f43ad593f88130345a92f6fb7e6074a57be57ac274e656daa98934bed",
+  "before_center_alignment": "a75e0c9edce9ad597c1a748c5a01827a2a5820e9e17fabd180ace15a938623e0",
+  "driver": {
+    "vendor": "Intel",
+    "renderer": "Intel(R) Iris(R) Xe Graphics",
+    "version": "3.3.0 - Build 31.0.101.3962",
+    "glsl_version": "3.30 - Build 31.0.101.3962",
+    "major": 3,
+    "minor": 3,
+    "profile_mask": 2,
+    "profile": "compatibility",
+    "max_texture_size": 16384,
+    "max_texture_units": 32,
+    "max_draw_buffers": 8,
+    "max_color_attachments": 8
+  },
+  "scope": "Earlier synthetic A/B measurements, including rejected configurations. Yaw 27 degrees for orientation. Center calibration uses the fixed pitch of validate_cloud_cell_resolution. Current values come from the release geometry and angle reports.",
+  "orientation": [
+    {
+      "display": [
+        1280,
+        720
+      ],
+      "slope": 0.0,
+      "eligible_depth": 26471,
+      "eligible_final": 27159,
+      "raster_overruns_depth": 2,
+      "raster_overruns_final": 0
+    },
+    {
+      "display": [
+        1280,
+        720
+      ],
+      "slope": 0.2,
+      "eligible_depth": 0,
+      "eligible_final": 0,
+      "raster_overruns_depth": null,
+      "raster_overruns_final": null
+    },
+    {
+      "display": [
+        1920,
+        1080
+      ],
+      "slope": 0.0,
+      "eligible_depth": 40932,
+      "eligible_final": 41637,
+      "raster_overruns_depth": 1,
+      "raster_overruns_final": 0
+    },
+    {
+      "display": [
+        1920,
+        1080
+      ],
+      "slope": 0.2,
+      "eligible_depth": 11,
+      "eligible_final": 0,
+      "raster_overruns_depth": null,
+      "raster_overruns_final": null
+    },
+    {
+      "display": [
+        3840,
+        2160
+      ],
+      "slope": 0.0,
+      "eligible_depth": 63397,
+      "eligible_final": 83598,
+      "raster_overruns_depth": 0,
+      "raster_overruns_final": 0
+    },
+    {
+      "display": [
+        3840,
+        2160
+      ],
+      "slope": 0.2,
+      "eligible_depth": 23222,
+      "eligible_final": 0,
+      "raster_overruns_depth": null,
+      "raster_overruns_final": null
+    }
+  ],
+  "calibration": [
+    {
+      "display": [
+        192,
+        112
+      ],
+      "elevation_deg": 8.0,
+      "before_max_m": 0.09295318240242523,
+      "aligned_max_m": 0.023599612045956064,
+      "aligned_encoded_count": 271
+    },
+    {
+      "display": [
+        192,
+        112
+      ],
+      "elevation_deg": 14.0,
+      "before_max_m": 0.05438111698242665,
+      "aligned_max_m": 0.023725763189133886,
+      "aligned_encoded_count": 2050
+    },
+    {
+      "display": [
+        192,
+        112
+      ],
+      "elevation_deg": 20.0,
+      "before_max_m": 0.038508852996102405,
+      "aligned_max_m": 0.02371806017822564,
+      "aligned_encoded_count": 1853
+    },
+    {
+      "display": [
+        1280,
+        720
+      ],
+      "elevation_deg": 8.0,
+      "before_max_m": 0.038886705914137565,
+      "aligned_max_m": 0.023709977295311546,
+      "aligned_encoded_count": 5973
+    },
+    {
+      "display": [
+        1280,
+        720
+      ],
+      "elevation_deg": 14.0,
+      "before_max_m": 0.028399340546457097,
+      "aligned_max_m": 0.023718671848932615,
+      "aligned_encoded_count": 10539
+    },
+    {
+      "display": [
+        1280,
+        720
+      ],
+      "elevation_deg": 20.0,
+      "before_max_m": 0.02601534215693846,
+      "aligned_max_m": 0.023715213412756952,
+      "aligned_encoded_count": 10580
+    },
+    {
+      "display": [
+        1920,
+        1080
+      ],
+      "elevation_deg": 8.0,
+      "before_max_m": 0.03303824609406547,
+      "aligned_max_m": 0.023787979445728524,
+      "aligned_encoded_count": 7777
+    },
+    {
+      "display": [
+        1920,
+        1080
+      ],
+      "elevation_deg": 14.0,
+      "before_max_m": 0.024881418027462132,
+      "aligned_max_m": 0.02371460612946663,
+      "aligned_encoded_count": 10584
+    },
+    {
+      "display": [
+        1920,
+        1080
+      ],
+      "elevation_deg": 20.0,
+      "before_max_m": 0.024618062454806022,
+      "aligned_max_m": 0.023717131178528916,
+      "aligned_encoded_count": 10171
+    }
+  ]
+}

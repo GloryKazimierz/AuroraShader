@@ -1,0 +1,68 @@
+{
+  "ok": true,
+  "shader_sha256": "49daea801a6139b3d9cbd26357b11084878fca833605e7cbb90f0c355e03d41d",
+  "driver": {
+    "vendor": "Intel",
+    "renderer": "Intel(R) Iris(R) Xe Graphics",
+    "version": "3.3.0 - Build 31.0.101.3962",
+    "glsl_version": "3.30 - Build 31.0.101.3962",
+    "major": 3,
+    "minor": 3,
+    "profile_mask": 2,
+    "profile": "compatibility",
+    "max_texture_size": 16384,
+    "max_texture_units": 32,
+    "max_draw_buffers": 8,
+    "max_color_attachments": 8
+  },
+  "case": {
+    "display": [
+      1280,
+      720
+    ],
+    "pixel_crop": [
+      572,
+      307,
+      136,
+      263
+    ],
+    "elevation_deg": 8.0,
+    "cloud_source_alpha": 1.0,
+    "reference_bypasses": 1,
+    "center_distance_m": 882.3058455756418,
+    "results": {
+      "screen": {
+        "accepted": 2532,
+        "packed_cell_sources": 0,
+        "false_cloud": 26,
+        "visible_beyond_display_mirror_far": 7,
+        "changed": 2532,
+        "max_mirror_rgb_error": 2.1638978807136944e-06,
+        "late_owner_same_rgba": {}
+      },
+      "full_pixel_reference": {
+        "accepted": 610,
+        "packed_cell_sources": 5056,
+        "false_cloud": 0,
+        "visible_beyond_display_mirror_far": 0,
+        "changed": 610,
+        "max_mirror_rgb_error": 2.006454382974532e-06,
+        "late_owner_same_rgba": {}
+      },
+      "native": {
+        "accepted": 3146,
+        "packed_cell_sources": 5056,
+        "false_cloud": 0,
+        "visible_beyond_display_mirror_far": 59,
+        "changed": 3146,
+        "max_mirror_rgb_error": 2.1823836888201775e-06,
+        "late_owner_same_rgba": {
+          "glass": 35768,
+          "water": 35768
+        }
+      }
+    }
+  },
+  "reference": "The checked-out native shader with only cloudObservedCell disabled in composite1. Its cloud producer, measured plane, four source samples and geometric margins remain identical.",
+  "scope": "Actual native indexed cloud cells, three production passes and independent mirrored native geometry. Off-axis crop preserves display pixel spacing. Planar water G-buffer is analytic. Teal marks a correctly reflected visible cloud, red a mirror false positive; gray a real mirrored cloud for which the shader retained sky."
+}

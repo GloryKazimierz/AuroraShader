@@ -80,7 +80,16 @@ void main() {
         vec4 owner = texelFetch(colortex8, pixel, 0);
         if (abs(owner.r * 255.0 - 128.0) < 0.01 && abs(owner.a * 255.0 - 1.0) < 0.01) {
             vec4 raw = texelFetch(colortex7, pixel, 0);
+#ifdef AURORA_NATIVE_CLOUD_CELLS
+            if (raw.a < 0.0 && raw.a > -2048.0 && raw.b >= 65536.0) {
+                // Keep the empty scene snapshot (5/6) intact. In RGBA32F each
+                // two-unit interval holds one cell byte plus a linear channel.
+                vec2 offset = floor(owner.gb * 255.0 + 0.5) * 2.0;
+                raw.r += raw.r <= -1.0 ? -offset.x : offset.x;
+                raw.g += offset.y;
+#else
             if (raw.a < 0.0 && raw.a > -1.0 && raw.b >= 65536.0) {
+#endif
                 // Negative B distinguishes carried early clouds from later cloud draws.
                 waterOpticsSurfaceReset = vec4(raw.rg, -(1.0 + raw.b), raw.a);
             }

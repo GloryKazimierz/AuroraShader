@@ -94,4 +94,27 @@ The correction now fades with the least available room around three observed poi
 
 The peaks measure the change in linear RGB after subtracting camera motion alone. The figure shows the 1.60 m positive-coordinate case. The negative-coordinate view at 1.60 m was already stable with the hard boundary. In the tilted-light test, all 782 forward and 750 composite wet-bed hits within the verified 50 m interior received full weight. [Four-camera readings](validation/WATER_LAKE_EDGE_COMPARISON.json) · [GPU fade samples](validation/WATER_LAKE_EDGE_MARGIN.json) · [Iris preset links](validation/WATER_LAKE_EDGE_IRIS.json) / [Finite lake and dry bank tests](validation/WATER_LAKE_EDGE_GPU.json) / [Geometry checks](validation/WATER_LAKE_EDGE_GEOMETRY.json)
 
-目前这一修正覆盖水面所在方块内部能确认的浅底。例如，水浸下半砖上方的水可以得到修正。普通整石块的顶面恰好在该方块的底边，深一格的湖底也超出已验证范围，这两种地形仍可能出现重复倒影。固定的 8/9 格源水测试中，泳姿视角分别数到 576 和 189 条真正穿过水面的前向误反射。这个限制在开启高档预设时同样存在。[原生源水、石块、半砖和水草的对照](validation/WATER_LAKE_SOURCE_BEDS.json)
+## Source water over a full block · 一格源水下的整石床
+
+透过水仍应看见石头。这里去除的只是反射再次取到同一片水底的那一份颜色。原有检查适合方块内部的浸水下半砖。普通石头顶面正落在方块的底边，直接扩大容差容易把紧贴湖岸的台阶一起抹掉。
+
+A full block now has a separate check. First intersect the reflected ray with the exact voxel floor. That point must project to the same opaque texel that the screen trace hit. Reconstruct the center and its four axial neighbors from opaque depth. Require a flat surface, matching paired depths, and a tightly bounded depth-quantization error. The shadow map must independently show the same elevation in all four samples under the receiver. All the original water-crossing, open-bed and edge-fade checks still apply. Inconclusive rays keep their original reflection.
+
+水面设在 8/9 格高，湖底设在 0。把整片床面单独降低 1 或 6 毫米作为反例，水面保持完整。这组对照检查判定有没有跨过方块边界。床面降低的距离和水面开缝的宽度是两种不同的量。
+
+| Receiver | Forward guarded / returns | Composite guarded / returns |
+| --- | ---: | ---: |
+| Full block | 419 / 576 | 419 / 570 |
+| Lowered 1 mm | 0 / 576 | 0 / 570 |
+| Lowered 6 mm | 0 / 574 | 0 / 569 |
+
+在裁剪的光照窗口内，保护权重会向边缘渐变。有效整石床上，前向和合成分别有 361 和 297 个像素的线性 RGB 改变量超过 0.001。低床对照没有触发保护。透明度保持不变。未触发保护的区域最大 RGB 差异为 8.94e-08。
+
+This correction targets the floor immediately below the top water voxel. A deeper bed, a step edge or a distant surface whose depth cannot be checked may still be reflected twice. The results use synthetic geometry, a D24 camera depth attachment and a cropped light map on Intel Iris Xe. The four game presets were checked through Iris transformation and driver linking. In-game movement and frame cost are unmeasured.
+
+[Floor checks](validation/WATER_LAKE_FLOOR_GPU.json) · [Iris presets](validation/WATER_LAKE_FLOOR_IRIS.json) · [Earlier source-water baseline](validation/WATER_LAKE_SOURCE_BEDS.json)
+
+```powershell
+python -B tools/validate_gpu_lake_floor.py --output ../floor.json
+python -B tools/validate_iris_lake_routes.py --iris-jar $irisJar --report ../floor-iris.json
+```

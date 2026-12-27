@@ -27,7 +27,9 @@ cloud_call = '''spec[3].equals("cloud")
                     : spec[3].equals("sodium")'''
 iris.JAVA = iris.JAVA.replace('spec[3].equals("sodium")', cloud_call)
 variants = [('off', 0, 12111, 11005), ('observed', 1, 12111, 11005),
-            ('native', 2, 12111, 11005), ('unknown', 2, 12110, 11005)]
+            ('native', 2, 12111, 11005), ('unknown', 2, 12110, 11005),
+            ('mismatch', 2, 12111, 11004), ('native-glint', 2, 12111, 11005),
+            ('observed-glint', 1, 12111, 11005), ('disabled-glint', 0, 12111, 11005)]
 base = dict(WATER_OPTICS=1, WATER_SCREEN_REFLECTIONS=1, IRIS_FEATURE_PER_BUFFER_BLENDING=True)
 with tempfile.TemporaryDirectory(dir=out.parent, prefix='iris-cloud-patch-') as temp:
     root = Path(temp)
@@ -35,7 +37,8 @@ with tempfile.TemporaryDirectory(dir=out.parent, prefix='iris-cloud-patch-') as 
     jobs = []
     pairs = []
     for variant, level, mc, iris_version in variants:
-        options = {**base, 'WATER_REFLECTED_CLOUDS': level}
+        options = {**base, 'WATER_REFLECTED_CLOUDS': level,
+                   'WATER_CELESTIAL_GLINT': int(variant.endswith('-glint'))}
         for program, texture_stage, kind in [('gbuffers_clouds','GBUFFERS_AND_SHADOW','cloud'),
                                              ('deferred','DEFERRED','graphics'),
                                              ('composite1','COMPOSITE_AND_FINAL','graphics')]:
@@ -58,6 +61,13 @@ with tempfile.TemporaryDirectory(dir=out.parent, prefix='iris-cloud-patch-') as 
         if kind == 'cloud':
             require(all(s in source for s in ('iris_cloudsMain','CloudFaces','iris_cloudPos')), 'Native cloud fetch missing')
             require(('cloudQuadUV' in source) == label.startswith('native-'), 'Unexpected vertex coverage path')
+            require(('cloudActualView' in source) == label.startswith('native-'), 'Unexpected measured-plane capture')
+        if program == 'composite1':
+            water = frag.read_text(encoding='utf8')
+            require(('cloudObservedCell' in water) == label.startswith('native-'), 'Unexpected cell intersection path')
+            require(('applyWaterGlint' in water) == ('-glint-' in label), 'Unexpected glint path')
+            if '-glint-' in label:
+                require(('unusedRGB' in water) == (not label.startswith('disabled-')), 'Glint cloud visibility')
         iris.checked([shutil.which('glslangValidator'),'-l',vert,frag],folder)
         pairs.append(' '.join(map(quote, (label,vert,frag))))
     manifest = root/'driver.txt'
@@ -69,6 +79,6 @@ with tempfile.TemporaryDirectory(dir=out.parent, prefix='iris-cloud-patch-') as 
     for p in sorted(path for path in shaders.rglob('*') if path.is_file()):
         digest.update(p.relative_to(shaders).as_posix().encode()+b'\0')
         digest.update(p.read_bytes().replace(b'\r\n',b'\n')+b'\0')
-    out.write_text(json.dumps(dict(iris=installed, gl=runner.gl, shader_sha256=digest.hexdigest(),
+    out.write_text(json.dumps(dict(ok=True, iris=installed, gl=runner.gl, shader_sha256=digest.hexdigest(),
                                   programs=[x[0] for x in jobs], driver=driver),indent=2)+'\n')
     print('PASS',driver['compiled'],'Iris transformed programs, native GL links')

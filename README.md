@@ -4,9 +4,9 @@ AuroraShader pairs azure days, coral sunsets and indigo nights with world-anchor
 
 **Water / Coastal (Medium)** keeps currents, wakes, local foam and sun/moon glints at a lower rendering cost. **Water → Water Body** offers freshwater, glacial turquoise, amber woodland streams, blue open sea and a smooth automatic camera-biome selection. Use **Water / Caustics (Ultra)** for illuminated beds, planar refraction, persistent foam and dual-cascade spectral normals on supported hardware.
 
-Aurora Coast and Caustics (Ultra) enable shallow lake correction. For manual control over a striped or bright bed, use **Water Surface and Reflections → Reflection and Refraction → Shallow Lake Reflection Correction** to suppress duplicated bed reflections where the shadow map can verify a crossing. [Camera comparisons and limitations · 浅湖倒影修正](docs/WATER_LAKE_GRAZING.md)
+Aurora Coast and Caustics (Ultra) enable **Shallow Lake Reflection Correction**. It checks the water crossing and the submerged surface separately to reduce doubled patterns over slabs and flat full blocks. [Camera comparisons and limits · 浅湖倒影修正](docs/WATER_LAKE_GRAZING.md)
 
-Visible native clouds can now dim the sky reflected in a lake. Enable **Observed Cloud Reflections** under **Reflection and Refraction** to see a cloud cover the broad sun halo while an opening lets it through. [How cloud coverage reaches the water · 湖面的云影](docs/WATER_CLOUD_REFLECTIONS.md)
+A cloud crossing the sun can shade the bright streak on a lake as well as its reflected halo. In **Water Surface and Reflections → Reflection and Refraction**, switch **Observed Cloud Reflections** to **Native cloud cells** on Minecraft 1.21.11 with Iris 1.10.5. Use **Screen samples** for a portable approximation. The option starts off. [How to read the mirror tests · 湖面的云影](docs/WATER_CLOUD_REFLECTIONS.md)
 
 A lake facing a low sun now picks up the same broad warm halo as the sky. A full moon casts a softer blue patch between the narrow glints. Both follow the slope of the waves. [Lake sky comparison](docs/WATER_LAKE_SKY.md) · [湖面上的日晕与月晕](docs/WATER_LAKE_SKY.zh-CN.md)
 

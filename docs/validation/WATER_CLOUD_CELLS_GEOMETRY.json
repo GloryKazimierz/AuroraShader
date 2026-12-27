@@ -1,0 +1,199 @@
+{
+  "ok": true,
+  "shader_sha256": "49daea801a6139b3d9cbd26357b11084878fca833605e7cbb90f0c355e03d41d",
+  "driver": {
+    "vendor": "Intel",
+    "renderer": "Intel(R) Iris(R) Xe Graphics",
+    "version": "3.3.0 - Build 31.0.101.3962",
+    "glsl_version": "3.30 - Build 31.0.101.3962",
+    "major": 3,
+    "minor": 3,
+    "profile_mask": 2,
+    "profile": "compatibility",
+    "max_texture_size": 16384,
+    "max_texture_units": 32,
+    "max_draw_buffers": 8,
+    "max_color_attachments": 8
+  },
+  "cases": [
+    {
+      "ok": true,
+      "display": [
+        192,
+        112
+      ],
+      "crop": [
+        160,
+        88
+      ],
+      "elevation_deg": 8.0,
+      "center_distance_m": 882.3058455756418,
+      "actual_source": 272,
+      "encoded_sources": 271,
+      "full_pixel_source": 0,
+      "corners_exceeding_authored_face": [],
+      "plane_height_error_m": 1.52587890625e-05,
+      "max_axis_error_m": 0.023599612045956064
+    },
+    {
+      "ok": true,
+      "display": [
+        192,
+        112
+      ],
+      "crop": [
+        160,
+        88
+      ],
+      "elevation_deg": 14.0,
+      "center_distance_m": 497.33683575844475,
+      "actual_source": 2100,
+      "encoded_sources": 2050,
+      "full_pixel_source": 205,
+      "corners_exceeding_authored_face": [],
+      "plane_height_error_m": 2.288818359375e-05,
+      "max_axis_error_m": 0.023725763189133886
+    },
+    {
+      "ok": true,
+      "display": [
+        192,
+        112
+      ],
+      "crop": [
+        160,
+        88
+      ],
+      "elevation_deg": 20.0,
+      "center_distance_m": 340.6872000123732,
+      "actual_source": 1853,
+      "encoded_sources": 1853,
+      "full_pixel_source": 205,
+      "corners_exceeding_authored_face": [],
+      "plane_height_error_m": 2.288818359375e-05,
+      "max_axis_error_m": 0.02371806017822564
+    },
+    {
+      "ok": true,
+      "display": [
+        1280,
+        720
+      ],
+      "crop": [
+        160,
+        88
+      ],
+      "elevation_deg": 8.0,
+      "center_distance_m": 882.3058455756418,
+      "actual_source": 5974,
+      "encoded_sources": 5973,
+      "full_pixel_source": 1663,
+      "corners_exceeding_authored_face": [],
+      "plane_height_error_m": 2.288818359375e-05,
+      "max_axis_error_m": 0.023709977295311546
+    },
+    {
+      "ok": true,
+      "display": [
+        1280,
+        720
+      ],
+      "crop": [
+        160,
+        88
+      ],
+      "elevation_deg": 14.0,
+      "center_distance_m": 497.33683575844475,
+      "actual_source": 10540,
+      "encoded_sources": 10539,
+      "full_pixel_source": 7134,
+      "corners_exceeding_authored_face": [],
+      "plane_height_error_m": 3.0517578125e-05,
+      "max_axis_error_m": 0.023718671848932615
+    },
+    {
+      "ok": true,
+      "display": [
+        1280,
+        720
+      ],
+      "crop": [
+        160,
+        88
+      ],
+      "elevation_deg": 20.0,
+      "center_distance_m": 340.6872000123732,
+      "actual_source": 10580,
+      "encoded_sources": 10580,
+      "full_pixel_source": 8930,
+      "corners_exceeding_authored_face": [],
+      "plane_height_error_m": 3.0517578125e-05,
+      "max_axis_error_m": 0.023715213412756952
+    },
+    {
+      "ok": true,
+      "display": [
+        1920,
+        1080
+      ],
+      "crop": [
+        160,
+        88
+      ],
+      "elevation_deg": 8.0,
+      "center_distance_m": 882.3058455756418,
+      "actual_source": 7777,
+      "encoded_sources": 7777,
+      "full_pixel_source": 3595,
+      "corners_exceeding_authored_face": [],
+      "plane_height_error_m": 3.0517578125e-05,
+      "max_axis_error_m": 0.023787979445728524
+    },
+    {
+      "ok": true,
+      "display": [
+        1920,
+        1080
+      ],
+      "crop": [
+        160,
+        88
+      ],
+      "elevation_deg": 14.0,
+      "center_distance_m": 497.33683575844475,
+      "actual_source": 10584,
+      "encoded_sources": 10584,
+      "full_pixel_source": 8308,
+      "corners_exceeding_authored_face": [],
+      "plane_height_error_m": 2.288818359375e-05,
+      "max_axis_error_m": 0.02371460612946663
+    },
+    {
+      "ok": true,
+      "display": [
+        1920,
+        1080
+      ],
+      "crop": [
+        160,
+        88
+      ],
+      "elevation_deg": 20.0,
+      "center_distance_m": 340.6872000123732,
+      "actual_source": 10171,
+      "encoded_sources": 10171,
+      "full_pixel_source": 9089,
+      "corners_exceeding_authored_face": [],
+      "plane_height_error_m": 3.0517578125e-05,
+      "max_axis_error_m": 0.023717131178528916
+    }
+  ],
+  "cloud_cell_m": [
+    12,
+    4,
+    12
+  ],
+  "cropped_display_gpu": true,
+  "all_full_pixel_flags_exact": true,
+  "scope": "Indexed native cloud GPU draws. Central 160x88 off-axis crops keep the specified display spacing. A CPU ray intersects each recorded plane and compares both packed local axes to the authored 12 m grid, modulo one cell. The full-pixel sign is checked against all four geometric corners. The separate optical fixtures test final mirror visibility."
+}

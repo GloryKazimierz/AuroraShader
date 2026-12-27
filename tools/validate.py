@@ -237,6 +237,12 @@ def test_cloud_capture():
             require(('AURORA_WATER_CLOUD_CAPTURE' in macros) == bool(active), f'Cloud reader {program}')
             require(('sampleReflectedCloud(' in body) == bool(active and program == 'composite1.fsh'),
                     'Cloud sampling stage')
+            native_cells = active and mode == 2
+            require(('AURORA_NATIVE_CLOUD_CELLS' in macros) == bool(native_cells),
+                    'Native cloud cells escaped their version gate')
+            if program == 'composite1.fsh':
+                require(('bool cloudObservedCell(' in body) == bool(native_cells),
+                        'Native cell intersection gate')
     print('PASS: 24 cloud capture, ownership and resolve configurations', flush=True)
 
 

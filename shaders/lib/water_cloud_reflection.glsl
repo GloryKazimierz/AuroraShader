@@ -2,18 +2,29 @@
 #define AURORA_WATER_CLOUD_REFLECTION_INCLUDED
 // Read a post-deferred cloud record from the current frame. Source RGB is
 // scene-linear and has no camera-path fog. A nonzero later owner rejects it.
-// Screen samples cannot resolve subpixel holes in the native cloud geometry.
-bool cloudRayRecord(ivec2 pixel, bool needInterior, out vec4 cloud, out float depth) {
+// Native cells carry their local X/Z codes in the same record. Zero means unknown.
+bool cloudRayRecord(ivec2 pixel, bool needInterior, out vec4 cloud, out float depth, out vec2 cell) {
+    cell = vec2(0.0);
     cloud = vec4(0.0);
     depth = 1.0;
     vec4 owner = texelFetch(colortex8, pixel, 0);
     vec4 source = texelFetch(colortex7, pixel, 0);
     if (any(notEqual(owner, vec4(0.0))) || !waterTraceFinite4(source)
-        || source.b >= -1.0 || source.a >= 0.0 || source.a <= -1.0) return false;
+        || source.b >= -1.0 || source.a >= 0.0) return false;
+#ifdef AURORA_NATIVE_CLOUD_CELLS
+    if (source.a <= -2048.0) return false;
+#else
+    if (source.a <= -1.0) return false;
+#endif
 #ifdef AURORA_NATIVE_CLOUD_QUADS
     bool fullPixel = source.r <= -1.0;
     if (needInterior && !fullPixel) return false;
     if (fullPixel) source.r = -source.r - 1.0;
+#endif
+#ifdef AURORA_NATIVE_CLOUD_CELLS
+    cell = floor(source.rg * 0.5);
+    if (any(lessThan(cell, vec2(0.0))) || any(greaterThan(cell, vec2(254.0)))) return false;
+    source.rg -= 2.0 * cell;
 #endif
     float bits = -source.b - 1.0;
     if (bits > 16777215.0 || bits != floor(bits)) return false;
@@ -26,11 +37,56 @@ bool cloudRayRecord(ivec2 pixel, bool needInterior, out vec4 cloud, out float de
     return true;
 }
 
+bool cloudRayRecord(ivec2 pixel, bool needInterior, out vec4 cloud, out float depth) {
+    vec2 unusedCell;
+    return cloudRayRecord(pixel, needInterior, cloud, depth, unusedCell);
+}
 
-// The adapter reports the intrinsic unpremultiplied RGB, source opacity and
-// recorded window depth of a uniquely visible native cloud face. Reprojection
-// with four consistent samples is a screen-space approximation. A strict
-// adapter can additionally require complete geometric coverage of each source pixel.
+// Native records measure camera-relative height. Portable records use window depth.
+bool cloudObservedPosition(ivec2 pixel, float measured, ivec2 size, vec3 up, out vec3 view) {
+#ifdef AURORA_NATIVE_CLOUD_CELLS
+    // Intersect a camera ray with the measured plane. Depth24 near the far plane
+    // is too coarse to recover centimetre-scale cloud boundaries.
+    if (!waterTraceUnproject(pixel, 0.5, size, view)) return false;
+    float dy = dot(view, up);
+    if (!(dy > 1.e-6)) return false;
+    view *= measured / dy;
+    return waterTraceFinite3(view);
+#else
+    return waterTraceUnproject(pixel, measured, size, view);
+#endif
+}
+
+#ifdef AURORA_NATIVE_CLOUD_CELLS
+bool cloudObservedCell(ivec2 q, ivec2 containing, ivec2 size, vec3 up, vec3 target, float planeY, out vec4 rgba) {
+    if (any(lessThan(containing, ivec2(0))) || any(greaterThanEqual(containing, size))) return false;
+    if (any(notEqual(texelFetch(colortex8, containing, 0), vec4(0.0))) ||
+        texelFetch(colortex5, containing, 0).a != 0.0) return false;
+    // A neighboring cell cannot restore sky seen through unresolved early glass.
+    // Require a surviving native cloud observation at the target pixel as well.
+    vec4 targetSource;
+    float targetPlane;
+    if (!cloudRayRecord(containing, false, targetSource, targetPlane) ||
+        abs(targetPlane - planeY) > 0.002) return false;
+    for (int i = 0; i < 4; ++i) {
+        ivec2 pixel = q + ivec2(i % 2, i / 2);
+        if (any(lessThan(pixel, ivec2(0))) || any(greaterThanEqual(pixel, size))) continue;
+        vec2 cell;
+        float measured;
+        vec3 source;
+        if (!cloudRayRecord(pixel, false, rgba, measured, cell) ||
+            any(lessThan(cell, vec2(1.0))) || abs(measured - planeY) > 0.002 ||
+            !cloudObservedPosition(pixel, measured, size, up, source)) continue;
+        vec2 delta = (mat3(gbufferModelViewInverse) * (target - source)).xz;
+        vec2 position = (cell - 1.0) * (12.0 / 253.0) + delta;
+        // Round the decoded rectangle inward by half one byte step and by the
+        // allowed face-size and transform errors. Never bridge an unseen cell.
+        if (all(greaterThan(position, vec2(0.045))) && all(lessThan(position, vec2(11.955)))) return true;
+    }
+    return false;
+}
+#endif
+
 bool cloudRayTaps(ivec2 q, ivec2 containingPixel, ivec2 size, vec3 up, float planeY, out vec4 rgba) {
     vec3 positions[4];
     vec4 colors[4];
@@ -38,7 +94,7 @@ bool cloudRayTaps(ivec2 q, ivec2 containingPixel, ivec2 size, vec3 up, float pla
         ivec2 px=q+ivec2(i%2,i/2);
         if (any(lessThan(px,ivec2(0))) || any(greaterThanEqual(px,size))) return false;
         float depth;
-        if (!cloudRayRecord(px,all(equal(px,containingPixel)),colors[i],depth) || !waterTraceUnproject(px,depth,size,positions[i]))
+        if (!cloudRayRecord(px,all(equal(px,containingPixel)),colors[i],depth) || !cloudObservedPosition(px,depth,size,up,positions[i]))
             return false;
         if (abs(dot(positions[i],up)-planeY)>.08) return false;
     }
@@ -61,14 +117,22 @@ bool sampleReflectedCloud(vec3 waterView, vec3 ray, vec3 up, ivec2 size, out vec
         || any(lessThan(screen,vec2(0.))) || any(greaterThanEqual(screen,vec2(size)))) return false;
     ivec2 seed=ivec2(floor(screen));
     vec4 record; float depth; vec3 seedView;
-    if (!cloudRayRecord(seed,false,record,depth) || !waterTraceUnproject(seed,depth,size,seedView)) return false;
+    if (!cloudRayRecord(seed,false,record,depth) || !cloudObservedPosition(seed,depth,size,up,seedView)) return false;
     float y=dot(seedView,up);
     float t=(y-dot(waterView,up))/dy;
     if (!(t>.01) || t>1536.) return false;
     cloudView=waterView+t*ray;
     if (!waterTraceProject(cloudView,size,screen,weighted,k)) return false;
     ivec2 origin=ivec2(floor(screen-.5));
-    if (!cloudRayTaps(origin,ivec2(floor(screen)),size,up,y,record)) return false;
+    ivec2 containing = ivec2(floor(screen));
+#ifdef AURORA_NATIVE_CLOUD_CELLS
+    if (cloudObservedCell(origin, containing, size, up, cloudView, y, record)) {
+        intrinsic = record.rgb;
+        alpha = record.a;
+        return true;
+    }
+#endif
+    if (!cloudRayTaps(origin,containing,size,up,y,record)) return false;
     intrinsic=record.rgb; alpha=record.a;
     return true;
 }

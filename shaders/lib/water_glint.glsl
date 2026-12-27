@@ -75,6 +75,14 @@ vec3 applyWaterGlint(vec3 scene,ivec2 pixel,ivec2 size) {
 #if FOG_ENABLED != 0
     exposure*=fogTransmission(point);
 #endif
+#ifdef AURORA_WATER_CLOUD_CAPTURE
+    // A ripple changes the reflected view but not the direction to the light.
+    // Only a current observation on the water-to-light ray can reduce the glint.
+    vec3 unusedRGB, cloudPosition;
+    float opacity;
+    if (sampleReflectedCloud(point, l, up, size, unusedRGB, opacity, cloudPosition))
+        exposure *= 1.0 - opacity;
+#endif
     vec3 color=scene+exposure*light;
     return waterTraceFinite3(color) && all(lessThanEqual(color,vec3(65504.0))) ? color : scene;
 }

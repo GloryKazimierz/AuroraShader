@@ -174,9 +174,59 @@ bool waterLakeCap(vec3 cap, ivec2 size, vec2 lateralPerY, out float markedY, out
     return maxY - minY < 0.00025 && waterLakePreciseUnion(cap.xz, corrected, positions, cornerIDs, markedY, size);
 }
 
+// The opaque boundary of a full water voxel needs a different certificate
+// from a submerged slab. Bound camera D24 uncertainty before accepting a
+// millimetre-sensitive receiver. Four surrounding W1 samples must reconstruct
+// the same flat bed, including both axes of the depth-derived geometric normal.
+bool waterLakeFloorReceiver(ivec2 hit, ivec2 size, float floorY, vec3 originView, vec3 rayView,
+                            float planeTravel) {
+    if (planeTravel <= 0.0 || planeTravel > 64.0 ||
+        any(lessThan(hit, ivec2(1))) || any(greaterThanEqual(hit + 1, size))) return false;
+    vec2 pixel;
+    vec3 weighted;
+    float invW;
+    if (!waterTraceProject(originView + planeTravel * rayView, size, pixel, weighted, invW) ||
+        any(notEqual(ivec2(floor(pixel)), hit))) return false;
+    const ivec2 offsets[5] = ivec2[5](ivec2(0), ivec2(-1,0), ivec2(1,0), ivec2(0,-1), ivec2(0,1));
+    vec3 samples[5];
+    for (int i = 0; i < 5; ++i) {
+        ivec2 screen = hit + offsets[i];
+        float depth = texelFetch(colortex6, screen, 0).r;
+        if (!(depth > 0.0 && depth < 1.0) || texelFetch(depthtex1, screen, 0).r != depth) return false;
+        vec3 view;
+        if (!waterTraceUnproject(screen, depth, size, view)) return false;
+        samples[i] = viewToPlayerPosition(view);
+        if (abs(samples[i].y - floorY) > 0.00025) return false;
+        if (i == 0) {
+            vec3 nearView, farView;
+            const float error = 1.5 / 16777215.0;
+            if (!waterTraceUnproject(screen, depth-error, size, nearView) ||
+                !waterTraceUnproject(screen, depth+error, size, farView) ||
+                max(abs(viewToPlayerPosition(nearView).y-floorY),
+                    abs(viewToPlayerPosition(farView).y-floorY)) > 0.00035) return false;
+        }
+    }
+    vec3 geometric = cross(samples[2] - samples[1], samples[4] - samples[3]);
+    return waterTraceFinite3(geometric) && abs(geometric.y) > 1e-8 &&
+           max(abs(geometric.x), abs(geometric.z)) < abs(geometric.y) * 0.002;
+}
+
+// All four actual light-depth samples must land on this integer bed. An
+// interpolated depth alone cannot distinguish a millimetre gap or stair edge.
+bool waterLakeExactFloor(ivec2 first, ivec2 size, vec4 depths, float floorY) {
+    mat4 toPlayer = shadowModelViewInverse * shadowProjectionInverse;
+    for (int i = 0; i < 4; ++i) {
+        vec2 uv = (vec2(first + ivec2(i % 2, i / 2)) + 0.5) / vec2(size);
+        vec4 world = toPlayer * vec4(2.0*uv-1.0, 2.0*depths[i]-1.0, 1.0);
+        if (!waterTraceFinite4(world) || abs(world.w) < 1e-6 ||
+            abs(world.y / world.w - floorY) > 0.00025) return false;
+    }
+    return true;
+}
+
 // Locate the real opaque W1 point, not just a position inside its SSR tolerance.
 // A directly observed intervening roof/deck makes endpoint occupancy unknown.
-bool waterLakeOpenBed(vec3 point, ivec2 size, out float margin) {
+bool waterLakeOpenBed(vec3 point, ivec2 size, out float margin, bool exactFloor, float floorY) {
     vec3 coord;
     if (!waterLakeProject(point, coord)) return false;
     margin = waterLakeApertureMargin(coord, size);
@@ -191,6 +241,7 @@ bool waterLakeOpenBed(vec3 point, ivec2 size, out float margin) {
                        texelFetch(shadowtex1, first + 1, 0).r);
     if (!waterTraceFinite4(depths) || any(lessThanEqual(depths, vec4(0.0))) ||
         any(greaterThanEqual(depths, vec4(1.0)))) return false;
+    if (exactFloor && !waterLakeExactFloor(first, size, depths, floorY)) return false;
     float depthMeters = 2.0 * length((shadowModelViewInverse * shadowProjectionInverse[2]).xyz);
     vec2 f = fract(screen);
     float expected = mix(mix(depths.x, depths.y, f.x), mix(depths.z, depths.w, f.x), f.y);
@@ -217,8 +268,13 @@ bool waterLakeSubmergedHit(vec3 surfaceView, vec3 biasedView, vec3 rayView,
     // Only a visible receiver immediately inside THIS top fluid voxel qualifies.
     // The writer checks that the true top lies above its own cell's midpoint.
     float floorY = floor(surface.y + cameraPositionFract.y - 0.01) - cameraPositionFract.y;
-    if (!(bed.y < surface.y - 0.025 && bed.y > floorY + 0.02 &&
-          candidate.y > floorY + 0.02)) return false;
+    if (!(bed.y < surface.y - 0.025)) return false;
+    bool exactFloor = !(bed.y > floorY + 0.02 && candidate.y > floorY + 0.02);
+    if (exactFloor) {
+        if (abs(bed.y - floorY) > 0.00025 || abs(candidate.y - floorY) > 0.06) return false;
+        float planeTravel = (floorY - origin.y) / ray.y;
+        if (!waterLakeFloorReceiver(hitPixel, viewSize, floorY, biasedView, rayView, planeTravel)) return false;
+    }
     float crossT = -startHeight / ray.y;
     float endT = dot(candidate - origin, ray);
     if (!(crossT > 0.0 && crossT + 0.02 < endT)) return false;
@@ -233,7 +289,7 @@ bool waterLakeSubmergedHit(vec3 surfaceView, vec3 biasedView, vec3 rayView,
     if (!(origin.y - top > 0.004 && verifiedT > 0.0 && verifiedT + 0.02 < endT &&
           abs(verifiedT - crossT) < 0.02)) return false;
     if (!waterLakeCap(vec3(bed.x, surface.y, bed.z), size, vec2(0.0), endTop, capMargin) ||
-        abs(endTop - top) > 0.004 || !waterLakeOpenBed(bed, size, bedMargin)) return false;
+        abs(endTop - top) > 0.004 || !waterLakeOpenBed(bed, size, bedMargin, exactFloor, floorY)) return false;
     lakeWeight = smoothstep(1.5, 8.5, min(crossingMargin, min(capMargin, bedMargin)));
     return true;
 }
