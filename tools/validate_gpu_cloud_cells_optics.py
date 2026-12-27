@@ -38,6 +38,24 @@ def display_cameras(w,h,angle):
     return cam,mirror,z,(left,bot,width,height)
 
 
+def reference_confidence(cam, x, y, cloud_view, width, height):
+    """Project the analytic flat mirror ray and the measured 3D hit independently.
+
+    The height comes from the cloud record (including portable depth error).
+    Neither opacity nor the rendered water color participates in this estimate.
+    """
+    ray=cam.ray(x,y)
+    world=(ray[0],-ray[1],ray[2])
+    seed=tuple(o.terrain.dot(world,row[:3]) for row in cam.model[:3])
+    def margin(v):
+        clip=[sum(w*a for w,a in zip(row,(*v,1.))) for row in cam.proj]
+        return min((1.-abs(clip[i]/clip[3]))*length*.5 for i,length in enumerate((width,height)))
+    border=min(margin(seed),margin(cloud_view))
+    radius=max(4.,min(.035*cam.focal,96.,min(width,height)/8.))
+    t=max(0.,min(1.,(border-.5)/radius))
+    return t*t*(3.-2.*t)
+
+
 def one_case(r,w,h,angle,alpha=1.):
     cam,mirror,z,crop=display_cameras(w,h,angle)
     left,bot,width,height=crop
@@ -78,6 +96,8 @@ def one_case(r,w,h,angle,alpha=1.):
         o.gpu.require((encoded>0)==(mode==2),('Unexpected packed cloud records',path,encoded))
         on,probe=chain.draw_probe(r,data,options)
         hits=wrong=changed=clipped=0;max_error=0.;map_image=[];examples=[]
+        feathered=0
+        max_weight_error=0.
         for y in range(height):
             stripe=[]
             for x in range(width):
@@ -85,6 +105,15 @@ def one_case(r,w,h,angle,alpha=1.):
                 q=truth[height-1-y][x]
                 if accepted:
                     hits+=1
+                    support=reference_confidence(cam,x,y,probe[y][x][:3],width,height)
+                    observed_byte=math.floor(alpha*255.+.5)/255.
+                    opacity=observed_byte*support
+                    weight_error=abs(probe[y][x][3]-opacity)
+                    max_weight_error=max(max_weight_error,weight_error)
+                    if support<1.:
+                        feathered+=1
+                    elif weight_error>6e-8:
+                        raise RuntimeError(('Interior opacity changed',path,x,y,weight_error))
                     if q[3]>0. and limited[height-1-y][x][3]<=0.:clipped+=1
                     if q[3]<=0.:
                         wrong+=1
@@ -97,7 +126,7 @@ def one_case(r,w,h,angle,alpha=1.):
                     else:
                         weight=o.flat_mirror_share(cam,x,y)
                         for k in range(3):
-                            expect=off[y][x][k]+weight*(math.floor(alpha*255.+.5)/255.)*(q[k]-mirror_sky[height-1-y][x][k])
+                            expect=off[y][x][k]+weight*opacity*(q[k]-mirror_sky[height-1-y][x][k])
                             max_error=max(max_error,abs(on[y][x][k]-expect))
                     changed+=on[y][x]!=off[y][x]
                 else:o.gpu.require(on[y][x]==off[y][x],(mode,y,x,'No cloud evidence but water changed'))
@@ -106,6 +135,8 @@ def one_case(r,w,h,angle,alpha=1.):
                               else (68,81,94) if wet[y][x] and q[3]>0. else (20,27,34))
             map_image.append(stripe)
         o.gpu.require(hits>50 and changed==hits and max_error<8e-5,(mode,hits,changed,max_error))
+        o.gpu.require(0<feathered<hits and max_weight_error<8e-5,
+                      (path,'Screen edge confidence',feathered,hits,max_weight_error))
         if mode>=2 and wrong: print('FALSE SAMPLES',mode,examples,flush=True)
         if mode>=2:o.gpu.require(wrong==0,(mode,'Mirrored clear sky gained cloud',wrong))
         negative={}
@@ -118,7 +149,7 @@ def one_case(r,w,h,angle,alpha=1.):
                                                    for x,pixel in enumerate(row)] for y,row in enumerate(data['textures']['colortex8'])]
                 o.gpu.require(o.render_resolve(r,alternate,options)==off,(name,'Late blocker changed output'))
                 negative[name]=width*height
-        scores[path]=dict(accepted=hits,packed_cell_sources=encoded,false_cloud=wrong,visible_beyond_display_mirror_far=clipped,changed=changed,max_mirror_rgb_error=max_error,
+        scores[path]=dict(accepted=hits,feathered=feathered,max_opacity_error=max_weight_error,packed_cell_sources=encoded,false_cloud=wrong,visible_beyond_display_mirror_far=clipped,changed=changed,max_mirror_rgb_error=max_error,
                                late_owner_same_rgba=negative)
         # Present only the receiver span, at its native pixel spacing.
         rows=[y for y in range(height) if any(col in ((248,76,62),(73,189,166)) for col in map_image[y])]

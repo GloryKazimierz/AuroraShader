@@ -1,6 +1,6 @@
 {
   "ok": true,
-  "shader_sha256": "49daea801a6139b3d9cbd26357b11084878fca833605e7cbb90f0c355e03d41d",
+  "shader_sha256": "df293fd1e492d97b339d20e9dbf396b7bdca4630fe11a585d2b6bf7bee814e7e",
   "driver": {
     "vendor": "Intel",
     "renderer": "Intel(R) Iris(R) Xe Graphics",
@@ -32,29 +32,35 @@
     "center_distance_m": 497.33683575844475,
     "results": {
       "screen": {
-        "accepted": 6163,
+        "accepted": 6147,
+        "feathered": 2126,
+        "max_opacity_error": 4.69297690319781e-06,
         "packed_cell_sources": 0,
         "false_cloud": 0,
         "visible_beyond_display_mirror_far": 0,
-        "changed": 6163,
+        "changed": 6147,
         "max_mirror_rgb_error": 1.06499530599935e-06,
         "late_owner_same_rgba": {}
       },
       "full_pixel_reference": {
-        "accepted": 4647,
+        "accepted": 4637,
+        "feathered": 1665,
+        "max_opacity_error": 4.69297690319781e-06,
         "packed_cell_sources": 12590,
         "false_cloud": 0,
         "visible_beyond_display_mirror_far": 0,
-        "changed": 4647,
+        "changed": 4637,
         "max_mirror_rgb_error": 1.06499530599935e-06,
         "late_owner_same_rgba": {}
       },
       "native": {
-        "accepted": 6499,
+        "accepted": 6445,
+        "feathered": 2218,
+        "max_opacity_error": 4.69297690319781e-06,
         "packed_cell_sources": 12590,
         "false_cloud": 0,
         "visible_beyond_display_mirror_far": 0,
-        "changed": 6499,
+        "changed": 6445,
         "max_mirror_rgb_error": 1.06499530599935e-06,
         "late_owner_same_rgba": {
           "glass": 77248,

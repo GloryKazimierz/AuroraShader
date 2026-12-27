@@ -24,12 +24,12 @@ The packing uses the existing RGBA32F surface buffer. Native red and green radia
 
 ## Mirror comparison · 独立镜像相机对照
 
-A separately rasterized camera below the calm surface supplies the reference. The mirror's far clip is extended to avoid classifying a distant cloud as empty sky. The display sizes below specify pixel spacing. Each optical test draws a 136-pixel-wide crop, with an analytic water surface and real indexed cloud geometry. Counts are correct reflected pixels, followed by false clouds over clear sky. The middle column keeps the native producer and height measurement and disables only the cell intersection.
+A separately rasterized camera below the calm surface supplies the reference. The mirror's far clip is extended to avoid classifying a distant cloud as empty sky. The display sizes below specify pixel spacing. Each optical test draws a 136-pixel-wide crop, with an analytic water surface and real indexed cloud geometry. Counts are correct reflected pixels, followed by false clouds over clear sky. The frame edge is the crop boundary. The half-texel guard intentionally excludes 17 and 54 previously accepted native queries in these two narrow views. The middle column keeps the native producer and height measurement and disables only the cell intersection.
 
 | Display spacing and cloud | Screen samples | Whole pixel | Native cells |
 | --- | ---: | ---: | ---: |
-| 720p, 8.0°, 100% opacity | 2,506 / 26 | 610 / 0 | 3,146 / 0 |
-| 1080p, 14.0°, 65% opacity | 6,163 / 0 | 4,647 / 0 | 6,499 / 0 |
+| 720p, 8.0°, 100% opacity | 2,503 / 26 | 608 / 0 | 3,129 / 0 |
+| 1080p, 14.0°, 65% opacity | 6,147 / 0 | 4,637 / 0 | 6,445 / 0 |
 
 青色表示独立镜像相机也看到了云，红色表示把晴空错画成云，灰色表示镜像中确实有云但着色器没有采纳。三列依次是屏幕采样、要求整个像素在云内、按原生云格交点判断。
 
@@ -41,11 +41,11 @@ The separate slit test below uses nonstandard faces. Both the filled and open cl
 
 ![Cloud center sampling and the conservative fallback on nonstandard cloud faces.](validation/WATER_CLOUD_FACES.png)
 
-The early-glass fixture blocked all 189 selected reflected rays. Later glass or water also restored the control image in both optical crops. [Early glass](validation/WATER_CLOUD_CELLS_GLASS.json)
+The early-glass fixture blocked all 187 selected reflected rays. Later glass or water also restored the control image in both optical crops. [Early glass](validation/WATER_CLOUD_CELLS_GLASS.json)
 
 ## Sun and moon glints · 云层与日月高光
 
-A cloud in the mirror covers the reflected sky. A cloud between the water and the sun dims the direct glint. These rays can pass through different cells. With **Observed Cloud Reflections** and the **Sun and Moon Glints** enabled, the shader checks the active light direction separately, after the ordinary shadow and glint calculation. It multiplies only the direct term by `1 − opacity`. The cloud's alpha approximates light extinction. Cloud color does not tint the bed or add another layer of fog.
+A cloud in the mirror covers the reflected sky. A cloud between the water and the sun dims the direct glint. These rays can pass through different cells. With **Observed Cloud Reflections** and **Sun and Moon Glints** enabled, the shader checks the active light direction separately, after the ordinary shadow and glint calculation. It multiplies only the direct term by `1 − opacity`. The cloud's alpha approximates light extinction. Cloud color does not tint the bed or add another layer of fog.
 
 14° 太阳、平静水面和不透明云的离屏测试里，20,966 个有效高光像素中，有 18,570 个找到了光源方向的云。这里面有 4,650 个像素的镜面反射恰好指向云缝。沿镜面方向判断太阳遮挡会漏掉这些位置。
 
@@ -59,7 +59,39 @@ A cloud in the mirror covers the reflected sky. A cloud between the water and th
 
 左列保留高光的原始强度，右列应用云层遮光。两列使用相同的水底、天空倒影和显示变换。平静水面与规则的测试云格会让遮挡边界很明显。右列仍有亮斑，部分来自屏幕信息不足的区域。这是验证用的裁片，不能代表完整游戏画面。
 
-Only the supported portion of the crop is attenuated. The samples use the opacity byte actually stored by the cloud pass. A completely opaque cloud can still leave glints where the light ray has no usable observation. The test also checks the phase-dependent moon, full terrain shadow, early and late glass, a light outside the screen and disabled cloud sampling. Loss of the light-direction sample at the edge of the screen can still cause a brightness change. This is a screen-space approximation. [Direct glint checks](validation/WATER_CLOUD_GLINTS.json)
+Only the supported portion of the crop is attenuated. The samples use the opacity byte actually stored by the cloud pass. A completely opaque cloud can still leave glints where the light ray has no usable observation. The test also checks the phase-dependent moon, full terrain shadow, early and late glass, a light outside the screen and disabled cloud sampling. This is a screen-space approximation. [Direct glint checks](validation/WATER_CLOUD_GLINTS.json)
+
+## When the sun leaves the screen · 转动镜头时的水面高光
+
+![Direct water glint retained across the viewport edge. Orange shows the abrupt previous response. Green shows the new transition.](validation/WATER_CLOUD_EDGE.svg)
+
+太阳刚进入画面时，水面高光曾经在一个像素内从全亮变成几乎全暗。为了只测这件事，我们固定太阳、实心云层和 108 个水面点，在一张较大的离屏画面上垂直移动 136 × 362 的取景框，保留 1280 × 720 的像素角间距。最靠边的真实云底交点也在框内 9.5 像素以上。变化来自太阳方向刚进入视窗时，突然有了可读的云层高度。
+
+| 太阳方向相对上边缘的位置 | 旧版保留的高光 | 新版保留的高光 |
+| --- | ---: | ---: |
+| -0.5 px | 100.00% | 100.00% |
+| +0.5 px | 0.00% | 100.00% |
+| +1.5 px | 0.00% | 99.00% |
+| +4.5 px | 0.00% | 86.00% |
+| +8.5 px | 0.00% | 54.41% |
+| +12.5 px | 0.00% | 20.86% |
+| +17.5 px | 0.00% | 0.00% |
+| +32.5 px | 0.00% | 0.00% |
+
+The cloud query needs two projections. The ray direction supplies a height estimate, then the water-to-cloud intersection locates the actual cloud. Either can leave the viewport first. The shader uses the smaller of their distances to the nearest edge. Both the direct glint and the reflected sky use the same rule on their respective rays. The corner test checks that the two margins are combined only once.
+
+```glsl
+float support = smoothstep(0.5, 0.5 + width, min(seedMargin, hitMargin));
+float effectiveOpacity = observedOpacity * support;
+```
+
+Half a texel leaves room for the portable four-sample check. The width is 3.5% of focal length in pixels, about two degrees near the optical axis. It has a 4 px floor and a cap of 96 px or one eighth of the shorter viewport side, whichever is smaller, subject to that floor. In this narrow test viewport the transition spans 17 pixels. The plot connects the measured samples only. Its horizontal axis measures distance into the viewport, and its vertical axis measures the fraction of the original direct glint that survives.
+
+这里减弱的是屏幕边缘的云层遮挡。云的直接画面、水面透明度和内部区域的云色保持原值。云层完全离开屏幕后仍会回到无遮云的高光。云缝或前景物体挡住画面内部的高度采样点时，仍可能发生突然变化。这个测试没有测量游戏内转动镜头的帧时间。
+
+The separate sampler check swept the four sides and four corners, moving the direction, the intersection and both together. Across 13,968 samples at three fields of view in two modes, the maximum absolute opacity error was below 0.000006. Another 2,328 native queries verified that a mismatched scene texture is rejected. These controlled queries isolate the sampler. The moving-viewport test uses actual cloud draws and the optical water pass.
+
+[Before](validation/WATER_CLOUD_EDGE_BEFORE.json) · [After](validation/WATER_CLOUD_EDGE_AFTER.json) · [Sampler sweep](validation/WATER_CLOUD_EDGE_SWEEP.json)
 
 ## A shallow viewing angle · 低角度的精度
 
@@ -71,10 +103,13 @@ For the native path, orientation comes from derivatives of interpolated view-spa
 
 [Cloud sampling](validation/WATER_CLOUD_CAPTURE.json) · [Slit](validation/WATER_CLOUD_FACES.json) · [720p](validation/WATER_CLOUD_CELLS_720.json) · [1080p](validation/WATER_CLOUD_CELLS_1080.json) · [Glass](validation/WATER_CLOUD_CELLS_GLASS.json) · [Geometry](validation/WATER_CLOUD_CELLS_GEOMETRY.json) · [Iris](validation/WATER_CLOUD_CELLS_IRIS.json)
 
-To reproduce on Windows, use fresh output paths, the repository's native OpenGL toolchain and the matching local Iris jar.
+Use fresh output paths and the repository's Windows OpenGL toolchain. The matched original capture used shaders from commit `0bc9a15` and the current glint edge tool with `--expect-pop`. Compare captures from the same driver and camera.
 
 ```powershell
 python -B tools/validate_gpu_cloud_suite.py --out ../cloud-results
+python -B tools/validate_gpu_cloud_edges.py --report ../edge-sweep.json
+python -B tools/validate_gpu_cloud_glint_edge.py --report ../edge-after.json
+python -B tools/plot_cloud_edge.py docs/validation/WATER_CLOUD_EDGE_BEFORE.json ../edge-after.json ../glint.svg
 python -B tools/validate_gpu_cloud_glints.py --report ../glints.json --plate ../glints.png
 python -B tools/validate_iris_cloud_routes.py --iris-jar $irisJar --report ../iris-clouds.json
 ```

@@ -1,12 +1,12 @@
 {
-  "before_cloud_hits": 3146,
-  "after_cloud_hits": 2856,
-  "isolated_early_glass_pixels": 189,
-  "tested_receiver_rays": 189,
+  "before_cloud_hits": 3129,
+  "after_cloud_hits": 2837,
+  "isolated_early_glass_pixels": 187,
+  "tested_receiver_rays": 187,
   "receiver_rays_still_reading_through_early_glass": 0,
-  "blocked_after_losing_early_source": 189,
+  "blocked_after_losing_early_source": 187,
   "all_glass_rejected_at_deferred": true,
-  "shader_sha256": "49daea801a6139b3d9cbd26357b11084878fca833605e7cbb90f0c355e03d41d",
+  "shader_sha256": "df293fd1e492d97b339d20e9dbf396b7bdca4630fe11a585d2b6bf7bee814e7e",
   "driver": {
     "vendor": "Intel",
     "renderer": "Intel(R) Iris(R) Xe Graphics",

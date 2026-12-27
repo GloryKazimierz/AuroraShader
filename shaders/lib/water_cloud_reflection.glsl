@@ -107,14 +107,34 @@ bool cloudRayTaps(ivec2 q, ivec2 containingPixel, ivec2 size, vec3 up, float pla
     return true;
 }
 
-// One measured angular seed. No seed means no newly inferred cloud.
+// Both projections must survive. Keep the first half texel free for the
+// portable 2x2 footprint, then regain full confidence over ~2 degrees near
+// the optical axis. Use the smaller distance so a corner is not faded twice.
+float cloudScreenMargin(vec2 screen, ivec2 size) {
+    vec2 room = min(screen, vec2(size) - screen);
+    return min(room.x, room.y);
+}
+
+float cloudScreenConfidence(float margin, ivec2 size) {
+    float focalPixels = 0.5 * abs(gbufferProjection[1][1]) * float(size.y);
+    float upper = clamp(0.125 * float(min(size.x, size.y)), 4.0, 96.0);
+    float width = clamp(0.035 * focalPixels, 4.0, upper);
+    return smoothstep(0.5, 0.5 + width, margin);
+}
+
+// Alpha is the observed opacity times screen confidence, shared by the
+// reflected sky and the independent ray toward the active sun or moon.
 bool sampleReflectedCloud(vec3 waterView, vec3 ray, vec3 up, ivec2 size, out vec3 intrinsic,
                           out float alpha, out vec3 cloudView) {
     intrinsic=vec3(0.); alpha=0.; cloudView=vec3(0.);
     float dy=dot(ray,up);
     vec2 screen; vec3 weighted; float k;
     if (dy<.025 || !waterTraceProject(ray,size,screen,weighted,k)
-        || any(lessThan(screen,vec2(0.))) || any(greaterThanEqual(screen,vec2(size)))) return false;
+        || cloudScreenMargin(screen, size) <= 0.5) return false;
+#ifdef AURORA_NATIVE_CLOUD_CELLS
+    if (any(notEqual(textureSize(colortex5, 0), size))) return false;
+#endif
+    float seedMargin = cloudScreenMargin(screen, size);
     ivec2 seed=ivec2(floor(screen));
     vec4 record; float depth; vec3 seedView;
     if (!cloudRayRecord(seed,false,record,depth) || !cloudObservedPosition(seed,depth,size,up,seedView)) return false;
@@ -123,17 +143,20 @@ bool sampleReflectedCloud(vec3 waterView, vec3 ray, vec3 up, ivec2 size, out vec
     if (!(t>.01) || t>1536.) return false;
     cloudView=waterView+t*ray;
     if (!waterTraceProject(cloudView,size,screen,weighted,k)) return false;
+    float margin = min(seedMargin, cloudScreenMargin(screen, size));
+    if (margin <= 0.5) return false;
+    float confidence = cloudScreenConfidence(margin, size);
     ivec2 origin=ivec2(floor(screen-.5));
     ivec2 containing = ivec2(floor(screen));
 #ifdef AURORA_NATIVE_CLOUD_CELLS
     if (cloudObservedCell(origin, containing, size, up, cloudView, y, record)) {
         intrinsic = record.rgb;
-        alpha = record.a;
+        alpha = record.a * confidence;
         return true;
     }
 #endif
     if (!cloudRayTaps(origin,containing,size,up,y,record)) return false;
-    intrinsic=record.rgb; alpha=record.a;
+    intrinsic=record.rgb; alpha=record.a * confidence;
     return true;
 }
 #endif

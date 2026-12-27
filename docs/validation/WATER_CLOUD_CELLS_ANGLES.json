@@ -15,7 +15,7 @@
     "max_color_attachments": 8
   },
   "draws": 6,
-  "shader_sha256": "49daea801a6139b3d9cbd26357b11084878fca833605e7cbb90f0c355e03d41d",
+  "shader_sha256": "df293fd1e492d97b339d20e9dbf396b7bdca4630fe11a585d2b6bf7bee814e7e",
   "fov": 60.0,
   "yaw": 27.0,
   "pitch": 0.0,

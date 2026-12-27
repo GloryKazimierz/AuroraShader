@@ -6,7 +6,7 @@ AuroraShader pairs azure days, coral sunsets and indigo nights with world-anchor
 
 Aurora Coast and Caustics (Ultra) enable **Shallow Lake Reflection Correction**. It checks the water crossing and the submerged surface separately to reduce doubled patterns over slabs and flat full blocks. [Camera comparisons and limits · 浅湖倒影修正](docs/WATER_LAKE_GRAZING.md)
 
-A cloud crossing the sun can shade the bright streak on a lake as well as its reflected halo. In **Water Surface and Reflections → Reflection and Refraction**, switch **Observed Cloud Reflections** to **Native cloud cells** on Minecraft 1.21.11 with Iris 1.10.5. Use **Screen samples** for a portable approximation. The option starts off. [How to read the mirror tests · 湖面的云影](docs/WATER_CLOUD_REFLECTIONS.md)
+A cloud crossing the sun can shade the bright streak on a lake as well as its reflected halo. In **Water Surface and Reflections → Reflection and Refraction**, switch **Observed Cloud Reflections** to **Native cloud cells** on Minecraft 1.21.11 with Iris 1.10.5. Use **Screen samples** for a portable approximation. The option starts off. Cloud cover fades as the light or the reflected point leaves the frame. [Measured glint transition](docs/validation/WATER_CLOUD_EDGE.svg) · [How to read the mirror tests · 湖面的云影](docs/WATER_CLOUD_REFLECTIONS.md)
 
 A lake facing a low sun now picks up the same broad warm halo as the sky. A full moon casts a softer blue patch between the narrow glints. Both follow the slope of the waves. [Lake sky comparison](docs/WATER_LAKE_SKY.md) · [湖面上的日晕与月晕](docs/WATER_LAKE_SKY.zh-CN.md)
 

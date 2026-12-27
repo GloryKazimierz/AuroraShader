@@ -1,0 +1,103 @@
+{
+  "ok": true,
+  "shader_sha256": "df293fd1e492d97b339d20e9dbf396b7bdca4630fe11a585d2b6bf7bee814e7e",
+  "driver": {
+    "vendor": "Intel",
+    "renderer": "Intel(R) Iris(R) Xe Graphics",
+    "version": "3.3.0 - Build 31.0.101.3962",
+    "glsl_version": "3.30 - Build 31.0.101.3962",
+    "major": 3,
+    "minor": 3,
+    "profile_mask": 2,
+    "profile": "compatibility",
+    "max_texture_size": 16384,
+    "max_texture_units": 32,
+    "max_draw_buffers": 8,
+    "max_color_attachments": 8
+  },
+  "display": [
+    256,
+    144
+  ],
+  "opacity_byte": 173,
+  "cases": [
+    {
+      "mode": 1,
+      "fov": 90.0,
+      "radius_pixels": 4.0,
+      "samples": 2328,
+      "transition": 360,
+      "full": 1704,
+      "outside": 240,
+      "max_opacity_error": 5.737940470373903e-06,
+      "size_mismatch": false
+    },
+    {
+      "mode": 2,
+      "fov": 90.0,
+      "radius_pixels": 4.0,
+      "samples": 2328,
+      "transition": 360,
+      "full": 1704,
+      "outside": 240,
+      "max_opacity_error": 4.971728605418502e-06,
+      "size_mismatch": false
+    },
+    {
+      "mode": 1,
+      "fov": 45.0,
+      "radius_pixels": 6.0838181771802,
+      "samples": 2328,
+      "transition": 576,
+      "full": 1488,
+      "outside": 240,
+      "max_opacity_error": 3.2331629011284058e-06,
+      "size_mismatch": false
+    },
+    {
+      "mode": 2,
+      "fov": 45.0,
+      "radius_pixels": 6.0838181771802,
+      "samples": 2328,
+      "transition": 576,
+      "full": 1488,
+      "outside": 240,
+      "max_opacity_error": 4.984211048525422e-06,
+      "size_mismatch": false
+    },
+    {
+      "mode": 1,
+      "fov": 12.0,
+      "radius_pixels": 18.0,
+      "samples": 2328,
+      "transition": 1704,
+      "full": 360,
+      "outside": 240,
+      "max_opacity_error": 1.7181416005485062e-06,
+      "size_mismatch": false
+    },
+    {
+      "mode": 2,
+      "fov": 12.0,
+      "radius_pixels": 18.0,
+      "samples": 2328,
+      "transition": 1704,
+      "full": 360,
+      "outside": 240,
+      "max_opacity_error": 1.7189512065973744e-06,
+      "size_mismatch": false
+    },
+    {
+      "mode": 2,
+      "fov": 12.0,
+      "radius_pixels": 18.0,
+      "samples": 2328,
+      "transition": 0,
+      "full": 0,
+      "outside": 0,
+      "max_opacity_error": 0.0,
+      "size_mismatch": true
+    }
+  ],
+  "scope": "Check the production cloud query in isolation against projected pixel distances.\n\nA synthetic flat cloud sheet faces the camera. Each output texel requests a\ndifferent angular seed and a different intersection, including points beyond\neach viewport boundary. This is a sampler test. Separate mirror and glint\nfixtures exercise visible water and real cloud draws.\n"
+}

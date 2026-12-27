@@ -1,0 +1,110 @@
+{
+  "shader_sha256": "df293fd1e492d97b339d20e9dbf396b7bdca4630fe11a585d2b6bf7bee814e7e",
+  "driver": {
+    "vendor": "Intel",
+    "renderer": "Intel(R) Iris(R) Xe Graphics",
+    "version": "3.3.0 - Build 31.0.101.3962",
+    "glsl_version": "3.30 - Build 31.0.101.3962",
+    "major": 3,
+    "minor": 3,
+    "profile_mask": 2,
+    "profile": "compatibility",
+    "max_texture_size": 16384,
+    "max_texture_units": 32,
+    "max_draw_buffers": 8,
+    "max_color_attachments": 8
+  },
+  "scope": "Fixed-world glint regression as a real viewport boundary crosses the light.\n\nThe horizontal lake and the indexed 12 m cloud grid stay fixed. Pan a 136 px\nwide window vertically over one overscan capture. Its top is the actual texture\nedge for each composite draw. Rays retain 1280 by 720 pixel spacing; the window\nis not a 1280 by 720 display. Probe the same world-space water patch every time.\n",
+  "expect_pop": false,
+  "viewport_px": [
+    136,
+    362
+  ],
+  "fixed_water_pixels": 108,
+  "min_target_margin_px": 9.530735245098697,
+  "opaque_source_pixels": 3,
+  "incident_relative_drift": 3.08504909407592e-06,
+  "one_pixel_jump": 1.367397750584587e-09,
+  "samples": [
+    {
+      "margin_px": -0.5,
+      "glint_ratio": 1.0000000033545942,
+      "incident_rgb_sum": 5770.178771018982,
+      "outgoing_rgb_sum": 5770.17879037559,
+      "outgoing_peak": 29.700408965349197,
+      "width_px": 17.0,
+      "target_ratio": 1.0,
+      "max_pixel_error": 3.819528326953758e-08
+    },
+    {
+      "margin_px": 0.5,
+      "glint_ratio": 1.0000000019871964,
+      "incident_rgb_sum": 5770.160969734192,
+      "outgoing_rgb_sum": 5770.160981200635,
+      "outgoing_peak": 29.700409799814224,
+      "width_px": 17.0,
+      "target_ratio": 1.0,
+      "max_pixel_error": 4.362199390595123e-08
+    },
+    {
+      "margin_px": 1.5,
+      "glint_ratio": 0.9900270634324013,
+      "incident_rgb_sum": 5770.164343833923,
+      "outgoing_rgb_sum": 5712.618860848248,
+      "outgoing_peak": 29.403234913945198,
+      "width_px": 17.0,
+      "target_ratio": 0.990026460411154,
+      "max_pixel_error": 6.631892398578643e-07
+    },
+    {
+      "margin_px": 4.5,
+      "glint_ratio": 0.859963359558339,
+      "incident_rgb_sum": 5770.175337791443,
+      "outgoing_rgb_sum": 4962.139368727803,
+      "outgoing_peak": 25.541264604777098,
+      "width_px": 17.0,
+      "target_ratio": 0.8599633625076328,
+      "max_pixel_error": 6.4735937721494e-08
+    },
+    {
+      "margin_px": 8.5,
+      "glint_ratio": 0.544066731598114,
+      "incident_rgb_sum": 5770.186200141907,
+      "outgoing_rgb_sum": 3139.3663466237485,
+      "outgoing_peak": 16.15900357067585,
+      "width_px": 17.0,
+      "target_ratio": 0.544066761652758,
+      "max_pixel_error": 7.032923732275265e-08
+    },
+    {
+      "margin_px": 12.5,
+      "glint_ratio": 0.20863240776761766,
+      "incident_rgb_sum": 5770.1747007369995,
+      "outgoing_rgb_sum": 1203.8454410545528,
+      "outgoing_peak": 6.196261003613472,
+      "width_px": 17.0,
+      "target_ratio": 0.20863016486871555,
+      "max_pixel_error": 2.263959825526962e-06
+    },
+    {
+      "margin_px": 17.5,
+      "glint_ratio": 0.0,
+      "incident_rgb_sum": 5770.1899309158325,
+      "outgoing_rgb_sum": 0.0,
+      "outgoing_peak": 0.0,
+      "width_px": 17.0,
+      "target_ratio": 0.0,
+      "max_pixel_error": 0.0
+    },
+    {
+      "margin_px": 32.5,
+      "glint_ratio": 0.0,
+      "incident_rgb_sum": 5770.17976474762,
+      "outgoing_rgb_sum": 0.0,
+      "outgoing_peak": 0.0,
+      "width_px": 17.0,
+      "target_ratio": 0.0,
+      "max_pixel_error": 0.0
+    }
+  ]
+}

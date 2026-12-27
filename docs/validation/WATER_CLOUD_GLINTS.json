@@ -1,5 +1,5 @@
 {
-  "shader_sha256": "49daea801a6139b3d9cbd26357b11084878fca833605e7cbb90f0c355e03d41d",
+  "shader_sha256": "df293fd1e492d97b339d20e9dbf396b7bdca4630fe11a585d2b6bf7bee814e7e",
   "driver": {
     "vendor": "Intel",
     "renderer": "Intel(R) Iris(R) Xe Graphics",
@@ -22,11 +22,11 @@
       "peak_before": 34.777950286865234,
       "peak_after": 24.180231235921383,
       "changed": 18570,
-      "max_abs_err": 2.0563602447509766e-06,
+      "max_abs_err": 1.7136335372924805e-06,
       "false_hits": 0,
       "mirror_gap": 4650,
       "lit": 20966,
-      "ratio": 0.08077188932821744
+      "ratio": 0.08077194366566559
     },
     {
       "name": "full-moon",
@@ -35,11 +35,11 @@
       "peak_before": 2.732393503189087,
       "peak_after": 1.8997643403708935,
       "changed": 16720,
-      "max_abs_err": 1.6391277313232422e-07,
+      "max_abs_err": 1.1548399925231934e-07,
       "false_hits": 0,
       "mirror_gap": 4206,
       "lit": 18786,
-      "ratio": 0.08077188961587152
+      "ratio": 0.0807719437813578
     },
     {
       "name": "quarter-moon",
@@ -48,11 +48,11 @@
       "peak_before": 1.3661967515945435,
       "peak_after": 0.9498822130262852,
       "changed": 16130,
-      "max_abs_err": 8.195638656616211e-08,
+      "max_abs_err": 5.587935447692871e-08,
       "false_hits": 0,
       "mirror_gap": 4062,
       "lit": 18110,
-      "ratio": 0.08077188975734569
+      "ratio": 0.08077194372756724
     },
     {
       "name": "new-moon",
@@ -91,7 +91,7 @@
       "false_hits": 0,
       "mirror_gap": 0,
       "lit": 20966,
-      "ratio": 1.0000000000887193
+      "ratio": 1.000000000042446
     },
     {
       "name": "offscreen",
@@ -104,7 +104,7 @@
       "false_hits": 0,
       "mirror_gap": 0,
       "lit": 8049,
-      "ratio": 1.0000000010076628
+      "ratio": 1.0000000011891632
     },
     {
       "name": "disabled",
@@ -130,7 +130,7 @@
       "false_hits": 0,
       "mirror_gap": 4650,
       "lit": 20966,
-      "ratio": 0.4484631437117106
+      "ratio": 0.4484631437011953
     },
     {
       "name": "alpha0.3",
@@ -143,7 +143,7 @@
       "false_hits": 0,
       "mirror_gap": 4650,
       "lit": 20966,
-      "ratio": 0.722429136688922
+      "ratio": 0.7224291366528203
     },
     {
       "name": "early-glass",
@@ -156,7 +156,7 @@
       "false_hits": 0,
       "mirror_gap": 0,
       "lit": 20966,
-      "ratio": 1.0000000000887193
+      "ratio": 1.000000000042446
     },
     {
       "name": "screen",
@@ -169,7 +169,7 @@
       "false_hits": 0,
       "mirror_gap": 4330,
       "lit": 20966,
-      "ratio": 0.4584647051523601
+      "ratio": 0.4584647051676603
     }
   ],
   "scope": "Validate cloud attenuation of directional surface glints on an indexed 12 m grid.\n\nThe camera and the reflected eye can see different portions of the same grid.\nCheck a third direction, from the actual water receiver to the active light.\nThe water G-buffer and opaque shadow depths are controlled inputs. Clouds and\nthe early cover use real geometry followed by production deferred and composite1.\n",
