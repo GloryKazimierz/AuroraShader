@@ -32,14 +32,15 @@ def water_pair(runner, stage, flags, enabled):
     if forward:
         needle = '    if (!traceWaterScene(origin, reflectedDirection, pixel, hitView, radiance, distance, confidence, steps)) return fallback;'
         writes = 'rayRecord=vec4(dot(reflectedDirection,celestialUnit(upPosition)),distance,confidence,1.0);\nendpointRecord=vec4(vec2(pixel),(mat3(gbufferModelViewInverse)*reflectedDirection).xz);'
-        decision = 'if (waterLakeSubmergedHit(surfaceView, origin, reflectedDirection, pixel, hitView)) return tinted;'
-        source = replace_once(source, decision, decision.replace('return tinted;', '{rayRecord.a=2.0;return tinted;}'))
+        decision = 'if (waterLakeSubmergedHit(surfaceView, origin, reflectedDirection, pixel, hitView, lakeWeight)) {'
+        source = replace_once(source, decision, decision+' rayRecord.a=2.0+lakeWeight;')
         last = '    color.rgb = applyLateAtmosphericFog(color.rgb, fogView);'
         slot = 3
     else:
         needle = '                            hitPixel, hitView, hitRGB, hitDistance, hitConfidence, steps, outcome);'
         writes = 'if(hit) {rayRecord=vec4(dot(reflectedDirection,up),hitDistance,hitConfidence,1.0);endpointRecord=vec4(vec2(hitPixel),(mat3(gbufferModelViewInverse)*reflectedDirection).xz);}'
-        source = replace_once(source, '            hit = false;', '            rayRecord.a=2.0; hit = false;')
+        decision = 'reflectedDirection, hitPixel, hitView, lakeWeight)) {'
+        source = replace_once(source, decision, decision+' rayRecord.a=2.0+lakeWeight;')
         last = '    // Full-resolution water optics'
         slot = 1
     source = replace_once(source, needle, needle+'\n    '+writes)

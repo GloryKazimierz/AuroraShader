@@ -4,7 +4,7 @@ AuroraShader pairs azure days, coral sunsets and indigo nights with world-anchor
 
 **Water / Coastal (Medium)** keeps currents, wakes, local foam and sun/moon glints at a lower rendering cost. **Water → Water Body** offers freshwater, glacial turquoise, amber woodland streams, blue open sea and a smooth automatic camera-biome selection. Use **Water / Caustics (Ultra)** for illuminated beds, planar refraction, persistent foam and dual-cascade spectral normals on supported hardware.
 
-For shallow pools with a striped or bright bed, enable **Water Surface and Reflections → Reflection and Refraction → Shallow Lake Reflection Correction** to suppress duplicated bed reflections where the shadow map can verify a crossing. [Camera comparisons and limitations · 浅湖倒影修正](docs/WATER_LAKE_GRAZING.md)
+Aurora Coast and Caustics (Ultra) enable shallow lake correction. For manual control over a striped or bright bed, use **Water Surface and Reflections → Reflection and Refraction → Shallow Lake Reflection Correction** to suppress duplicated bed reflections where the shadow map can verify a crossing. [Camera comparisons and limitations · 浅湖倒影修正](docs/WATER_LAKE_GRAZING.md)
 
 Visible native clouds can now dim the sky reflected in a lake. Enable **Observed Cloud Reflections** under **Reflection and Refraction** to see a cloud cover the broad sun halo while an opening lets it through. [How cloud coverage reaches the water · 湖面的云影](docs/WATER_CLOUD_REFLECTIONS.md)
 

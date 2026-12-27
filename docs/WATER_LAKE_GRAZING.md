@@ -44,7 +44,7 @@ The table characterizes release `fce9ae6`. A second native run on the lake-halo 
 
 阴影绘制时，程序记下第一层普通平坦水面的深度，以及真正覆盖该处的三角形。镜面射线需要先穿过这个水面，再到达水下同一层方块内可见的实体。如果穿点恰好落在方块的对角线上，程序会到同一格的另一半取样，确认那里也有一块拼得上的水面。缺证据的岸边、干沟、桥下及贴图范围外沿用原采样。快速转头时不会累积上一帧的错误判断。
 
-The option starts off. Both the forward water pass and the optical composite check the measured water crossing and the actual opaque receiver. Proving the second triangle exists in the same block closes an internal grid seam without filling a real gap between neighboring water tiles. Ordinary terrain shadows keep their opaque-depth input. [Native crossing checks](validation/WATER_LAKE_GEOMETRY.json) · [Real shadow capture and terrain filters](validation/WATER_LAKE_CAPTURE.json)
+The Balanced preset leaves the option off. Both the forward water pass and the optical composite check the measured water crossing and the actual opaque receiver. Proving the second triangle exists in the same block closes an internal grid seam without filling a real gap between neighboring water tiles. Ordinary terrain shadows keep their opaque-depth input. [Native crossing checks](validation/WATER_LAKE_GEOMETRY.json) · [Real shadow capture and terrain filters](validation/WATER_LAKE_CAPTURE.json)
 
 | Camera and check | Verified observation |
 | --- | --- |
@@ -59,11 +59,11 @@ The large-map test uses the pack's texel density and 64-block half-width with a 
 
 在同一片水上，较低的太阳可能让阴影贴图覆盖到天顶光照时看不到的物点。这解释了上表中两个光照角度的差异。贴图外仍可能出现重复的底纹。在 Intel Iris Xe 的独立计时中，2048² 的阴影绘制中位增量约为 0.59 毫秒，已有焦散时约为 0.63 毫秒。320 × 192 的泳姿复合通道约增加 0.05 毫秒。这些数值来自固定场景的单个通道，游戏帧耗时还包括其余绘制和深度复制。[泳姿和干岸的配对计时](validation/WATER_LAKE_RESOLVE_COST.json) / [2048 x 2048 shadow draw pairs](validation/WATER_LAKE_SHADOW_COST.json)
 
-The first correction uses a hard transition at the measured map boundary. In a separate 2048² test with Iris's two-block shadow-camera interval, a 0.2 mm eye movement crossed a snap point. The two standing views changed by up to 0.132 and 0.162 in linear composite RGB. This test isolates a remaining source of edge flicker. [Shadow-camera motion measurements](validation/WATER_LAKE_SHADOW_SNAP.json)
+The first correction used a hard transition at the measured map boundary. In a separate 2048² test with Iris's two-block shadow-camera interval, a 0.2 mm eye movement crossed a snap point. The two standing views changed by up to 0.132 and 0.162 in linear composite RGB. This was the reference for the edge-fade comparison below. [Shadow-camera motion measurements](validation/WATER_LAKE_SHADOW_SNAP.json)
 
-在阴影贴图边缘，上一帧能确认的湖底可能在下一帧超出范围。两次站姿测试都测到了因此产生的亮度跳变。这个开关默认关闭，便于在自己的场景里直接对照。
+在阴影贴图边缘，上一帧能确认的湖底可能在下一帧超出范围。最初两次站姿测试都测到了因此产生的亮度跳变。下方记录了渐变处理前后的同像素差异。
 
-At 2048², one R32F texture is 16 MiB. Iris 1.10.5 allocates two textures per shadow color target. With caustics off, the guard uses target 0 at the same bytes per pixel as the original RGBA8. With caustics on, the original RGBA16 target and the additional R32F pair use a nominal 96 MiB of shadow color storage. Driver overhead and depth buffers are separate.
+At 2048², one R32F texture is 16 MiB. Iris 1.10.5 allocates two textures per shadow color target. With caustics off, the guard uses target 0 at the same bytes per pixel as the original RGBA8. With caustics on, the original RGBA16 target and the additional R32F pair use a nominal 96 MiB of shadow color storage. In this Iris build the unspecified shadow route can allocate two RGBA8 targets even with both features off. Enabling the guard alone can therefore reduce nominal color storage from 64 to 32 MiB. Driver residency and the two depth buffers are separate. [Installed Iris routing evidence](validation/WATER_LAKE_SHADOW_STORAGE.json)
 
 ### Iris loading and reproduction
 
@@ -76,3 +76,22 @@ python -B tools/validate_gpu_lake_guard.py --output lake-guard.json
 python -B tools/validate_lake_shadow_capture.py --report lake-shadow.json
 python -B tools/validate_iris_pack_vectors.py --iris-jar $irisJar --report iris-vectors.json
 ```
+
+## Stability at the edge of the shadow map · 阴影范围边缘的稳定性
+
+“极光海岸”和“焦散（极致）”预设自动开启浅湖倒影修正，其他预设保留手动开关。靠近阴影贴图边缘时，同一个湖底点可能随相机迈过投影网格边界而突然进出采样范围。可见的症状是湖面跳出亮线，尤其在水面齐眼的视角。
+
+The correction now fades with the least available room around three observed points: the water crossing, the surface above the bed and the visible solid bed. It reserves space for a two-block shadow-camera step. The shader checks the transform before applying the camera-centred margin so a custom off-centre light crop uses its actual bounds. Confirmed interior points keep full correction. Unknown points retain their previous reflection.
+
+![Comparison of the same 34 by 11 native pixels as the eye crosses an Iris shadow grid boundary. On the right the upper row has a bright discontinuity which disappears in the lower row.](validation/WATER_LAKE_EDGE_SNAP.png)
+
+| 2048² shadow map, fixed light and wave phase | Hard boundary | Faded boundary |
+| --- | ---: | ---: |
+| Eye height 1.60 m, positive world coordinates, 0.2 mm camera movement | 0.16151 | 0.00000076 |
+| Eye height 1.65 m, positive world coordinates, same movement | 0.13157 | 0.00003307 |
+| Eye height 1.60 m, negative world coordinates, same movement | 0.00000110 | 0.00000048 |
+| Eye height 1.65 m, negative world coordinates, same movement | 0.16757 | 0.00003050 |
+
+The peaks measure the change in linear RGB after subtracting camera motion alone. The figure shows the 1.60 m positive-coordinate case. The negative-coordinate view at 1.60 m was already stable with the hard boundary. In the tilted-light test, all 782 forward and 750 composite wet-bed hits within the verified 50 m interior received full weight. [Four-camera readings](validation/WATER_LAKE_EDGE_COMPARISON.json) · [GPU fade samples](validation/WATER_LAKE_EDGE_MARGIN.json) · [Iris preset links](validation/WATER_LAKE_EDGE_IRIS.json) / [Finite lake and dry bank tests](validation/WATER_LAKE_EDGE_GPU.json) / [Geometry checks](validation/WATER_LAKE_EDGE_GEOMETRY.json)
+
+目前这一修正覆盖水面所在方块内部能确认的浅底。例如，水浸下半砖上方的水可以得到修正。普通整石块的顶面恰好在该方块的底边，深一格的湖底也超出已验证范围，这两种地形仍可能出现重复倒影。固定的 8/9 格源水测试中，泳姿视角分别数到 576 和 189 条真正穿过水面的前向误反射。这个限制在开启高档预设时同样存在。[原生源水、石块、半砖和水草的对照](validation/WATER_LAKE_SOURCE_BEDS.json)

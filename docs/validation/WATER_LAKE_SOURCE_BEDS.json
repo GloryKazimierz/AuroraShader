@@ -1,0 +1,665 @@
+{
+  "shader": "7a5600c9bff2a13e924b98e349ea4d3a3f5b885ea6596c297f008412cb3772c9",
+  "gl": {
+    "vendor": "Intel",
+    "renderer": "Intel(R) Iris(R) Xe Graphics",
+    "version": "3.3.0 - Build 31.0.101.3962",
+    "glsl_version": "3.30 - Build 31.0.101.3962",
+    "major": 3,
+    "minor": 3,
+    "profile_mask": 2,
+    "profile": "compatibility",
+    "max_texture_size": 16384,
+    "max_texture_units": 32,
+    "max_draw_buffers": 8,
+    "max_color_attachments": 8
+  },
+  "guard_measured": false,
+  "scope": "Native 24-bit depth-tested terrain alpha cutouts, ordinary-source water and actual composite1. Mesh top 8/9 m, local material 10001/1, signed-byte at_midBlock. SSR hit must cross finite fluid before real wet opaque W1 point. Original mirror control disables only screen reflections; shared forward input isolates component in composite. Approximate synthetic seagrass meshes and textures; not Minecraft screenshots.",
+  "cases": [
+    {
+      "case": "shallow-lake",
+      "bed": "full-floor",
+      "water_surface_y": 0.8888888888888888,
+      "bed_y": 0.0,
+      "materials_in_W1": {
+        "block": 10720
+      },
+      "forward": {
+        "by_material": {
+          "block_top": {
+            "confirmed_wet_W1_hits": 576,
+            "confidence_above_half": 518,
+            "original_mirror_visible_above_1_millilinear": 573,
+            "geometrically_proven_by_guard": 0,
+            "actually_changed_above_1_millilinear": 0
+          }
+        },
+        "strongest": {
+          "block_top": {
+            "pixel": [
+              144,
+              50
+            ],
+            "W1_pixel": [
+              144,
+              53
+            ],
+            "world": [
+              10.072298144854525,
+              -7.206526953051906e-05,
+              76.67373336661751
+            ],
+            "cross": [
+              31.382255245120582,
+              79.3285035549729
+            ],
+            "original_mirror_delta": 0.16594376415014267,
+            "guarded_delta": 0.0,
+            "optical_weight": 0.0,
+            "confidence": 1.0
+          }
+        }
+      },
+      "composite": {
+        "by_material": {
+          "block_top": {
+            "confirmed_wet_W1_hits": 570,
+            "confidence_above_half": 518,
+            "original_mirror_visible_above_1_millilinear": 502,
+            "geometrically_proven_by_guard": 0,
+            "actually_changed_above_1_millilinear": 0
+          }
+        },
+        "strongest": {
+          "block_top": {
+            "pixel": [
+              135,
+              47
+            ],
+            "W1_pixel": [
+              135,
+              63
+            ],
+            "world": [
+              -12.319121104275894,
+              0.00016211807990318405,
+              74.74942580233194
+            ],
+            "cross": [
+              31.681260235568356,
+              79.45462853068936
+            ],
+            "original_mirror_delta": 0.02270042896270752,
+            "guarded_delta": 0.0,
+            "optical_weight": 0.0,
+            "confidence": 1.0
+          }
+        }
+      }
+    },
+    {
+      "case": "shallow-lake",
+      "bed": "deep-floor",
+      "water_surface_y": 0.8888888888888888,
+      "bed_y": -1.0,
+      "materials_in_W1": {
+        "block": 9600
+      },
+      "forward": {
+        "by_material": {
+          "block_top": {
+            "confirmed_wet_W1_hits": 189,
+            "confidence_above_half": 133,
+            "original_mirror_visible_above_1_millilinear": 189,
+            "geometrically_proven_by_guard": 0,
+            "actually_changed_above_1_millilinear": 0
+          }
+        },
+        "strongest": {
+          "block_top": {
+            "pixel": [
+              76,
+              49
+            ],
+            "W1_pixel": [
+              76,
+              52
+            ],
+            "world": [
+              -11.175906620350197,
+              -0.9999670248737806,
+              80.37338505725283
+            ],
+            "cross": [
+              31.592724697842957,
+              80.04032065572554
+            ],
+            "original_mirror_delta": 0.16601481288671494,
+            "guarded_delta": 0.0,
+            "optical_weight": 0.0,
+            "confidence": 1.0
+          }
+        }
+      },
+      "composite": {
+        "by_material": {
+          "block_top": {
+            "confirmed_wet_W1_hits": 189,
+            "confidence_above_half": 133,
+            "original_mirror_visible_above_1_millilinear": 178,
+            "geometrically_proven_by_guard": 0,
+            "actually_changed_above_1_millilinear": 0
+          }
+        },
+        "strongest": {
+          "block_top": {
+            "pixel": [
+              94,
+              48
+            ],
+            "W1_pixel": [
+              94,
+              54
+            ],
+            "world": [
+              -15.762086657656376,
+              -0.999848575865864,
+              78.56844058940115
+            ],
+            "cross": [
+              31.742136427567484,
+              79.86286130903794
+            ],
+            "original_mirror_delta": 0.021953701972961426,
+            "guarded_delta": 0.0,
+            "optical_weight": 0.0,
+            "confidence": 1.0
+          }
+        }
+      }
+    },
+    {
+      "case": "shallow-lake",
+      "bed": "waterlogged-slab",
+      "water_surface_y": 0.8888888888888888,
+      "bed_y": 0.5,
+      "materials_in_W1": {
+        "block": 11360
+      },
+      "forward": {
+        "by_material": {
+          "slab": {
+            "confirmed_wet_W1_hits": 920,
+            "confidence_above_half": 787,
+            "original_mirror_visible_above_1_millilinear": 905,
+            "geometrically_proven_by_guard": 0,
+            "actually_changed_above_1_millilinear": 0
+          }
+        },
+        "strongest": {
+          "slab": {
+            "pixel": [
+              80,
+              49
+            ],
+            "W1_pixel": [
+              80,
+              51
+            ],
+            "world": [
+              23.047403203245302,
+              0.4999724268255519,
+              80.0
+            ],
+            "cross": [
+              31.58885985225128,
+              79.9999867836055
+            ],
+            "original_mirror_delta": 0.16570385545492172,
+            "guarded_delta": 0.0,
+            "optical_weight": 0.0,
+            "confidence": 1.0
+          }
+        }
+      },
+      "composite": {
+        "by_material": {
+          "slab": {
+            "confirmed_wet_W1_hits": 858,
+            "confidence_above_half": 740,
+            "original_mirror_visible_above_1_millilinear": 618,
+            "geometrically_proven_by_guard": 0,
+            "actually_changed_above_1_millilinear": 0
+          }
+        },
+        "strongest": {
+          "slab": {
+            "pixel": [
+              151,
+              46
+            ],
+            "W1_pixel": [
+              151,
+              67
+            ],
+            "world": [
+              -4.652754361797577,
+              0.5000415850772787,
+              74.28284627410433
+            ],
+            "cross": [
+              31.424734978983654,
+              79.26021755554855
+            ],
+            "original_mirror_delta": 0.024665996432304382,
+            "guarded_delta": 0.0,
+            "optical_weight": 0.0,
+            "confidence": 1.0
+          }
+        }
+      }
+    },
+    {
+      "case": "shallow-lake",
+      "bed": "seagrass",
+      "water_surface_y": 0.8888888888888888,
+      "bed_y": 0.0,
+      "materials_in_W1": {
+        "block": 3849,
+        "blade": 7525
+      },
+      "forward": {
+        "by_material": {
+          "cutout_blade": {
+            "confirmed_wet_W1_hits": 928,
+            "confidence_above_half": 861,
+            "original_mirror_visible_above_1_millilinear": 921,
+            "geometrically_proven_by_guard": 0,
+            "actually_changed_above_1_millilinear": 0
+          },
+          "block_top": {
+            "confirmed_wet_W1_hits": 56,
+            "confidence_above_half": 54,
+            "original_mirror_visible_above_1_millilinear": 56,
+            "geometrically_proven_by_guard": 0,
+            "actually_changed_above_1_millilinear": 0
+          }
+        },
+        "strongest": {
+          "cutout_blade": {
+            "pixel": [
+              150,
+              50
+            ],
+            "W1_pixel": [
+              150,
+              52
+            ],
+            "world": [
+              26.616170454178118,
+              0.6859188861554797,
+              78.61616950771095
+            ],
+            "cross": [
+              31.39247447656775,
+              79.26694549038226
+            ],
+            "original_mirror_delta": 0.16284988820552826,
+            "guarded_delta": 0.0,
+            "optical_weight": 0.0,
+            "confidence": 1.0
+          },
+          "block_top": {
+            "pixel": [
+              123,
+              51
+            ],
+            "W1_pixel": [
+              123,
+              56
+            ],
+            "world": [
+              5.836817139928545,
+              -6.75533500471559e-06,
+              77.41141209534013
+            ],
+            "cross": [
+              31.108082261524395,
+              79.52590397065985
+            ],
+            "original_mirror_delta": 0.163285993039608,
+            "guarded_delta": 0.0,
+            "optical_weight": 0.0,
+            "confidence": 1.0
+          }
+        }
+      },
+      "composite": {
+        "by_material": {
+          "cutout_blade": {
+            "confirmed_wet_W1_hits": 600,
+            "confidence_above_half": 563,
+            "original_mirror_visible_above_1_millilinear": 491,
+            "geometrically_proven_by_guard": 0,
+            "actually_changed_above_1_millilinear": 0
+          },
+          "block_top": {
+            "confirmed_wet_W1_hits": 36,
+            "confidence_above_half": 36,
+            "original_mirror_visible_above_1_millilinear": 34,
+            "geometrically_proven_by_guard": 0,
+            "actually_changed_above_1_millilinear": 0
+          }
+        },
+        "strongest": {
+          "cutout_blade": {
+            "pixel": [
+              96,
+              47
+            ],
+            "W1_pixel": [
+              96,
+              63
+            ],
+            "world": [
+              17.59678294528467,
+              0.6941212447491005,
+              79.40340755660732
+            ],
+            "cross": [
+              31.41746650586918,
+              79.83293702668576
+            ],
+            "original_mirror_delta": 0.026379376649856567,
+            "guarded_delta": 0.0,
+            "optical_weight": 0.0,
+            "confidence": 1.0
+          },
+          "block_top": {
+            "pixel": [
+              87,
+              48
+            ],
+            "W1_pixel": [
+              87,
+              54
+            ],
+            "world": [
+              8.798346665831165,
+              7.429207307452224e-05,
+              79.61886842591362
+            ],
+            "cross": [
+              31.737842446643608,
+              79.93135360844563
+            ],
+            "original_mirror_delta": 0.025586873292922974,
+            "guarded_delta": 0.0,
+            "optical_weight": 0.0,
+            "confidence": 1.0
+          }
+        }
+      }
+    },
+    {
+      "case": "standing",
+      "bed": "full-floor",
+      "water_surface_y": 0.8888888888888888,
+      "bed_y": 0.0,
+      "materials_in_W1": {
+        "block": 4946
+      },
+      "forward": {
+        "by_material": {
+          "block_top": {
+            "confirmed_wet_W1_hits": 77,
+            "confidence_above_half": 69,
+            "original_mirror_visible_above_1_millilinear": 76,
+            "geometrically_proven_by_guard": 0,
+            "actually_changed_above_1_millilinear": 0
+          }
+        },
+        "strongest": {
+          "block_top": {
+            "pixel": [
+              81,
+              48
+            ],
+            "W1_pixel": [
+              81,
+              50
+            ],
+            "world": [
+              -0.20821382253420495,
+              0.0002624388910059672,
+              -0.4289490628176864
+            ],
+            "cross": [
+              23.769077570387314,
+              23.641798751042966
+            ],
+            "original_mirror_delta": 0.1638559326529503,
+            "guarded_delta": 0.0,
+            "optical_weight": 0.0,
+            "confidence": 1.0
+          }
+        }
+      },
+      "composite": {
+        "by_material": {
+          "block_top": {
+            "confirmed_wet_W1_hits": 28,
+            "confidence_above_half": 25,
+            "original_mirror_visible_above_1_millilinear": 0,
+            "geometrically_proven_by_guard": 0,
+            "actually_changed_above_1_millilinear": 0
+          }
+        },
+        "strongest": {
+          "block_top": {
+            "pixel": [
+              115,
+              43
+            ],
+            "W1_pixel": [
+              115,
+              51
+            ],
+            "world": [
+              0.0019956125049205298,
+              9.787698285190771e-05,
+              -8.240918488689175
+            ],
+            "cross": [
+              32.40393772202113,
+              28.89485983692215
+            ],
+            "original_mirror_delta": 0.0003388822078704834,
+            "guarded_delta": 0.0,
+            "optical_weight": 0.0,
+            "confidence": 0.9616369605064392
+          }
+        }
+      }
+    },
+    {
+      "case": "standing",
+      "bed": "deep-floor",
+      "water_surface_y": 0.8888888888888888,
+      "bed_y": -1.0,
+      "materials_in_W1": {
+        "block": 6924
+      },
+      "forward": {
+        "by_material": {},
+        "strongest": {}
+      },
+      "composite": {
+        "by_material": {},
+        "strongest": {}
+      }
+    },
+    {
+      "case": "standing",
+      "bed": "waterlogged-slab",
+      "water_surface_y": 0.8888888888888888,
+      "bed_y": 0.5,
+      "materials_in_W1": {
+        "block": 3959
+      },
+      "forward": {
+        "by_material": {
+          "slab": {
+            "confirmed_wet_W1_hits": 131,
+            "confidence_above_half": 120,
+            "original_mirror_visible_above_1_millilinear": 131,
+            "geometrically_proven_by_guard": 0,
+            "actually_changed_above_1_millilinear": 0
+          }
+        },
+        "strongest": {
+          "slab": {
+            "pixel": [
+              78,
+              48
+            ],
+            "W1_pixel": [
+              78,
+              49
+            ],
+            "world": [
+              13.583872046434756,
+              0.5001284934847434,
+              13.915859533965886
+            ],
+            "cross": [
+              23.583384768962294,
+              23.837826304876234
+            ],
+            "original_mirror_delta": 0.1640288308262825,
+            "guarded_delta": 0.0,
+            "optical_weight": 0.0,
+            "confidence": 1.0
+          }
+        }
+      },
+      "composite": {
+        "by_material": {},
+        "strongest": {}
+      }
+    },
+    {
+      "case": "standing",
+      "bed": "seagrass",
+      "water_surface_y": 0.8888888888888888,
+      "bed_y": 0.0,
+      "materials_in_W1": {
+        "block": 1841,
+        "blade": 3430
+      },
+      "forward": {
+        "by_material": {
+          "cutout_blade": {
+            "confirmed_wet_W1_hits": 156,
+            "confidence_above_half": 149,
+            "original_mirror_visible_above_1_millilinear": 156,
+            "geometrically_proven_by_guard": 0,
+            "actually_changed_above_1_millilinear": 0
+          },
+          "block_top": {
+            "confirmed_wet_W1_hits": 3,
+            "confidence_above_half": 3,
+            "original_mirror_visible_above_1_millilinear": 3,
+            "geometrically_proven_by_guard": 0,
+            "actually_changed_above_1_millilinear": 0
+          }
+        },
+        "strongest": {
+          "cutout_blade": {
+            "pixel": [
+              63,
+              48
+            ],
+            "W1_pixel": [
+              63,
+              50
+            ],
+            "world": [
+              14.665284789164524,
+              0.7163632012600558,
+              17.338004522032207
+            ],
+            "cross": [
+              22.579395928763883,
+              24.745513725523242
+            ],
+            "original_mirror_delta": 0.15884175896644592,
+            "guarded_delta": 0.0,
+            "optical_weight": 0.0,
+            "confidence": 1.0
+          },
+          "block_top": {
+            "pixel": [
+              77,
+              48
+            ],
+            "W1_pixel": [
+              77,
+              50
+            ],
+            "world": [
+              -0.6442285354688408,
+              0.0005004382929758577,
+              0.017913855440895077
+            ],
+            "cross": [
+              23.52042745827163,
+              23.9020946117143
+            ],
+            "original_mirror_delta": 0.10358273983001709,
+            "guarded_delta": 0.0,
+            "optical_weight": 0.0,
+            "confidence": 1.0
+          }
+        }
+      },
+      "composite": {
+        "by_material": {
+          "cutout_blade": {
+            "confirmed_wet_W1_hits": 24,
+            "confidence_above_half": 23,
+            "original_mirror_visible_above_1_millilinear": 15,
+            "geometrically_proven_by_guard": 0,
+            "actually_changed_above_1_millilinear": 0
+          }
+        },
+        "strongest": {
+          "cutout_blade": {
+            "pixel": [
+              132,
+              43
+            ],
+            "W1_pixel": [
+              132,
+              47
+            ],
+            "world": [
+              25.482712129297322,
+              0.6954522226473916,
+              18.52013918283886
+            ],
+            "cross": [
+              33.29869501914908,
+              28.094712769473343
+            ],
+            "original_mirror_delta": 0.009328320622444153,
+            "guarded_delta": 0.0,
+            "optical_weight": 0.0,
+            "confidence": 1.0
+          }
+        }
+      }
+    }
+  ]
+}

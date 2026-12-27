@@ -242,7 +242,10 @@ def test_cloud_capture():
 
 def test_lake_guard():
     options = option_definitions(ROOT)
-    require(options['WATER_LAKE_GUARD']['default'] == '0', 'Lake guard must be opt-in')
+    require(options['WATER_LAKE_GUARD']['default'] == '0', 'Lake guard must be off by default')
+    for name, profile in load_profiles(ROOT).items():
+        expected = '1' if name in ('WATER_AURORA', 'WATER_ULTRA') else '0'
+        require(profile['WATER_LAKE_GUARD'] == expected, f'Unexpected lake guard profile {name}')
     defaults = {key: spec['default'] for key, spec in options.items()}
     props = (SHADERS / 'shaders.properties').read_text(encoding='utf-8')
     props = '\n'.join(line for line in props.splitlines() if not line.startswith('# '))
@@ -298,7 +301,7 @@ def test_pack():
                 f'Quality profile {name} overwrites an artistic choice')
     require(profiles['WATER_AURORA']==dict(profiles['WATER_HIGH'],WATER_FFT='1',WATER_BODY='4',
                                            WATER_BIOLUMINESCENCE='1',WATER_AURORA_REFLECTION='1',
-                                           WATER_IMPACT_RIPPLES='1'),'Aurora Coast artistic preset')
+                                           WATER_IMPACT_RIPPLES='1',WATER_LAKE_GUARD='1'),'Aurora Coast artistic preset')
     require(profiles['WATER_MEDIUM']['WATER_SCREEN_REFLECTIONS']=='0' and
             profiles['WATER_MEDIUM']['WATER_REFRACTION']=='0','Unexpected ray cost in Coastal')
     checks = 0

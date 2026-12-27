@@ -1,0 +1,21 @@
+{
+  "iris": {
+    "name": "iris-fabric-1.10.5+mc1.21.11.jar",
+    "version": "1.10.5+mc1.21.11",
+    "sha256": "616d64a2522a7c864835175fd929c675b8d00a7fa37c8cc3c601f6034b90a09e",
+    "game_version": "1.21.11",
+    "bundled": {
+      "antlr4-runtime-4.13.1.jar": "8e07b800ff81b68f1581af6d5fc3f2f376889ec99f4946bef957914a5b4b4631",
+      "glsl-transformer-3.0.0-pre3.jar": "92531f3ddada790c4be93fe45d9908709be5ee4ea065ad770511342758fd7447",
+      "jcpp-1.4.14.jar": "1d115a6fd07ee28db7c33b87c41e912361dd037fa8e5202ccfb4ed264d668d54"
+    }
+  },
+  "shader_sha256": "b14b2263eef62c62284d7cd01aa92b1199d2e38a9f82c6acf9f7617e440c9a5a",
+  "routes": [
+    "ROUTE off true [0]",
+    "ROUTE guard false [0]",
+    "ROUTE caustic false [0]",
+    "ROUTE both false [0, 1]"
+  ],
+  "backend": "ShaderCreator and SodiumPrograms substitute [0,1] for unknown shadow draw buffers; RenderTarget allocates main+alt for each target."
+}

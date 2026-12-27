@@ -55,7 +55,7 @@ def records(camera, target, case, stage, rays, ends, depth, bounds):
     for y,row in enumerate(rays):
         for x,observed in enumerate(row):
             vertical,distance,confidence,decision = observed
-            if decision not in (1.,2.) or vertical>=0. or confidence<=0.:
+            if (decision!=1. and not 2.<=decision<=3.) or vertical>=0. or confidence<=0.:
                 continue
             hx,hy,dx,dz = ends[y][x]
             hx,hy = int(hx),int(hy)
@@ -87,12 +87,15 @@ def records(camera, target, case, stage, rays, ends, depth, bounds):
                 tag = 'wet_after_crossing' if cross_state=='water' else 'wet_without_crossing'
             else:
                 tag = 'dry_after_crossing' if cross_state=='water' else 'open_dry_ground'
-            points[(x,y)] = dict(kind=tag, guarded=decision==2., water=surface, crossing=crossing, solid=solid, confidence=confidence)
+            points[(x,y)] = dict(kind=tag, guarded=decision>=2., optical_weight=decision-2. if decision>=2. else 0., water=surface, crossing=crossing, solid=solid, confidence=confidence)
     return points
 
 def summarize(base, result, points):
     counts = Counter(p['kind'] for p in points.values())
     removed = Counter(p['kind'] for p in points.values() if p['guarded'])
+    weights = [p['optical_weight'] for p in points.values() if p['guarded']]
+    distribution = dict(zero=sum(w==0. for w in weights), partial=sum(0.<w<1. for w in weights),
+                        full=sum(w==1. for w in weights), maximum=max(weights,default=0.))
     outside,alpha,maximum = 0.,0.,0.
     for y,row in enumerate(base):
         for x,p in enumerate(row):
@@ -105,7 +108,7 @@ def summarize(base, result, points):
                 outside=max(outside,difference)
     require(not alpha and not outside,'Alpha or unrelated RGB changed')
     require(set(removed).issubset({'wet_after_crossing'}),'Guard erased a dry or unclassified hit')
-    return dict(downward_hits=dict(counts),guarded=dict(removed),max_guarded_rgb=maximum,
+    return dict(downward_hits=dict(counts),guarded=dict(removed),optical_weight=distribution,max_guarded_rgb=maximum,
                 max_unrelated_rgb=outside,max_alpha=alpha,center=points.get((gpu.W//2,gpu.H//2)))
 
 def frame(runner,camera,target,case,geometry_case,light,matrices,flags):

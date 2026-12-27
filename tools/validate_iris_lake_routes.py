@@ -46,6 +46,10 @@ base=dict(WATER_LAKE_GUARD=1,IRIS_FEATURE_PER_BUFFER_BLENDING=True,WATER_SCREEN_
 with tempfile.TemporaryDirectory(dir=out.parent,prefix='lake-iris-') as t:
  t=Path(t);cp,iris=ir.prepare_java(t,a.iris_jar)
  cases=[('lake',{}),('both',dict(WATER_CAUSTICS=1)),('off',dict(WATER_LAKE_GUARD=0)),('no-shadow',dict(SHADOWS_ENABLED=False)),('no-SSR',dict(WATER_SCREEN_REFLECTIONS=0))]
+ from validate_settings_profiles import load_profiles
+ profiles=load_profiles(a.shaders.resolve().parent)
+ for name in ('BALANCED','WATER_HIGH','WATER_ULTRA','WATER_AURORA'):
+  cases.append((name,dict(profiles[name],IRIS_FEATURE_COMPUTE_SHADERS=True,IRIS_FEATURE_CUSTOM_IMAGES=True)))
  rows=[];links=[]
  for label,over in cases:
   for name in ('shadow','gbuffers_water','composite1'):
@@ -62,10 +66,10 @@ with tempfile.TemporaryDirectory(dir=out.parent,prefix='lake-iris-') as t:
   require('core' in fs.read_text(encoding='utf8').splitlines()[0],'Iris did not transform to core')
   ir.checked([shutil.which('glslangValidator'),'-l',vs,fs],directory)
   directives=(directory/'directives.txt').read_text().splitlines()
-  if name=='shadow' and l in ('lake-shadow','both-shadow'):
-   expected=['shadowcolor0Format=R32F','RENDERTARGETS=0'] if l=='lake-shadow' else ['shadowcolor0Format=RGBA16','shadowcolor1Format=R32F','RENDERTARGETS=0,1']
+  if name=='shadow' and l in ('lake-shadow','both-shadow','WATER_AURORA-shadow','WATER_ULTRA-shadow'):
+   expected=['shadowcolor0Format=R32F','RENDERTARGETS=0'] if l in ('lake-shadow','WATER_AURORA-shadow') else ['shadowcolor0Format=RGBA16','shadowcolor1Format=R32F','RENDERTARGETS=0,1']
    require(all(v in directives for v in expected),'Wrong installed Iris shadow route '+str(directives))
-   formats=['R32F'] if l=='lake-shadow' else ['RGBA16','R32F']
+   formats=['R32F'] if l in ('lake-shadow','WATER_AURORA-shadow') else ['RGBA16','R32F']
    for slot,fmt in enumerate(formats):
     prefix='effective['+str(slot)+']='+fmt+',mipmap=false,'
     settings,=[v for v in directives if v.startswith(prefix)]

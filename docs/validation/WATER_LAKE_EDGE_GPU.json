@@ -1,0 +1,947 @@
+{
+  "shader_sha256_before": "e71e5fc78c993fac0fb5902a4c9d190e10d04f895e67a1dc6a9e6a94f03b9b79",
+  "shader_sha256_after": "e71e5fc78c993fac0fb5902a4c9d190e10d04f895e67a1dc6a9e6a94f03b9b79",
+  "gl": {
+    "vendor": "Intel",
+    "renderer": "Intel(R) Iris(R) Xe Graphics",
+    "version": "3.3.0 - Build 31.0.101.3962",
+    "glsl_version": "3.30 - Build 31.0.101.3962",
+    "major": 3,
+    "minor": 3,
+    "profile_mask": 2,
+    "profile": "compatibility",
+    "max_texture_size": 16384,
+    "max_texture_units": 32,
+    "max_draw_buffers": 8,
+    "max_color_attachments": 8
+  },
+  "scope": "Native synthetic truth for production shadow, gbuffers_water and composite1. Central 160x96 camera crop of a 1280x720 view. The 512x384 light window covers 32x24 metres at the default texel density. Standing grazing receivers can have no composite hits. The composite comparison isolates the consumer. This is not an Iris gameplay or a timing test.",
+  "scenes": [
+    {
+      "case": "shallow-lake",
+      "eye": [
+        36.770284171932055,
+        0.25,
+        80.0
+      ],
+      "light_angle_from_zenith": 0.0,
+      "stages": {
+        "forward": {
+          "downward_hits": {
+            "wet_after_crossing": 782,
+            "dry_after_crossing": 25,
+            "unclassified": 3
+          },
+          "guarded": {
+            "wet_after_crossing": 427
+          },
+          "optical_weight": {
+            "zero": 88,
+            "partial": 303,
+            "full": 36,
+            "maximum": 1.0
+          },
+          "max_guarded_rgb": 0.25024774577468634,
+          "max_unrelated_rgb": 0.0,
+          "max_alpha": 0.0,
+          "center": {
+            "kind": "wet_after_crossing",
+            "guarded": true,
+            "optical_weight": 0.9961092472076416,
+            "water": [
+              32.0,
+              0.0,
+              80.0
+            ],
+            "crossing": [
+              31.723940676666675,
+              0.0,
+              79.99995992435085
+            ],
+            "solid": [
+              18.348418377759305,
+              -0.5000048812282017,
+              80.0
+            ],
+            "confidence": 1.0
+          }
+        },
+        "composite": {
+          "downward_hits": {
+            "wet_after_crossing": 750,
+            "unclassified": 1
+          },
+          "guarded": {
+            "wet_after_crossing": 424
+          },
+          "optical_weight": {
+            "zero": 87,
+            "partial": 301,
+            "full": 36,
+            "maximum": 1.0
+          },
+          "max_guarded_rgb": 0.03467179834842682,
+          "max_unrelated_rgb": 0.0,
+          "max_alpha": 0.0,
+          "center": {
+            "kind": "wet_after_crossing",
+            "guarded": true,
+            "optical_weight": 0.9961090087890625,
+            "water": [
+              32.0,
+              0.0,
+              80.0
+            ],
+            "crossing": [
+              31.723940676666675,
+              0.0,
+              79.99995992435085
+            ],
+            "solid": [
+              18.348418377759305,
+              -0.5000048812282017,
+              80.0
+            ],
+            "confidence": 1.0
+          }
+        }
+      }
+    },
+    {
+      "case": "shallow-lake",
+      "eye": [
+        36.770284171932055,
+        0.25,
+        80.0
+      ],
+      "light_angle_from_zenith": 42.0,
+      "stages": {
+        "forward": {
+          "downward_hits": {
+            "wet_after_crossing": 782,
+            "dry_after_crossing": 25,
+            "unclassified": 3
+          },
+          "guarded": {
+            "wet_after_crossing": 498
+          },
+          "optical_weight": {
+            "zero": 29,
+            "partial": 281,
+            "full": 188,
+            "maximum": 1.0
+          },
+          "max_guarded_rgb": 0.2505112364888191,
+          "max_unrelated_rgb": 0.0,
+          "max_alpha": 0.0,
+          "center": {
+            "kind": "wet_after_crossing",
+            "guarded": true,
+            "optical_weight": 1.0,
+            "water": [
+              32.0,
+              0.0,
+              80.0
+            ],
+            "crossing": [
+              31.723940676666675,
+              0.0,
+              79.99995992435085
+            ],
+            "solid": [
+              18.348418377759305,
+              -0.5000048812282017,
+              80.0
+            ],
+            "confidence": 1.0
+          }
+        },
+        "composite": {
+          "downward_hits": {
+            "wet_after_crossing": 750,
+            "unclassified": 1
+          },
+          "guarded": {
+            "wet_after_crossing": 495
+          },
+          "optical_weight": {
+            "zero": 29,
+            "partial": 278,
+            "full": 188,
+            "maximum": 1.0
+          },
+          "max_guarded_rgb": 0.03481830656528473,
+          "max_unrelated_rgb": 0.0,
+          "max_alpha": 0.0,
+          "center": {
+            "kind": "wet_after_crossing",
+            "guarded": true,
+            "optical_weight": 1.0,
+            "water": [
+              32.0,
+              0.0,
+              80.0
+            ],
+            "crossing": [
+              31.723940676666675,
+              0.0,
+              79.99995992435085
+            ],
+            "solid": [
+              18.348418377759305,
+              -0.5000048812282017,
+              80.0
+            ],
+            "confidence": 1.0
+          }
+        }
+      }
+    },
+    {
+      "case": "standing",
+      "eye": [
+        56.39822221460025,
+        1.6,
+        56.39822221460025
+      ],
+      "light_angle_from_zenith": 0.0,
+      "stages": {
+        "forward": {
+          "downward_hits": {
+            "wet_after_crossing": 102
+          },
+          "guarded": {
+            "wet_after_crossing": 13
+          },
+          "optical_weight": {
+            "zero": 13,
+            "partial": 0,
+            "full": 0,
+            "maximum": 0.0
+          },
+          "max_guarded_rgb": 0.0,
+          "max_unrelated_rgb": 0.0,
+          "max_alpha": 0.0,
+          "center": {
+            "kind": "wet_after_crossing",
+            "guarded": false,
+            "optical_weight": 0.0,
+            "water": [
+              24.0,
+              0.0,
+              24.0
+            ],
+            "crossing": [
+              23.707286530494123,
+              0.0,
+              23.707261206590818
+            ],
+            "solid": [
+              8.538813105033768,
+              -0.49998067082641207,
+              8.538813105033768
+            ],
+            "confidence": 1.0
+          }
+        },
+        "composite": {
+          "downward_hits": {},
+          "guarded": {},
+          "optical_weight": {
+            "zero": 0,
+            "partial": 0,
+            "full": 0,
+            "maximum": 0.0
+          },
+          "max_guarded_rgb": 0.0,
+          "max_unrelated_rgb": 0.0,
+          "max_alpha": 0.0,
+          "center": null
+        }
+      }
+    },
+    {
+      "case": "standing",
+      "eye": [
+        56.39822221460025,
+        1.6,
+        56.39822221460025
+      ],
+      "light_angle_from_zenith": 42.0,
+      "stages": {
+        "forward": {
+          "downward_hits": {
+            "wet_after_crossing": 102
+          },
+          "guarded": {
+            "wet_after_crossing": 28
+          },
+          "optical_weight": {
+            "zero": 19,
+            "partial": 9,
+            "full": 0,
+            "maximum": 0.08985352516174316
+          },
+          "max_guarded_rgb": 0.015949800610542297,
+          "max_unrelated_rgb": 0.0,
+          "max_alpha": 0.0,
+          "center": {
+            "kind": "wet_after_crossing",
+            "guarded": false,
+            "optical_weight": 0.0,
+            "water": [
+              24.0,
+              0.0,
+              24.0
+            ],
+            "crossing": [
+              23.707286530494123,
+              0.0,
+              23.707261206590818
+            ],
+            "solid": [
+              8.538813105033768,
+              -0.49998067082641207,
+              8.538813105033768
+            ],
+            "confidence": 1.0
+          }
+        },
+        "composite": {
+          "downward_hits": {},
+          "guarded": {},
+          "optical_weight": {
+            "zero": 0,
+            "partial": 0,
+            "full": 0,
+            "maximum": 0.0
+          },
+          "max_guarded_rgb": 0.0,
+          "max_unrelated_rgb": 0.0,
+          "max_alpha": 0.0,
+          "center": null
+        }
+      }
+    },
+    {
+      "case": "low-dry-bank",
+      "eye": [
+        36.770284171932055,
+        0.25,
+        80.0
+      ],
+      "light_angle_from_zenith": 0.0,
+      "stages": {
+        "forward": {
+          "downward_hits": {
+            "dry_bank": 800
+          },
+          "guarded": {},
+          "optical_weight": {
+            "zero": 0,
+            "partial": 0,
+            "full": 0,
+            "maximum": 0.0
+          },
+          "max_guarded_rgb": 0.0,
+          "max_unrelated_rgb": 0.0,
+          "max_alpha": 0.0,
+          "center": {
+            "kind": "dry_bank",
+            "guarded": false,
+            "optical_weight": 0.0,
+            "water": [
+              32.0,
+              8.326672684688674e-17,
+              80.0
+            ],
+            "crossing": null,
+            "solid": [
+              23.999980061951224,
+              -0.12074766987465396,
+              80.0
+            ],
+            "confidence": 1.0
+          }
+        },
+        "composite": {
+          "downward_hits": {
+            "dry_bank": 790
+          },
+          "guarded": {},
+          "optical_weight": {
+            "zero": 0,
+            "partial": 0,
+            "full": 0,
+            "maximum": 0.0
+          },
+          "max_guarded_rgb": 0.0,
+          "max_unrelated_rgb": 0.0,
+          "max_alpha": 0.0,
+          "center": {
+            "kind": "dry_bank",
+            "guarded": false,
+            "optical_weight": 0.0,
+            "water": [
+              32.0,
+              8.326672684688674e-17,
+              80.0
+            ],
+            "crossing": null,
+            "solid": [
+              23.999980061951224,
+              -0.12074766987465396,
+              80.0
+            ],
+            "confidence": 1.0
+          }
+        }
+      }
+    },
+    {
+      "case": "low-dry-bank",
+      "eye": [
+        36.770284171932055,
+        0.25,
+        80.0
+      ],
+      "light_angle_from_zenith": 42.0,
+      "stages": {
+        "forward": {
+          "downward_hits": {
+            "dry_bank": 800
+          },
+          "guarded": {},
+          "optical_weight": {
+            "zero": 0,
+            "partial": 0,
+            "full": 0,
+            "maximum": 0.0
+          },
+          "max_guarded_rgb": 0.0,
+          "max_unrelated_rgb": 0.0,
+          "max_alpha": 0.0,
+          "center": {
+            "kind": "dry_bank",
+            "guarded": false,
+            "optical_weight": 0.0,
+            "water": [
+              32.0,
+              8.326672684688674e-17,
+              80.0
+            ],
+            "crossing": null,
+            "solid": [
+              23.999980061951224,
+              -0.12074766987465396,
+              80.0
+            ],
+            "confidence": 1.0
+          }
+        },
+        "composite": {
+          "downward_hits": {
+            "dry_bank": 790
+          },
+          "guarded": {},
+          "optical_weight": {
+            "zero": 0,
+            "partial": 0,
+            "full": 0,
+            "maximum": 0.0
+          },
+          "max_guarded_rgb": 0.0,
+          "max_unrelated_rgb": 0.0,
+          "max_alpha": 0.0,
+          "center": {
+            "kind": "dry_bank",
+            "guarded": false,
+            "optical_weight": 0.0,
+            "water": [
+              32.0,
+              8.326672684688674e-17,
+              80.0
+            ],
+            "crossing": null,
+            "solid": [
+              23.999980061951224,
+              -0.12074766987465396,
+              80.0
+            ],
+            "confidence": 1.0
+          }
+        }
+      }
+    },
+    {
+      "case": "exact-lip",
+      "eye": [
+        36.770284171932055,
+        0.25,
+        80.0
+      ],
+      "light_angle_from_zenith": 0.0,
+      "stages": {
+        "forward": {
+          "downward_hits": {
+            "open_dry_ground": 96
+          },
+          "guarded": {},
+          "optical_weight": {
+            "zero": 0,
+            "partial": 0,
+            "full": 0,
+            "maximum": 0.0
+          },
+          "max_guarded_rgb": 0.0,
+          "max_unrelated_rgb": 0.0,
+          "max_alpha": 0.0,
+          "center": null
+        },
+        "composite": {
+          "downward_hits": {
+            "open_dry_ground": 93
+          },
+          "guarded": {},
+          "optical_weight": {
+            "zero": 0,
+            "partial": 0,
+            "full": 0,
+            "maximum": 0.0
+          },
+          "max_guarded_rgb": 0.0,
+          "max_unrelated_rgb": 0.0,
+          "max_alpha": 0.0,
+          "center": null
+        }
+      }
+    },
+    {
+      "case": "exact-lip",
+      "eye": [
+        36.770284171932055,
+        0.25,
+        80.0
+      ],
+      "light_angle_from_zenith": 42.0,
+      "stages": {
+        "forward": {
+          "downward_hits": {
+            "open_dry_ground": 96
+          },
+          "guarded": {},
+          "optical_weight": {
+            "zero": 0,
+            "partial": 0,
+            "full": 0,
+            "maximum": 0.0
+          },
+          "max_guarded_rgb": 0.0,
+          "max_unrelated_rgb": 0.0,
+          "max_alpha": 0.0,
+          "center": null
+        },
+        "composite": {
+          "downward_hits": {
+            "open_dry_ground": 93
+          },
+          "guarded": {},
+          "optical_weight": {
+            "zero": 0,
+            "partial": 0,
+            "full": 0,
+            "maximum": 0.0
+          },
+          "max_guarded_rgb": 0.0,
+          "max_unrelated_rgb": 0.0,
+          "max_alpha": 0.0,
+          "center": null
+        }
+      }
+    },
+    {
+      "case": "five-cm-lip",
+      "eye": [
+        36.770284171932055,
+        0.25,
+        80.0
+      ],
+      "light_angle_from_zenith": 0.0,
+      "stages": {
+        "forward": {
+          "downward_hits": {
+            "open_dry_ground": 228
+          },
+          "guarded": {},
+          "optical_weight": {
+            "zero": 0,
+            "partial": 0,
+            "full": 0,
+            "maximum": 0.0
+          },
+          "max_guarded_rgb": 0.0,
+          "max_unrelated_rgb": 0.0,
+          "max_alpha": 0.0,
+          "center": {
+            "kind": "open_dry_ground",
+            "guarded": false,
+            "optical_weight": 0.0,
+            "water": [
+              32.0,
+              0.0,
+              80.0
+            ],
+            "crossing": [
+              31.72383702553147,
+              -1.734723475976807e-18,
+              79.99995988693047
+            ],
+            "solid": [
+              18.348418377759305,
+              -0.5000048812282017,
+              80.0
+            ],
+            "confidence": 1.0
+          }
+        },
+        "composite": {
+          "downward_hits": {
+            "open_dry_ground": 224
+          },
+          "guarded": {},
+          "optical_weight": {
+            "zero": 0,
+            "partial": 0,
+            "full": 0,
+            "maximum": 0.0
+          },
+          "max_guarded_rgb": 0.0,
+          "max_unrelated_rgb": 0.0,
+          "max_alpha": 0.0,
+          "center": {
+            "kind": "open_dry_ground",
+            "guarded": false,
+            "optical_weight": 0.0,
+            "water": [
+              32.0,
+              0.0,
+              80.0
+            ],
+            "crossing": [
+              31.723837053961383,
+              0.0,
+              79.99995988694265
+            ],
+            "solid": [
+              18.348418377759305,
+              -0.5000048812282017,
+              80.0
+            ],
+            "confidence": 1.0
+          }
+        }
+      }
+    },
+    {
+      "case": "five-cm-lip",
+      "eye": [
+        36.770284171932055,
+        0.25,
+        80.0
+      ],
+      "light_angle_from_zenith": 42.0,
+      "stages": {
+        "forward": {
+          "downward_hits": {
+            "open_dry_ground": 228
+          },
+          "guarded": {},
+          "optical_weight": {
+            "zero": 0,
+            "partial": 0,
+            "full": 0,
+            "maximum": 0.0
+          },
+          "max_guarded_rgb": 0.0,
+          "max_unrelated_rgb": 0.0,
+          "max_alpha": 0.0,
+          "center": {
+            "kind": "open_dry_ground",
+            "guarded": false,
+            "optical_weight": 0.0,
+            "water": [
+              32.0,
+              0.0,
+              80.0
+            ],
+            "crossing": [
+              31.72383702553147,
+              -1.734723475976807e-18,
+              79.99995988693047
+            ],
+            "solid": [
+              18.348418377759305,
+              -0.5000048812282017,
+              80.0
+            ],
+            "confidence": 1.0
+          }
+        },
+        "composite": {
+          "downward_hits": {
+            "open_dry_ground": 224
+          },
+          "guarded": {},
+          "optical_weight": {
+            "zero": 0,
+            "partial": 0,
+            "full": 0,
+            "maximum": 0.0
+          },
+          "max_guarded_rgb": 0.0,
+          "max_unrelated_rgb": 0.0,
+          "max_alpha": 0.0,
+          "center": {
+            "kind": "open_dry_ground",
+            "guarded": false,
+            "optical_weight": 0.0,
+            "water": [
+              32.0,
+              0.0,
+              80.0
+            ],
+            "crossing": [
+              31.723837053961383,
+              0.0,
+              79.99995988694265
+            ],
+            "solid": [
+              18.348418377759305,
+              -0.5000048812282017,
+              80.0
+            ],
+            "confidence": 1.0
+          }
+        }
+      }
+    },
+    {
+      "case": "dry-channel",
+      "eye": [
+        36.79028417193206,
+        0.25,
+        80.0
+      ],
+      "light_angle_from_zenith": 0.0,
+      "stages": {
+        "forward": {
+          "downward_hits": {
+            "wet_after_crossing": 774,
+            "dry_after_crossing": 24,
+            "unclassified": 2,
+            "open_dry_ground": 1
+          },
+          "guarded": {
+            "wet_after_crossing": 347
+          },
+          "optical_weight": {
+            "zero": 45,
+            "partial": 251,
+            "full": 51,
+            "maximum": 1.0
+          },
+          "max_guarded_rgb": 0.24732926487922668,
+          "max_unrelated_rgb": 0.0,
+          "max_alpha": 0.0,
+          "center": {
+            "kind": "open_dry_ground",
+            "guarded": false,
+            "optical_weight": 0.0,
+            "water": [
+              32.02,
+              0.0,
+              80.0
+            ],
+            "crossing": [
+              31.722198428762912,
+              0.0,
+              79.99995185221591
+            ],
+            "solid": [
+              16.41935153477638,
+              -0.500008604765578,
+              80.0
+            ],
+            "confidence": 1.0
+          }
+        },
+        "composite": {
+          "downward_hits": {
+            "wet_after_crossing": 744,
+            "unclassified": 1,
+            "open_dry_ground": 1
+          },
+          "guarded": {
+            "wet_after_crossing": 344
+          },
+          "optical_weight": {
+            "zero": 44,
+            "partial": 249,
+            "full": 51,
+            "maximum": 1.0
+          },
+          "max_guarded_rgb": 0.035454124212265015,
+          "max_unrelated_rgb": 0.0,
+          "max_alpha": 0.0,
+          "center": {
+            "kind": "open_dry_ground",
+            "guarded": false,
+            "optical_weight": 0.0,
+            "water": [
+              32.02,
+              0.0,
+              80.0
+            ],
+            "crossing": [
+              31.722198428762912,
+              0.0,
+              79.99995185221158
+            ],
+            "solid": [
+              16.41935153477638,
+              -0.500008604765578,
+              80.0
+            ],
+            "confidence": 1.0
+          }
+        }
+      }
+    },
+    {
+      "case": "dry-channel",
+      "eye": [
+        36.79028417193206,
+        0.25,
+        80.0
+      ],
+      "light_angle_from_zenith": 42.0,
+      "stages": {
+        "forward": {
+          "downward_hits": {
+            "wet_after_crossing": 774,
+            "dry_after_crossing": 24,
+            "unclassified": 2,
+            "open_dry_ground": 1
+          },
+          "guarded": {
+            "wet_after_crossing": 425
+          },
+          "optical_weight": {
+            "zero": 32,
+            "partial": 213,
+            "full": 180,
+            "maximum": 1.0
+          },
+          "max_guarded_rgb": 0.24750693887472153,
+          "max_unrelated_rgb": 0.0,
+          "max_alpha": 0.0,
+          "center": {
+            "kind": "open_dry_ground",
+            "guarded": false,
+            "optical_weight": 0.0,
+            "water": [
+              32.02,
+              0.0,
+              80.0
+            ],
+            "crossing": [
+              31.722198428762912,
+              0.0,
+              79.99995185221591
+            ],
+            "solid": [
+              16.41935153477638,
+              -0.500008604765578,
+              80.0
+            ],
+            "confidence": 1.0
+          }
+        },
+        "composite": {
+          "downward_hits": {
+            "wet_after_crossing": 744,
+            "unclassified": 1,
+            "open_dry_ground": 1
+          },
+          "guarded": {
+            "wet_after_crossing": 421
+          },
+          "optical_weight": {
+            "zero": 31,
+            "partial": 211,
+            "full": 179,
+            "maximum": 1.0
+          },
+          "max_guarded_rgb": 0.035623133182525635,
+          "max_unrelated_rgb": 0.0,
+          "max_alpha": 0.0,
+          "center": {
+            "kind": "open_dry_ground",
+            "guarded": false,
+            "optical_weight": 0.0,
+            "water": [
+              32.02,
+              0.0,
+              80.0
+            ],
+            "crossing": [
+              31.722198428762912,
+              0.0,
+              79.99995185221158
+            ],
+            "solid": [
+              16.41935153477638,
+              -0.500008604765578,
+              80.0
+            ],
+            "confidence": 1.0
+          }
+        }
+      }
+    }
+  ],
+  "rotation": [
+    {
+      "from_yaw": -0.5,
+      "to_yaw": 0.0,
+      "stages": {
+        "forward": {
+          "stable_wet_pairs": 548,
+          "classification_flips": 0,
+          "max_added_linear_rgb": 0.0030355043709278107
+        },
+        "composite": {
+          "stable_wet_pairs": 526,
+          "classification_flips": 0,
+          "max_added_linear_rgb": 0.007517904043197632
+        }
+      }
+    },
+    {
+      "from_yaw": 0.0,
+      "to_yaw": 0.5,
+      "stages": {
+        "forward": {
+          "stable_wet_pairs": 516,
+          "classification_flips": 0,
+          "max_added_linear_rgb": 0.004836712032556534
+        },
+        "composite": {
+          "stable_wet_pairs": 495,
+          "classification_flips": 0,
+          "max_added_linear_rgb": 0.0066966712474823
+        }
+      }
+    }
+  ]
+}

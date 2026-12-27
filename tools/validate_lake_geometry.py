@@ -22,7 +22,7 @@ opts=dict(IRIS_FEATURE_PER_BUFFER_BLENDING=True,WATER_OPTICS=1,WATER_LAKE_GUARD=
 fs='#version 330 compatibility\n'+c.expand(c.SHADERS/'lib/water_optics_settings.glsl')+'\n'+c.expand(c.SHADERS/'lib/water_screen_reflection.glsl')+"""
 uniform vec3 start, origin, direction, end;
 layout(location=0) out vec4 color;
-void main(){color=vec4(waterLakeSubmergedHit(start,origin,direction,ivec2(0),end)?1.0:0.0,0,0,1);}
+void main(){float weight;bool proven=waterLakeSubmergedHit(start,origin,direction,ivec2(0),end,weight);color=vec4(float(proven),weight,0,1);}
 """
 def code(d,missing,exact=False):
  return struct.unpack('<f',struct.pack('<I',0x20000000 | (0x08000000 if exact else 0) | (int(round(d*16777215.))<<3) | missing))[0]
@@ -97,7 +97,7 @@ with tempfile.TemporaryDirectory(dir=out.parent,prefix='lake-proof-') as t:
   rows.append(dict(name=case,rejected=result==1,wet=want))
  # An extra sample is allowed only for the same cell's actually measured opposite
  # triangle. Read each possible supplied half independently, on both diagonals.
- mate_fs=fs[:fs.index("void main(){color=")]+"""
+ mate_fs=fs[:fs.index("void main(){float weight;")]+"""
  uniform int observed;
  void main(){
      bool certified = waterLakeObservedMate(ivec2(0,-2), uint(observed), -0.125,

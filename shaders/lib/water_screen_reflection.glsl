@@ -328,7 +328,14 @@ vec3 applyWaterScreenReflection(vec3 tinted, vec3 fallback, vec3 surfaceView,
     int steps;
     if (!traceWaterScene(origin, reflectedDirection, pixel, hitView, radiance, distance, confidence, steps)) return fallback;
 #ifdef AURORA_WATER_LAKE_ACTIVE
-    if (waterLakeSubmergedHit(surfaceView, origin, reflectedDirection, pixel, hitView)) return tinted;
+    float lakeWeight;
+    if (waterLakeSubmergedHit(surfaceView, origin, reflectedDirection, pixel, hitView, lakeWeight)) {
+        if (lakeWeight >= 1.0) return tinted;
+        if (lakeWeight > 0.0) {
+            vec3 sceneHit = mix(fallback, mix(tinted, radiance, clamp(localWeight, 0.0, 1.0)), confidence);
+            return mix(sceneHit, tinted, lakeWeight);
+        }
+    }
 #endif
     // Replace the fallback contribution; do not add a second Fresnel reflection.
     // Radiance is pre-camera-fog. Reflected-segment atmosphere is deferred to W4;

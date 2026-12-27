@@ -16,6 +16,33 @@ bool waterLakeProject(vec3 player, out vec3 coord) {
     return all(greaterThan(coord, vec3(0.0))) && all(lessThan(coord, vec3(1.0)));
 }
 
+// Distances in metres across the orthographic light aperture. Reserve room
+// for the four nearest samples and the complementary triangle's cell interior.
+// The eye-centred margin is continuous: Iris uses signed remainder followed by
+// subtraction of one, giving up to 3 metres per negative world axis. Check the
+// observed light translation before applying the eye-centred margin. A crop with
+// a different centre keeps its own measured aperture.
+float waterLakeApertureMargin(vec3 coord, ivec2 size) {
+    vec3 span = 2.0 * vec3(length(shadowProjectionInverse[0].xyz),
+                           length(shadowProjectionInverse[1].xyz),
+                           length(shadowProjectionInverse[2].xyz));
+    vec2 inset = 0.5 / vec2(size);
+    vec3 physical = (min(coord, 1.0 - coord) - vec3(inset, 0.0)) * span;
+    vec2 projectedOffset = (shadowProjection * vec4(shadowModelView[3].xy, 0.0, 0.0)).xy * 0.5;
+    vec2 eyeUV = coord.xy - projectedOffset;
+    vec2 eyeMargin = (min(eyeUV, 1.0 - eyeUV) - inset) * span.xy;
+    // Match Iris's cast to float before its signed remainder. This world value
+    // only identifies the light-grid convention; intersections stay camera-relative.
+    vec3 eye = vec3(cameraPositionInt) + cameraPositionFract;
+    vec3 offset = sign(eye) * mod(abs(eye), vec3(2.0)) - 1.0;
+    vec2 residual = shadowModelView[3].xy - (mat3(shadowModelView) * offset).xy;
+    float matched = 1.0 - smoothstep(0.02, 0.50, max(abs(residual.x), abs(residual.y)));
+    float actualMargin = min(physical.x, min(physical.y, physical.z));
+    // sqrt(3)*3=5.1962 m bounds the translation along any rotated light axis.
+    float stableMargin = min(actualMargin, min(eyeMargin.x, eyeMargin.y) - 5.25);
+    return mix(actualMargin, stableMargin, matched);
+}
+
 // A signed-byte midpoint of 31 can put a real corner up to 1/64 m from
 // its nominal cell boundary. Diagonal equations involve BOTH axes. Add room
 // for depth reconstruction and only certify the interior of the actual triangle.
@@ -115,10 +142,11 @@ bool waterLakePreciseUnion(vec2 estimate, vec2 solved, vec2 witnesses[4], uint i
 // Record four adjacent observations, including any certificates proven by
 // the original primitive's vertex lanes. A finite ray crossing and the bed
 // cap each require a witness that actually covers the queried position.
-bool waterLakeCap(vec3 cap, ivec2 size, vec2 lateralPerY, out float markedY) {
+bool waterLakeCap(vec3 cap, ivec2 size, vec2 lateralPerY, out float markedY, out float margin) {
     markedY = 0.0;
     vec3 coord;
     if (!waterLakeProject(cap, coord)) return false;
+    margin = waterLakeApertureMargin(coord, size);
     ivec2 first = ivec2(floor(coord.xy * vec2(size) - 0.5));
     if (any(lessThan(first, ivec2(0))) || any(greaterThanEqual(first + 1, size))) return false;
     vec2 positions[4];
@@ -148,9 +176,10 @@ bool waterLakeCap(vec3 cap, ivec2 size, vec2 lateralPerY, out float markedY) {
 
 // Locate the real opaque W1 point, not just a position inside its SSR tolerance.
 // A directly observed intervening roof/deck makes endpoint occupancy unknown.
-bool waterLakeOpenBed(vec3 point, ivec2 size) {
+bool waterLakeOpenBed(vec3 point, ivec2 size, out float margin) {
     vec3 coord;
     if (!waterLakeProject(point, coord)) return false;
+    margin = waterLakeApertureMargin(coord, size);
     // Shadow depth is affine across a planar receiver in the pack's orthographic map.
     if (abs(shadowProjection[2][3]) > 1e-6 || abs(shadowProjection[3][3] - 1.0) > 1e-6) return false;
     vec2 screen = coord.xy * vec2(size) - 0.5;
@@ -173,7 +202,8 @@ bool waterLakeOpenBed(vec3 point, ivec2 size) {
 }
 
 bool waterLakeSubmergedHit(vec3 surfaceView, vec3 biasedView, vec3 rayView,
-                           ivec2 hitPixel, vec3 hitView) {
+                           ivec2 hitPixel, vec3 hitView, out float lakeWeight) {
+    lakeWeight = 0.0;
     vec3 surface = viewToPlayerPosition(surfaceView);
     vec3 origin = viewToPlayerPosition(biasedView);
     vec3 ray = mat3(gbufferModelViewInverse) * rayView;
@@ -196,14 +226,15 @@ bool waterLakeSubmergedHit(vec3 surfaceView, vec3 biasedView, vec3 rayView,
     if (any(lessThan(size, ivec2(2))) || any(notEqual(size, textureSize(shadowtex0, 0))) ||
         any(notEqual(size, textureSize(shadowtex1, 0)))) return false;
     vec3 atCrossing = origin + crossT * ray;
-    float top, endTop;
-    if (!waterLakeCap(atCrossing, size, ray.xz / ray.y, top)) return false;
+    float top, endTop, crossingMargin, capMargin, bedMargin;
+    if (!waterLakeCap(atCrossing, size, ray.xz / ray.y, top, crossingMargin)) return false;
     // Intersect the measured face before the real hit with a positive air-side start.
     float verifiedT = (top - origin.y) / ray.y;
     if (!(origin.y - top > 0.004 && verifiedT > 0.0 && verifiedT + 0.02 < endT &&
           abs(verifiedT - crossT) < 0.02)) return false;
-    if (!waterLakeCap(vec3(bed.x, surface.y, bed.z), size, vec2(0.0), endTop) ||
-        abs(endTop - top) > 0.004 || !waterLakeOpenBed(bed, size)) return false;
+    if (!waterLakeCap(vec3(bed.x, surface.y, bed.z), size, vec2(0.0), endTop, capMargin) ||
+        abs(endTop - top) > 0.004 || !waterLakeOpenBed(bed, size, bedMargin)) return false;
+    lakeWeight = smoothstep(1.5, 8.5, min(crossingMargin, min(capMargin, bedMargin)));
     return true;
 }
 #endif
