@@ -10,6 +10,7 @@ import json
 import math
 from pathlib import Path
 import tempfile
+from types import SimpleNamespace
 from unittest.mock import patch
 
 import validate_gpu_cloud_glints as glints
@@ -32,8 +33,71 @@ def add(a,b):
     return tuple(min(1.,x+y) for x,y in zip(a,b))
 
 
-def run(r,old,shaders,plate=None):
-    digest=bind(shaders)
+def check_seam(r,data,options,truth,color,direct):
+    """Observe candidate coordinates, then change the inputs one at a time."""
+    pair=r.pair
+    def hooked(program,opts,source):
+        require(program=='composite1','Unexpected retry probe program')
+        # Clear any earlier mirror result just before the independent light ray.
+        for marker,update in (
+            ('bool cloudRetryUncovered(', 'vec4 retried=vec4(-1.);\nbool cloudRetryUncovered('),
+            ('    vec3 unusedRGB, cloudPosition;', '    retried=vec4(-1.);\n    vec3 unusedRGB, cloudPosition;'),
+            ('pixel = bestPixel + ivec2(0, bestPixel.y == q.y ? -1 : 1);',
+             'pixel = bestPixel + ivec2(0, bestPixel.y == q.y ? -1 : 1);\n            retried=vec4(pixel,bestPixel);'),
+            ('underlying=beforeCloud;', 'underlying=retried;')):
+            require(source.count(marker)==1,'Seam observation site changed: '+marker)
+            source=source.replace(marker,update)
+        return pair(program,opts,source)
+    with patch.object(r,'pair',hooked):
+        measured,probes,observed=glints.observe(r,data,options)
+    drift=max(abs(a-b) for row,ref in zip(measured,color) for p,q in zip(row,ref) for a,b in zip(p,q))
+    require(drift<2.e-5,'Retry observation affected the production result')
+    lit={(x,y) for x,y in truth if max(direct[y][x][:3])>1.e-4}
+    require(all(abs(observed[y][x][3]-direct[y][x][3])<2.e-5 for x,y in lit),'Retry observation affected coverage')
+    attempts={(x,y) for x,y in lit if probes[y][x][0]>=0.}
+    additions={(x,y) for x,y in attempts if direct[y][x][3]>.5}
+    require(len(additions)>30 and all(truth[q][0] for q in additions),'Insufficient certified seam rays')
+    sites=set()
+    for x,y in additions:
+        i,j,u,v=map(round,probes[y][x])
+        require(i==u and abs(j-v)==1,'Retry must step by one vertical pixel')
+        sites.add((i,j))
+    tex=data['textures']
+    cloud_sites={(i,j) for j,row in enumerate(tex['colortex7']) for i,p in enumerate(row) if p[2]<-1.}
+    require(sites<=cloud_sites,'Retry used an unobserved cell')
+    def control(name,field,points,edit,whole=False):
+        saved={(i,j):tex[field][j][i] for i,j in points}
+        try:
+            for (i,j),p in saved.items():tex[field][j][i]=edit(p)
+            _,_,test=glints.observe(r,data,options)
+        finally:
+            for (i,j),p in saved.items():tex[field][j][i]=p
+        require(all(max(test[y][x][:3])>1.e-4 and test[y][x][3]<.001 for x,y in additions),
+                ('Unsupported seam shadow',name))
+        if whole:
+            # All measured clouds write depth. The original 2x2 query must
+            # keep its decisions and every successful fifth sample must drop.
+            require(all(abs(test[y][x][3]-direct[y][x][3])<2.e-5 for x,y in lit-additions),
+                    'Ordinary cloud coverage changed with depth')
+        return dict(name=name,modified_pixels=len(points),rejected=len(additions))
+    def shifted(p):
+        # Move the decoded origin by three quantization steps without
+        # disturbing the color or leaving the valid 1..254 cell-code range.
+        return (p[0],p[1]+(6. if p[1]<254. else -6.),p[2],p[3])
+    results=[control('all cloud depths','depthtex0',cloud_sites,lambda p:(.4,0.,0.,1.),True),
+             control('extra depth','depthtex0',sites,lambda p:(.4,0.,0.,1.)),
+             control('late cover','colortex8',sites,lambda p:(1.,0.,0.,0.)),
+             control('occupied scene','colortex5',sites,lambda p:(.1,.1,.1,1.)),
+             control('missing','colortex7',sites,lambda p:EMPTY),
+             control('height mismatch','colortex7',sites,lambda p:(*p[:3],p[3]-.025)),
+             control('different cell','colortex7',sites,shifted),
+             control('different radiance','colortex7',sites,lambda p:(p[0],p[1]+.02,*p[2:]))]
+    return dict(lit=len(lit),attempts=len(attempts),additional_hits=len(additions),extra_sites=len(sites),
+                measurement_drift=drift,controls=results)
+
+
+def make_scene(r):
+    # Shared off-axis fixture for correctness and paired GPU timer queries.
     cam,_,z,crop=glints.optics.display_cameras(1280,720,14.)
     _,_,w,h=crop
     chain.OPTIONS['WATER_REFLECTED_CLOUDS']=2
@@ -70,14 +134,31 @@ def run(r,old,shaders,plate=None):
     tags=[[cloud_tag[y][x] if rgb[y][x][3]>0. else sky_tag[y][x] for x in range(w)] for y in range(h)]
     tags[sy][sx]=add(tags[sy][sx],sun_tag[sy][sx])
     require(tuple(round(c*255) for c in tags[sy][sx])==(80,1,1,0),'Missing actual sky/sun evidence')
+    return SimpleNamespace(camera=cam,z=z,crop=crop,origin_z=origin_z,view=view,seed=(sx,sy),background=background,
+                           rgb=rgb,raw=raw,tags=tags,cloud_tag=cloud_tag,options=options)
+
+
+def lake_inputs(scene,owner):
     depth=chain.constant((1.,0.,0.,1.))
-    old_digest=bind(old)
-    old_record,old_owner=chain.certify(r,cam,rgb,raw,cloud_tag)
-    require(old_record[sy][sx]==EMPTY,'The baseline did not start empty')
-    data,wet=o.water_scene(cam,background,rgb,depth,old_owner,True,False)
+    data,wet=o.water_scene(scene.camera,scene.background,scene.rgb,depth,owner,True,False)
     for name,f in (('shadowProjection',.001),('shadowModelView',1.)):
         data['uniforms'].append((name,'m4',tuple((1. if i==15 else f) if i%5==0 else 0. for i in range(16))))
     data['textures']['shadowtex1']=[[(1.,0.,0.,1.)]*8 for _ in range(8)]
+
+    return data,wet
+
+
+def run(r,old,shaders,plate=None,seam_check=False):
+    digest=bind(shaders)
+    scene=make_scene(r)
+    cam,z,crop,origin_z,view=scene.camera,scene.z,scene.crop,scene.origin_z,scene.view
+    rgb,raw,tags,options=scene.rgb,scene.raw,scene.tags,scene.options
+    sx,sy=scene.seed
+    _,_,w,h=crop
+    old_digest=bind(old)
+    old_record,old_owner=chain.certify(r,cam,rgb,raw,scene.cloud_tag)
+    require(old_record[sy][sx]==EMPTY,'The baseline did not start empty')
+    data,wet=lake_inputs(scene,old_owner)
 
     # World oracle: intersect the actual view ray with water, then continue
     # from that point toward the fixed directional light up to y=128 m.
@@ -155,6 +236,8 @@ def run(r,old,shaders,plate=None):
         if positive:
             require(hits>500 and ratios[1]<.9 and open_center>100,'No useful recovery')
             require(sum(map(len,misses.values()))+hits==solid,'Incomplete residual analysis')
+            if seam_check:
+                result['retry']=check_seam(r,data,options,truth,color,direct)
             result['residual_rows']=[
                 dict(y_from_bottom=y, rays=len(group), distance_to_opening_m=min(t[0] for t in group),
                      closest_cell_edge_m=min(t[1] for t in group), glint_rgb_sum=sum(t[2] for t in group))
@@ -238,6 +321,7 @@ def main():
     ap.add_argument('--shaders',type=Path,default=Path(__file__).resolve().parents[1]/'shaders')
     ap.add_argument('--report',type=Path,required=True)
     ap.add_argument('--plate',type=Path,help='Optional matched lake crops and ray map')
+    ap.add_argument('--seam-check',action='store_true',help='Measure fifth candidate and reject invalid extra evidence')
     args=ap.parse_args();out=args.report.resolve()
     if args.plate:
         require(not args.plate.exists() and args.plate.resolve()!=out,'Supply a new plate path')
@@ -249,7 +333,7 @@ def main():
         if baseline is None:
             _,root=o.archived_tree(Path(tmp),'e027ba306173f388b7aa7049a88aa623cc1c83c2')
             baseline=root/'shaders'
-        result=run(driver,baseline,args.shaders,args.plate)
+        result=run(driver,baseline,args.shaders,args.plate,args.seam_check)
         with out.open('x',encoding='utf8') as f:json.dump(result,f,indent=2,allow_nan=False)
 
 

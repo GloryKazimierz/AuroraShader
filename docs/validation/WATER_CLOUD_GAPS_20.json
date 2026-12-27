@@ -1,6 +1,6 @@
 {
   "ok": true,
-  "shader_sha256": "7a1a63c627a132c447b98608df49a0fae65d155abb48fd727a4b674694272c8b",
+  "shader_sha256": "4f9374c771087c66b4c9ce58ab5096da10eb52cedc4345a4041abc74197042e7",
   "driver": {
     "vendor": "Intel",
     "renderer": "Intel(R) Iris(R) Xe Graphics",
@@ -27,15 +27,15 @@
   ],
   "elevation_deg": 20,
   "primary": 7024,
-  "conflicting_heights_rejected": 1222,
-  "final_depth_rejected": 3428,
-  "recovered": 3428,
-  "changed": 3428,
-  "distinct_sky_sites": 3396,
+  "conflicting_heights_rejected": 1224,
+  "final_depth_rejected": 3431,
+  "recovered": 3431,
+  "changed": 3431,
+  "distinct_sky_sites": 3399,
   "clear_target": 76,
   "target_only": 75,
-  "distinct_sky_seeds": 3353,
-  "recovered_plain": 1705,
+  "distinct_sky_seeds": 3356,
+  "recovered_plain": 1708,
   "recovered_overlay": 1723,
   "false_cloud": 0,
   "negative": {
@@ -47,7 +47,7 @@
     },
     "late": {
       "sky_pixels": 340,
-      "water_pixels": 347,
+      "water_pixels": 346,
       "escapes": 0,
       "rgba_changed_vs_fallback": 0
     },
@@ -65,7 +65,7 @@
     },
     "depth": {
       "sky_pixels": 340,
-      "water_pixels": 343,
+      "water_pixels": 341,
       "escapes": 0,
       "rgba_changed_vs_fallback": 0
     },
@@ -76,26 +76,26 @@
       "rgba_changed_vs_fallback": 0
     },
     "celestial_only": {
-      "sky_pixels": 339,
-      "water_pixels": 342,
+      "sky_pixels": 340,
+      "water_pixels": 343,
       "escapes": 0,
       "rgba_changed_vs_fallback": 0
     },
     "duplicate_sky": {
-      "sky_pixels": 339,
-      "water_pixels": 344,
+      "sky_pixels": 340,
+      "water_pixels": 347,
       "escapes": 0,
       "rgba_changed_vs_fallback": 0
     },
     "double_overlay": {
-      "sky_pixels": 339,
-      "water_pixels": 341,
+      "sky_pixels": 340,
+      "water_pixels": 342,
       "escapes": 0,
       "rgba_changed_vs_fallback": 0
     },
     "cloud_no_record": {
       "sky_pixels": 339,
-      "water_pixels": 340,
+      "water_pixels": 341,
       "escapes": 0,
       "rgba_changed_vs_fallback": 0
     }

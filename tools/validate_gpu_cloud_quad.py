@@ -40,9 +40,11 @@ def make_runner(work):
             text=file.read_text(encoding='utf8')
             header,body=text.split('\n',1)
             if r.full_pixel_reference and program=='composite1' and file==f:
-                anchor='if (cloudObservedCell(origin, containing, size, up, cloudView, y, record))'
+                anchor='if (cloudObservedCell(origin, containing, size, up, cloudView, y, borrowed, record))'
+                if anchor not in body:
+                    anchor=anchor.replace('borrowed, ','')  # also inspect earlier releases
                 obs.gpu.require(body.count(anchor)==1,'Release cell-intersection entry changed')
-                body=body.replace(anchor,'if (false && cloudObservedCell(origin, containing, size, up, cloudView, y, record))')
+                body=body.replace(anchor,anchor.replace('if (','if (false && ',1))
                 r.reference_bypasses+=1
             obs.gpu.require(header.startswith('#version'),'GLSL preamble changed')
             file.write_text(header+'\n#define MC_VERSION 12111\n#define IRIS_VERSION 11005\n'+body,encoding='utf8')

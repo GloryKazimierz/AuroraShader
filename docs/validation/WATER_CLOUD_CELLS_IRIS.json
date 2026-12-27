@@ -25,7 +25,7 @@
     "max_draw_buffers": 8,
     "max_color_attachments": 8
   },
-  "shader_sha256": "7a1a63c627a132c447b98608df49a0fae65d155abb48fd727a4b674694272c8b",
+  "shader_sha256": "4f9374c771087c66b4c9ce58ab5096da10eb52cedc4345a4041abc74197042e7",
   "programs": [
     "off-gbuffers_clouds",
     "off-deferred",

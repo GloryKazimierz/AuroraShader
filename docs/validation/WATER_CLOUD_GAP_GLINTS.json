@@ -1,6 +1,6 @@
 {
   "ok": true,
-  "shader_sha256": "7a1a63c627a132c447b98608df49a0fae65d155abb48fd727a4b674694272c8b",
+  "shader_sha256": "4f9374c771087c66b4c9ce58ab5096da10eb52cedc4345a4041abc74197042e7",
   "baseline_sha256": "df293fd1e492d97b339d20e9dbf396b7bdca4630fe11a585d2b6bf7bee814e7e",
   "driver": {
     "vendor": "Intel",
@@ -55,7 +55,7 @@
       "lit": 20966,
       "real_cloud": 14228,
       "real_gap": 6738,
-      "shadowed": 14010,
+      "shadowed": 14088,
       "false_shadows": 0,
       "unobserved_targets": 0,
       "clear_center": 644,
@@ -64,8 +64,57 @@
         193299.74200036254
       ],
       "gap_retained": 0.9999999992087546,
-      "cloud_retained": 0.012713977083536429,
+      "cloud_retained": 0.009308567101417286,
       "max_error": 1.8514692783355713e-06,
+      "retry": {
+        "lit": 20966,
+        "attempts": 88,
+        "additional_hits": 78,
+        "extra_sites": 9,
+        "measurement_drift": 0.0,
+        "controls": [
+          {
+            "name": "all cloud depths",
+            "modified_pixels": 11968,
+            "rejected": 78
+          },
+          {
+            "name": "extra depth",
+            "modified_pixels": 9,
+            "rejected": 78
+          },
+          {
+            "name": "late cover",
+            "modified_pixels": 9,
+            "rejected": 78
+          },
+          {
+            "name": "occupied scene",
+            "modified_pixels": 9,
+            "rejected": 78
+          },
+          {
+            "name": "missing",
+            "modified_pixels": 9,
+            "rejected": 78
+          },
+          {
+            "name": "height mismatch",
+            "modified_pixels": 9,
+            "rejected": 78
+          },
+          {
+            "name": "different cell",
+            "modified_pixels": 9,
+            "rejected": 78
+          },
+          {
+            "name": "different radiance",
+            "modified_pixels": 9,
+            "rejected": 78
+          }
+        ]
+      },
       "residual_rows": [
         {
           "y_from_bottom": 46,
@@ -73,13 +122,6 @@
           "distance_to_opening_m": 0.006575991711770257,
           "closest_cell_edge_m": 0.006575991711770257,
           "glint_rgb_sum": 1797.5500343775493
-        },
-        {
-          "y_from_bottom": 166,
-          "rays": 78,
-          "distance_to_opening_m": 60.04432582016375,
-          "closest_cell_edge_m": 0.044325820163749086,
-          "glint_rgb_sum": 658.2648704800231
         },
         {
           "y_from_bottom": 176,
@@ -174,7 +216,7 @@
       "lit": 20966,
       "real_cloud": 14228,
       "real_gap": 6738,
-      "shadowed": 13366,
+      "shadowed": 13444,
       "false_shadows": 0,
       "unobserved_targets": 0,
       "clear_center": 0,
@@ -183,7 +225,7 @@
         193299.74200036254
       ],
       "gap_retained": 0.9999999991694009,
-      "cloud_retained": 0.06019583074154402,
+      "cloud_retained": 0.05679042075942487,
       "max_error": 1.8551945686340332e-06
     },
     {

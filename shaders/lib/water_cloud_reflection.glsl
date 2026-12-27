@@ -68,7 +68,14 @@ bool cloudOpenSky(ivec2 pixel, vec4 owner, vec4 data) {
         && all(equal(owner, vec4(0.0))) && texelFetch(depthtex0, pixel, 0).r == 1.0;
 }
 
-bool cloudObservedCell(ivec2 q, ivec2 containing, ivec2 size, vec3 up, vec3 target, float planeY, out vec4 rgba) {
+// Late opaque geometry may clear ownership. Be conservative if the extra
+// evidence would come from behind a real depth or an occupied W1 sample.
+bool cloudRetryUncovered(ivec2 pixel) {
+    return texelFetch(depthtex0, pixel, 0).r == 1.0 && texelFetch(colortex5, pixel, 0).a == 0.0;
+}
+
+bool cloudObservedCell(ivec2 q, ivec2 containing, ivec2 size, vec3 up, vec3 target,
+                       float planeY, bool borrowed, out vec4 rgba) {
     if (any(lessThan(containing, ivec2(0))) || any(greaterThanEqual(containing, size))) return false;
     vec4 owner = texelFetch(colortex8, containing, 0);
     if (any(notEqual(owner, vec4(0.0))) || texelFetch(colortex5, containing, 0).a != 0.0) return false;
@@ -76,15 +83,31 @@ bool cloudObservedCell(ivec2 q, ivec2 containing, ivec2 size, vec3 up, vec3 targ
     // permits a geometric test against an adjacent measured cell. Missing
     // data or a covered pixel cannot give this permission.
     vec4 data = texelFetch(colortex7, containing, 0);
+    bool allowRetry = false;
     if (!cloudOpenSky(containing, owner, data)) {
         vec4 targetSource;
         float targetPlane;
-        vec2 unusedCell;
-        if (!cloudDecodeRecord(owner, data, false, targetSource, targetPlane, unusedCell)
+        vec2 targetCell;
+        if (!cloudDecodeRecord(owner, data, false, targetSource, targetPlane, targetCell)
             || abs(targetPlane - planeY) > 0.002) return false;
+        allowRetry = borrowed && all(greaterThanEqual(targetCell, vec2(1.0)));
     }
-    for (int i = 0; i < 4; ++i) {
+
+    // A measured origin has sub-texel rounding error. Only an interior hit
+    // rejected by the inset can request another measurement of the same cell.
+    float bestInset = 0.0;
+    ivec2 bestPixel = ivec2(0);
+    vec2 bestPosition = vec2(0.0);
+    vec4 bestSource = vec4(0.0);
+    for (int i = 0; i < 5; ++i) {
         ivec2 pixel = q + ivec2(i % 2, i / 2);
+        if (i == 4) {
+            if (!allowRetry || bestInset <= 0.0) break;
+            if (!cloudRetryUncovered(containing) || !cloudRetryUncovered(bestPixel)) return false;
+            // The vertical neighbor samples a different distance along the
+            // plane at grazing angles. Continue outward from the best tap.
+            pixel = bestPixel + ivec2(0, bestPixel.y == q.y ? -1 : 1);
+        }
         if (any(lessThan(pixel, ivec2(0))) || any(greaterThanEqual(pixel, size))) continue;
         vec2 cell;
         float measured;
@@ -94,9 +117,24 @@ bool cloudObservedCell(ivec2 q, ivec2 containing, ivec2 size, vec3 up, vec3 targ
             !cloudObservedPosition(pixel, measured, size, up, source)) continue;
         vec2 delta = (mat3(gbufferModelViewInverse) * (target - source)).xz;
         vec2 position = (cell - 1.0) * (12.0 / 253.0) + delta;
+        if (i == 4) {
+            // Two origin estimates must agree within their combined insets.
+            if (!cloudRetryUncovered(pixel) || any(greaterThanEqual(abs(position - bestPosition), vec2(0.09))) ||
+                any(greaterThan(abs(rgba - bestSource), vec4(0.002)))) return false;
+        }
         // Round the decoded rectangle inward by half one byte step and by the
         // allowed face-size and transform errors. Never bridge an unseen cell.
         if (all(greaterThan(position, vec2(0.045))) && all(lessThan(position, vec2(11.955)))) return true;
+        if (allowRetry && i < 4) {
+            vec2 room = min(position, vec2(12.0) - position);
+            float inset = min(room.x, room.y);
+            if (inset > bestInset) {
+                bestInset = inset;
+                bestPixel = pixel;
+                bestPosition = position;
+                bestSource = rgba;
+            }
+        }
     }
     return false;
 }
@@ -199,7 +237,7 @@ bool sampleReflectedCloud(vec3 waterView, vec3 ray, vec3 up, ivec2 size, out vec
     ivec2 origin=ivec2(floor(screen-.5));
     ivec2 containing = ivec2(floor(screen));
 #ifdef AURORA_NATIVE_CLOUD_CELLS
-    if (cloudObservedCell(origin, containing, size, up, cloudView, y, record)) {
+    if (cloudObservedCell(origin, containing, size, up, cloudView, y, borrowed, record)) {
         intrinsic = record.rgb;
         alpha = record.a * confidence;
         return true;
