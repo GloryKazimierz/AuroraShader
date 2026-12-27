@@ -1,0 +1,337 @@
+{
+  "reference_commit": "8b5ab3e4f2f496ab680a0c50dd3f6e73b3480496",
+  "reference_shader_sha256": "4f9374c771087c66b4c9ce58ab5096da10eb52cedc4345a4041abc74197042e7",
+  "shader_sha256_before": "a02169266cad8386b20a81a8c2b280f98c8899cf9fc11d294c95465b872c9837",
+  "shader_sha256_after": "a02169266cad8386b20a81a8c2b280f98c8899cf9fc11d294c95465b872c9837",
+  "matches_reference_shaders": false,
+  "gl": {
+    "vendor": "Intel",
+    "renderer": "Intel(R) Iris(R) Xe Graphics",
+    "version": "3.3.0 - Build 31.0.101.3962",
+    "glsl_version": "3.30 - Build 31.0.101.3962",
+    "major": 3,
+    "minor": 3,
+    "profile_mask": 2,
+    "profile": "compatibility",
+    "max_texture_size": 16384,
+    "max_texture_units": 32,
+    "max_draw_buffers": 8,
+    "max_color_attachments": 8
+  },
+  "camera_size": [
+    160,
+    96
+  ],
+  "light_crop": [
+    1024,
+    384
+  ],
+  "top": 0.8888888888888888,
+  "cavity_x0_x1_z0_z1": [
+    -28,
+    35,
+    74,
+    86
+  ],
+  "cavity_y": [
+    -1,
+    0
+  ],
+  "pair": {
+    "cases": [
+      {
+        "kind": "wet",
+        "water_vertices": 8880,
+        "water_mesh_sha256": "25e1f2b0bd6b0e61f8fb931363d38d823d5fc3216a34f715078bf2c3dd76da99",
+        "floor_y": -1.0,
+        "surface_gap": 0.0,
+        "forward": {
+          "returns": 189,
+          "guarded": 0,
+          "opaque_inside_footprint": 135,
+          "receiver_and_lower_segment_inside": 134,
+          "confidence_gt_half_inside": 109,
+          "rgb_delta_gt_0_001_inside": 134,
+          "max_rgb_delta_inside": 0.16598492115736008,
+          "example": {
+            "pixel": [
+              66,
+              49
+            ],
+            "opaque_pixel": [
+              66,
+              52
+            ],
+            "opaque_world": [
+              -11.175906620350197,
+              -0.9999670248737806,
+              81.30684770038492
+            ],
+            "surface_crossing_xz": [
+              31.592349297119103,
+              80.14116149541671
+            ],
+            "lower_entry_xz": [
+              11.745118288652613,
+              80.68102328935609
+            ],
+            "exact_floor_xz": [
+              -10.583016595872191,
+              81.2883678075379
+            ],
+            "confidence": 1.0
+          }
+        },
+        "composite": {
+          "returns": 189,
+          "guarded": 0,
+          "opaque_inside_footprint": 135,
+          "receiver_and_lower_segment_inside": 134,
+          "confidence_gt_half_inside": 109,
+          "rgb_delta_gt_0_001_inside": 134,
+          "max_rgb_delta_inside": 0.02216888964176178,
+          "example": {
+            "pixel": [
+              89,
+              48
+            ],
+            "opaque_pixel": [
+              89,
+              55
+            ],
+            "opaque_world": [
+              -18.405311468636405,
+              -0.9999915512847366,
+              79.0335049396697
+            ],
+            "surface_crossing_xz": [
+              31.740008127552947,
+              79.91178921428678
+            ],
+            "lower_entry_xz": [
+              8.629619465592711,
+              79.5036589986869
+            ],
+            "exact_floor_xz": [
+              -17.369567779112543,
+              79.04451250613702
+            ],
+            "confidence": 0.9369177222251892
+          }
+        }
+      },
+      {
+        "kind": "cavity",
+        "water_vertices": 14316,
+        "water_mesh_sha256": "ebb7854bb1a89cb29003d9d8dc239d3462f1c29597014ad45038abe54134a9b8",
+        "floor_y": -1.0,
+        "surface_gap": 0.0,
+        "forward": {
+          "returns": 189,
+          "guarded": 0,
+          "opaque_inside_footprint": 135,
+          "receiver_and_lower_segment_inside": 134,
+          "confidence_gt_half_inside": 109,
+          "rgb_delta_gt_0_001_inside": 134,
+          "max_rgb_delta_inside": 0.16598492115736008,
+          "example": {
+            "pixel": [
+              66,
+              49
+            ],
+            "opaque_pixel": [
+              66,
+              52
+            ],
+            "opaque_world": [
+              -11.175906620350197,
+              -0.9999670248737806,
+              81.30684770038492
+            ],
+            "surface_crossing_xz": [
+              31.592349297119103,
+              80.14116149541671
+            ],
+            "lower_entry_xz": [
+              11.745118288652613,
+              80.68102328935609
+            ],
+            "exact_floor_xz": [
+              -10.583016595872191,
+              81.2883678075379
+            ],
+            "confidence": 1.0
+          }
+        },
+        "composite": {
+          "returns": 189,
+          "guarded": 0,
+          "opaque_inside_footprint": 135,
+          "receiver_and_lower_segment_inside": 134,
+          "confidence_gt_half_inside": 109,
+          "rgb_delta_gt_0_001_inside": 134,
+          "max_rgb_delta_inside": 0.02216888964176178,
+          "example": {
+            "pixel": [
+              89,
+              48
+            ],
+            "opaque_pixel": [
+              89,
+              55
+            ],
+            "opaque_world": [
+              -18.405311468636405,
+              -0.9999915512847366,
+              79.0335049396697
+            ],
+            "surface_crossing_xz": [
+              31.740008127552947,
+              79.91178921428678
+            ],
+            "lower_entry_xz": [
+              8.629619465592711,
+              79.5036589986869
+            ],
+            "exact_floor_xz": [
+              -17.369567779112543,
+              79.04451250613702
+            ],
+            "confidence": 0.9369177222251892
+          }
+        }
+      }
+    ],
+    "changed_observations": [],
+    "compared_float32_bytes": {
+      "forward": 245760,
+      "forward_ray": 245760,
+      "forward_hit": 245760,
+      "forward_no_ssr": 245760,
+      "colortex0": 245760,
+      "colortex7": 245760,
+      "colortex8": 245760,
+      "colortex9": 61440,
+      "depthtex0": 61440,
+      "colortex5": 245760,
+      "colortex6": 61440,
+      "depthtex1": 61440,
+      "shadowcolor0": 1572864,
+      "shadowtex0": 1572864,
+      "shadowtex1": 1572864,
+      "composite": 245760,
+      "composite_ray": 245760,
+      "composite_hit": 245760,
+      "composite_no_ssr": 245760
+    },
+    "first_sha256": {
+      "forward": "14ed174f1e38598117b6a699bd5a41b1cda468ebaecfa8f2a5ce7a80de9aebdf",
+      "forward_ray": "33e774461515a89221482ee7d2a4aff0914230248b2692a4195fc72a2f197fee",
+      "forward_hit": "de84be140e95bd350c973e5d842dc0a9355a67e561a6ef081920ee0021bd8a79",
+      "forward_no_ssr": "2b9634148fecc923e2a8d031c0ff95f03a56054afe68430e551f85fe01303c85",
+      "colortex0": "84f2e8f0115447164612999d5919f39a311c96f9b5011aef878f542a6b1dd943",
+      "colortex7": "60a1476df3bd928b81da08c725d3500ba7156277f10fe84c2e4207b2d630b111",
+      "colortex8": "a2cb77a585e79023a7214aeaa7d2a7d0c544e1b03d3f5de3c5f553e959a67f51",
+      "colortex9": "ec6867534406c7dcd951ff8b7d79e17644931db82a400a7baf7b41aae8e223af",
+      "depthtex0": "a62364edbfa1c819d4b659683fe98128e74ca06130512435c67d05072bf611b9",
+      "colortex5": "a96ee636b04d3e6ad4e6f133a9e5f99a904eb0e5e3aae65214d2828d15b7c55b",
+      "colortex6": "f534186d25b3ba381355f3f257b67668682fbb0a525093166f0aaf5c918c2444",
+      "depthtex1": "f534186d25b3ba381355f3f257b67668682fbb0a525093166f0aaf5c918c2444",
+      "shadowcolor0": "17a1e350b3d5ffdbe24e430f4e64284d141195b73924212b71461996e8c31a7e",
+      "shadowtex0": "13e1ed93ddccea464683592c425a1c1ddcf5b8691f1c0fd1895cf40522f95839",
+      "shadowtex1": "836d25e82330f699101ad208156e249442d24876a197e49c3928b10a7e882708",
+      "composite": "15dba7279d9f794377db3045ee057047edf3adca44b9b0e49e3855e14fc97747",
+      "composite_ray": "f185aa9909a93e7d82e97d8115b73fc6a79f0f3161009873febd98ce1b4221e4",
+      "composite_hit": "24593926ace237e36ac1a7d3ab99328501c5e7874c0f31fb94d23c6d95fe7484",
+      "composite_no_ssr": "883f514cbe9d1c43d65189ddfdeddc9aaa3593f25ee663c5e86ccb01066a60c3"
+    },
+    "changed_second_sha256": {}
+  },
+  "seams": {
+    "cases": [
+      {
+        "kind": "cut1",
+        "water_vertices": 8880,
+        "water_mesh_sha256": "2a33d17275a0c6f33c0b013e5be1176b183ec68bbfa0d0900786e901184b43ef",
+        "floor_y": 0.0,
+        "surface_gap": 0.001,
+        "forward": {
+          "returns": 571,
+          "guarded": 350,
+          "dry_seam_hits": 1,
+          "dry_seam_guarded": 0
+        },
+        "composite": {
+          "returns": 566,
+          "guarded": 350,
+          "dry_seam_hits": 1,
+          "dry_seam_guarded": 0
+        }
+      },
+      {
+        "kind": "cut6",
+        "water_vertices": 8880,
+        "water_mesh_sha256": "efab8f397391744287fb86cbaf615dfc0b20aed51abed6867a48a4bf2463b536",
+        "floor_y": 0.0,
+        "surface_gap": 0.006,
+        "forward": {
+          "returns": 571,
+          "guarded": 350,
+          "dry_seam_hits": 1,
+          "dry_seam_guarded": 0
+        },
+        "composite": {
+          "returns": 566,
+          "guarded": 350,
+          "dry_seam_hits": 1,
+          "dry_seam_guarded": 0
+        }
+      }
+    ],
+    "changed_observations": [
+      "shadowcolor0"
+    ],
+    "compared_float32_bytes": {
+      "forward": 245760,
+      "forward_ray": 245760,
+      "forward_hit": 245760,
+      "colortex0": 245760,
+      "colortex7": 245760,
+      "colortex8": 245760,
+      "colortex9": 61440,
+      "depthtex0": 61440,
+      "colortex5": 245760,
+      "colortex6": 61440,
+      "depthtex1": 61440,
+      "shadowcolor0": 1572864,
+      "shadowtex0": 1572864,
+      "shadowtex1": 1572864,
+      "composite": 245760,
+      "composite_ray": 245760,
+      "composite_hit": 245760
+    },
+    "first_sha256": {
+      "forward": "1e46d928a56e27baa8ac4645b47243e614dd2090271fcc54a0689ca8413a292a",
+      "forward_ray": "c15a84d0e139d02615f35bc095260dc9e31f786967e036361d6d62f57d6018c8",
+      "forward_hit": "2cdefd5bf164ea7cac42b4c8534379e742b5af7eb21e81da528ce49d1f04ce8a",
+      "colortex0": "405bde1b2512ae542c15f96f4a39650fd7155a73b9e25cdbbdef9f6f1890cb52",
+      "colortex7": "5c1886d9272a36f63ec3a5c4624ea0ce7ed1f4a09773ecbc84cb84e2f6972896",
+      "colortex8": "46f7238ecf92a2e258dae4e298443c18cbafb16d66fdc930117f2556077bba7c",
+      "colortex9": "ec6867534406c7dcd951ff8b7d79e17644931db82a400a7baf7b41aae8e223af",
+      "depthtex0": "d02b1fc0de5c71e861de67a158ba0282ade282920dfb16ee719c9e6c5edf1e39",
+      "colortex5": "0022e0a54189d4e70c7edf45b05a107d61a4bde674cc66c4f5d84baf842959b0",
+      "colortex6": "ffa673e0f384bb28279737bba71821a438ba6029815ad6f2ce7670a52ed26918",
+      "depthtex1": "ffa673e0f384bb28279737bba71821a438ba6029815ad6f2ce7670a52ed26918",
+      "shadowcolor0": "5bc49307a68b6ec0655c185a614c9598b6d4ab55576d37b4779164cbbbca4a63",
+      "shadowtex0": "d2acb77eb188a35919aa3d809d34eadbddbe5a0509684c76ca53ec662ef709a0",
+      "shadowtex1": "8f51458eb753eb246fef71d7971fd8ad8289edf48ec1aef1b1d1f9b394bacc2e",
+      "composite": "9572dbceae0788e259c66981f710c178ea747208e4bd7b831cf43f9dd3381301",
+      "composite_ray": "f889a6eed6624ee97f12931538403e5ee2e74ba30a01fba627f85451994465f9",
+      "composite_hit": "fe21453372f452fe66dc98202dd517a7e7e631068cff75eb166a2542ae7cde55"
+    },
+    "changed_second_sha256": {
+      "shadowcolor0": "f4ae3adfd8c76d450e11bb7d9e9effb0ec1409345148ce6e83e222313e7238ed"
+    }
+  },
+  "scope": "Native D24 synthetic geometry. Fixed atlas, baked light, and direct fraction. Compare complete float32 input arrays and native readbacks byte by byte. Only the channels uploaded to each texture count. Hashes label the bytes. The same opaque bed touches water in one fixture and air in the cavity. The second layer check requires the opaque sample and the ideal ray segment from y=0 to y=-1 inside the exchanged volume in XZ. A hidden unsupported void and sub-block cuts are adversarial geometry, not stable vanilla terrain or proof of matching in-game meshes and lighting."
+}

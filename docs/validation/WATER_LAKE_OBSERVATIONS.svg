@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1040" height="426" viewBox="0 0 1040 426" role="img" aria-labelledby="title desc">
+  <title id="title">One reflected ray, two possible lower layers</title>
+  <desc id="desc">Both crops have the same top and floor. The reflected ray crosses the surface at x 31.74, passes through y zero at x 8.63 and reaches y minus one at x minus 17.37. The sampled texel is slightly farther left. An air cavity under the upper water surface is hidden from both captures.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#ffd194"/></marker>
+    <linearGradient id="water" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#19566c"/><stop offset="1" stop-color="#163954"/></linearGradient>
+    <g id="sample">
+      <rect y="0" width="446" height="152" fill="url(#water)"/>
+      <rect y="152" width="446" height="41" fill="#414965"/>
+      <path d="M0 0H446" stroke="#66e7e6" stroke-width="3"/>
+    </g>
+    <g id="path">
+      <path d="M0 72H446" fill="none" stroke="#bcd8eb" stroke-dasharray="5 6" opacity=".6"/>
+      <path d="M429 -19L73 152" stroke="#ffd194" stroke-width="3.2" marker-end="url(#arrow)"/>
+      <circle cx="389" cy="0" r="5.5" fill="#ffd194"/>
+      <circle cx="239" cy="72" r="4.8" fill="#ffd194"/>
+      <rect x="62" y="149" width="8" height="8" fill="#f6a4bd"/>
+      <text x="16" y="32">Upper water</text>
+      <text x="16" y="179">Identical stone floor</text>
+    </g>
+  </defs>
+  <rect width="1040" height="426" rx="18" fill="#0e1b2d"/>
+  <g font-family="Segoe UI, Arial, sans-serif" fill="#edf6ff" font-size="16">
+    <text x="36" y="46" font-size="26" font-weight="600">One reflected ray, two possible lower layers</text>
+    <text x="36" y="77" fill="#b3c5d9">Synthetic side view, vertical scale exaggerated   /   composite pixel (89, 48)</text>
+    <g transform="translate(36 150)">
+      <text y="-35" font-size="19" font-weight="600">A   Continuous water</text>
+      <use xlink:href="#sample"/>
+      <text x="265" y="119" fill="#98ebf0">Water</text>
+      <use xlink:href="#path"/>
+    </g>
+    <g transform="translate(562 150)">
+      <text y="-35" font-size="19" font-weight="600">B   Hidden cavity</text>
+      <use xlink:href="#sample"/>
+      <rect x="4" y="72" width="409" height="80" fill="#191f33" stroke="#8a98c5"/>
+      <text x="265" y="119">Air</text>
+      <use xlink:href="#path"/>
+    </g>
+    <g text-anchor="middle" fill="#b3c5d9" font-size="14">
+      <text x="522" y="154">8/9</text>
+      <text x="522" y="226">0</text>
+      <text x="522" y="306">−1</text>
+    </g>
+    <path d="M36 386H74" stroke="#ffd194" stroke-width="3" marker-end="url(#arrow)"/>
+    <text x="87" y="391">Analytic ray</text>
+    <rect x="225" y="382" width="9" height="9" fill="#f6a4bd"/>
+    <text x="248" y="391">Sampled bed texel</text>
+    <text x="1007" y="391" text-anchor="end" fill="#b3c5d9">19 observed arrays match byte for byte</text>
+  </g>
+</svg>
