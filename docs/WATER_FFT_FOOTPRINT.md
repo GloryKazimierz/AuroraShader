@@ -76,6 +76,8 @@ These are separate OpenGL elapsed-time queries on a shared Intel Iris Xe. Each p
 
 **Minecraft runtime and frame cost remain unverified.** Try a low sun with wave speed at zero, gently tilt the camera, restore wave motion and repeat from altitude. Check an uphill flow from below and look for changes at rain ripples, block edges and overlapping glass. A real camera move changes visibility and reflection angles. The controlled crop measures row dependence only. Whole-band fades still discard longer waves that might be resolvable in the distance.
 
+[后续离屏实验，保留 12 对远景长波 · Offscreen experiment with 12 pairs of longer waves](WATER_FFT_FAR_BANDS.md)
+
 ## Reproduce
 
 Use a fresh output folder under this checkout. Export the baseline from Git onto the same drive. The commands below use PowerShell with Python, Git, a C++ compiler, Java, glslangValidator and the project’s Windows OpenGL harness. Set `$iris` to your installed Iris jar. Run from the repository root.

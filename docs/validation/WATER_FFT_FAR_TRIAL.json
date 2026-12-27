@@ -1,0 +1,283 @@
+{
+  "driver": {
+    "vendor": "Intel",
+    "renderer": "Intel(R) Iris(R) Xe Graphics",
+    "version": "3.3.0 - Build 31.0.101.3962",
+    "glsl_version": "3.30 - Build 31.0.101.3962",
+    "major": 3,
+    "minor": 3,
+    "profile_mask": 2,
+    "profile": "compatibility",
+    "max_texture_size": 16384,
+    "max_texture_units": 32,
+    "max_draw_buffers": 8,
+    "max_color_attachments": 8
+  },
+  "compute": {
+    "vendor": "Intel",
+    "renderer": "Intel(R) Iris(R) Xe Graphics",
+    "version": "4.3.0 - Build 31.0.101.3962",
+    "glsl_version": "4.30 - Build 31.0.101.3962",
+    "major": 4,
+    "minor": 3,
+    "profile_mask": 2,
+    "profile": "compatibility",
+    "max_texture_size": 16384,
+    "max_texture_units": 32,
+    "max_draw_buffers": 8,
+    "max_color_attachments": 8
+  },
+  "mask_hash": "f78e42940927bda60f724d708151b39d779833c2c0b3219cc7c9a6e267487d4b",
+  "field_controls": [
+    {
+      "seconds": 17.0,
+      "max_short_cascade_delta": 0.0,
+      "raw_power": 0.0020420271903276443,
+      "band_power": 0.001048426958732307,
+      "full": {
+        "max_slope_vector_error": 1.7377744448685146e-07,
+        "max_moment_error": 1.7790457371158475e-09
+      },
+      "band": {
+        "max_slope_vector_error": 9.3390798366508e-08,
+        "max_moment_error": 1.406945468766449e-09
+      },
+      "max_retained_and_missing_power_error": 1.140079775377445e-10,
+      "max_error_if_cross_term_omitted": 0.000524213474009032,
+      "retained_fraction_by_footprint": {
+        "2.0": 0.9758231782426958,
+        "3.0": 0.6245975496646623,
+        "3.5": 0.5189554653526648,
+        "4.0": 0.5075223389038862,
+        "6.0": 0.4195537173155574,
+        "8.0": 0.07303961766176062,
+        "12.0": 0.0
+      }
+    },
+    {
+      "seconds": 17.25,
+      "max_short_cascade_delta": 0.0,
+      "raw_power": 0.0021843183785676956,
+      "band_power": 0.0011794574093073606,
+      "full": {
+        "max_slope_vector_error": 2.9668221826461773e-07,
+        "max_moment_error": 1.983662593994101e-09
+      },
+      "band": {
+        "max_slope_vector_error": 4.304290136793877e-08,
+        "max_moment_error": 3.931638609106338e-11
+      },
+      "max_retained_and_missing_power_error": 9.214544708854855e-11,
+      "max_error_if_cross_term_omitted": 0.000589728755477005,
+      "retained_fraction_by_footprint": {
+        "2.0": 0.9760070550264646,
+        "3.0": 0.6442581319323794,
+        "3.5": 0.5444742735838222,
+        "4.0": 0.5336751531300699,
+        "6.0": 0.4411734758675757,
+        "8.0": 0.07680337623046701,
+        "12.0": 0.0
+      }
+    }
+  ],
+  "ok": true,
+  "shader_sha256": "a02169266cad8386b20a81a8c2b280f98c8899cf9fc11d294c95465b872c9837",
+  "camera": {
+    "eye": 12.0,
+    "fov": 60.0,
+    "near": 0.1,
+    "bottom": 407,
+    "far": 512.0
+  },
+  "options": {
+    "WATER_OPTICS": 1,
+    "IRIS_FEATURE_PER_BUFFER_BLENDING": true,
+    "IRIS_FEATURE_COMPUTE_SHADERS": true,
+    "IRIS_FEATURE_CUSTOM_IMAGES": true,
+    "WATER_FFT": 1,
+    "WATER_FOAM": 0,
+    "WATER_CELESTIAL_GLINT": 1,
+    "WATER_REFRACTION": 0,
+    "WATER_REFLECTION_STRENGTH": 0.0,
+    "WATER_SCREEN_REFLECTIONS": 0,
+    "WATER_TRACE_TILES": 0,
+    "WATER_WAVE_STRENGTH": 0.6,
+    "WATER_FLOW": 0,
+    "WATER_INTERACTIONS": 0,
+    "WATER_CAUSTICS": 0,
+    "WATER_BODY": 0,
+    "WATER_UNDERWATER": 0,
+    "WATER_BIOLUMINESCENCE": 0,
+    "FOG_ENABLED": 0,
+    "SHADOWS_ENABLED": false,
+    "BLOOM_ENABLED": 0,
+    "AURORA_ENABLED": 0,
+    "SCENE_COLOR_MODE": 1,
+    "DEBUG_VIEW": 0,
+    "WATER_WAVES": 1,
+    "WATER_SURFACE_DETAIL": 1,
+    "WATER_STYLE": 1,
+    "WATER_REFLECTED_CLOUDS": 0,
+    "WATER_IMPACT_RIPPLES": 0,
+    "SKY_STYLE": 1
+  },
+  "sun_degrees": 4.0,
+  "metrics": {
+    "current": {
+      "pan": {
+        "pixels": 2772,
+        "normal_mrad": {
+          "rms": 0.0,
+          "p95": 0.0,
+          "peak": 0.0
+        },
+        "linear_rgb": {
+          "rms": 0.00035368980131860383,
+          "p95": 0.0002808966174367534,
+          "peak": 0.004102402159531738
+        },
+        "changed_pixels_after_rounding_to_rgb8": 0,
+        "linear_rgb_nrmse": 1.773828744887676e-05,
+        "display_codes": {
+          "rms": 0.00016239405691091167,
+          "p95": 7.236259179426936e-05,
+          "peak": 0.002055433313186706
+        },
+        "depth_ulp": {
+          "rms": 0.0,
+          "p95": 0.0,
+          "peak": 0.0
+        },
+        "depth_metres": {
+          "rms": 0.0,
+          "p95": 0.0,
+          "peak": 0.0
+        }
+      },
+      "motion": {
+        "pixels": 2772,
+        "normal_mrad": {
+          "rms": 0.0,
+          "p95": 0.0,
+          "peak": 0.0
+        },
+        "linear_rgb": {
+          "rms": 0.018619982759668738,
+          "p95": 0.025450839024700824,
+          "peak": 0.12095680380021497
+        },
+        "changed_pixels_after_rounding_to_rgb8": 56,
+        "linear_rgb_nrmse": 0.0009334274566129329,
+        "display_codes": {
+          "rms": 0.03643123191702782,
+          "p95": 0.06151699435786575,
+          "peak": 0.2540810182908958
+        },
+        "depth_ulp": {
+          "rms": 0.0,
+          "p95": 0.0,
+          "peak": 0.0
+        },
+        "depth_metres": {
+          "rms": 0.0,
+          "p95": 0.0,
+          "peak": 0.0
+        }
+      }
+    },
+    "experiment": {
+      "pan": {
+        "pixels": 2772,
+        "normal_mrad": {
+          "rms": 3.5042236822247686e-06,
+          "p95": 8.381408507641642e-06,
+          "peak": 2.2728178066600148e-05
+        },
+        "linear_rgb": {
+          "rms": 0.00042541396111884545,
+          "p95": 0.00035820683662338463,
+          "peak": 0.005446086143917593
+        },
+        "changed_pixels_after_rounding_to_rgb8": 0,
+        "linear_rgb_nrmse": 1.9185632686816837e-05,
+        "display_codes": {
+          "rms": 0.00017668820473210926,
+          "p95": 7.848825083437692e-05,
+          "peak": 0.0028231777592872256
+        },
+        "depth_ulp": {
+          "rms": 0.0,
+          "p95": 0.0,
+          "peak": 0.0
+        },
+        "depth_metres": {
+          "rms": 0.0,
+          "p95": 0.0,
+          "peak": 0.0
+        }
+      },
+      "motion": {
+        "pixels": 2772,
+        "normal_mrad": {
+          "rms": 4.683193296344352,
+          "p95": 7.865010373448719,
+          "peak": 9.995579732577166
+        },
+        "linear_rgb": {
+          "rms": 1.3611360539069217,
+          "p95": 2.8374016191996425,
+          "peak": 12.215051301030046
+        },
+        "changed_pixels_after_rounding_to_rgb8": 267,
+        "linear_rgb_nrmse": 0.061387577525896256,
+        "display_codes": {
+          "rms": 1.9576349544981038,
+          "p95": 1.5295951621101818,
+          "peak": 26.53892401970675
+        },
+        "depth_ulp": {
+          "rms": 0.0,
+          "p95": 0.0,
+          "peak": 0.0
+        },
+        "depth_metres": {
+          "rms": 0.0,
+          "p95": 0.0,
+          "peak": 0.0
+        }
+      }
+    },
+    "change": {
+      "pixels": 2772,
+      "normal_mrad": {
+        "rms": 17.426357864625892,
+        "p95": 30.12352868814226,
+        "peak": 43.34529932700966
+      },
+      "linear_rgb": {
+        "rms": 5.434156054542916,
+        "p95": 9.33635417783087,
+        "peak": 54.5021052401119
+      },
+      "changed_pixels_after_rounding_to_rgb8": 381,
+      "linear_rgb_nrmse": 0.2598802273339879,
+      "display_codes": {
+        "rms": 5.690313465857628,
+        "p95": 5.294826951574306,
+        "peak": 74.42617554264524
+      },
+      "depth_ulp": {
+        "rms": 0.0,
+        "p95": 0.0,
+        "peak": 0.0
+      },
+      "depth_metres": {
+        "rms": 0.0,
+        "p95": 0.0,
+        "peak": 0.0
+      }
+    }
+  },
+  "scope": "Render an isolated 12-pair swell experiment without editing game shaders.\n\nTwo native compute runs and CPU atlas assembly are deliberately for testing.\nThe optical experiment adds a residual band only to slopes and glint variance.\n",
+  "region": "Interior pixels covering >=4.5 m per pixel. Display RGB code range 0..255."
+}

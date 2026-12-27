@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="500" viewBox="0 0 1040 500" role="img" aria-labelledby="title desc">
+  <title id="title">How much swell remains visible?</title>
+  <desc id="desc">Long-wave mean squared slope as a fraction of the original. At four metres per pixel the current filter drops all long waves. Separating twelve pairs of waves keeps 43.9 percent, compared with 84.0 percent for the per-mode reference.</desc>
+  <rect width="1040" height="500" rx="18" fill="#0e1b2d"/>
+  <g font-family="Segoe UI, Arial, sans-serif" fill="#e8f3fd">
+    <text x="44" y="49" font-size="28" font-weight="600">How much swell remains visible?</text>
+    <text x="44" y="81" font-size="16" fill="#aec5de">Fraction of long-wave slope power   /   16 headings   /   1.62 m eye height   /   CPU model</text>
+    <path d="M84 395H740" stroke="#2c4359"/><text text-anchor="end" x="70" y="400" fill="#aec5de" font-size="15">0%</text>
+    <path d="M84 328H740" stroke="#2c4359"/><text text-anchor="end" x="70" y="333" fill="#aec5de" font-size="15">25%</text>
+    <path d="M84 261H740" stroke="#2c4359"/><text text-anchor="end" x="70" y="266" fill="#aec5de" font-size="15">50%</text>
+    <path d="M84 194H740" stroke="#2c4359"/><text text-anchor="end" x="70" y="199" fill="#aec5de" font-size="15">75%</text>
+    <path d="M84 127H740" stroke="#2c4359"/><text text-anchor="end" x="70" y="132" fill="#aec5de" font-size="15">100%</text>
+    <text text-anchor="middle" x="84" y="424" font-size="16" fill="#aec5de">2</text>
+    <text text-anchor="middle" x="166" y="424" font-size="16" fill="#aec5de">3</text>
+    <text text-anchor="middle" x="248" y="424" font-size="16" fill="#aec5de">4</text>
+    <text text-anchor="middle" x="330" y="424" font-size="16" fill="#aec5de">5</text>
+    <text text-anchor="middle" x="412" y="424" font-size="16" fill="#aec5de">6</text>
+    <text text-anchor="middle" x="494" y="424" font-size="16" fill="#aec5de">7</text>
+    <text text-anchor="middle" x="576" y="424" font-size="16" fill="#aec5de">8</text>
+    <text text-anchor="middle" x="658" y="424" font-size="16" fill="#aec5de">9</text>
+    <text text-anchor="middle" x="740" y="424" font-size="16" fill="#aec5de">10</text>
+    <text x="412" y="465" font-size="16" text-anchor="middle">Pixel span on the water (m/px)</text>
+    <path d="M248 110V396" stroke="#88a5c0" stroke-dasharray="4 5"/>
+    <rect x="774" y="114" width="238" height="302" rx="12" fill="#192b41"/>
+    <text x="797" y="154" font-size="17" font-weight="600">At 4 m/px</text>
+    <polyline fill="none" stroke="#c4d4ed" stroke-width="3.5" stroke-linejoin="round" stroke-dasharray="8 5" points="84,135.17 125,139.69 166,146.57 207,157.06 248,169.92 289,183.54 330,196.75 371,209.13 412,221.34 494,245.56 576,267.03 658,284.67 740,298.40"/>
+    <circle cx="248" cy="169.92" r="6" fill="#c4d4ed" stroke="#0e1b2d" stroke-width="2"/>
+    <text x="797" y="192" fill="#c4d4ed" font-size="16">Per-mode reference</text>
+    <text x="797" y="224" fill="#c4d4ed" font-size="26" font-weight="600">84.0%</text>
+    <polyline fill="none" stroke="#56e4cf" stroke-width="3.5" stroke-linejoin="round" points="84,135.20 125,176.18 166,241.88 207,273.97 248,277.45 289,277.45 330,277.45 371,282.42 412,297.82 494,341.98 576,378.08 658,393.16 740,395.00"/>
+    <circle cx="248" cy="277.45" r="6" fill="#56e4cf" stroke="#0e1b2d" stroke-width="2"/>
+    <text x="797" y="266" fill="#56e4cf" font-size="16">12-pair model</text>
+    <text x="797" y="298" fill="#56e4cf" font-size="26" font-weight="600">43.9%</text>
+    <polyline fill="none" stroke="#ffa777" stroke-width="3.5" stroke-linejoin="round" points="84,135.20 125,210.04 166,330.05 207,388.66 248,395.00 289,395.00 330,395.00 371,395.00 412,395.00 494,395.00 576,395.00 658,395.00 740,395.00"/>
+    <circle cx="248" cy="395.00" r="6" fill="#ffa777" stroke="#0e1b2d" stroke-width="2"/>
+    <text x="797" y="340" fill="#ffa777" font-size="16">Current shader</text>
+    <text x="797" y="372" fill="#ffa777" font-size="26" font-weight="600">0.0%</text>
+  </g>
+</svg>
