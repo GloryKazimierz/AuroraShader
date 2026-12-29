@@ -34,6 +34,9 @@ bool waterFootprintSample(ivec2 pixel,ivec2 size,bool allowGrazing,
 bool waterExitRecord(ivec2 pixel,ivec2 size,out vec3 position,out vec3 normal,out vec2 lights) {
     return waterFootprintSample(pixel,size,false,position,normal,lights);
 }
+#ifdef AURORA_WATER_LAKE_ACTIVE
+#include "/lib/water_lake_exit.glsl"
+#endif
 // Screen-sample certificate: the vertical projection of a reflected segment must
 // stay within the captured finite exit footprint. Check every crossed pixel, not
 // just endpoints. This cannot infer off-screen pool walls or unseen water volumes.
@@ -45,6 +48,9 @@ bool waterExitFootprint(vec3 start,vec3 finish,vec3 up,ivec2 size) {
     vec2 delta=b-a;ivec2 cell=ivec2(floor(a)),stepDirection=ivec2(sign(delta));
     for(int axis=0;axis<2;++axis)if(delta[axis]<0.0&&a[axis]==floor(a[axis]))cell[axis]-=1;
     float enter=0.0;
+#ifdef AURORA_WATER_LAKE_ACTIVE
+    bool level = true;
+#endif
     for(int index=0;index<128;++index){
         vec2 crossing=vec2(1.0);
         for(int axis=0;axis<2;++axis)if(stepDirection[axis]!=0){
@@ -54,8 +60,20 @@ bool waterExitFootprint(vec3 start,vec3 finish,vec3 up,ivec2 size) {
         float leave=min(1.0,min(crossing.x,crossing.y));
         if(leave<=enter)return false;
         vec3 recorded,normal;vec2 lights;
+#ifdef AURORA_WATER_LAKE_ACTIVE
+        if (!waterFootprintSample(cell,size,true,recorded,normal,lights)) {
+            if (level && index > 0 && leave >= 1.0 && all(equal(cell,ivec2(floor(b)))))
+                return waterLakeExitHorizon(cell,size,start,planeEnd,up);
+            return false;
+        }
+        float difference = abs(dot(recorded-start,up));
+        if (dot(normal,up)<.65 || difference>.015) return false;
+        // Only the light-space fallback requires a strictly level top.
+        level = level && difference < 0.00025;
+#else
         if(!waterFootprintSample(cell,size,true,recorded,normal,lights)||dot(normal,up)<.65
            ||abs(dot(recorded-start,up))>.015)return false;
+#endif
         if(leave>=1.0)return true;
         for(int axis=0;axis<2;++axis)if(crossing[axis]<=leave)cell[axis]+=stepDirection[axis];
         enter=leave;

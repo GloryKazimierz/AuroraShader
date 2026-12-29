@@ -596,10 +596,14 @@ TIR_RESOLVES = {"high-resolve", "aurora-resolve", "ultra-resolve", "untiled-reso
 
 HORIZON_CAPTURES = {"high-water", "aurora-water", "ultra-water", "untiled-water"}
 HORIZON_MARKERS = {"WATER_GRAZING_EXIT", "waterFootprintSample"}
+# High and its untiled variant leave WATER_LAKE_GUARD off. Ultra and
+# Aurora enable both the shadow-backed lake test and underwater optics.
+LAKE_HORIZON_RESOLVES = {"ultra-resolve", "aurora-resolve"}
 WINDOW_CHECKS = {
     "window": (WINDOW_CHANGED, 35),
     "tir": (TIR_RESOLVES, 35),
     "horizon": (HORIZON_CAPTURES | TIR_RESOLVES, 40),
+    "lake_horizon": (LAKE_HORIZON_RESOLVES, 40),
 }
 
 
@@ -730,7 +734,7 @@ def validate_tree(location,tree,runner,cp,compiler,binary,footprint=False,worker
     if shore == "clock":
         matrix = clock_cases
     if current in WINDOW_CHECKS:
-        matrix = partial(window_cases, include_water=current == "horizon")
+        matrix = partial(window_cases, include_water=current in ("horizon", "lake_horizon"))
     elif current in ("filters", "pool", "clip"):
         matrix = optical_filter_cases
     elif current == "glow":
@@ -780,15 +784,21 @@ def validate_tree(location,tree,runner,cp,compiler,binary,footprint=False,worker
                 require(origin == ((current != "tir" or candidate) and label in TIR_RESOLVES),
                         "Unexpected underwater reflection origin: "+label)
                 record["reflection_origin"] = origin
-            if current == "horizon":
+            if current in ("horizon", "lake_horizon"):
+                grazing = current == "lake_horizon" or candidate
                 expected = set()
-                if candidate and label in HORIZON_CAPTURES:
+                if grazing and label in HORIZON_CAPTURES:
                     expected = {"WATER_GRAZING_EXIT"}
-                if candidate and label in TIR_RESOLVES:
+                if grazing and label in TIR_RESOLVES:
                     expected = HORIZON_MARKERS
                 markers = {tag for tag in HORIZON_MARKERS if tag in body}
                 require(markers == expected, f"Unexpected grazing exit markers in {label}: {markers} vs {expected}")
                 record["horizon_symbols"] = sorted(markers)
+            if current == "lake_horizon":
+                lake = "waterLakeExitHorizon" in body
+                require(lake == (candidate and label in LAKE_HORIZON_RESOLVES),
+                        "Unexpected shadow-backed exit horizon: "+label)
+                record["lake_exit_horizon"] = lake
         elif current == "clip" and not compute:
             body = outputs[-1].read_text(encoding="utf8")
             underwater = label in ("ultra-resolve", "aurora-resolve")
@@ -985,6 +995,8 @@ def main(runner_type=Runner, compute_driver=None):
                        help="Inspect local and persistent impact lights and the bypass paths")
     focus.add_argument("--foam-history", action="store_true",
                        help="Compare animated foam and ripple history routes with the pre-foam-mask revision")
+    focus.add_argument("--water-lake-horizon", dest="water_current", action="store_const", const="lake_horizon",
+                       help="Check shadow-backed exit horizons while preserving grazing coverage")
     focus.add_argument("--water-horizon", dest="water_current", action="store_const", const="horizon",
                        help="Compare grazing exit capture and underwater reflection footprints")
     focus.add_argument("--water-tir", dest="water_current", action="store_const", const="tir",
@@ -1074,7 +1086,7 @@ def main(runner_type=Runner, compute_driver=None):
             rows = info[key]["linked"]
             hits = {r["case"] for r in rows if r["patch"] != "compute" and r["window_symbols"]}
             require(hits == labels, "Sky evidence path changed")
-            if args.water_current == "horizon":
+            if args.water_current in ("horizon", "lake_horizon"):
                 captures = {r["case"] for r in rows if r["entry"] == "gbuffers_water" and r["patch"] == "sodium"}
                 require(captures == HORIZON_CAPTURES | {"disabled-water", "coastal-water"},
                         "Missing grazing exit capture or bypass")
