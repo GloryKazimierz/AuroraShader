@@ -81,6 +81,12 @@ REFLECTION_STAGES = {
 
 # The sky window joins four programs. Only the resolve has a second
 # (FFT) snapshot. Check the full chain before replaying earlier optics.
+PRE_INTERNAL = '9cb6d457361fb417fac1f46325021696f57aa6f4'
+INTERNAL_STAGES = {
+    "a9b6f17a04d9c87360afebba58403bc90623e91fbb67f0721d78c4cf898bd269": "3b038ad9f46acd5fbbb3e4a575c6867838f5c43f18529642e7e37127ceadf360",
+    "faed22b90d0d45edd5cff755c1c4f95d42c9ae822575e0d5e9262ab69626b4fb": "7ac548b7f9f443fac2062c9b92c6480b3a2ad0d3ab46db118d68c2dd898bf8cc"
+}
+
 PRE_WINDOW = '0689ff45a68f0494b7b55c932245457500971203'
 WINDOW_STAGES = {
     "gbuffers_skybasic.fsh": {
@@ -150,7 +156,7 @@ RAPID_CAPTURES = {
 }
 
 
-@lru_cache(maxsize=13+len(FOAM_STAGES))
+@lru_cache(maxsize=14+len(FOAM_STAGES))
 def archived_fft(revision):
     data=subprocess.check_output(['git','-C',str(ROOT),'archive','--format=zip',revision,'shaders'])
     with ZipFile(BytesIO(data)) as tree:
@@ -182,6 +188,7 @@ def diagnostic_tests():
     checked=set()
     optical_history=((PRE_EXIT_FADE,EXIT_FADE_STAGES),(PRE_POOL,POOL_STAGES),
                      (PRE_FILTER,FILTER_STAGES),(PRE_LEVEL,LEVEL_STAGES))
+    internal_checked=set()
     window_checked=set()
     optical_checked=set()
     shore_checked=set()
@@ -199,6 +206,12 @@ def diagnostic_tests():
         name=case['program']
         source=expand(SHADERS/name)
         live=stage_fingerprint(source,options,legacy_program=name)
+        if name=='composite1.fsh':
+            previous=stage_fingerprint(archived_fft(PRE_INTERNAL)[name],options,name)
+            require(INTERNAL_STAGES.get(previous,previous)==live,'Unexpected TIR change '+str(options))
+            if previous in INTERNAL_STAGES:
+                internal_checked.add(previous)
+            live=previous
         if name in WINDOW_STAGES:
             previous=stage_fingerprint(archived_fft(PRE_WINDOW)[name],options,name)
             mapping=WINDOW_STAGES[name]
@@ -264,6 +277,7 @@ def diagnostic_tests():
             checked.add(name)
             live=stage_fingerprint(archived_fft(PRE_CENTER)[name],options,name)
         require(live==case['sha256'],'Diagnostic changed normal/legacy stage '+name+str(case['options']))
+    require(internal_checked==set(INTERNAL_STAGES),'Incomplete internal reflection origin comparison')
     require(window_checked=={(name,sig) for name,table in WINDOW_STAGES.items() for sig in table},
             'Missing historical sky window signatures')
     require(optical_checked=={(rev,sig) for rev,table in optical_history for sig in table},
@@ -341,7 +355,7 @@ def diagnostic_tests():
         scheduled=bool(support and optics and style and not debug)
         require((props.get('program.composite1.enabled','true')=='true')==scheduled,'Diagnostic4 changed native scheduling')
         evidence_checks+=1
-    print(f'PASS: {len(fixture["stages"])} pinned normal/legacy stage comparisons, plus {len(window_checked)} sky window stages, {len(optical_checked)} optical and {len(shore_checked)} historical foam resolves, two diagonal captures, {len(rapids_checked)} rapid captures, {len(harmonic_checked)} harmonic captures, {len(endpoint_checked)} endpoint stages, {len(reflection_checked)} reflection stages, {len(slope_checked)} slope stages, two centered and two swell FFT stages, {checks} auxiliary scheduling and {evidence_checks} existing-evidence cases')
+    print(f'PASS: {len(fixture["stages"])} pinned normal/legacy stage comparisons, plus {len(window_checked)} sky window stages, {len(internal_checked)} internal reflection stages, {len(optical_checked)} optical and {len(shore_checked)} historical foam resolves, two diagonal captures, {len(rapids_checked)} rapid captures, {len(harmonic_checked)} harmonic captures, {len(endpoint_checked)} endpoint stages, {len(reflection_checked)} reflection stages, {len(slope_checked)} slope stages, two centered and two swell FFT stages, {checks} auxiliary scheduling and {evidence_checks} existing-evidence cases')
     return dict(pinned_stages=len(fixture['stages']),routing_cases=checks,evidence_cases=evidence_checks)
 
 if __name__=='__main__':diagnostic_tests()

@@ -8,6 +8,8 @@ Look up from open water on a clear night. [Sky through ripples · 从水下看�
 
 [![Underwater sky, from flat water to ripples · 水下日光、暮色与极光的显卡对照](docs/images/water-window.png)](docs/WATER_WINDOW.md)
 
+A reflection near the waterline could disappear before the water itself. [Why a centimetre can hide the floor · 一厘米为什么会让倒影消失](docs/WATER_INTERNAL_EDGE.md) follows a single ray across the camera’s clipping boundary.
+
 [Approaching the surface · 上浮时水色为什么会突然切换？](docs/WATER_EXIT_FADE.md) shows how a small fade near the camera keeps the underwater view from switching abruptly as the water mesh leaves the frame.
 
 Look straight up from underwater, then down at a pool with a step. [How the nearest surface wins · 为什么水下能看到横梁，池底台阶却不会划破水面](docs/WATER_POOL.md) compares the old and new view from each side of the surface.

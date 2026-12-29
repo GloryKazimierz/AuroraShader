@@ -219,10 +219,20 @@ def existing_paths(runner,old,tree):
                                              optional=list(data['textures'])+[n for n,k,v in uniforms]))
             else:
                 frames.append(render_resolve(runner,data,options))
-        require(frames[0]==frames[1],'Changed original '+label)
+        recovered = []
+        if label=='grazing':
+            # The next revision shortens the TIR offset only inside the near
+            # guard. Preserve the original control and check every difference.
+            from validate_gpu_water_internal_edge import verify
+            recovered = verify(data,*frames)
+            require(len(recovered)==82 and {y for x,y in recovered}=={54},
+                    'Unexpected shape of the recovered reflection')
+        else:
+            require(frames[0]==frames[1],'Changed original '+label)
         changed = sum(a!=b for x,y in zip(frames[1],data['textures']['colortex0']) for a,b in zip(x,y))
         require((changed==0)==label.startswith('plain'),f'{label} coverage {changed}')
-        controls[label] = dict(identical=True, resolved_pixels=changed)
+        controls[label] = dict(identical=frames[0]==frames[1], resolved_pixels=changed,
+                               recovered_internal=len(recovered))
     return controls
 
 

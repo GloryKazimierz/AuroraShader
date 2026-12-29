@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 406" role="img" aria-labelledby="title desc">
+<title id="title">Internal reflection near the clip guard · 近裁剪处的全内反射</title>
+<desc id="desc">At one pixel the old fixed offset drops abruptly at 53.52 mm. Limiting the offset smooths the transition. Markers are OpenGL readbacks.</desc>
+<rect width="940" height="406" rx="14" fill="#081929"/>
+<g font-family="Segoe UI,Microsoft YaHei,sans-serif">
+<text x="26.00" y="36.00" fill="#f2f8ff" font-size="23" font-weight="600" text-anchor="start">全内反射的亮度跳变</text>
+<text x="267.00" y="35.00" fill="#acc3d7" font-size="18" font-weight="400" text-anchor="start">Internal reflection near the camera</text>
+<text x="26.00" y="73.00" fill="#acc3d7" font-size="15" font-weight="400" text-anchor="start">线性蓝通道  /  Linear blue</text>
+<text x="330.00" y="73.00" fill="#ff977a" font-size="15" font-weight="400" text-anchor="start">旧偏移  /  Fixed</text>
+<text x="497.00" y="73.00" fill="#6ae6c8" font-size="15" font-weight="400" text-anchor="start">修正后  /  Limited</text>
+<path d="M94 276.00H642" stroke="#2a4257"/>
+<text x="78.00" y="281.00" fill="#acc3d7" font-size="14" font-weight="400" text-anchor="end">0.158</text>
+<path d="M94 224.00H642" stroke="#2a4257"/>
+<text x="78.00" y="229.00" fill="#acc3d7" font-size="14" font-weight="400" text-anchor="end">0.162</text>
+<path d="M94 172.00H642" stroke="#2a4257"/>
+<text x="78.00" y="177.00" fill="#acc3d7" font-size="14" font-weight="400" text-anchor="end">0.166</text>
+<path d="M94 120.00H642" stroke="#2a4257"/>
+<text x="78.00" y="125.00" fill="#acc3d7" font-size="14" font-weight="400" text-anchor="end">0.170</text>
+<path d="M94.0 104V300" stroke="#21384b"/>
+<text x="94.00" y="322.00" fill="#acc3d7" font-size="14" font-weight="400" text-anchor="middle">50</text>
+<path d="M231.0 104V300" stroke="#21384b"/>
+<text x="231.00" y="322.00" fill="#acc3d7" font-size="14" font-weight="400" text-anchor="middle">51</text>
+<path d="M368.0 104V300" stroke="#21384b"/>
+<text x="368.00" y="322.00" fill="#acc3d7" font-size="14" font-weight="400" text-anchor="middle">52</text>
+<path d="M505.0 104V300" stroke="#21384b"/>
+<text x="505.00" y="322.00" fill="#acc3d7" font-size="14" font-weight="400" text-anchor="middle">53</text>
+<path d="M642.0 104V300" stroke="#21384b"/>
+<text x="642.00" y="322.00" fill="#acc3d7" font-size="14" font-weight="400" text-anchor="middle">54</text>
+<text x="368.00" y="352.00" fill="#acc3d7" font-size="15" font-weight="400" text-anchor="middle">沿视轴的深度  /  View depth (mm)</text>
+<polyline points="100.85,120.00 162.50,120.00 231.00,120.00 368.00,120.00 505.00,120.00 573.50,120.00 577.61,253.68 642.00,288.10" fill="none" stroke="#ff977a" stroke-width="3" stroke-linejoin="round" stroke-dasharray="7 4"/>
+<circle cx="100.85" cy="120.00" r="5" fill="#ff977a"/>
+<circle cx="162.50" cy="120.00" r="5" fill="#ff977a"/>
+<circle cx="231.00" cy="120.00" r="5" fill="#ff977a"/>
+<circle cx="368.00" cy="120.00" r="5" fill="#ff977a"/>
+<circle cx="505.00" cy="120.00" r="5" fill="#ff977a"/>
+<circle cx="573.50" cy="120.00" r="5" fill="#ff977a"/>
+<circle cx="577.61" cy="253.68" r="5" fill="#ff977a"/>
+<circle cx="642.00" cy="288.10" r="5" fill="#ff977a"/>
+<polyline points="100.85,120.00 162.50,123.04 231.00,131.93 368.00,165.82 505.00,218.82 573.50,251.59 577.61,253.68 642.00,288.10" fill="none" stroke="#6ae6c8" stroke-width="3" stroke-linejoin="round"/>
+<circle cx="100.85" cy="120.00" r="3.5" fill="#6ae6c8"/>
+<circle cx="162.50" cy="123.04" r="3.5" fill="#6ae6c8"/>
+<circle cx="231.00" cy="131.93" r="3.5" fill="#6ae6c8"/>
+<circle cx="368.00" cy="165.82" r="3.5" fill="#6ae6c8"/>
+<circle cx="505.00" cy="218.82" r="3.5" fill="#6ae6c8"/>
+<circle cx="573.50" cy="251.59" r="3.5" fill="#6ae6c8"/>
+<circle cx="577.61" cy="253.68" r="3.5" fill="#6ae6c8"/>
+<circle cx="642.00" cy="288.10" r="3.5" fill="#6ae6c8"/>
+<rect x="679" y="90" width="235" height="235" rx="9" fill="#112b40"/>
+<text x="700.00" y="125.00" fill="#f2f8ff" font-size="19" font-weight="600" text-anchor="start">53.50 → 53.53 mm</text>
+<text x="700.00" y="154.00" fill="#acc3d7" font-size="15" font-weight="400" text-anchor="start">单像素变化  /  |ΔB|</text>
+<text x="700.00" y="201.00" fill="#ff977a" font-size="27" font-weight="600" text-anchor="start">0.010283</text>
+<text x="700.00" y="220.00" fill="#acc3d7" font-size="13" font-weight="400" text-anchor="start">Fixed offset</text>
+<text x="700.00" y="261.00" fill="#6ae6c8" font-size="27" font-weight="600" text-anchor="start">0.000161</text>
+<text x="700.00" y="280.00" fill="#acc3d7" font-size="13" font-weight="400" text-anchor="start">Limited offset</text>
+<text x="26.00" y="385.00" fill="#acc3d7" font-size="14" font-weight="400" text-anchor="start">GPU  /  96 × 64   ·   (48, 30)   ·   −20°</text>
+<text x="914.00" y="385.00" fill="#acc3d7" font-size="14" font-weight="400" text-anchor="end">点为实测值，连线仅供读图  /  Lines connect measured samples</text>
+</g>
+</svg>

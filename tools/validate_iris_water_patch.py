@@ -590,6 +590,7 @@ WINDOW_STAGES = {
 }
 WINDOW_CHANGED = {f"{prefix}-{suffix}" for prefix in ("high", "aurora", "ultra", "untiled")
                   for suffix, *_ in WINDOW_STAGES.values()} | {"high-sky-color"}
+TIR_RESOLVES = {"high-resolve", "aurora-resolve", "ultra-resolve", "untiled-resolve"}
 
 
 def window_cases(tree):
@@ -715,7 +716,7 @@ def validate_tree(location,tree,runner,cp,compiler,binary,footprint=False,worker
     matrix = shore_cases if shore else footprint_cases if footprint else cases
     if shore == "clock":
         matrix = clock_cases
-    if current == "window":
+    if current in ("window", "tir"):
         matrix = window_cases
     elif current in ("filters", "pool", "clip"):
         matrix = optical_filter_cases
@@ -753,13 +754,18 @@ def validate_tree(location,tree,runner,cp,compiler,binary,footprint=False,worker
             native_pairs.append(" ".join(map(quote, (label,*outputs))))
         record = dict(case=label, entry=program, patch=kind,
                       output_sha256={out.suffix[1:]: sha256(out.read_bytes()).hexdigest() for out in outputs})
-        if current == "window" and not compute:
+        if current in ("window", "tir") and not compute:
             body = outputs[-1].read_text(encoding="utf8")
-            active = location.name == "candidate" and label in WINDOW_CHANGED
+            active = (current == "tir" or location.name == "candidate") and label in WINDOW_CHANGED
             expected = {WINDOW_STAGES[program][3]} if active else set()
             markers = {tag for *_, tag in WINDOW_STAGES.values() if tag in body}
             require(markers == expected, f"Unexpected sky window markers in {label}: {markers} vs {expected}")
             record["window_symbols"] = sorted(markers)
+            if current == "tir":
+                origin = "waterReflectionOrigin" in body
+                require(origin == (location.name == "candidate" and label in TIR_RESOLVES),
+                        "Unexpected underwater reflection origin: "+label)
+                record["reflection_origin"] = origin
         elif current == "clip" and not compute:
             body = outputs[-1].read_text(encoding="utf8")
             underwater = label in ("ultra-resolve", "aurora-resolve")
@@ -956,6 +962,8 @@ def main(runner_type=Runner, compute_driver=None):
                        help="Inspect local and persistent impact lights and the bypass paths")
     focus.add_argument("--foam-history", action="store_true",
                        help="Compare animated foam and ripple history routes with the pre-foam-mask revision")
+    focus.add_argument("--water-tir", dest="water_current", action="store_const", const="tir",
+                       help="Compare underwater reflection origins while preserving the sky window")
     focus.add_argument("--water-window", dest="water_current", action="store_const", const="window",
                        help="Check the submerged sky path from SKY_BASIC to resolve, with and without tiles")
     focus.add_argument("--water-clip", dest="water_current", action="store_const", const="clip",
@@ -999,7 +1007,7 @@ def main(runner_type=Runner, compute_driver=None):
     require(args.expected_digest in (None, before), "Candidate shader digest differs from requested revision")
     with tempfile.TemporaryDirectory(dir=ROOT.parent,prefix="aurora-iris-transform-") as tmp:
         work=Path(tmp)
-        cp,iris=prepare_java(work,args.iris_jar,water_window=args.water_current=="window")
+        cp,iris=prepare_java(work,args.iris_jar,water_window=args.water_current in ("window", "tir"))
         baseline,tree=archived_tree(work,args.reference)
         runner=runner_type(work,args.cxx)
         binary=compute_driver
@@ -1031,11 +1039,13 @@ def main(runner_type=Runner, compute_driver=None):
         info["changed_shore_fragments"] = compare_shore(info["reference"], info["candidate"], args.shore)
     if args.foam_history:
         info["changed_foam_history_fragments"] = compare_foam_history(info["reference"], info["candidate"])
-    if args.water_current == "window":
+    if args.water_current in ("window", "tir"):
         info["scope"] += " Sky checks use patchVanilla on both SKY_BASIC vertex layouts."
-        info["changed_window_fragments"] = compare_filters(info["reference"], info["candidate"],
-                                                           WINDOW_CHANGED, count=35)
-        for key, labels in (("reference", set()), ("candidate", WINDOW_CHANGED)):
+        tir = args.water_current == "tir"
+        changed = TIR_RESOLVES if tir else WINDOW_CHANGED
+        info[f"changed_{args.water_current}_fragments"] = compare_filters(
+            info["reference"], info["candidate"], changed, count=35)
+        for key, labels in (("reference", WINDOW_CHANGED if tir else set()), ("candidate", WINDOW_CHANGED)):
             rows = info[key]["linked"]
             hits = {r["case"] for r in rows if r["patch"] != "compute" and r["window_symbols"]}
             require(hits == labels, "Sky evidence path changed")

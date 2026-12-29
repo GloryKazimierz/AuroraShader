@@ -1,0 +1,346 @@
+{
+  "ok": true,
+  "scope": "Near-plane internal reflections on a finite pool. Production composite1,\nsynthetic data, no Minecraft runtime or claims about off-screen receivers.\n",
+  "baseline_sha256": "17ee31081bb542e5852006e290f8b93e595570896f73a283402c758399dd07cc",
+  "shader_sha256": "42995e1f9c2f86fb048f757c00f1596e2800432a8a2826111d1fea9413b3bcc2",
+  "graphics": {
+    "vendor": "Intel",
+    "renderer": "Intel(R) Iris(R) Xe Graphics",
+    "version": "3.3.0 - Build 31.0.101.3962",
+    "glsl_version": "3.30 - Build 31.0.101.3962",
+    "major": 3,
+    "minor": 3,
+    "profile_mask": 2,
+    "profile": "compatibility",
+    "max_texture_size": 16384,
+    "max_texture_units": 32,
+    "max_draw_buffers": 8,
+    "max_color_attachments": 8
+  },
+  "settings": {
+    "WATER_OPTICS": 1,
+    "WATER_UNDERWATER": 1,
+    "WATER_SCREEN_REFLECTIONS": 1,
+    "WATER_REFLECTION_STEPS": 128,
+    "WATER_TRACE_TILES": 0,
+    "WATER_REFLECTION_STRENGTH": 1.0,
+    "WATER_FOAM": 0,
+    "WATER_REFRACTION": 0,
+    "WATER_CELESTIAL_GLINT": 0,
+    "WATER_BODY": 0,
+    "WATER_CLARITY": 1.0,
+    "WATER_NEARCLIP": 0
+  },
+  "probe": [
+    48,
+    30
+  ],
+  "probe_pitch": -20.0,
+  "max_error": 5.545234524895193e-07,
+  "compared_samples": 288,
+  "camera_sweep": [
+    {
+      "depth_m": 0.0499,
+      "immersion_m": 0.014868805381143829,
+      "recovered_row30": 0,
+      "recovered_frame": 0,
+      "max_error": 0.0,
+      "before": [
+        0.64990234375,
+        0.219970703125,
+        0.08001708984375,
+        0.375
+      ],
+      "after": [
+        0.64990234375,
+        0.219970703125,
+        0.08001708984375,
+        0.375
+      ]
+    },
+    {
+      "depth_m": 0.05005,
+      "immersion_m": 0.014913501188902778,
+      "recovered_row30": 0,
+      "recovered_frame": 0,
+      "max_error": 0.0,
+      "before": [
+        0.03999999910593033,
+        0.12999999523162842,
+        0.17000000178813934,
+        0.375
+      ],
+      "after": [
+        0.03999999910593033,
+        0.12999999523162842,
+        0.17000000178813934,
+        0.375
+      ]
+    },
+    {
+      "depth_m": 0.0505,
+      "immersion_m": 0.015047588612179627,
+      "recovered_row30": 76,
+      "recovered_frame": 76,
+      "max_error": 9.691098978859003e-09,
+      "before": [
+        0.03999999910593033,
+        0.12999999523162842,
+        0.17000000178813934,
+        0.375
+      ],
+      "after": [
+        0.03996621072292328,
+        0.1300060898065567,
+        0.16976600885391235,
+        0.375
+      ]
+    },
+    {
+      "depth_m": 0.051,
+      "immersion_m": 0.01519657463804279,
+      "recovered_row30": 76,
+      "recovered_frame": 76,
+      "max_error": 8.60924739831681e-09,
+      "before": [
+        0.03999999910593033,
+        0.12999999523162842,
+        0.17000000178813934,
+        0.375
+      ],
+      "after": [
+        0.03986746445298195,
+        0.13002383708953857,
+        0.16908231377601624,
+        0.375
+      ]
+    },
+    {
+      "depth_m": 0.052,
+      "immersion_m": 0.01549454668976912,
+      "recovered_row30": 76,
+      "recovered_frame": 76,
+      "max_error": 1.98702610199053e-08,
+      "before": [
+        0.03999999910593033,
+        0.12999999523162842,
+        0.17000000178813934,
+        0.375
+      ],
+      "after": [
+        0.03949085995554924,
+        0.13009127974510193,
+        0.16647547483444214,
+        0.375
+      ]
+    },
+    {
+      "depth_m": 0.053,
+      "immersion_m": 0.01579251874149545,
+      "recovered_row30": 76,
+      "recovered_frame": 76,
+      "max_error": 4.217898058600511e-08,
+      "before": [
+        0.03999999910593033,
+        0.12999999523162842,
+        0.17000000178813934,
+        0.375
+      ],
+      "after": [
+        0.038901686668395996,
+        0.13019628822803497,
+        0.16239877045154572,
+        0.375
+      ]
+    },
+    {
+      "depth_m": 0.0535,
+      "immersion_m": 0.015941504767358613,
+      "recovered_row30": 76,
+      "recovered_frame": 76,
+      "max_error": 3.44824175324554e-08,
+      "before": [
+        0.03999999910593033,
+        0.12999999523162842,
+        0.17000000178813934,
+        0.375
+      ],
+      "after": [
+        0.038537219166755676,
+        0.13026095926761627,
+        0.1598777025938034,
+        0.375
+      ]
+    },
+    {
+      "depth_m": 0.05353,
+      "immersion_m": 0.015950443928910405,
+      "recovered_row30": 0,
+      "recovered_frame": 0,
+      "max_error": 3.100209680639843e-08,
+      "before": [
+        0.03851398825645447,
+        0.13026507198810577,
+        0.15971706807613373,
+        0.375
+      ],
+      "after": [
+        0.03851398825645447,
+        0.13026507198810577,
+        0.15971706807613373,
+        0.375
+      ]
+    },
+    {
+      "depth_m": 0.054,
+      "immersion_m": 0.01609049079322178,
+      "recovered_row30": 0,
+      "recovered_frame": 0,
+      "max_error": 1.2295769791226263e-08,
+      "before": [
+        0.03813168779015541,
+        0.1303340047597885,
+        0.15706941485404968,
+        0.375
+      ],
+      "after": [
+        0.03813168779015541,
+        0.1303340047597885,
+        0.15706941485404968,
+        0.375
+      ]
+    },
+    {
+      "depth_m": 0.05875,
+      "immersion_m": 0.01750585803892184,
+      "recovered_row30": 0,
+      "recovered_frame": 74,
+      "max_error": 2.533459686482331e-07,
+      "before": [
+        0.032979387789964676,
+        0.13128329813480377,
+        0.12132623046636581,
+        0.375
+      ],
+      "after": [
+        0.032979387789964676,
+        0.13128329813480377,
+        0.12132623046636581,
+        0.375
+      ]
+    },
+    {
+      "depth_m": 0.0675,
+      "immersion_m": 0.020113113491527224,
+      "recovered_row30": 0,
+      "recovered_frame": 70,
+      "max_error": 5.545234524895193e-07,
+      "before": [
+        0.025999465957283974,
+        0.13266246020793915,
+        0.07262622565031052,
+        0.375
+      ],
+      "after": [
+        0.025999465957283974,
+        0.13266246020793915,
+        0.07262622565031052,
+        0.375
+      ]
+    },
+    {
+      "depth_m": 0.068,
+      "immersion_m": 0.02026209951739039,
+      "recovered_row30": 0,
+      "recovered_frame": 70,
+      "max_error": 3.1065018310516557e-07,
+      "before": [
+        0.02600168250501156,
+        0.132667675614357,
+        0.0726248025894165,
+        0.375
+      ],
+      "after": [
+        0.02600168250501156,
+        0.132667675614357,
+        0.0726248025894165,
+        0.375
+      ]
+    }
+  ],
+  "jump": {
+    "before": 0.010282933712005615,
+    "after": 0.00016063451766967773
+  },
+  "guards": [
+    "surface",
+    "receiver",
+    "late layer",
+    "footprint",
+    "zero strength",
+    "disabled",
+    "ray switch"
+  ],
+  "other_views": [
+    {
+      "pitch": -5.0,
+      "immersion_m": 0.04,
+      "recovered": 82
+    },
+    {
+      "pitch": -5.0,
+      "immersion_m": 0.03,
+      "recovered": 0
+    },
+    {
+      "pitch": -20.0,
+      "immersion_m": 0.028,
+      "recovered": 0
+    },
+    {
+      "pitch": -30.0,
+      "immersion_m": 0.032,
+      "recovered": 0
+    },
+    {
+      "pitch": -10.0,
+      "immersion_m": 0.017,
+      "recovered": 0
+    }
+  ],
+  "transmission_frames_identical": 2,
+  "horizon": [
+    {
+      "pitch": -20.0,
+      "horizon": 40.70590500696305,
+      "rows": [
+        {
+          "source_row": 62,
+          "projected": 40.843705610915904,
+          "sample": 40.5,
+          "present": false
+        },
+        {
+          "source_row": 63,
+          "projected": 40.8508405663966,
+          "sample": 40.5,
+          "present": false
+        }
+      ],
+      "recovered": 0
+    },
+    {
+      "pitch": -19.5,
+      "horizon": 41.33641135803533,
+      "rows": [
+        {
+          "source_row": 63,
+          "projected": 41.476473763383964,
+          "sample": 41.5,
+          "present": true
+        }
+      ],
+      "recovered": 96
+    }
+  ]
+}

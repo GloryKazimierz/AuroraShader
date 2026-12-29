@@ -49,6 +49,10 @@ Snell’s law maps a small underwater angle to a wider angle in air. A real sky 
 
 [GPU timer queries](validation/WATER_WINDOW_COST.json) cover 64 resolve samples per revision and 50 tile samples. Timed readbacks matched untimed results. These medians exclude the early sky and deferred work, driver compilation, uploads and all other frame passes. The difference is specific to this fixture and device. Individual timing distributions overlap. It cannot predict game FPS.
 
+本页的数据对应 `9cb6d45`。后续的[近水面全内反射修正](WATER_INTERNAL_EDGE.md)单独验证了同一斜视场景中恢复的 82 个像素。天空透射图保持一致。
+
+The figures on this page were recorded at `9cb6d45`. Use that revision for the original sky comparison. The later [internal reflection fix](WATER_INTERNAL_EDGE.md) checks the recovered grazing rays separately and retains the same sky gallery.
+
 ## 复现方法 · Reproduction
 
 Use a fresh output location. Extract the `shaders` directory from Git revision `0689ff4` into a separate reference folder. The Windows examples assume a MinGW compiler on PATH and Python with native Windows support. The MSVC adapter also supports `window` and `window-cost`.

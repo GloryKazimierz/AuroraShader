@@ -155,6 +155,18 @@ bool waterUnderwaterTrace(vec3 origin,vec3 direction,vec3 surface,vec3 up,bool i
     radiance=waterReceiverColor(hitPixel,size,hitView,hitRGB,surface,up,inWater);
     confidence=hitConfidence;return true;
 }
+// Bias only as far into the water as the clipped view allows. A visible
+// exit can sit less than one centimetre from the near plane. Moving it
+// behind the trace guard would silently erase a valid internal reflection.
+vec3 waterReflectionOrigin(vec3 surface, vec3 up, float nearDepth, bool internal) {
+    vec3 origin = surface - up * .01;
+    float nearZ = -nearDepth - max(.0001, nearDepth * .0001);
+    if (!internal || up.z >= 0.0 || origin.z < nearZ) return origin;
+    // Preserve the trace's own test, including for a surface already inside
+    // its guard band. One extra micrometre keeps rounding off the boundary.
+    float room = max(0.0, nearZ - surface.z - .000001);
+    return surface - up * min(.01, room / -up.z);
+}
 vec3 resolveWaterUnderwater(vec3 nativeScene,ivec2 pixel,ivec2 size) {
     if(!waterMediumFinite(blindness)||!waterMediumFinite(darknessFactor)
        ||blindness>0.0||darknessFactor>0.0)return nativeScene;
@@ -197,7 +209,8 @@ vec3 resolveWaterUnderwater(vec3 nativeScene,ivec2 pixel,ivec2 size) {
         }
     }
     if(strength>0.0){
-        reflectedHit=waterUnderwaterTrace(surface-up*.01,scatter.reflected,surface,up,true,pixel,size,
+        vec3 origin = waterReflectionOrigin(surface,up,nearDepth,scatter.totalInternalReflection);
+        reflectedHit=waterUnderwaterTrace(origin,scatter.reflected,surface,up,true,pixel,size,
                                           source,path,share,confidence);
         if(reflectedHit){
             // No unknown light-entry leg is invented for a below-water receiver.
