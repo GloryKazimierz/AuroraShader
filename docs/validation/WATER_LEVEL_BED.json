@@ -1,0 +1,190 @@
+{
+  "scope": "Measure grazing-angle water over a flat shelf, steps and a reflected window.\n\nSynthetic driver draws. A small viewport uses the centre pixel spacing of a\n70 degree vertical camera. No Iris scheduling, gameplay or frame-rate claim.\n",
+  "graphics": {
+    "vendor": "Intel",
+    "renderer": "Intel(R) Iris(R) Xe Graphics",
+    "version": "3.3.0 - Build 31.0.101.3962",
+    "glsl_version": "3.30 - Build 31.0.101.3962",
+    "major": 3,
+    "minor": 3,
+    "profile_mask": 2,
+    "profile": "compatibility",
+    "max_texture_size": 16384,
+    "max_texture_units": 32,
+    "max_draw_buffers": 8,
+    "max_color_attachments": 8
+  },
+  "baseline_sha256": "1795e590f4b729820ddc80c5cd15e16a0069fe4b2368c0b0571fe58ab8c2c94d",
+  "shader_sha256": "9ab3397d4713ffd1267be1981e07a4b593b9d1229a22a37d2b871dd429e59662",
+  "before": {
+    "digest": "1795e590f4b729820ddc80c5cd15e16a0069fe4b2368c0b0571fe58ab8c2c94d",
+    "rows": [
+      {
+        "lines": 720,
+        "eye_m": 2.0,
+        "depth_m": 0.1,
+        "pitch": 5.0,
+        "expected": 0.6976679817241301,
+        "measured": 0.0
+      },
+      {
+        "lines": 1080,
+        "eye_m": 2.0,
+        "depth_m": 0.1,
+        "pitch": 5.0,
+        "expected": 0.6976679817241301,
+        "measured": 0.25459063053131104
+      },
+      {
+        "lines": 2160,
+        "eye_m": 2.0,
+        "depth_m": 0.1,
+        "pitch": 5.0,
+        "expected": 0.6976679817241301,
+        "measured": 0.6976680755615234
+      },
+      {
+        "lines": 720,
+        "eye_m": 4.0,
+        "depth_m": 0.89,
+        "pitch": 5.0,
+        "expected": 0.6976679817241301,
+        "measured": 0.024379611015319824
+      },
+      {
+        "lines": 1080,
+        "eye_m": 4.0,
+        "depth_m": 0.89,
+        "pitch": 5.0,
+        "expected": 0.6976679817241301,
+        "measured": 0.4070250988006592
+      },
+      {
+        "lines": 2160,
+        "eye_m": 4.0,
+        "depth_m": 0.89,
+        "pitch": 5.0,
+        "expected": 0.6976679817241301,
+        "measured": 0.6976680755615234
+      },
+      {
+        "eye_m": 4.0,
+        "depth_m": 0.1,
+        "pitch": 3.0,
+        "measured": 0.0
+      },
+      {
+        "eye_m": 2.0,
+        "depth_m": 0.1,
+        "pitch": 1.5,
+        "measured": 0.0
+      },
+      {
+        "eye_m": 2.0,
+        "depth_m": 0.1,
+        "pitch": 15.0,
+        "measured": 1.0
+      }
+    ],
+    "controls": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    "band_samples": 1520,
+    "reflection_count": 0,
+    "reflected_red_mean": 0.0
+  },
+  "after": {
+    "digest": "9ab3397d4713ffd1267be1981e07a4b593b9d1229a22a37d2b871dd429e59662",
+    "rows": [
+      {
+        "lines": 720,
+        "eye_m": 2.0,
+        "depth_m": 0.1,
+        "pitch": 5.0,
+        "expected": 0.6976679817241301,
+        "measured": 0.6976680755615234
+      },
+      {
+        "lines": 1080,
+        "eye_m": 2.0,
+        "depth_m": 0.1,
+        "pitch": 5.0,
+        "expected": 0.6976679817241301,
+        "measured": 0.6976680755615234
+      },
+      {
+        "lines": 2160,
+        "eye_m": 2.0,
+        "depth_m": 0.1,
+        "pitch": 5.0,
+        "expected": 0.6976679817241301,
+        "measured": 0.6976680755615234
+      },
+      {
+        "lines": 720,
+        "eye_m": 4.0,
+        "depth_m": 0.89,
+        "pitch": 5.0,
+        "expected": 0.6976679817241301,
+        "measured": 0.6976680755615234
+      },
+      {
+        "lines": 1080,
+        "eye_m": 4.0,
+        "depth_m": 0.89,
+        "pitch": 5.0,
+        "expected": 0.6976679817241301,
+        "measured": 0.6976680755615234
+      },
+      {
+        "lines": 2160,
+        "eye_m": 4.0,
+        "depth_m": 0.89,
+        "pitch": 5.0,
+        "expected": 0.6976679817241301,
+        "measured": 0.6976680755615234
+      },
+      {
+        "eye_m": 4.0,
+        "depth_m": 0.1,
+        "pitch": 3.0,
+        "measured": 0.0
+      },
+      {
+        "eye_m": 2.0,
+        "depth_m": 0.1,
+        "pitch": 1.5,
+        "measured": 0.0
+      },
+      {
+        "eye_m": 2.0,
+        "depth_m": 0.1,
+        "pitch": 15.0,
+        "measured": 1.0
+      }
+    ],
+    "controls": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    "band_samples": 1520,
+    "reflection_count": 1520,
+    "reflected_red_mean": 0.24296172205971456
+  },
+  "ok": true
+}

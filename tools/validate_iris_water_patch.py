@@ -568,11 +568,13 @@ SSR_RESOLVE = {"ultra-resolve", "aurora-resolve", "no-images-aurora-resolve",
 SSR_FILTER_ONLY = {"coastal-resolve", "ssr-off"}
 
 
-def compare_ssr(reference, candidate, cache=False):
+def compare_ssr(reference, candidate, cache=False, level=False):
     old = {item["case"]: item["output_sha256"] for item in reference["linked"]}
     new = {item["case"]: item["output_sha256"] for item in candidate["linked"]}
     active = SSR_CAPTURE | SSR_RESOLVE
-    if not cache:
+    if level:
+        active = SSR_RESOLVE | SSR_FILTER_ONLY
+    elif not cache:
         active = active | SSR_FILTER_ONLY
     require(len(new) == 27 and new.keys() == old.keys() and active <= new.keys(),
             "SSR matrix incomplete")
@@ -638,7 +640,7 @@ def validate_tree(location,tree,runner,cp,compiler,binary,footprint=False,worker
         matrix = glow_cases
     elif foam_history:
         matrix = foam_history_cases
-    elif current in ("ssr", "cache"):
+    elif current in ("ssr", "cache", "level"):
         matrix = ssr_cases
     elif current:
         matrix = slope_cases if current == "slope" else current_cases
@@ -673,12 +675,17 @@ def validate_tree(location,tree,runner,cp,compiler,binary,footprint=False,worker
             require(bool(re.search(r"\bfloat\s+stirred\s*=", body)) == active,
                     "Wrong transformed waterfall emission path: "+label)
             record["waterfall_glow"] = active
-        elif current in ("ssr", "cache") and not compute:
+        elif current in ("ssr", "cache", "level") and not compute:
             code = outputs[-1].read_text(encoding="utf8")
             candidate = location.name == "candidate"
-            improved = candidate or current == "cache"
+            improved = candidate or current in ("cache", "level")
             reach = improved and label in SSR_CAPTURE | SSR_RESOLVE
             fade = improved and label in SSR_RESOLVE
+            if current == "level":
+                level = candidate and label in SSR_RESOLVE | SSR_FILTER_ONLY
+                require(("levelBed" in code) == level and ("haveSegmentEnd" in code) == reach,
+                        "Unexpected shallow-bed correction or endpoint cache: "+label)
+                record["level_bed"] = level
             if current == "cache":
                 reuse = candidate and reach
                 require(("haveSegmentEnd" in code) == reuse, "Wrong endpoint reuse: "+label)
@@ -830,6 +837,8 @@ def main(runner_type=Runner, compute_driver=None):
                        help="Inspect local and persistent impact lights and the bypass paths")
     focus.add_argument("--foam-history", action="store_true",
                        help="Compare animated foam and ripple history routes with the pre-foam-mask revision")
+    focus.add_argument("--level-bed", dest="water_current", action="store_const", const="level",
+                       help="Check grazing-angle bed continuity across the reflection matrix")
     focus.add_argument("--water-cache", dest="water_current", action="store_const", const="cache",
                        help="Check shared traversal endpoints against the pixel-reach revision")
     focus.add_argument("--water-ssr", dest="water_current", action="store_const", const="ssr",
@@ -897,9 +906,9 @@ def main(runner_type=Runner, compute_driver=None):
         info["changed_foam_history_fragments"] = compare_foam_history(info["reference"], info["candidate"])
     if args.water_current == "glow":
         info["changed_glow_fragments"] = compare_glow(info["reference"], info["candidate"])
-    elif args.water_current in ("ssr", "cache"):
+    elif args.water_current in ("ssr", "cache", "level"):
         info["changed_ssr_fragments"] = compare_ssr(info["reference"], info["candidate"],
-                                                    args.water_current == "cache")
+                                                    args.water_current == "cache", args.water_current == "level")
     elif args.water_current:
         info["changed_current_fragments"] = compare_current(info["reference"], info["candidate"], args.water_current=="slope")
     if args.fft_footprint:

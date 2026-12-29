@@ -108,7 +108,10 @@ def run(library, suite):
     class Timer(Local,ray_cost.CaptureTimer):
         pass
 
-    if suite == "glow-replay":
+    if suite == "level":
+        import validate_gpu_water_level_bed
+        validate_gpu_water_level_bed.main(sequence=Draw)
+    elif suite == "glow-replay":
         import render_waterfall_glow
         render_waterfall_glow.main(sequence=Draw)
     elif suite == "glow":
@@ -153,7 +156,7 @@ def main():
     parser.add_argument("headers",type=Path)
     parser.add_argument("suite",choices=("probe","rays","edges","matrix","iris","resolve","cost",
                                          "currents","stream","capture","rapids","chute","foam",
-                                         "foam-strip","foam-cost","glow","glow-replay"))
+                                         "foam-strip","foam-cost","glow","glow-replay","level"))
     parser.add_argument("options",nargs=argparse.REMAINDER)
     args = parser.parse_args()
     cl = shutil.which("cl.exe")

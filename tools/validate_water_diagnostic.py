@@ -79,6 +79,13 @@ REFLECTION_STAGES = {
 }
 
 
+PRE_LEVEL = 'a9363da14d21e182861b4123ca8c15c18a978787'
+LEVEL_STAGES = {
+    "509a56be8a8d1a2684a02219f7fbdceaccea7e637cd4aa885d8ac24156c3592b": "037e736fcb36100aee546f35c43b4aa3263100fe10137458b6e196b3e21acb89",
+    "6fec0b8a6538403704f609f66b5dcc295583ea696b8968aa9ebe0e7f177809ff": "c7410db4f4312535a94a21f51c0535f64e5fd8b839f73d7f603c4454d9b9535c"
+}
+
+
 PRE_ENDPOINT = 'd8a9aebcc944621c4ddfaf8cbcd0e0a02d7b735b'
 ENDPOINT_STAGES = {
     "f82e6a30331e7b325fa5c1eb0ad5c2c7df79d7fd4c5ac829659acb80619d3e8b": "509a56be8a8d1a2684a02219f7fbdceaccea7e637cd4aa885d8ac24156c3592b",
@@ -102,7 +109,7 @@ RAPID_CAPTURES = {
 }
 
 
-@lru_cache(maxsize=8+len(FOAM_STAGES))
+@lru_cache(maxsize=9+len(FOAM_STAGES))
 def archived_fft(revision):
     data=subprocess.check_output(['git','-C',str(ROOT),'archive','--format=zip',revision,'shaders'])
     with ZipFile(BytesIO(data)) as tree:
@@ -131,6 +138,7 @@ def diagnostic_tests():
     from validate_settings_profiles import option_definitions,parse_properties,load_profiles
     fixture=json.loads((ROOT/'tools/fixtures/water_diagnostic_baseline.json').read_text(encoding='utf-8'))
     checked=set()
+    verified_LEVEL=set()
     shore_checked=set()
     currents_checked=set()
     endpoint_checked=set()
@@ -146,6 +154,12 @@ def diagnostic_tests():
         name=case['program']
         source=expand(SHADERS/name)
         live=stage_fingerprint(source,options,legacy_program=name)
+        if name=='composite1.fsh':
+            previous=stage_fingerprint(archived_fft(PRE_LEVEL)[name],options,name)
+            require(LEVEL_STAGES.get(previous,previous)==live,'Unexpected LEVEL resolve '+str(options))
+            if previous in LEVEL_STAGES:
+                verified_LEVEL.add(previous)
+            live=previous
         if name=='gbuffers_water.fsh' and options.get('WATER_FLOW'):
             previous=stage_fingerprint(archived_fft(PRE_RAPIDS)[name],options,name)
             require(RAPID_CAPTURES.get(previous,previous)==live,'Unexpected steep current '+str(options))
@@ -196,6 +210,7 @@ def diagnostic_tests():
             checked.add(name)
             live=stage_fingerprint(archived_fft(PRE_CENTER)[name],options,name)
         require(live==case['sha256'],'Diagnostic changed normal/legacy stage '+name+str(case['options']))
+    require(verified_LEVEL==set(LEVEL_STAGES),'Missing LEVEL signatures')
     require(shore_checked=={(rev,sig) for rev,table in FOAM_STAGES for sig in table},
             'Missing historical foam resolve signatures')
     require(slope_checked==set(SLOPE_STAGES),'Missing slope capture or highlight signatures')

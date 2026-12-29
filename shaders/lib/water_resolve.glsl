@@ -143,14 +143,30 @@ vec3 resolveWaterOptics(vec3 nativeScene, ivec2 pixel, ivec2 size) {
                      * smoothstep(0.65, 0.90, normalUp) * smoothstep(0.03, 0.12, eyeUp)
                      * smoothstep(0.001, 0.03, drop) * (1.0 - smoothstep(48.0, 64.0, viewMeters));
     const ivec2 neighbors[4] = ivec2[4](ivec2(-1,0), ivec2(1,0), ivec2(0,-1), ivec2(0,1));
+    // At grazing incidence a level bed can move a metre in view Z per pixel.
+    // Keep the ordinary discontinuity test, but also measure world height over
+    // the entire cross. One real step vetoes the alternate interpretation.
+    float pathConfidence = confidence;
+    float heightSpread = 0.0;
+    float maxSpanSquared = 0.0;
     for (int index = 0; index < 4; ++index) {
         ivec2 neighbor = pixel + neighbors[index];
         if (any(lessThan(neighbor, ivec2(0))) || any(greaterThanEqual(neighbor, size))) return nativeScene;
         vec3 neighborSource, neighborView;
         if (!waterResolveSnapshot(neighbor, size, neighborSource, neighborView)) return nativeScene;
+        vec3 offset = neighborView - bottomView;
+        heightSpread = max(heightSpread, abs(dot(offset, up)));
+        maxSpanSquared = max(maxSpanSquared, dot(offset, offset));
         float difference = abs(neighborView.z - bottomView.z);
         confidence *= 1.0 - smoothstep(max(0.25, viewMeters * 0.05), max(0.5, viewMeters * 0.15), difference);
     }
+    // Fade out past the low-angle band, across sparse samples or when the
+    // reconstructed heights disagree by millimetres. Never override path,
+    // ownership, depth pairing or screen-edge restrictions.
+    float levelBed = (1.0 - smoothstep(0.12, 0.18, eyeUp))
+                   * (1.0 - smoothstep(0.002, 0.008, heightSpread))
+                   * (1.0 - smoothstep(2.25, 9.0, maxSpanSquared));
+    confidence = mix(confidence, pathConfidence, levelBed);
     if (confidence <= 0.0) return nativeScene;
 #ifdef AURORA_WATER_DIAGNOSTIC_ACTIVE
     waterDiagnosticPath=viewMeters;waterDiagnosticPathKind=1;
