@@ -6,6 +6,7 @@ Example on Windows:
 import argparse
 from concurrent.futures import ThreadPoolExecutor
 from copy import copy
+from functools import partial
 from hashlib import sha256
 from io import BytesIO
 import json
@@ -593,7 +594,16 @@ WINDOW_CHANGED = {f"{prefix}-{suffix}" for prefix in ("high", "aurora", "ultra",
 TIR_RESOLVES = {"high-resolve", "aurora-resolve", "ultra-resolve", "untiled-resolve"}
 
 
-def window_cases(tree):
+HORIZON_CAPTURES = {"high-water", "aurora-water", "ultra-water", "untiled-water"}
+HORIZON_MARKERS = {"WATER_GRAZING_EXIT", "waterFootprintSample"}
+WINDOW_CHECKS = {
+    "window": (WINDOW_CHANGED, 35),
+    "tir": (TIR_RESOLVES, 35),
+    "horizon": (HORIZON_CAPTURES | TIR_RESOLVES, 40),
+}
+
+
+def window_cases(tree, *, include_water=False):
     # Retain all clip cases, including the unchanged FFT, water and final programs.
     seen = set()
     for item in optical_filter_cases(tree):
@@ -610,6 +620,9 @@ def window_cases(tree):
             ("coastal", dict(profiles["WATER_MEDIUM"], **capabilities)),
             ("untiled", dict(high, WATER_TRACE_TILES=0)),
             ("disabled", dict(high, WATER_UNDERWATER=0))):
+        # Ultra already has a Sodium capture in the clip matrix.
+        if include_water and prefix+"-water" not in seen:
+            yield prefix+"-water", "gbuffers_water", "GBUFFERS_AND_SHADOW", "sodium", settings
         for program, (suffix, stage, kind, _) in WINDOW_STAGES.items():
             label = f"{prefix}-{suffix}"
             if label not in seen:
@@ -716,8 +729,8 @@ def validate_tree(location,tree,runner,cp,compiler,binary,footprint=False,worker
     matrix = shore_cases if shore else footprint_cases if footprint else cases
     if shore == "clock":
         matrix = clock_cases
-    if current in ("window", "tir"):
-        matrix = window_cases
+    if current in WINDOW_CHECKS:
+        matrix = partial(window_cases, include_water=current == "horizon")
     elif current in ("filters", "pool", "clip"):
         matrix = optical_filter_cases
     elif current == "glow":
@@ -754,18 +767,28 @@ def validate_tree(location,tree,runner,cp,compiler,binary,footprint=False,worker
             native_pairs.append(" ".join(map(quote, (label,*outputs))))
         record = dict(case=label, entry=program, patch=kind,
                       output_sha256={out.suffix[1:]: sha256(out.read_bytes()).hexdigest() for out in outputs})
-        if current in ("window", "tir") and not compute:
+        if current in WINDOW_CHECKS and not compute:
             body = outputs[-1].read_text(encoding="utf8")
-            active = (current == "tir" or location.name == "candidate") and label in WINDOW_CHANGED
+            candidate = location.name == "candidate"
+            active = (current != "window" or candidate) and label in WINDOW_CHANGED
             expected = {WINDOW_STAGES[program][3]} if active else set()
             markers = {tag for *_, tag in WINDOW_STAGES.values() if tag in body}
             require(markers == expected, f"Unexpected sky window markers in {label}: {markers} vs {expected}")
             record["window_symbols"] = sorted(markers)
-            if current == "tir":
+            if current != "window":
                 origin = "waterReflectionOrigin" in body
-                require(origin == (location.name == "candidate" and label in TIR_RESOLVES),
+                require(origin == ((current != "tir" or candidate) and label in TIR_RESOLVES),
                         "Unexpected underwater reflection origin: "+label)
                 record["reflection_origin"] = origin
+            if current == "horizon":
+                expected = set()
+                if candidate and label in HORIZON_CAPTURES:
+                    expected = {"WATER_GRAZING_EXIT"}
+                if candidate and label in TIR_RESOLVES:
+                    expected = HORIZON_MARKERS
+                markers = {tag for tag in HORIZON_MARKERS if tag in body}
+                require(markers == expected, f"Unexpected grazing exit markers in {label}: {markers} vs {expected}")
+                record["horizon_symbols"] = sorted(markers)
         elif current == "clip" and not compute:
             body = outputs[-1].read_text(encoding="utf8")
             underwater = label in ("ultra-resolve", "aurora-resolve")
@@ -962,6 +985,8 @@ def main(runner_type=Runner, compute_driver=None):
                        help="Inspect local and persistent impact lights and the bypass paths")
     focus.add_argument("--foam-history", action="store_true",
                        help="Compare animated foam and ripple history routes with the pre-foam-mask revision")
+    focus.add_argument("--water-horizon", dest="water_current", action="store_const", const="horizon",
+                       help="Compare grazing exit capture and underwater reflection footprints")
     focus.add_argument("--water-tir", dest="water_current", action="store_const", const="tir",
                        help="Compare underwater reflection origins while preserving the sky window")
     focus.add_argument("--water-window", dest="water_current", action="store_const", const="window",
@@ -1007,7 +1032,7 @@ def main(runner_type=Runner, compute_driver=None):
     require(args.expected_digest in (None, before), "Candidate shader digest differs from requested revision")
     with tempfile.TemporaryDirectory(dir=ROOT.parent,prefix="aurora-iris-transform-") as tmp:
         work=Path(tmp)
-        cp,iris=prepare_java(work,args.iris_jar,water_window=args.water_current in ("window", "tir"))
+        cp,iris=prepare_java(work,args.iris_jar,water_window=args.water_current in WINDOW_CHECKS)
         baseline,tree=archived_tree(work,args.reference)
         runner=runner_type(work,args.cxx)
         binary=compute_driver
@@ -1039,16 +1064,20 @@ def main(runner_type=Runner, compute_driver=None):
         info["changed_shore_fragments"] = compare_shore(info["reference"], info["candidate"], args.shore)
     if args.foam_history:
         info["changed_foam_history_fragments"] = compare_foam_history(info["reference"], info["candidate"])
-    if args.water_current in ("window", "tir"):
+    if args.water_current in WINDOW_CHECKS:
         info["scope"] += " Sky checks use patchVanilla on both SKY_BASIC vertex layouts."
-        tir = args.water_current == "tir"
-        changed = TIR_RESOLVES if tir else WINDOW_CHANGED
+        changed, count = WINDOW_CHECKS[args.water_current]
         info[f"changed_{args.water_current}_fragments"] = compare_filters(
-            info["reference"], info["candidate"], changed, count=35)
-        for key, labels in (("reference", WINDOW_CHANGED if tir else set()), ("candidate", WINDOW_CHANGED)):
+            info["reference"], info["candidate"], changed, count=count)
+        old_sky = set() if args.water_current == "window" else WINDOW_CHANGED
+        for key, labels in (("reference", old_sky), ("candidate", WINDOW_CHANGED)):
             rows = info[key]["linked"]
             hits = {r["case"] for r in rows if r["patch"] != "compute" and r["window_symbols"]}
             require(hits == labels, "Sky evidence path changed")
+            if args.water_current == "horizon":
+                captures = {r["case"] for r in rows if r["entry"] == "gbuffers_water" and r["patch"] == "sodium"}
+                require(captures == HORIZON_CAPTURES | {"disabled-water", "coastal-water"},
+                        "Missing grazing exit capture or bypass")
             layouts = {r["patch"] for r in rows if r["entry"] == "gbuffers_skybasic"}
             require(layouts == {"sky-basic", "sky-basic-color"}, "Missing SKY_BASIC layout")
     elif args.water_current == "clip":

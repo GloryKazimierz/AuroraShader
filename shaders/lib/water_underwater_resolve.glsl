@@ -3,24 +3,36 @@
 #include "/lib/water_underwater_settings.glsl"
 #ifdef AURORA_WATER_UNDERWATER_ACTIVE
 #include "/lib/water_interface_scatter.glsl"
+#include "/lib/water_exit_tags.glsl"
 #include "/lib/water_window_settings.glsl"
 #ifdef AURORA_WATER_WINDOW_ACTIVE
 #include "/lib/water_sky_transmission.glsl"
 #endif
 // An observed finite top exit, never a guessed infinite water plane. Byte alpha
 // identifies the exit while the independent red counter still rejects overlap.
-bool waterExitRecord(ivec2 pixel,ivec2 size,out vec3 position,out vec3 normal,out vec2 lights) {
+bool waterFootprintSample(ivec2 pixel,ivec2 size,bool allowGrazing,
+                          out vec3 position,out vec3 normal,out vec2 lights) {
     position=vec3(0);normal=vec3(0);lights=vec2(0);
     if(any(lessThan(pixel,ivec2(0)))||any(greaterThanEqual(pixel,size)))return false;
     vec4 owner=texelFetch(colortex8,pixel,0),surface=texelFetch(colortex7,pixel,0);
     float depth=texelFetch(depthtex0,pixel,0).r;
+    bool grazing = allowGrazing && abs(owner.a-WATER_GRAZING_EXIT)*255.0 <= .002;
     if(!waterTraceFinite4(owner)||!waterTraceFinite4(surface)||!waterMediumFinite(depth)
-       ||abs(owner.r*255.0-1.0)>.002||abs(owner.a*255.0-1.0)>.002
+       ||abs(owner.r*255.0-1.0)>.002||(!grazing && abs(owner.a*255.0-1.0)>.002)
        ||any(lessThan(owner.gb,vec2(0)))||any(greaterThan(owner.gb,vec2(1)))
        ||abs(dot(surface.xyz,surface.xyz)-1.0)>.001||surface.a<0.0||surface.a>=1.0
        ||depth<0.0||depth>=1.0||abs(depth-surface.a)>1.0/16777215.0)return false;
     if(!waterTraceUnproject(pixel,surface.a,size,position))return false;
+    if (grazing) {
+        vec3 vertical = celestialUnit(upPosition);
+        float facing = dot(surface.xyz,celestialUnit(position));
+        if (any(notEqual(owner.gb,vec2(0.0))) || dot(surface.xyz,vertical) <= .99999
+            || dot(position,vertical) <= 0.0 || !(facing > 1e-5 && facing <= .03001)) return false;
+    }
     normal=surface.xyz;lights=owner.gb;return true;
+}
+bool waterExitRecord(ivec2 pixel,ivec2 size,out vec3 position,out vec3 normal,out vec2 lights) {
+    return waterFootprintSample(pixel,size,false,position,normal,lights);
 }
 // Screen-sample certificate: the vertical projection of a reflected segment must
 // stay within the captured finite exit footprint. Check every crossed pixel, not
@@ -42,7 +54,7 @@ bool waterExitFootprint(vec3 start,vec3 finish,vec3 up,ivec2 size) {
         float leave=min(1.0,min(crossing.x,crossing.y));
         if(leave<=enter)return false;
         vec3 recorded,normal;vec2 lights;
-        if(!waterExitRecord(cell,size,recorded,normal,lights)||dot(normal,up)<.65
+        if(!waterFootprintSample(cell,size,true,recorded,normal,lights)||dot(normal,up)<.65
            ||abs(dot(recorded-start,up))>.015)return false;
         if(leave>=1.0)return true;
         for(int axis=0;axis<2;++axis)if(crossing[axis]<=leave)cell[axis]+=stepDirection[axis];

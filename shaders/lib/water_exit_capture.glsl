@@ -2,6 +2,7 @@
 #define AURORA_WATER_EXIT_CAPTURE_INCLUDED
 #include "/lib/water_underwater_settings.glsl"
 #ifdef AURORA_WATER_UNDERWATER_ACTIVE
+#include "/lib/water_exit_tags.glsl"
 // Reuses 7/8: byte1 in 8.a identifies an EXIT, while 8.r remains the exact
 // additive layer/blocker counter. M1/M3A/M5 continue to reject nonzero 8.a.
 void captureWaterExitSurface(vec3 viewPosition,vec3 normalView,vec2 lightmapUV,
@@ -24,7 +25,17 @@ void captureWaterExitSurface(vec3 viewPosition,vec3 normalView,vec2 lightmapUV,
     // reversed normal. Height evidence above excludes a real bottom face first.
     if(abs(dot(normal,up))<.95)return;
     if(dot(normal,up)<0.0)normal=-normal;
-    if(dot(normal,celestialUnit(-viewPosition))>=-.03)return;
+    float facing = dot(normal,celestialUnit(viewPosition));
+    if (facing <= .03) {
+        // A horizontal top can still prove coverage near the horizon.
+        // Preserve its geometric normal, without evaluating waves or
+        // exposing light levels usable by a second optical path.
+        if (facing > 1e-5 && dot(normal,up) > .99999 && dot(viewPosition,up) > 0.0) {
+            surface = vec4(normal,windowDepth);
+            ownership = vec4(1.0/255.0,0.0,0.0,WATER_GRAZING_EXIT);
+        }
+        return;
+    }
     normal=waterFilteredWaveNormal(normal,viewPosition,1.0,worldDx,worldDy);
     if(any(isnan(normal))||any(isinf(normal))||abs(dot(normal,normal)-1.0)>.001)return;
     vec2 levels=clamp((lightmapUV-vec2(.5/16.0))*(16.0/15.0),0.0,1.0);
