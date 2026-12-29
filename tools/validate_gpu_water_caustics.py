@@ -559,12 +559,26 @@ def analytic_refracted_sample(scene,x,y,ior):
     span=receiver_pixel_span(point,scene)
     gain,_=finite_area_truth(entry,2.,.08,max(.10,.5*span),ior)
     gain=1+(gain-1)*(1-smooth(.25,.5,span/(128/math.hypot(151,97))))
-    source=scene['textures']['colortex5'][ty][tx][:3];share=scene['textures']['colortex9'][ty][tx][0]
+    # Each texel keeps its own directional share and receiver radiance.
+    # Compute the full transported result per tap before interpolation.
     levels=scene['textures']['colortex8'][y][x]
-    radiance=analytical_transport(source,share,distance,2.,levels[1],levels[2],(0,0,0))
-    delta=tuple(c*share*(gain-1)*math.exp(-(distance+2.)*ext) for c,ext in zip(source,(.192,.075,.05)))
-    return dict(target=(tx,ty),point=point,distance=distance,share=share,gain=gain,
-                radiance=radiance,with_caustics=tuple(a+b for a,b in zip(radiance,delta)))
+    left,bottom=math.floor(px-.5),math.floor(py-.5)
+    fx,fy=px-.5-left,py-.5-bottom
+    taps=[];share=0.;radiance=[0.]*3;focused=[0.]*3
+    for j,wy in ((bottom,1.-fy),(bottom+1,fy)):
+        for i,wx in ((left,1.-fx),(left+1,fx)):
+            source=scene['textures']['colortex5'][j][i][:3]
+            q=scene['textures']['colortex9'][j][i][0]
+            weight=wx*wy
+            taps.append((i,j,weight,q))
+            share+=weight*q
+            base=analytical_transport(source,q,distance,2.,levels[1],levels[2],(0,0,0))
+            for c,ext in enumerate((.192,.075,.05)):
+                delta=source[c]*q*(gain-1)*math.exp(-(distance+2.)*ext)
+                radiance[c]+=weight*base[c]
+                focused[c]+=weight*(base[c]+delta)
+    return dict(target=(tx,ty),point=point,distance=distance,share=share,gain=gain,taps=taps,
+                radiance=tuple(radiance),with_caustics=tuple(focused))
 
 
 def combined_tests(runner):
@@ -592,9 +606,16 @@ def combined_tests(runner):
             error=max(abs(a-b) for a,b in zip(actual,expected));max_error=max(error,max_error)
             require(error<.0004,'M3/M4 true receiver mismatch '+str((x,y,enabled,truth,error,actual)))
         different+=truth['share']!=scene['textures']['colortex9'][y][x][0]
-        queries.append(dict(source=[x,y],target=[tx,ty],gain=truth['gain'],target_q=truth['share']))
+        queries.append(dict(source=[x,y],target=[tx,ty],gain=truth['gain'],
+                            target_q=truth['share'],taps=truth['taps']))
     require(len(queries)>=12 and different>=10,'Insufficient displaced target coverage')
-    selected=next(q for q in queries if q['target_q']!=scene['textures']['colortex9'][q['source'][1]][q['source'][0]][0])
+    # Select a displaced endpoint with strong neighbor-only focusing so
+    # losing it when the center goes dark is an observable regression.
+    def neighbor_signal(query):
+        support=sum(w*q for i,j,w,q in query['taps'] if [i,j]!=query['target'])
+        return abs(query['gain']-1.)*support
+    selected=max((q for q in queries if q['target_q']!=scene['textures']['colortex9'][q['source'][1]][q['source'][0]][0]),
+                 key=neighbor_signal)
     x,y=selected['source'];tx,ty=selected['target']
     # Changing source q leaves path eligibility intact. Replacing its normal by
     # a wall deliberately invalidates the whole tile, selecting the strict solver.
@@ -613,7 +634,22 @@ def combined_tests(runner):
     require(max(abs(p-q) for p,q in zip(after[:3],expected))<.0004,'Fallback missed the independent target')
     source_error=max(abs(p-q) for p,q in zip(planar,images[2,1][y][x]))
     solver_delta=max(abs(p-q) for p,q in zip(planar,strict))
-    target_zero=copy.deepcopy(scene);target_zero['textures']['colortex9'][ty][tx]=(0.,0.,0.,1.)
+    center_zero=copy.deepcopy(scene)
+    center_zero['textures']['colortex9'][ty][tx]=(0.,0.,0.,1.)
+    partial=analytic_refracted_sample(center_zero,x,y,1.333)
+    require(partial['share']>0.,'Missing positive adjacent light')
+    partial_samples=[]
+    for enabled,key in ((0,'radiance'),(1,'with_caustics')):
+        sample=combined_render(runner,center_zero,2,enabled)[y][x][:3]
+        require(max(abs(a-b) for a,b in zip(sample,partial[key]))<.0004,
+                'Neighbor direct light lost or replaced by center q')
+        partial_samples.append(sample)
+    partial_delta=max(abs(a-b) for a,b in zip(*partial_samples))
+    require(partial_delta>.001,'Center q=0 suppressed all valid neighbor focusing')
+    target_zero=copy.deepcopy(scene)
+    for i,j,weight,q in selected['taps']:
+        require((i,j)!=(x,y),'Target and source overlap in zero-share control')
+        target_zero['textures']['colortex9'][j][i]=(0.,0.,0.,1.)
     a=combined_render(runner,target_zero,2,0);b=combined_render(runner,target_zero,2,1)
     # The optional shader variants compile separately. Compare the actual HDR
     # storage bitwise, then bound their full-float diagnostic to one ULP.
@@ -643,6 +679,7 @@ def combined_tests(runner):
     return dict(combinations=combos,analytic_queries=queries,
         max_receiver_rgb_error=max_error,source_target_q_differences=different,
         source_only_change_error=source_error,planar_vs_strict_delta=solver_delta,target_q_zero_hdr_exact=hdr_equal,target_q_zero_fp32_ulps=neutral_ulps,
+        center_zero_neighbor_delta=partial_delta,zero_target_source=selected['source'],
         spectral_queries=spectral,max_spectral_rgb_error=max_spectral)
 
 

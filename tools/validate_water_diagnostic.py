@@ -79,6 +79,13 @@ REFLECTION_STAGES = {
 }
 
 
+PRE_FILTER = 'e90be88ca1f3a8d026bbe523195ec351df08e1b0'
+FILTER_STAGES = {
+    "037e736fcb36100aee546f35c43b4aa3263100fe10137458b6e196b3e21acb89": "3a18a3c40ef52b254e075ba9d8826b20830a469d9c8816e61c0280b4bb985898",
+    "c7410db4f4312535a94a21f51c0535f64e5fd8b839f73d7f603c4454d9b9535c": "e6ac02a8a9b8e5dff67b1d574281d39355a1cb9b8c928ad87196e5793e4e2ce5"
+}
+
+
 PRE_LEVEL = 'a9363da14d21e182861b4123ca8c15c18a978787'
 LEVEL_STAGES = {
     "509a56be8a8d1a2684a02219f7fbdceaccea7e637cd4aa885d8ac24156c3592b": "037e736fcb36100aee546f35c43b4aa3263100fe10137458b6e196b3e21acb89",
@@ -109,7 +116,7 @@ RAPID_CAPTURES = {
 }
 
 
-@lru_cache(maxsize=9+len(FOAM_STAGES))
+@lru_cache(maxsize=10+len(FOAM_STAGES))
 def archived_fft(revision):
     data=subprocess.check_output(['git','-C',str(ROOT),'archive','--format=zip',revision,'shaders'])
     with ZipFile(BytesIO(data)) as tree:
@@ -138,7 +145,8 @@ def diagnostic_tests():
     from validate_settings_profiles import option_definitions,parse_properties,load_profiles
     fixture=json.loads((ROOT/'tools/fixtures/water_diagnostic_baseline.json').read_text(encoding='utf-8'))
     checked=set()
-    verified_LEVEL=set()
+    optical_history=((PRE_FILTER,FILTER_STAGES),(PRE_LEVEL,LEVEL_STAGES))
+    optical_checked=set()
     shore_checked=set()
     currents_checked=set()
     endpoint_checked=set()
@@ -155,11 +163,13 @@ def diagnostic_tests():
         source=expand(SHADERS/name)
         live=stage_fingerprint(source,options,legacy_program=name)
         if name=='composite1.fsh':
-            previous=stage_fingerprint(archived_fft(PRE_LEVEL)[name],options,name)
-            require(LEVEL_STAGES.get(previous,previous)==live,'Unexpected LEVEL resolve '+str(options))
-            if previous in LEVEL_STAGES:
-                verified_LEVEL.add(previous)
-            live=previous
+            for revision, mapping in optical_history:
+                previous=stage_fingerprint(archived_fft(revision)[name],options,name)
+                require(mapping.get(previous,previous)==live,
+                        'Unexpected optical resolve after '+revision+str(options))
+                if previous in mapping:
+                    optical_checked.add((revision,previous))
+                live=previous
         if name=='gbuffers_water.fsh' and options.get('WATER_FLOW'):
             previous=stage_fingerprint(archived_fft(PRE_RAPIDS)[name],options,name)
             require(RAPID_CAPTURES.get(previous,previous)==live,'Unexpected steep current '+str(options))
@@ -210,7 +220,8 @@ def diagnostic_tests():
             checked.add(name)
             live=stage_fingerprint(archived_fft(PRE_CENTER)[name],options,name)
         require(live==case['sha256'],'Diagnostic changed normal/legacy stage '+name+str(case['options']))
-    require(verified_LEVEL==set(LEVEL_STAGES),'Missing LEVEL signatures')
+    require(optical_checked=={(rev,sig) for rev,table in optical_history for sig in table},
+            'Missing level-bed or subpixel resolve signatures')
     require(shore_checked=={(rev,sig) for rev,table in FOAM_STAGES for sig in table},
             'Missing historical foam resolve signatures')
     require(slope_checked==set(SLOPE_STAGES),'Missing slope capture or highlight signatures')
@@ -261,7 +272,7 @@ def diagnostic_tests():
         scheduled=bool(support and optics and style and not debug)
         require((props.get('program.composite1.enabled','true')=='true')==scheduled,'Diagnostic4 changed native scheduling')
         evidence_checks+=1
-    print(f'PASS: {len(fixture["stages"])} pinned normal/legacy stage comparisons, plus {len(shore_checked)} historical foam resolves, two diagonal captures, {len(rapids_checked)} rapid captures, {len(harmonic_checked)} harmonic captures, {len(endpoint_checked)} endpoint stages, {len(reflection_checked)} reflection stages, {len(slope_checked)} slope stages, two centered and two swell FFT stages, {checks} auxiliary scheduling and {evidence_checks} existing-evidence cases')
+    print(f'PASS: {len(fixture["stages"])} pinned normal/legacy stage comparisons, plus {len(optical_checked)} optical and {len(shore_checked)} historical foam resolves, two diagonal captures, {len(rapids_checked)} rapid captures, {len(harmonic_checked)} harmonic captures, {len(endpoint_checked)} endpoint stages, {len(reflection_checked)} reflection stages, {len(slope_checked)} slope stages, two centered and two swell FFT stages, {checks} auxiliary scheduling and {evidence_checks} existing-evidence cases')
     return dict(pinned_stages=len(fixture['stages']),routing_cases=checks,evidence_cases=evidence_checks)
 
 if __name__=='__main__':diagnostic_tests()

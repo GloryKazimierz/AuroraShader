@@ -1,9 +1,9 @@
 #ifndef AURORA_WATER_REFRACTION_SETTINGS_INCLUDED
 #define AURORA_WATER_REFRACTION_SETTINGS_INCLUDED
-// Staged defaults only; production adoption waits for M2 validation.
+// Same-ray transmission is the base setting. Water Ultra selects planar mode.
 // 0: same-ray; 1: proven planar only; 2: planar + experimental cached128;
 // 3: RGB planar only. Unknown ordinary/RGB tiles fall back without marching.
-// Cost of the new producer+resolve remains to be measured.
+// The optional 128-step fallback can be expensive on complex geometry.
 #define WATER_REFRACTION 0 // [0 1 2 3]
 #if WATER_REFRACTION == 1
 #define WATER_REFRACTION_STEPS 64

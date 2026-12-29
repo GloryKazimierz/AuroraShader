@@ -537,6 +537,39 @@ def compare_current(reference, candidate, slope=False):
     return sorted(active)
 
 
+def optical_filter_cases(tree):
+    # Three shipping profiles, marching and chromatic transmission, and bypasses.
+    for item in core_cases(tree):
+        label,program,stage,kind,options = item
+        if kind == 'compute' or label in ('coastal-resolve','ultra-water','ultra-resolve',
+                                          'ultra-bed-tiles','aurora-resolve','aurora-final'):
+            yield item
+        if label == 'coastal-resolve':
+            for name,overrides in (
+                    ('march', dict(WATER_REFRACTION=2)),
+                    ('rgb', dict(WATER_REFRACTION=3)),
+                    ('legacy', dict(WATER_OPTICS=0)),
+                    ('no-blend', dict(IRIS_FEATURE_PER_BUFFER_BLENDING=False))):
+                yield 'filter-'+name,program,stage,kind,dict(options,**overrides)
+
+
+FILTER_TRANSMISSION = {'ultra-resolve','filter-march','filter-rgb'}
+FILTER_RESOLVES = FILTER_TRANSMISSION | {'coastal-resolve','aurora-resolve'}
+
+
+def compare_filters(reference, candidate):
+    old,new = ({r['case']: r['output_sha256'] for r in run['linked']} for run in (reference,candidate))
+    require(old.keys()==new.keys() and FILTER_RESOLVES <= old.keys() and len(old)==14,
+            'Incomplete optical filter matrix')
+    for name, hashes in old.items():
+        require(hashes.keys()==new[name].keys(),'Changed program stages: '+name)
+        diff = {k for k,v in hashes.items() if new[name][k]!=v}
+        require(diff==({'frag'} if name in FILTER_RESOLVES else set()),'Unexpected optical change: '+name)
+    fields = candidate['compute']['readback_sha256']
+    require(fields==reference['compute']['readback_sha256'] and len(fields)==10,'Changed wave simulation')
+    return sorted(FILTER_RESOLVES)
+
+
 def ssr_cases(tree):
     yield from footprint_cases(tree)
     for item in core_cases(tree):
@@ -636,7 +669,9 @@ def validate_tree(location,tree,runner,cp,compiler,binary,footprint=False,worker
     matrix = shore_cases if shore else footprint_cases if footprint else cases
     if shore == "clock":
         matrix = clock_cases
-    if current == "glow":
+    if current == "filters":
+        matrix = optical_filter_cases
+    elif current == "glow":
         matrix = glow_cases
     elif foam_history:
         matrix = foam_history_cases
@@ -669,7 +704,16 @@ def validate_tree(location,tree,runner,cp,compiler,binary,footprint=False,worker
             native_pairs.append(" ".join(map(quote, (label,*outputs))))
         record = dict(case=label, entry=program, patch=kind,
                       output_sha256={out.suffix[1:]: sha256(out.read_bytes()).hexdigest() for out in outputs})
-        if current == "glow" and not compute:
+        if current == "filters" and not compute:
+            body = outputs[-1].read_text(encoding="utf8")
+            new = location.name == "candidate"
+            filtered = new and label in FILTER_RESOLVES
+            transmitted = new and label in FILTER_TRANSMISSION
+            require(("zDiagonal" in body)==filtered and ("waterFilterRefraction" in body)==transmitted
+                    and ("levelBed" in body)==(label in FILTER_RESOLVES),
+                    "Unexpected reflected or refracted footprint: "+label)
+            record.update(depth_stencil=filtered, subpixel_transmission=transmitted)
+        elif current == "glow" and not compute:
             body = outputs[-1].read_text(encoding="utf8")
             active = location.name == "candidate" and label in GLOW_RESOLVES
             require(bool(re.search(r"\bfloat\s+stirred\s*=", body)) == active,
@@ -837,6 +881,8 @@ def main(runner_type=Runner, compute_driver=None):
                        help="Inspect local and persistent impact lights and the bypass paths")
     focus.add_argument("--foam-history", action="store_true",
                        help="Compare animated foam and ripple history routes with the pre-foam-mask revision")
+    focus.add_argument("--water-filters", dest="water_current", action="store_const", const="filters",
+                       help="Check the depth stencil and subpixel refraction with and without SSR")
     focus.add_argument("--level-bed", dest="water_current", action="store_const", const="level",
                        help="Check grazing-angle bed continuity across the reflection matrix")
     focus.add_argument("--water-cache", dest="water_current", action="store_const", const="cache",
@@ -904,7 +950,9 @@ def main(runner_type=Runner, compute_driver=None):
         info["changed_shore_fragments"] = compare_shore(info["reference"], info["candidate"], args.shore)
     if args.foam_history:
         info["changed_foam_history_fragments"] = compare_foam_history(info["reference"], info["candidate"])
-    if args.water_current == "glow":
+    if args.water_current == "filters":
+        info["changed_filter_fragments"] = compare_filters(info["reference"], info["candidate"])
+    elif args.water_current == "glow":
         info["changed_glow_fragments"] = compare_glow(info["reference"], info["candidate"])
     elif args.water_current in ("ssr", "cache", "level"):
         info["changed_ssr_fragments"] = compare_ssr(info["reference"], info["candidate"],

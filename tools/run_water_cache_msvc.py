@@ -108,7 +108,25 @@ def run(library, suite):
     class Timer(Local,ray_cost.CaptureTimer):
         pass
 
-    if suite == "level":
+    if suite == "inlay":
+        import render_water_inlay
+        render_water_inlay.main(sequence=Draw)
+    elif suite == "wall":
+        import validate_gpu_water_refraction_wall
+        validate_gpu_water_refraction_wall.main(sequence=Draw)
+    elif suite == "filter-cost":
+        import benchmark_water_filters
+        benchmark_water_filters.main(timer=Timer)
+    elif suite == "filters":
+        import validate_gpu_water_filters
+        validate_gpu_water_filters.main(sequence=Draw)
+    elif suite == "subpixel":
+        import validate_gpu_water_subpixel
+        validate_gpu_water_subpixel.main(sequence=Draw)
+    elif suite == "stencil":
+        import validate_gpu_water_ssr_stencil
+        validate_gpu_water_ssr_stencil.main(sequence=Draw)
+    elif suite == "level":
         import validate_gpu_water_level_bed
         validate_gpu_water_level_bed.main(sequence=Draw)
     elif suite == "glow-replay":
@@ -156,7 +174,8 @@ def main():
     parser.add_argument("headers",type=Path)
     parser.add_argument("suite",choices=("probe","rays","edges","matrix","iris","resolve","cost",
                                          "currents","stream","capture","rapids","chute","foam",
-                                         "foam-strip","foam-cost","glow","glow-replay","level"))
+                                         "foam-strip","foam-cost","glow","glow-replay","level",
+                                         "filters","filter-cost","subpixel","stencil","wall","inlay"))
     parser.add_argument("options",nargs=argparse.REMAINDER)
     args = parser.parse_args()
     cl = shutil.which("cl.exe")

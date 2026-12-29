@@ -9,15 +9,18 @@ vec3 waterRefractedTransport(WaterRefractionHit hit,vec3 surfaceView,vec3 up,
     float viewMeters=hit.pathLength*params.worldBlockMeters;
     float waterCosine=sqrt(max(1.0-(1.0-lightCosine*lightCosine)/(waterIOR*waterIOR),0.0));
     float lightMeters=drop/max(waterCosine,.001);
+    // Transport is linear in nonnegative receiver light at a fixed endpoint.
+    // Only the direct portion traverses the incoming leg and can be focused.
+    // Give the sky source to the indirect leg exactly once.
+    vec3 indirect=waterTransportRadiance(hit.indirectRadiance,0.0,viewMeters,lightMeters,
+                                        levels.x,levels.y,skySource);
 #ifdef AURORA_WATER_CAUSTICS_ACTIVE
-    if (float(WATER_CAUSTICS_STRENGTH)<=0.0 || WATER_WAVES==0 || float(WATER_WAVE_STRENGTH)<=0.0)
-        return waterTransportRadiance(hit.radiance,hit.directShare,viewMeters,lightMeters,
-                                      levels.x,levels.y,skySource);
     float causticGain=1.0;
     vec2 footprintX,footprintY;
     // Every color ray owns its actual endpoint, fitted receiver normal and q.
     // Never substitute source-pixel metadata for a displaced refraction hit.
-    if(hit.directShare>0.0 && waterCausticPixelFootprint(hit.position,textureSize(colortex5,0),
+    if(float(WATER_CAUSTICS_STRENGTH)>0.0 && WATER_WAVES!=0 && float(WATER_WAVE_STRENGTH)>0.0
+       && hit.directShare>0.0 && waterCausticPixelFootprint(hit.position,textureSize(colortex5,0),
         gbufferProjection,gbufferProjectionInverse,gbufferModelViewInverse,footprintX,footprintY)) {
         vec3 receiverNormal=normalize(mat3(gbufferModelViewInverse)*hit.receiverNormal);
         vec3 lightWorld=mat3(gbufferModelViewInverse)*celestialUnit(shadowLightPosition);
@@ -25,11 +28,11 @@ vec3 waterRefractedTransport(WaterRefractionHit hit,vec3 surfaceView,vec3 up,
             viewToPlayerPosition(hit.position),receiverNormal,lightWorld,hit.directShare,
             footprintX,footprintY,waterIOR);
     }
-    return waterTransportRadiance(hit.radiance,hit.directShare,viewMeters,lightMeters,
-                                  levels.x,levels.y,skySource,causticGain);
+    return indirect+waterTransportRadiance(hit.directRadiance,1.0,viewMeters,lightMeters,
+                                           levels.x,levels.y,vec3(0.0),causticGain);
 #else
-    return waterTransportRadiance(hit.radiance,hit.directShare,viewMeters,lightMeters,
-                                  levels.x,levels.y,skySource);
+    return indirect+waterTransportRadiance(hit.directRadiance,1.0,viewMeters,lightMeters,
+                                           levels.x,levels.y,vec3(0.0));
 #endif
 }
 vec3 applyWaterRefractionTransport(vec3 sameRay,vec3 surfaceView,vec3 up,vec3 normal,

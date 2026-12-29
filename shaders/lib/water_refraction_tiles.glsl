@@ -48,7 +48,7 @@ bool waterPlanarPath(vec2 first,vec2 last,ivec2 tiles,float waterHeight,float be
 }
 bool traceWaterRefractionPlanar(vec3 surface,vec3 geometricNormal,vec3 shadingNormal,
                                 float incidentIOR,float transmittedIOR,out WaterRefractionHit hit){
-    hit=WaterRefractionHit(ivec2(0),vec3(0),vec3(0),0.0,0.0,0.0,vec3(0),0,8);
+    hit=WaterRefractionHit(ivec2(0),vec3(0),vec3(0),vec3(0),0.0,0.0,0.0,vec3(0),0,8);
     ivec2 size=textureSize(colortex5,0),tiles=textureSize(colortex11,0);
     if(any(lessThan(size,ivec2(10)))||any(lessThan(tiles,max(size/8,ivec2(1))))
        ||any(greaterThan(tiles,(size+7)/8)))return false;
@@ -79,7 +79,7 @@ bool traceWaterRefractionPlanar(vec3 surface,vec3 geometricNormal,vec3 shadingNo
     int visited;
     if(!waterPlanarPath(startScreen,endScreen,tiles,waterHeight,bedHeight,visited))return false;
     ivec2 pixel;vec3 rgb,receiverNormal;float gap;
-    WaterRefractionFootprint cached=WaterRefractionFootprint(ivec2(-1),vec3(0),vec3(0),0.0,false);
+    WaterRefractionFootprint cached=WaterRefractionFootprint(ivec2(-1),vec3(0),vec3(0),0.0,false,false);
     int reason=waterRefractInspect(predicted,surface,up,size,pixel,rgb,receiverNormal,gap,cached);
     if(reason!=0)return false;
     // Final full 3x3 fit corrects quantized tile height; no provisional plane shades.
@@ -99,8 +99,8 @@ bool traceWaterRefractionPlanar(vec3 surface,vec3 geometricNormal,vec3 shadingNo
     float confidence=smoothstep(0.0,8.0,min(edge.x,edge.y))*(1.0-smoothstep(48.0,64.0,corrected))
         *(1.0-smoothstep(24.0,32.0,float(visited)));
     if(confidence<=0.0)return false;
-    hit.pixel=pixel;hit.position=point;hit.radiance=rgb;hit.pathLength=corrected;
-    hit.directShare=texelFetch(colortex9,pixel,0).r;hit.confidence=confidence;
+    hit.pixel=pixel;hit.position=point;hit.pathLength=corrected;hit.confidence=confidence;
+    waterFilterRefraction(finalScreen,rgb,hit,cached.filterable);
     hit.receiverNormal=dot(receiverNormal,-point)>=0.0?receiverNormal:-receiverNormal;
     hit.steps=visited;hit.reason=0;return true;
 }

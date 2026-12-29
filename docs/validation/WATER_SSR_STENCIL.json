@@ -1,0 +1,485 @@
+{
+  "ok": true,
+  "scope": "Sweep paired reflection stencils across projected depth discontinuities.\n\nUse the production reconstruction on accepted hits. The central crop has\nthe exact pixel pitch of a larger viewport. Inputs and lighting are\nsynthetic. No game, Iris execution or visibility trace is needed.\n",
+  "shader_sha256": "38fe985c24d62b94c98441d8f6c493177968e8cb5c38b583b59d0ad3603c3299",
+  "graphics": {
+    "vendor": "Intel",
+    "renderer": "Intel(R) Iris(R) Xe Graphics",
+    "version": "3.3.0 - Build 31.0.101.3962",
+    "glsl_version": "3.30 - Build 31.0.101.3962",
+    "major": 3,
+    "minor": 3,
+    "profile_mask": 2,
+    "profile": "compatibility",
+    "max_texture_size": 16384,
+    "max_texture_units": 32,
+    "max_draw_buffers": 8,
+    "max_color_attachments": 8
+  },
+  "crop": 41,
+  "views": [
+    [
+      192,
+      70
+    ],
+    [
+      512,
+      70
+    ],
+    [
+      1080,
+      70
+    ],
+    [
+      2160,
+      70
+    ],
+    [
+      1080,
+      45
+    ],
+    [
+      1080,
+      100
+    ]
+  ],
+  "offsets_px": [
+    0.04,
+    0.18,
+    0.31,
+    0.4,
+    0.48
+  ],
+  "bright": [
+    8.0,
+    2.0,
+    0.5,
+    1.0
+  ],
+  "directions": [
+    [
+      1,
+      0
+    ],
+    [
+      -1,
+      0
+    ],
+    [
+      0,
+      1
+    ],
+    [
+      0,
+      -1
+    ]
+  ],
+  "center_m": 10,
+  "false_bright_m": 9,
+  "baseline": {
+    "shader_sha256": "9ab3397d4713ffd1267be1981e07a4b593b9d1229a22a37d2b871dd429e59662",
+    "rows": [
+      {
+        "height": 192,
+        "fov": 70,
+        "shape": "axis",
+        "controls": 40,
+        "steps": 40,
+        "plane_max_error": 1.367211341857244e-05,
+        "leaks": 20,
+        "step_peak": 3.8400001525878906,
+        "step_peak_at_04": 3.2000010013580322
+      },
+      {
+        "height": 192,
+        "fov": 70,
+        "shape": "edge",
+        "controls": 40,
+        "steps": 40,
+        "plane_max_error": 1.892089843735789e-05,
+        "leaks": 20,
+        "step_peak": 3.840000629425049,
+        "step_peak_at_04": 3.2000012397766113
+      },
+      {
+        "height": 192,
+        "fov": 70,
+        "shape": "diagonal",
+        "controls": 40,
+        "steps": 40,
+        "plane_max_error": 1.3438987731984042e-05,
+        "leaks": 0,
+        "step_peak": 0.0,
+        "step_peak_at_04": 0.0
+      },
+      {
+        "height": 512,
+        "fov": 70,
+        "shape": "axis",
+        "controls": 40,
+        "steps": 40,
+        "plane_max_error": 1.878738403338076e-05,
+        "leaks": 40,
+        "step_peak": 3.8400001525878906,
+        "step_peak_at_04": 3.2000010013580322
+      },
+      {
+        "height": 512,
+        "fov": 70,
+        "shape": "edge",
+        "controls": 40,
+        "steps": 40,
+        "plane_max_error": 1.8310546875177636e-05,
+        "leaks": 40,
+        "step_peak": 3.840000629425049,
+        "step_peak_at_04": 3.2000012397766113
+      },
+      {
+        "height": 512,
+        "fov": 70,
+        "shape": "diagonal",
+        "controls": 40,
+        "steps": 40,
+        "plane_max_error": 1.3438987731984042e-05,
+        "leaks": 0,
+        "step_peak": 0.0,
+        "step_peak_at_04": 0.0
+      },
+      {
+        "height": 1080,
+        "fov": 70,
+        "shape": "axis",
+        "controls": 40,
+        "steps": 40,
+        "plane_max_error": 1.8577575683575986e-05,
+        "leaks": 40,
+        "step_peak": 3.8400075435638428,
+        "step_peak_at_04": 3.2000083923339844
+      },
+      {
+        "height": 1080,
+        "fov": 70,
+        "shape": "edge",
+        "controls": 40,
+        "steps": 40,
+        "plane_max_error": 1.8310546875177636e-05,
+        "leaks": 40,
+        "step_peak": 3.840000629425049,
+        "step_peak_at_04": 3.2000012397766113
+      },
+      {
+        "height": 1080,
+        "fov": 70,
+        "shape": "diagonal",
+        "controls": 40,
+        "steps": 40,
+        "plane_max_error": 1.3438987731984042e-05,
+        "leaks": 40,
+        "step_peak": 1.8432081937789917,
+        "step_peak_at_04": 1.2800043821334839
+      },
+      {
+        "height": 2160,
+        "fov": 70,
+        "shape": "axis",
+        "controls": 40,
+        "steps": 40,
+        "plane_max_error": 1.8577575683575986e-05,
+        "leaks": 40,
+        "step_peak": 3.8400075435638428,
+        "step_peak_at_04": 3.2000083923339844
+      },
+      {
+        "height": 2160,
+        "fov": 70,
+        "shape": "edge",
+        "controls": 40,
+        "steps": 40,
+        "plane_max_error": 1.8310546875177636e-05,
+        "leaks": 40,
+        "step_peak": 3.840000629425049,
+        "step_peak_at_04": 3.2000012397766113
+      },
+      {
+        "height": 2160,
+        "fov": 70,
+        "shape": "diagonal",
+        "controls": 40,
+        "steps": 40,
+        "plane_max_error": 1.3438987731984042e-05,
+        "leaks": 40,
+        "step_peak": 1.8432081937789917,
+        "step_peak_at_04": 1.2800043821334839
+      },
+      {
+        "height": 1080,
+        "fov": 45,
+        "shape": "axis",
+        "controls": 40,
+        "steps": 40,
+        "plane_max_error": 1.582145690903758e-05,
+        "leaks": 40,
+        "step_peak": 3.8400001525878906,
+        "step_peak_at_04": 3.2000083923339844
+      },
+      {
+        "height": 1080,
+        "fov": 45,
+        "shape": "edge",
+        "controls": 40,
+        "steps": 40,
+        "plane_max_error": 1.8310546875177636e-05,
+        "leaks": 40,
+        "step_peak": 3.840000629425049,
+        "step_peak_at_04": 3.2000012397766113
+      },
+      {
+        "height": 1080,
+        "fov": 45,
+        "shape": "diagonal",
+        "controls": 40,
+        "steps": 40,
+        "plane_max_error": 9.449195861765958e-06,
+        "leaks": 40,
+        "step_peak": 1.843201756477356,
+        "step_peak_at_04": 1.2800043821334839
+      },
+      {
+        "height": 1080,
+        "fov": 100,
+        "shape": "axis",
+        "controls": 40,
+        "steps": 40,
+        "plane_max_error": 1.8577575683575986e-05,
+        "leaks": 40,
+        "step_peak": 3.8400001525878906,
+        "step_peak_at_04": 3.2000010013580322
+      },
+      {
+        "height": 1080,
+        "fov": 100,
+        "shape": "edge",
+        "controls": 40,
+        "steps": 40,
+        "plane_max_error": 1.8310546875177636e-05,
+        "leaks": 40,
+        "step_peak": 3.840000629425049,
+        "step_peak_at_04": 3.2000012397766113
+      },
+      {
+        "height": 1080,
+        "fov": 100,
+        "shape": "diagonal",
+        "controls": 40,
+        "steps": 40,
+        "plane_max_error": 1.3438987731984042e-05,
+        "leaks": 40,
+        "step_peak": 0.5286883115768433,
+        "step_peak_at_04": 0.34466105699539185
+      }
+    ]
+  },
+  "after": {
+    "shader_sha256": "38fe985c24d62b94c98441d8f6c493177968e8cb5c38b583b59d0ad3603c3299",
+    "rows": [
+      {
+        "height": 192,
+        "fov": 70,
+        "shape": "axis",
+        "controls": 40,
+        "steps": 40,
+        "plane_max_error": 1.367211341857244e-05,
+        "leaks": 0,
+        "step_peak": 0.0,
+        "step_peak_at_04": 0.0
+      },
+      {
+        "height": 192,
+        "fov": 70,
+        "shape": "edge",
+        "controls": 40,
+        "steps": 40,
+        "plane_max_error": 1.892089843735789e-05,
+        "leaks": 0,
+        "step_peak": 0.0,
+        "step_peak_at_04": 0.0
+      },
+      {
+        "height": 192,
+        "fov": 70,
+        "shape": "diagonal",
+        "controls": 40,
+        "steps": 40,
+        "plane_max_error": 1.3438987731984042e-05,
+        "leaks": 0,
+        "step_peak": 0.0,
+        "step_peak_at_04": 0.0
+      },
+      {
+        "height": 512,
+        "fov": 70,
+        "shape": "axis",
+        "controls": 40,
+        "steps": 40,
+        "plane_max_error": 1.878738403338076e-05,
+        "leaks": 0,
+        "step_peak": 0.0,
+        "step_peak_at_04": 0.0
+      },
+      {
+        "height": 512,
+        "fov": 70,
+        "shape": "edge",
+        "controls": 40,
+        "steps": 40,
+        "plane_max_error": 1.8310546875177636e-05,
+        "leaks": 0,
+        "step_peak": 0.0,
+        "step_peak_at_04": 0.0
+      },
+      {
+        "height": 512,
+        "fov": 70,
+        "shape": "diagonal",
+        "controls": 40,
+        "steps": 40,
+        "plane_max_error": 1.3438987731984042e-05,
+        "leaks": 0,
+        "step_peak": 0.0,
+        "step_peak_at_04": 0.0
+      },
+      {
+        "height": 1080,
+        "fov": 70,
+        "shape": "axis",
+        "controls": 40,
+        "steps": 40,
+        "plane_max_error": 1.8577575683575986e-05,
+        "leaks": 0,
+        "step_peak": 0.0,
+        "step_peak_at_04": 0.0
+      },
+      {
+        "height": 1080,
+        "fov": 70,
+        "shape": "edge",
+        "controls": 40,
+        "steps": 40,
+        "plane_max_error": 1.8310546875177636e-05,
+        "leaks": 0,
+        "step_peak": 0.0,
+        "step_peak_at_04": 0.0
+      },
+      {
+        "height": 1080,
+        "fov": 70,
+        "shape": "diagonal",
+        "controls": 40,
+        "steps": 40,
+        "plane_max_error": 1.3438987731984042e-05,
+        "leaks": 0,
+        "step_peak": 0.0,
+        "step_peak_at_04": 0.0
+      },
+      {
+        "height": 2160,
+        "fov": 70,
+        "shape": "axis",
+        "controls": 40,
+        "steps": 40,
+        "plane_max_error": 1.8577575683575986e-05,
+        "leaks": 0,
+        "step_peak": 0.0,
+        "step_peak_at_04": 0.0
+      },
+      {
+        "height": 2160,
+        "fov": 70,
+        "shape": "edge",
+        "controls": 40,
+        "steps": 40,
+        "plane_max_error": 1.8310546875177636e-05,
+        "leaks": 0,
+        "step_peak": 0.0,
+        "step_peak_at_04": 0.0
+      },
+      {
+        "height": 2160,
+        "fov": 70,
+        "shape": "diagonal",
+        "controls": 40,
+        "steps": 40,
+        "plane_max_error": 1.3438987731984042e-05,
+        "leaks": 0,
+        "step_peak": 0.0,
+        "step_peak_at_04": 0.0
+      },
+      {
+        "height": 1080,
+        "fov": 45,
+        "shape": "axis",
+        "controls": 40,
+        "steps": 40,
+        "plane_max_error": 1.582145690903758e-05,
+        "leaks": 0,
+        "step_peak": 0.0,
+        "step_peak_at_04": 0.0
+      },
+      {
+        "height": 1080,
+        "fov": 45,
+        "shape": "edge",
+        "controls": 40,
+        "steps": 40,
+        "plane_max_error": 1.8310546875177636e-05,
+        "leaks": 0,
+        "step_peak": 0.0,
+        "step_peak_at_04": 0.0
+      },
+      {
+        "height": 1080,
+        "fov": 45,
+        "shape": "diagonal",
+        "controls": 40,
+        "steps": 40,
+        "plane_max_error": 9.449195861765958e-06,
+        "leaks": 0,
+        "step_peak": 0.0,
+        "step_peak_at_04": 0.0
+      },
+      {
+        "height": 1080,
+        "fov": 100,
+        "shape": "axis",
+        "controls": 40,
+        "steps": 40,
+        "plane_max_error": 1.8577575683575986e-05,
+        "leaks": 0,
+        "step_peak": 0.0,
+        "step_peak_at_04": 0.0
+      },
+      {
+        "height": 1080,
+        "fov": 100,
+        "shape": "edge",
+        "controls": 40,
+        "steps": 40,
+        "plane_max_error": 1.8310546875177636e-05,
+        "leaks": 0,
+        "step_peak": 0.0,
+        "step_peak_at_04": 0.0
+      },
+      {
+        "height": 1080,
+        "fov": 100,
+        "shape": "diagonal",
+        "controls": 40,
+        "steps": 40,
+        "plane_max_error": 1.3438987731984042e-05,
+        "leaks": 0,
+        "step_peak": 0.0,
+        "step_peak_at_04": 0.0
+      }
+    ]
+  }
+}

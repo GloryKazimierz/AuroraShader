@@ -5,12 +5,13 @@ uniform sampler2D colortex9;
 
 // 1 = paired scene, 0 = outside the screen or a fully cleared sky
 // record, -1 = untrusted. A missing color with opaque depth stays unsafe.
-int waterReflectionSample(ivec2 pixel, ivec2 size, out vec3 point, out vec3 radiance) {
+int waterReflectionSample(ivec2 pixel, ivec2 size, out vec3 point, out vec3 radiance, out float sampleDepth) {
+    sampleDepth = 1.0;
     point = vec3(0.0);
     radiance = vec3(0.0);
     if (any(lessThan(pixel, ivec2(0))) || any(greaterThanEqual(pixel, size))) return 0;
     vec4 sampleColor = texelFetch(colortex5, pixel, 0);
-    float sampleDepth = texelFetch(colortex6, pixel, 0).r;
+    sampleDepth = texelFetch(colortex6, pixel, 0).r;
     float share = texelFetch(colortex9, pixel, 0).r;
     float rawDepth = texelFetch(depthtex1, pixel, 0).r;
     if (all(equal(sampleColor, vec4(0.0))) && sampleDepth == 1.0
@@ -80,13 +81,21 @@ vec3 waterFilteredReflectionRadiance(ivec2 hitPixel, vec3 hitView, vec3 nearestR
     // the only extra read: at most SIX records /24 explicit texture fetches.
     // No mip chain, temporal history, large arrays or per-tap normal re-fetches.
     vec3 center, centerRGB, left, leftRGB, right, rightRGB, down, downRGB, up, upRGB;
-    if (waterReflectionSample(hitPixel, size, center, centerRGB) != 1) return nearestRadiance;
+    float zCenter, zLeft, zRight, zDown, zUp;
+    if (waterReflectionSample(hitPixel, size, center, centerRGB, zCenter) != 1) return nearestRadiance;
     ivec4 support;
-    support.x = waterReflectionSample(hitPixel + ivec2(-1,0), size, left, leftRGB);
-    support.y = waterReflectionSample(hitPixel + ivec2(1,0), size, right, rightRGB);
-    support.z = waterReflectionSample(hitPixel + ivec2(0,-1), size, down, downRGB);
-    support.w = waterReflectionSample(hitPixel + ivec2(0,1), size, up, upRGB);
+    support.x = waterReflectionSample(hitPixel + ivec2(-1,0), size, left, leftRGB, zLeft);
+    support.y = waterReflectionSample(hitPixel + ivec2(1,0), size, right, rightRGB, zRight);
+    support.z = waterReflectionSample(hitPixel + ivec2(0,-1), size, down, downRGB, zDown);
+    support.w = waterReflectionSample(hitPixel + ivec2(0,1), size, up, upRGB, zUp);
     if (support.x + support.y + support.z + support.w < 3) return nearestRadiance;
+    // At grazing angles distant, unrelated surfaces can have nearly
+    // parallel tangents. On a true plane, window depth is affine in
+    // pixel coordinates. Allow eight D24 quanta for rounding and setup.
+    const float depthTolerance = 8.0 / 16777215.0;
+    if ((support.x * support.y == 1 && abs((zLeft - zCenter) + (zRight - zCenter)) > depthTolerance)
+        || (support.z * support.w == 1 && abs((zDown - zCenter) + (zUp - zCenter)) > depthTolerance))
+        return nearestRadiance;
     vec3 normal;
     if (!waterReflectionGeometricNormal(center, left, right, down, up, support, normal)) return nearestRadiance;
     // Unit-pixel radiance footprint. This is not a solved roughness/highlight lobe.
@@ -106,7 +115,11 @@ vec3 waterFilteredReflectionRadiance(ivec2 hitPixel, vec3 hitView, vec3 nearestR
         center, normal, tolerance, (1.0 - fraction.x) * fraction.y, sum, totalWeight);
     if (fraction.x * fraction.y > 0.0) {
         vec3 diagonal, diagonalRGB;
-        if (waterReflectionSample(hitPixel + side, size, diagonal, diagonalRGB) == 1)
+        float zDiagonal;
+        float zX = side.x < 0 ? zLeft : zRight;
+        float zY = side.y < 0 ? zDown : zUp;
+        if (waterReflectionSample(hitPixel + side, size, diagonal, diagonalRGB, zDiagonal) == 1
+            && abs((zDiagonal - zX) - (zY - zCenter)) <= depthTolerance)
             waterReflectionAccumulate(diagonal, diagonalRGB, center, normal, tolerance,
                 fraction.x * fraction.y, sum, totalWeight);
     }

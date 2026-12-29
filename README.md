@@ -4,6 +4,10 @@ AuroraShader pairs azure days, coral sunsets and indigo nights with world-anchor
 
 **Water / Coastal (Medium)** keeps currents, wakes, local foam and sun/moon glints at a lower rendering cost. **Water → Water Body** offers freshwater, glacial turquoise, amber woodland streams, blue open sea and a smooth automatic camera-biome selection. Use **Water / Caustics (Ultra)** for illuminated beds, planar refraction, persistent foam and dual-cascade spectral normals on supported hardware.
 
+Watch the gold lines on the pool floor as the waves pass overhead. [Filtering reflected and refracted light · 倒影边缘与折射取色](docs/WATER_FILTERS.md) compares identical waves and a slow camera turn.
+
+[![Animated refraction test · 同一水底图案的折射对照](docs/images/water-inlay.png)](docs/WATER_FILTERS.md)
+
 [Looking across the shallows · 贴着水面看浅滩](docs/WATER_LEVEL_BED.md) shows why a strip of reflected windows used to disappear at lower resolutions.
 
 At night, the foam below a waterfall can glow even when the pool is calm. Enable **Waterfall Impact Foam** in **Water / Aurora Coast**. [How the light follows the foam · 瀑布入水处的夜光](docs/WATERFALL_GLOW.md) includes daylight and cave controls.

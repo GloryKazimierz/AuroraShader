@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="444" viewBox="0 0 1040 444" role="img">
+  <title>Light through water as the camera tilts by 0.90 degrees</title>
+  <desc>The nearest sample jumps between two texels. Filtered planar refraction changes continuously.</desc>
+  <rect width="1040" height="444" fill="#091925" />
+  <text x="32" y="34" fill="#59e5cf" font-family="Segoe UI,Arial,sans-serif" font-size="14" text-anchor="start">A U R O R A    /    W A T E R    L A B</text>
+  <text x="32" y="75" fill="#eff7fd" font-family="Segoe UI,Arial,sans-serif" font-size="27" text-anchor="start">When a ray crosses a pixel boundary</text>
+  <text x="32" y="103" fill="#a5c0d3" font-family="Segoe UI,Arial,sans-serif" font-size="16" text-anchor="start">Linear red channel     /     2 m pool     /     Planar refraction     /     OpenGL</text>
+  <polyline points="740.0,67.00 764.0,67.00" fill="none" stroke="#ffb776" stroke-width="3" stroke-linejoin="round" />
+  <text x="772" y="73" fill="#ffb776" font-family="Segoe UI,Arial,sans-serif" font-size="17" text-anchor="start">Nearest</text>
+  <polyline points="866.0,67.00 890.0,67.00" fill="none" stroke="#59e5cf" stroke-width="3" stroke-linejoin="round" />
+  <text x="898" y="73" fill="#59e5cf" font-family="Segoe UI,Arial,sans-serif" font-size="17" text-anchor="start">Filtered</text>
+  <text x="74" y="149" fill="#eff7fd" font-family="Segoe UI,Arial,sans-serif" font-size="19" text-anchor="start">Uniform direct lighting</text>
+  <text x="62" y="367" fill="#a5c0d3" font-family="Segoe UI,Arial,sans-serif" font-size="14" text-anchor="end">0.0</text>
+  <polyline points="74.0,362.00 486.0,362.00" fill="none" stroke="#264354" stroke-width="1" stroke-linejoin="round" />
+  <text x="62" y="307" fill="#a5c0d3" font-family="Segoe UI,Arial,sans-serif" font-size="14" text-anchor="end">0.2</text>
+  <polyline points="74.0,302.00 486.0,302.00" fill="none" stroke="#264354" stroke-width="1" stroke-linejoin="round" />
+  <text x="62" y="247" fill="#a5c0d3" font-family="Segoe UI,Arial,sans-serif" font-size="14" text-anchor="end">0.4</text>
+  <polyline points="74.0,242.00 486.0,242.00" fill="none" stroke="#264354" stroke-width="1" stroke-linejoin="round" />
+  <text x="62" y="187" fill="#a5c0d3" font-family="Segoe UI,Arial,sans-serif" font-size="14" text-anchor="end">0.6</text>
+  <polyline points="74.0,182.00 486.0,182.00" fill="none" stroke="#264354" stroke-width="1" stroke-linejoin="round" />
+  <text x="74.0" y="387" fill="#a5c0d3" font-family="Segoe UI,Arial,sans-serif" font-size="14" text-anchor="middle">60.76</text>
+  <text x="156.4" y="387" fill="#a5c0d3" font-family="Segoe UI,Arial,sans-serif" font-size="14" text-anchor="middle">60.94</text>
+  <text x="238.8" y="387" fill="#a5c0d3" font-family="Segoe UI,Arial,sans-serif" font-size="14" text-anchor="middle">61.12</text>
+  <text x="321.20000000000005" y="387" fill="#a5c0d3" font-family="Segoe UI,Arial,sans-serif" font-size="14" text-anchor="middle">61.30</text>
+  <text x="403.6" y="387" fill="#a5c0d3" font-family="Segoe UI,Arial,sans-serif" font-size="14" text-anchor="middle">61.48</text>
+  <text x="486.0" y="387" fill="#a5c0d3" font-family="Segoe UI,Arial,sans-serif" font-size="14" text-anchor="middle">61.66</text>
+  <polyline points="74.0,201.81 115.2,201.78 156.4,201.75 197.6,201.72 238.8,201.69 280.0,201.67 321.2,356.99 362.4,356.99 403.6,356.99 444.8,356.99 486.0,356.99" fill="none" stroke="#ffb776" stroke-width="3" stroke-linejoin="round" />
+  <circle cx="74.0" cy="201.81" r="3.6" fill="#ffb776" />
+  <circle cx="115.2" cy="201.78" r="3.6" fill="#ffb776" />
+  <circle cx="156.4" cy="201.75" r="3.6" fill="#ffb776" />
+  <circle cx="197.6" cy="201.72" r="3.6" fill="#ffb776" />
+  <circle cx="238.8" cy="201.69" r="3.6" fill="#ffb776" />
+  <circle cx="280.0" cy="201.67" r="3.6" fill="#ffb776" />
+  <circle cx="321.2" cy="356.99" r="3.6" fill="#ffb776" />
+  <circle cx="362.4" cy="356.99" r="3.6" fill="#ffb776" />
+  <circle cx="403.6" cy="356.99" r="3.6" fill="#ffb776" />
+  <circle cx="444.8" cy="356.99" r="3.6" fill="#ffb776" />
+  <circle cx="486.0" cy="356.99" r="3.6" fill="#ffb776" />
+  <polyline points="74.0,275.61 115.2,276.32 156.4,277.03 197.6,277.73 238.8,278.44 280.0,279.15 321.2,279.86 362.4,280.57 403.6,281.27 444.8,281.98 486.0,282.69" fill="none" stroke="#59e5cf" stroke-width="3" stroke-linejoin="round" />
+  <circle cx="74.0" cy="275.61" r="3.6" fill="#59e5cf" />
+  <circle cx="115.2" cy="276.32" r="3.6" fill="#59e5cf" />
+  <circle cx="156.4" cy="277.03" r="3.6" fill="#59e5cf" />
+  <circle cx="197.6" cy="277.73" r="3.6" fill="#59e5cf" />
+  <circle cx="238.8" cy="278.44" r="3.6" fill="#59e5cf" />
+  <circle cx="280.0" cy="279.15" r="3.6" fill="#59e5cf" />
+  <circle cx="321.2" cy="279.86" r="3.6" fill="#59e5cf" />
+  <circle cx="362.4" cy="280.57" r="3.6" fill="#59e5cf" />
+  <circle cx="403.6" cy="281.27" r="3.6" fill="#59e5cf" />
+  <circle cx="444.8" cy="281.98" r="3.6" fill="#59e5cf" />
+  <circle cx="486.0" cy="282.69" r="3.6" fill="#59e5cf" />
+  <text x="576" y="149" fill="#eff7fd" font-family="Segoe UI,Arial,sans-serif" font-size="19" text-anchor="start">Sunlit and shaded texels</text>
+  <text x="564" y="367" fill="#a5c0d3" font-family="Segoe UI,Arial,sans-serif" font-size="14" text-anchor="end">0.0</text>
+  <polyline points="576.0,362.00 988.0,362.00" fill="none" stroke="#264354" stroke-width="1" stroke-linejoin="round" />
+  <text x="564" y="307" fill="#a5c0d3" font-family="Segoe UI,Arial,sans-serif" font-size="14" text-anchor="end">0.2</text>
+  <polyline points="576.0,302.00 988.0,302.00" fill="none" stroke="#264354" stroke-width="1" stroke-linejoin="round" />
+  <text x="564" y="247" fill="#a5c0d3" font-family="Segoe UI,Arial,sans-serif" font-size="14" text-anchor="end">0.4</text>
+  <polyline points="576.0,242.00 988.0,242.00" fill="none" stroke="#264354" stroke-width="1" stroke-linejoin="round" />
+  <text x="564" y="187" fill="#a5c0d3" font-family="Segoe UI,Arial,sans-serif" font-size="14" text-anchor="end">0.6</text>
+  <polyline points="576.0,182.00 988.0,182.00" fill="none" stroke="#264354" stroke-width="1" stroke-linejoin="round" />
+  <text x="576.0" y="387" fill="#a5c0d3" font-family="Segoe UI,Arial,sans-serif" font-size="14" text-anchor="middle">60.76</text>
+  <text x="658.4" y="387" fill="#a5c0d3" font-family="Segoe UI,Arial,sans-serif" font-size="14" text-anchor="middle">60.94</text>
+  <text x="740.8" y="387" fill="#a5c0d3" font-family="Segoe UI,Arial,sans-serif" font-size="14" text-anchor="middle">61.12</text>
+  <text x="823.2" y="387" fill="#a5c0d3" font-family="Segoe UI,Arial,sans-serif" font-size="14" text-anchor="middle">61.30</text>
+  <text x="905.6" y="387" fill="#a5c0d3" font-family="Segoe UI,Arial,sans-serif" font-size="14" text-anchor="middle">61.48</text>
+  <text x="988.0" y="387" fill="#a5c0d3" font-family="Segoe UI,Arial,sans-serif" font-size="14" text-anchor="middle">61.66</text>
+  <polyline points="576.0,242.50 617.2,242.48 658.4,242.46 699.6,242.44 740.8,242.42 782.0,242.40 823.2,355.72 864.4,355.71 905.6,355.71 946.8,355.71 988.0,355.71" fill="none" stroke="#ffb776" stroke-width="3" stroke-linejoin="round" />
+  <circle cx="576.0" cy="242.50" r="3.6" fill="#ffb776" />
+  <circle cx="617.2" cy="242.48" r="3.6" fill="#ffb776" />
+  <circle cx="658.4" cy="242.46" r="3.6" fill="#ffb776" />
+  <circle cx="699.6" cy="242.44" r="3.6" fill="#ffb776" />
+  <circle cx="740.8" cy="242.42" r="3.6" fill="#ffb776" />
+  <circle cx="782.0" cy="242.40" r="3.6" fill="#ffb776" />
+  <circle cx="823.2" cy="355.72" r="3.6" fill="#ffb776" />
+  <circle cx="864.4" cy="355.71" r="3.6" fill="#ffb776" />
+  <circle cx="905.6" cy="355.71" r="3.6" fill="#ffb776" />
+  <circle cx="946.8" cy="355.71" r="3.6" fill="#ffb776" />
+  <circle cx="988.0" cy="355.71" r="3.6" fill="#ffb776" />
+  <polyline points="576.0,296.35 617.2,296.87 658.4,297.38 699.6,297.90 740.8,298.41 782.0,298.93 823.2,299.45 864.4,299.96 905.6,300.48 946.8,300.99 988.0,301.51" fill="none" stroke="#59e5cf" stroke-width="3" stroke-linejoin="round" />
+  <circle cx="576.0" cy="296.35" r="3.6" fill="#59e5cf" />
+  <circle cx="617.2" cy="296.87" r="3.6" fill="#59e5cf" />
+  <circle cx="658.4" cy="297.38" r="3.6" fill="#59e5cf" />
+  <circle cx="699.6" cy="297.90" r="3.6" fill="#59e5cf" />
+  <circle cx="740.8" cy="298.41" r="3.6" fill="#59e5cf" />
+  <circle cx="782.0" cy="298.93" r="3.6" fill="#59e5cf" />
+  <circle cx="823.2" cy="299.45" r="3.6" fill="#59e5cf" />
+  <circle cx="864.4" cy="299.96" r="3.6" fill="#59e5cf" />
+  <circle cx="905.6" cy="300.48" r="3.6" fill="#59e5cf" />
+  <circle cx="946.8" cy="300.99" r="3.6" fill="#59e5cf" />
+  <circle cx="988.0" cy="301.51" r="3.6" fill="#59e5cf" />
+  <text x="520" y="425" fill="#a5c0d3" font-family="Segoe UI,Arial,sans-serif" font-size="16" text-anchor="middle">Camera pitch in degrees    /    0.09 degrees per sample</text>
+</svg>

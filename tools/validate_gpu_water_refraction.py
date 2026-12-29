@@ -61,11 +61,16 @@ void main(){
 OPTIONS=dict(IRIS_FEATURE_PER_BUFFER_BLENDING=True,WATER_OPTICS=1,FOG_ENABLED=0,
              WATER_SCREEN_REFLECTIONS=0,WATER_REFLECTION_STRENGTH=0.0,SKY_STYLE=0)
 
-def resolve(runner,scene,settings):
+def resolve(runner,scene,settings,*,storage="RGBA32F",force_miss=False):
     options=dict(OPTIONS,**settings)
     textures=prepare_tiles(runner,scene,settings)
+    if force_miss:
+        # RGB planar has no marching fallback. Invalidating only the tile
+        # forces the exact same program to return the unbent transmission.
+        require(settings.get('WATER_REFRACTION')==3,'Not a planar-only control')
+        textures['colortex11']=[[(1e20,-1e20,1e20,-1e20)]*len(row) for row in textures['colortex11']]
     return runner.render("water refraction",runner.pair("composite1",options),scene["width"],scene["height"],
-        [(n,data,FORMATS[n]) for n,data in textures.items()],scene["uniforms"],
+        [(n,data,FORMATS[n]) for n,data in textures.items()],scene["uniforms"],storage=storage,
         optional=list(textures)+[u[0] for u in scene["uniforms"]])
 
 def integration_tests(runner):
@@ -203,14 +208,16 @@ def comparison(runner,path):
 
 @lru_cache(maxsize=1)
 def reference_source():
-    baseline='a19116f'
+    # The original a19116f predates the grazing-angle coverage correction.
+    # Pin the complete optical resolve immediately before subpixel filtering.
+    baseline='e90be88ca1f3a8d026bbe523195ec351df08e1b0'
     with ZipFile(BytesIO(subprocess.check_output(
             ['git','-C',str(ROOT),'archive','--format=zip',baseline,'shaders']))) as tree:
         @lru_cache(maxsize=None)
         def expand_previous(name):
             return re.sub(r'^#include "([^"]+)"\s*$',lambda m:expand_previous(m[1].lstrip('/')),
                           tree.read('shaders/'+name).decode('utf-8'),flags=re.M)
-        return expand_previous('composite.fsh')
+        return expand_previous('composite1.fsh')
 
 def outer_confidence(scene,x,y):
     w,h=scene["width"],scene["height"];front,back=scene["front"][y][x],scene["back"][y][x]
@@ -233,12 +240,23 @@ def analytic_hit(scene,x,y,depth,ior):
     require(min(px,py,scene["width"]-px,scene["height"]-py)>8,"Oracle query edge confidence not one")
     require(min(px%1,py%1,1-px%1,1-py%1)>.012,"Oracle target too near a texel boundary")
     tx,ty=int(px),int(py)
-    rgb=scene["textures"]["colortex5"][ty][tx][:3];share=scene["textures"]["colortex9"][ty][tx][0]
     drop=-dot(tuple(b-a for a,b in zip(front,point)),scene["up"])
     cosine=max(0,min(1,dot(scene["light"],scene["up"])))
     light=drop/math.sqrt(1-(1-cosine*cosine)/(ior*ior))
     levels=scene["textures"]["colortex8"][y][x]
-    return analytical_transport(rgb,share,distance,light,levels[1],levels[2],(0,0,0)),(tx,ty),distance
+    # Independent oracle: transport each center separately before combining.
+    # Neighbor shares may differ. Averaging q independently of RGB is biased.
+    left,bottom=math.floor(px-.5),math.floor(py-.5)
+    fx,fy=px-.5-left,py-.5-bottom
+    result=[0.,0.,0.]
+    for j,wy in ((bottom,1.-fy),(bottom+1,fy)):
+        for i,wx in ((left,1.-fx),(left+1,fx)):
+            rgb=scene["textures"]["colortex5"][j][i][:3]
+            share=scene["textures"]["colortex9"][j][i][0]
+            tap=analytical_transport(rgb,share,distance,light,levels[1],levels[2],(0,0,0))
+            for c in range(3):
+                result[c]+=wx*wy*tap[c]
+    return tuple(result),(tx,ty),distance
 
 def render_baseline(runner,scene):
     pair=runner.pair("composite1",OPTIONS,reference_source())
@@ -302,15 +320,24 @@ def checks(runner):
         vetoes.append(dict(label=label,target=list(target),source=[x,y],helper_reason=diagnostic[y][x][0]))
     # Too-shallow depths stay on same-ray/native support without a fabricated hit.
     shallow=[]
+    shallow_diagnostic=[]
     for depth in (.0005,.002):
         tiny=slab_scene(48,32,depth,55.)
         off=resolve(runner,tiny,dict(WATER_REFRACTION=0))
         on=resolve(runner,tiny,dict(WATER_REFRACTION=3))
-        compare(on,off,"sub-bias shallow fallback")
+        # Check actual RGBA16F storage and also isolate the fallback at
+        # FP32 in a single executable. Cross-program FMAs can round differently.
+        miss=resolve(runner,tiny,dict(WATER_REFRACTION=3),force_miss=True)
+        compare(on,miss,"sub-bias FP32 forced miss")
+        stored=[resolve(runner,tiny,dict(WATER_REFRACTION=m),storage="RGBA16F") for m in (0,3)]
+        compare(stored[0],stored[1],"sub-bias HDR fallback")
+        diagnostic=compare(on,off,"sub-bias cross-program FP32",absolute=2e-7)
+        shallow_diagnostic.append(diagnostic)
         shallow.append(depth)
     return dict(analytic_cases=results,analytic_samples=positive,max_rgb_error=maximum,
                 source_target_q_differences=distinguished,exact_off_pixels=offpixels,
-                target_only_vetoes=vetoes,exact_shallow_fallback_depths=shallow)
+                target_only_vetoes=vetoes,exact_shallow_fallback_depths=shallow,
+                cross_program_fp32=shallow_diagnostic)
 
 def refraction_tests(runner,plate=None):
     require(abs(water_index_iapws(.589,273.15,999.8426)-1.334344)<5e-7,"IAPWS reference row")
