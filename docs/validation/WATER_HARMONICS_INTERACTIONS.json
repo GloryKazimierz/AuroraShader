@@ -1,0 +1,89 @@
+{
+  "water_current": {
+    "waterfall_advection_error": 9.220093488693237e-08,
+    "wrap_error": 0.0,
+    "faces": {
+      "flat": {
+        "changed": 0,
+        "animated": 3840
+      },
+      "river": {
+        "changed": 3840,
+        "animated": 3840
+      },
+      "falls": {
+        "changed": 2234,
+        "animated": 1879
+      },
+      "glass": {
+        "changed": 0,
+        "animated": 0
+      },
+      "dark-falls": {
+        "changed": 0,
+        "animated": 0
+      }
+    }
+  },
+  "water_ripples": {
+    "boat_packets": 6,
+    "current_velocity_mps": 2.0,
+    "rain_pixels": 770,
+    "wake_pixels": 1368,
+    "world_anchor_error": 1.0700896382331848e-06,
+    "reset_cases": [
+      "skip",
+      "lag",
+      "teleport"
+    ]
+  },
+  "clock": {
+    "grades": [
+      0.0625,
+      0.125,
+      0.1767766952966369,
+      0.5,
+      1.0,
+      2.0
+    ],
+    "times_s": [
+      0.0,
+      12.5,
+      25.0,
+      50.0,
+      100.0,
+      3600.0
+    ],
+    "speeds": [
+      0,
+      1,
+      2
+    ],
+    "strength": 0.6,
+    "active_patches": 192,
+    "max_errors": {
+      "static": 0.0,
+      "double": 0.0,
+      "wrap": 0.0
+    },
+    "observations": 3456
+  },
+  "ok": true,
+  "shader_sha256": "d57dd93a4b7828bfb7407992c7903148b6cf3d36a57e829d0355bfd41b07e9b6",
+  "graphics": {
+    "vendor": "Intel",
+    "renderer": "Intel(R) Iris(R) Xe Graphics",
+    "version": "3.3.0 - Build 31.0.101.3962",
+    "glsl_version": "3.30 - Build 31.0.101.3962",
+    "major": 3,
+    "minor": 3,
+    "profile_mask": 2,
+    "profile": "compatibility",
+    "max_texture_size": 16384,
+    "max_texture_units": 32,
+    "max_draw_buffers": 8,
+    "max_color_attachments": 8
+  },
+  "scope": "Production flow capture, material, waterfall, wake, rain and flow clock controls. Synthetic OpenGL draws only.",
+  "draws": 56
+}

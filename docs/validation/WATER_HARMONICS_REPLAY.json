@@ -1,0 +1,495 @@
+{
+  "ok": true,
+  "scope": "Reflect the synthetic lantern wall using the native downslope ripple field.\n\nA fixture puts the plane on an orthonormal slope, evaluates waterFlowFrame,\nthen rotates the perturbed normals back to the level window test. No wind or\nwater mesh simulation. composite1 and final are unmodified production shaders.\n",
+  "graphics": {
+    "vendor": "Intel",
+    "renderer": "Intel(R) Iris(R) Xe Graphics",
+    "version": "3.3.0 - Build 31.0.101.3962",
+    "glsl_version": "3.30 - Build 31.0.101.3962",
+    "major": 3,
+    "minor": 3,
+    "profile_mask": 2,
+    "profile": "compatibility",
+    "max_texture_size": 16384,
+    "max_texture_units": 32,
+    "max_draw_buffers": 8,
+    "max_color_attachments": 8
+  },
+  "shader_sha256": "d57dd93a4b7828bfb7407992c7903148b6cf3d36a57e829d0355bfd41b07e9b6",
+  "options": {
+    "WATER_OPTICS": 1,
+    "WATER_REFLECTION_STRENGTH": 0.75,
+    "WATER_SCREEN_REFLECTIONS": 1,
+    "WATER_REFLECTION_STEPS": 64,
+    "WATER_TRACE_TILES": 0,
+    "WATER_CELESTIAL_GLINT": 0,
+    "WATER_FOAM": 0,
+    "WATER_REFRACTION": 0,
+    "WATER_LAKE_GUARD": 0,
+    "SKY_STYLE": 0,
+    "FOG_ENABLED": 0,
+    "SCENE_COLOR_MODE": 1,
+    "TONE_MAPPING": 1,
+    "IRIS_FEATURE_PER_BUFFER_BLENDING": true
+  },
+  "clock": [
+    49.0,
+    49.0625,
+    49.125,
+    49.1875,
+    49.25,
+    49.3125,
+    49.375,
+    49.4375,
+    49.5,
+    49.5625,
+    49.625,
+    49.6875,
+    49.75,
+    49.8125,
+    49.875,
+    49.9375,
+    50.0,
+    50.0625,
+    50.125,
+    50.1875,
+    50.25,
+    50.3125,
+    50.375,
+    50.4375,
+    50.5,
+    50.5625,
+    50.625,
+    50.6875,
+    50.75,
+    50.8125,
+    50.875,
+    50.9375,
+    51.0
+  ],
+  "flow_strength": 0.6,
+  "flow_speed": 1,
+  "slope_xz": [
+    -2,
+    -1
+  ],
+  "grade": 0.1767766952966369,
+  "band": "x [-76,76), y [-58,-38) in the unrolled window grid",
+  "flat_sha256": "1d98030056a7d2c2b4dea18a526b265e5f2ab3c0e8b73f5216c119d09261dd75",
+  "viewport": [
+    320,
+    320
+  ],
+  "before": {
+    "shader_sha256": "e263554d238529594ee5633d12c2f08755b6fd2ffdda8fd8feb9e9381184d5e6",
+    "samples": [
+      {
+        "seconds": 49.0,
+        "slope_rms": 0.016803299843025747,
+        "rgb_rms": 0.15749126044641323,
+        "display_sha256": "86ab4eae1b2ab3c321421343bf3fd5f25cf9504c343f02d6d52737a4c0a263c2"
+      },
+      {
+        "seconds": 49.0625,
+        "slope_rms": 0.015930954775369148,
+        "rgb_rms": 0.15415245473495306,
+        "display_sha256": "1436f784b77a76a6a6f7d11a637487b75daa83ac624c98a220fe801710571f0d"
+      },
+      {
+        "seconds": 49.125,
+        "slope_rms": 0.01505183914737631,
+        "rgb_rms": 0.14796130468809476,
+        "display_sha256": "3476d983f602dfde181cb98ff3366fffe6580e23400a57df62fa318aa1d0b681"
+      },
+      {
+        "seconds": 49.1875,
+        "slope_rms": 0.01416071181125479,
+        "rgb_rms": 0.14524635039207592,
+        "display_sha256": "a6740c8a7c0534c80656b15c786ae3509e8c74ad9da3c4b69d7371abeea98724"
+      },
+      {
+        "seconds": 49.25,
+        "slope_rms": 0.013250939676886144,
+        "rgb_rms": 0.13977828954017196,
+        "display_sha256": "e4128c4d825b1fa3b50f44a1053a912b802eef63f8d3aca8e730f8743f59adcb"
+      },
+      {
+        "seconds": 49.3125,
+        "slope_rms": 0.01231772382745661,
+        "rgb_rms": 0.13457858924378036,
+        "display_sha256": "6c54096538f9f013505392e9344dbe13cc40774aa6216016addf4be207ea553f"
+      },
+      {
+        "seconds": 49.375,
+        "slope_rms": 0.011355975932265429,
+        "rgb_rms": 0.12837302345344953,
+        "display_sha256": "2b4d05a2a7be08c6654015b1efa90b475a96286f0008d9c5b74d33e38130baae"
+      },
+      {
+        "seconds": 49.4375,
+        "slope_rms": 0.010362468796663325,
+        "rgb_rms": 0.12458011796062989,
+        "display_sha256": "a587611bfa198f036394b8af0823c23a88b22c71a43e682400c3032cd8a0b99d"
+      },
+      {
+        "seconds": 49.5,
+        "slope_rms": 0.009335350242097366,
+        "rgb_rms": 0.1215051715245452,
+        "display_sha256": "8e6a2ac8f879be510ce2d1cd0fcdac8171c1dbfa81c42b2817d1e394c51aaf12"
+      },
+      {
+        "seconds": 49.5625,
+        "slope_rms": 0.00827331794284777,
+        "rgb_rms": 0.11618138595467603,
+        "display_sha256": "da95544ab8dc1130367b1dd7b05abfb83b7897e74ee87bdd92e6faa3deeece3a"
+      },
+      {
+        "seconds": 49.625,
+        "slope_rms": 0.007174998340907129,
+        "rgb_rms": 0.10904497117456775,
+        "display_sha256": "8b1f4a84832b6784eb5d311fbb0b71248d19ab9dbe43668388277fc1a30d2769"
+      },
+      {
+        "seconds": 49.6875,
+        "slope_rms": 0.006043058648609597,
+        "rgb_rms": 0.09666027088581507,
+        "display_sha256": "4badb60c08ef8c5dc4ea93634daa9e2ca63941d63e4c640addb0b88af4005885"
+      },
+      {
+        "seconds": 49.75,
+        "slope_rms": 0.0048795371348955745,
+        "rgb_rms": 0.08299620442781654,
+        "display_sha256": "ce947c877a79735c30f7ffae06dfb208da971ef8f08b2a01b51b7b26cf6040c0"
+      },
+      {
+        "seconds": 49.8125,
+        "slope_rms": 0.0036876829444579687,
+        "rgb_rms": 0.06970042403044831,
+        "display_sha256": "d9fb5971b5fd652979a290bff06fbd2061aea0e8c9a2ad2c25f4d49444123c22"
+      },
+      {
+        "seconds": 49.875,
+        "slope_rms": 0.002472852303077989,
+        "rgb_rms": 0.05021138085905804,
+        "display_sha256": "1f623d73e240223c00736276e7d86a1592a07672d7b4f66818d1de5bfb93261f"
+      },
+      {
+        "seconds": 49.9375,
+        "slope_rms": 0.0012415910883565083,
+        "rgb_rms": 0.026193704220991074,
+        "display_sha256": "d1c3747a84d382d191f6ac5ce7560f3a096985e68704de263148c61dff78537e"
+      },
+      {
+        "seconds": 50.0,
+        "slope_rms": 9.38751895311664e-07,
+        "rgb_rms": 1.3956098653243343e-05,
+        "display_sha256": "079e8ae4acf914bdec710b941ce1efbdde1e3dd81bc97b4fd9fb89372a9e4019"
+      },
+      {
+        "seconds": 50.0625,
+        "slope_rms": 0.001244878585581504,
+        "rgb_rms": 0.030098718922564466,
+        "display_sha256": "92e101eef08488b667791d4276344421bdfea2f6b606c2e781cda05627784886"
+      },
+      {
+        "seconds": 50.125,
+        "slope_rms": 0.0024854296673020365,
+        "rgb_rms": 0.056195855276867025,
+        "display_sha256": "9938074edaf27b79060013bb1718bd2411d9088e04a1ec8e65c2a6b29196f5d0"
+      },
+      {
+        "seconds": 50.1875,
+        "slope_rms": 0.00371539734852132,
+        "rgb_rms": 0.07730229893111717,
+        "display_sha256": "e93a51f415f758875bf0ae7c949a6242cbac224dd19d06cacca020c2bfd6adc5"
+      },
+      {
+        "seconds": 50.25,
+        "slope_rms": 0.004925718002332628,
+        "rgb_rms": 0.09380428757394549,
+        "display_sha256": "71ffc6274738ede7dfd0330c4cb8d3481093ac04980ccfa3026486b60a41e597"
+      },
+      {
+        "seconds": 50.3125,
+        "slope_rms": 0.006108310254263537,
+        "rgb_rms": 0.10739039029927791,
+        "display_sha256": "93640f3dcce5079baed6592c9230e1ddc4fc2dcc82bd80e7350dfe1f30701055"
+      },
+      {
+        "seconds": 50.375,
+        "slope_rms": 0.007256880069754632,
+        "rgb_rms": 0.11489671117615678,
+        "display_sha256": "53f1091cea6beb7808041675c7cdd6ddaa6263748f5da269ea8bc04e553fdc1d"
+      },
+      {
+        "seconds": 50.4375,
+        "slope_rms": 0.008365827467251539,
+        "rgb_rms": 0.12235759504068529,
+        "display_sha256": "62e155ca529ea9d94ccb79d3393cced2c74d86bcfbba7bcc4141c1c879a27819"
+      },
+      {
+        "seconds": 50.5,
+        "slope_rms": 0.009430073602302667,
+        "rgb_rms": 0.12823405446510075,
+        "display_sha256": "5ea7bdafae5bf53e671fd7c18e81a23c91c5c1b9f8a15e4c03ac08ff50316d87"
+      },
+      {
+        "seconds": 50.5625,
+        "slope_rms": 0.010450634398679834,
+        "rgb_rms": 0.13137383325769597,
+        "display_sha256": "a9a16158e3fdd74b399af4c91521e53c2c48336bde26c27a67a07c54e617594b"
+      },
+      {
+        "seconds": 50.625,
+        "slope_rms": 0.01142975637142513,
+        "rgb_rms": 0.13567076378139972,
+        "display_sha256": "03c7c48fa85dc9b4ae36bf2bd1574f466959af4ad02d58a41828e0f56f5acf48"
+      },
+      {
+        "seconds": 50.6875,
+        "slope_rms": 0.012373056475138531,
+        "rgb_rms": 0.1392690869545284,
+        "display_sha256": "43b1abd0d9f3c235d8c3d6153f5ff237d362c9fe5bab1e5e47c53f53a185bbf1"
+      },
+      {
+        "seconds": 50.75,
+        "slope_rms": 0.013287248363068027,
+        "rgb_rms": 0.14332219401182708,
+        "display_sha256": "b910a3f1798a55bc1e11756890a41c484684fea049f5e20db088599c577e1671"
+      },
+      {
+        "seconds": 50.8125,
+        "slope_rms": 0.014180449182694026,
+        "rgb_rms": 0.14672655482965874,
+        "display_sha256": "2c7122b7ba7100ad47b803f4120dce21de4073bd2f8d5bfdc8fb703e715eaf6d"
+      },
+      {
+        "seconds": 50.875,
+        "slope_rms": 0.01505820495965061,
+        "rgb_rms": 0.14905513457564487,
+        "display_sha256": "8e687bc04c4ab2414cbedecb9dd3708b4e0095bb117145f2271b75a001ba2b1f"
+      },
+      {
+        "seconds": 50.9375,
+        "slope_rms": 0.015924453835110295,
+        "rgb_rms": 0.15329236228759877,
+        "display_sha256": "0ccc6bc76bce75d8a13797fc8a815f96e5253d8c20e06b251e85f6fdc36968c2"
+      },
+      {
+        "seconds": 51.0,
+        "slope_rms": 0.016780569786399004,
+        "rgb_rms": 0.15896444313745564,
+        "display_sha256": "2275f193ad3e41a3ed53058dffa5ec71422682ebf595a5c7a2fefeebaf940d3f"
+      }
+    ]
+  },
+  "after": {
+    "shader_sha256": "d57dd93a4b7828bfb7407992c7903148b6cf3d36a57e829d0355bfd41b07e9b6",
+    "samples": [
+      {
+        "seconds": 49.0,
+        "slope_rms": 0.02141260549542704,
+        "rgb_rms": 0.1595859986034205,
+        "display_sha256": "18932dd51c2f3e1412913644ebc76ebcc30c66a88a52cd23e014e00db12a1376"
+      },
+      {
+        "seconds": 49.0625,
+        "slope_rms": 0.021248389105512782,
+        "rgb_rms": 0.16106280679516388,
+        "display_sha256": "e57b4a3169b7591b3a0370290e95808aad7853dde2d9da32256524574ef60b48"
+      },
+      {
+        "seconds": 49.125,
+        "slope_rms": 0.02115176791042113,
+        "rgb_rms": 0.15605429778040994,
+        "display_sha256": "58e490424856f0935653f580cce133f1c3869d3a2800e720f05d97b0e05102b0"
+      },
+      {
+        "seconds": 49.1875,
+        "slope_rms": 0.021112899601728283,
+        "rgb_rms": 0.14799488169009717,
+        "display_sha256": "324364f2beb51e500ddc32e88b7f4d781dc785158da2d4e736aad8c35ef98065"
+      },
+      {
+        "seconds": 49.25,
+        "slope_rms": 0.021103729762367705,
+        "rgb_rms": 0.1468592032012879,
+        "display_sha256": "fc5bd2c842f69c5acff4476c6cc5f11e9985c524e55ad8200cb36006f3001a9c"
+      },
+      {
+        "seconds": 49.3125,
+        "slope_rms": 0.021093432253739112,
+        "rgb_rms": 0.145734812059902,
+        "display_sha256": "97f25506ce7ed8f3d649e9a57694ee85c9af5028fbe13b67c1c2470c5e3bcca9"
+      },
+      {
+        "seconds": 49.375,
+        "slope_rms": 0.021064594068504434,
+        "rgb_rms": 0.1501029134136028,
+        "display_sha256": "568199a69f781bb65b90942b2e87ab5dbb81275be35deaee635aa8bf320580ad"
+      },
+      {
+        "seconds": 49.4375,
+        "slope_rms": 0.02102210938944686,
+        "rgb_rms": 0.15058841911589313,
+        "display_sha256": "8527e78c21195d5748a9adb403e485adf16b246ff990652031384a7a841456c2"
+      },
+      {
+        "seconds": 49.5,
+        "slope_rms": 0.02099153223869306,
+        "rgb_rms": 0.14961335727565053,
+        "display_sha256": "02284013e0723043b0e10c339644b39d6774ef0d2f31ba389434913e7c4a7265"
+      },
+      {
+        "seconds": 49.5625,
+        "slope_rms": 0.02100666571602002,
+        "rgb_rms": 0.15314782369717844,
+        "display_sha256": "add9f2fe8124b423ea117cdfeb140d69648ccfc9641a835bf263574aa9980154"
+      },
+      {
+        "seconds": 49.625,
+        "slope_rms": 0.02109224350220517,
+        "rgb_rms": 0.1569901256464079,
+        "display_sha256": "36ee00ada59f1a85f8f85885b7b15af97de334dcb2bb5d5fffe3518ee73b9f7d"
+      },
+      {
+        "seconds": 49.6875,
+        "slope_rms": 0.021248989015567637,
+        "rgb_rms": 0.16075207661086055,
+        "display_sha256": "3420d44270f4f474bd7f4216dd95f19c80cad6234dfa306fba33e7ba30b27904"
+      },
+      {
+        "seconds": 49.75,
+        "slope_rms": 0.021449405821476482,
+        "rgb_rms": 0.1621117090337752,
+        "display_sha256": "9239fc66e418af672c660943838116ea62adb45ae7f528df4bdf48ec3564ed75"
+      },
+      {
+        "seconds": 49.8125,
+        "slope_rms": 0.021646215728953304,
+        "rgb_rms": 0.15952903689751805,
+        "display_sha256": "e848cac4618c1abec23af6d838359048e2dabc790720e4802d08e85dc3c48e91"
+      },
+      {
+        "seconds": 49.875,
+        "slope_rms": 0.02178985185418014,
+        "rgb_rms": 0.15413735311389748,
+        "display_sha256": "f952b785d125db4afddc2a0c0fc3f7ddb964c94cc7db862cd338f9ee475b89e8"
+      },
+      {
+        "seconds": 49.9375,
+        "slope_rms": 0.021846219944307355,
+        "rgb_rms": 0.1506793696015345,
+        "display_sha256": "64719fac3eb5fb0e60c5c07fcaf657d3c290730f55e1fbd18d31e35d28df5bf7"
+      },
+      {
+        "seconds": 50.0,
+        "slope_rms": 0.02180881406674283,
+        "rgb_rms": 0.1552573069794518,
+        "display_sha256": "0f7a759c01f5409339cc6b447097e85b74e357710c8436bd9970cef33637dd2f"
+      },
+      {
+        "seconds": 50.0625,
+        "slope_rms": 0.02170079572503634,
+        "rgb_rms": 0.15804589341924924,
+        "display_sha256": "8b85d8f4617affa672ef75e3f3d165f4958e3e3406065228f24629471f55dffa"
+      },
+      {
+        "seconds": 50.125,
+        "slope_rms": 0.021566468373208747,
+        "rgb_rms": 0.1561124342581768,
+        "display_sha256": "68263e9d8a0a4079537d812b8435f6047e55a6c6885f5343369d5329e401d359"
+      },
+      {
+        "seconds": 50.1875,
+        "slope_rms": 0.02145493130085957,
+        "rgb_rms": 0.15553551656835615,
+        "display_sha256": "a67ea5f8036498feaca82ee20f6173f8e3c436b47a23ea3484c54ca01cdfb695"
+      },
+      {
+        "seconds": 50.25,
+        "slope_rms": 0.02140189278503373,
+        "rgb_rms": 0.15699746351221916,
+        "display_sha256": "0a2b295aa5bab024ad86c96ca19096685327741ed67f59676ec158485f9e737e"
+      },
+      {
+        "seconds": 50.3125,
+        "slope_rms": 0.021417000311785735,
+        "rgb_rms": 0.158395428981602,
+        "display_sha256": "6f307ecebd8c60de218b56ad50f34480d9385a2bc4719814ac2860962d5b1c6f"
+      },
+      {
+        "seconds": 50.375,
+        "slope_rms": 0.021482676026496342,
+        "rgb_rms": 0.1563447698511039,
+        "display_sha256": "8529897c82d9e8afd7f0bde8f42543bafd903fde331ba1289d85c696dd523c28"
+      },
+      {
+        "seconds": 50.4375,
+        "slope_rms": 0.021565234214936363,
+        "rgb_rms": 0.15497913563802032,
+        "display_sha256": "3ceaccbf4ce4630e74114a9c248b1fdbb0354dab72e12c15cb483a540205291a"
+      },
+      {
+        "seconds": 50.5,
+        "slope_rms": 0.021631701168823545,
+        "rgb_rms": 0.152159519912882,
+        "display_sha256": "47407eb90a59a0f2c61b3e55654844ad04f76274375bb8a893c1fc4407d5d464"
+      },
+      {
+        "seconds": 50.5625,
+        "slope_rms": 0.02166467545568004,
+        "rgb_rms": 0.15070111346744008,
+        "display_sha256": "1a921aa232c2db6245995a1af7ea0087a9fbc9111fb26bd60dff1a8a980e3ec0"
+      },
+      {
+        "seconds": 50.625,
+        "slope_rms": 0.021669592488825124,
+        "rgb_rms": 0.14848538243878734,
+        "display_sha256": "3854b6dfbc11d23e03d7f14d0a3685006aa85f799f11cfc100f4421e5ef97be3"
+      },
+      {
+        "seconds": 50.6875,
+        "slope_rms": 0.021671252010642024,
+        "rgb_rms": 0.1493201027154853,
+        "display_sha256": "56b84ca9fcf74198d57d231388d03d18758fb89089ac91b529cf6dfdfabd088c"
+      },
+      {
+        "seconds": 50.75,
+        "slope_rms": 0.021702335200031134,
+        "rgb_rms": 0.15441730218778155,
+        "display_sha256": "7286d7b5df59c8b9c8373024f68bf25ac165a8626b9d6db8d9b090049aba6793"
+      },
+      {
+        "seconds": 50.8125,
+        "slope_rms": 0.02178849428691589,
+        "rgb_rms": 0.1582861431405018,
+        "display_sha256": "dd709ff33c66c21978890202f6e457c2e328f3791a88c66cca3e1f02eaf6e36f"
+      },
+      {
+        "seconds": 50.875,
+        "slope_rms": 0.02193692397478387,
+        "rgb_rms": 0.15705984379244042,
+        "display_sha256": "429b7461040b5c9d7fe735add71a9576ad1d01d834fda6c3255d88384f544ca3"
+      },
+      {
+        "seconds": 50.9375,
+        "slope_rms": 0.022133911005357717,
+        "rgb_rms": 0.15717586690549332,
+        "display_sha256": "5fa7625a2fac1a1e01e4660f2fc2c30aa7e98a5525e52872b5112fb64c40f5e2"
+      },
+      {
+        "seconds": 51.0,
+        "slope_rms": 0.022352025509721297,
+        "rgb_rms": 0.16117358982502827,
+        "display_sha256": "b924ab6cf0e9ebe5fab45efcc8b893726d40f2c72eb7d04e388bc3cb2e08d1f8"
+      }
+    ]
+  },
+  "playback": "Half-speed, 8 displayed frames/s, 16 samples/s. Last frame held for one second.",
+  "replay_size": [
+    1080,
+    398
+  ],
+  "plate_sha256": "f019701de2c1343f6bd2e78dc868aacc1aeac542778843bf275284ab98401b2c"
+}

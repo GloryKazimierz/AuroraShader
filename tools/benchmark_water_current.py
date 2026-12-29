@@ -51,7 +51,7 @@ def measure(runner, draws, label):
     return dict(summary=summary,runs=runs,timed_readbacks_match=True)
 
 
-def run(runner, trees):
+def run(runner, trees, harmonics=False):
     vertex = runner.scratch/'slope.vert'
     gpu.write_text(vertex,slope.VERTEX)
     bindings = slope.bench.make_scene(90.)['uniforms']
@@ -60,7 +60,13 @@ def run(runner, trees):
     results = {}
     # The secondary angle puts both phase paths under load. The 1:3 case
     # samples the anchor and its immediate neighborhood on the raster plane.
-    for name, grade in [('1:3',slope.ASYMMETRIC),('1:6',(1/math.sqrt(1184),6/math.sqrt(1184)))]:
+    grades = [('1:3',slope.ASYMMETRIC),('1:6',(1/math.sqrt(1184),6/math.sqrt(1184)))]
+    if harmonics:
+        grades = []
+        for x,z in ((-2,-1),(6,5),(1,6)):
+            k = math.sqrt(2.)/(8.*math.hypot(x,z))
+            grades.append((f'{x}:{z}',(k*x,k*z)))
+    for name, grade in grades:
         runner.draws = []
         draws, normal_hashes = {}, {}
         for version, tree in trees.items():
@@ -73,7 +79,11 @@ def run(runner, trees):
                 reference = z
             else:
                 require(z==reference,'Water depth changed')
-        require(len(set(normal_hashes.values()))==2,'No measurable flow change')
+        # Shallow headings below 1:3 deliberately bypass the second wave set.
+        if harmonics and name=='1:6':
+            require(normal_hashes['baseline']==normal_hashes['candidate'],'Near-axis control changed')
+        else:
+            require(len(set(normal_hashes.values()))==2,'No measurable flow change')
         result = measure(runner,draws,str(len(results)))
         result.update(normal_sha256=normal_hashes, depth_exact=True, slope=grade)
         results[name] = result
@@ -85,8 +95,9 @@ def run(runner, trees):
                 seconds=.5,queries_per_version_per_angle=64,cases=results)
 
 
-if __name__=='__main__':
+def main(timer=CaptureTimer):
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--harmonics',action='store_true',help='Use two oblique currents and a shallow control')
     parser.add_argument('--shaders',type=Path,default=gpu.SHADERS)
     parser.add_argument('--baseline',type=Path,required=True)
     parser.add_argument('--report',type=Path,required=True)
@@ -97,7 +108,11 @@ if __name__=='__main__':
     require(args.cxx and not path.exists() and all(t not in path.parents for t in trees.values()),
             'Use a new report outside both shader trees and an installed compiler')
     with tempfile.TemporaryDirectory(dir=path.parent,prefix='slope-timing-') as tmp:
-        result = run(CaptureTimer(Path(tmp),args.cxx),trees)
+        result = run(timer(Path(tmp),args.cxx),trees,args.harmonics)
     with path.open('x',encoding='utf8') as stream:
         json.dump(result,stream,indent=2,allow_nan=False)
         stream.write('\n')
+
+
+if __name__=='__main__':
+    main()

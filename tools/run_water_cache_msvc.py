@@ -108,7 +108,16 @@ def run(library, suite):
     class Timer(Local,ray_cost.CaptureTimer):
         pass
 
-    if suite == "iris":
+    if suite == "currents":
+        import validate_gpu_water_harmonics
+        validate_gpu_water_harmonics.main(sequence=Draw)
+    elif suite == "stream":
+        import render_water_harmonics
+        render_water_harmonics.main(sequence=Draw)
+    elif suite == "capture":
+        import benchmark_water_current
+        benchmark_water_current.main(timer=Timer)
+    elif suite == "iris":
         iris.main(runner_type=Draw,compute_driver=invoke)
     elif suite in ("rays","edges","matrix"):
         {"rays":cache,"edges":edges,"matrix":matrix}[suite].main(sequence=Draw)
@@ -121,7 +130,8 @@ def run(library, suite):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("headers",type=Path)
-    parser.add_argument("suite",choices=("probe","rays","edges","matrix","iris","resolve","cost"))
+    parser.add_argument("suite",choices=("probe","rays","edges","matrix","iris","resolve","cost",
+                                         "currents","stream","capture"))
     parser.add_argument("options",nargs=argparse.REMAINDER)
     args = parser.parse_args()
     cl = shutil.which("cl.exe")

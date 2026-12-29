@@ -31,6 +31,10 @@ vec3 waterFlowGradient(vec3 position, vec3 velocity, float seconds, vec3 dx, vec
     // Use a nearly linear ramp with short quadratic endcaps so the value
     // and first derivative meet at every heading, including the diagonal.
     float u = clamp(3.0*ratio-sector,0.0,1.0);
+    // Normalize tan(angle - lower) over this sector. Linear slope ratios
+    // otherwise change faster per degree near the 45-degree diagonal.
+    float lo = sector/3.0;
+    u = clamp(u * (1.0+lo*(lo+1.0/3.0)) / (1.0+lo*ratio),0.0,1.0);
     float edge = min(u,1.0-u);
     float ramp = (edge < 0.1 ? 5.0*edge*edge : edge-0.05) / 0.9;
     float fraction = u < 0.5 ? ramp : 1.0-ramp;
@@ -42,24 +46,44 @@ vec3 waterFlowGradient(vec3 position, vec3 velocity, float seconds, vec3 dx, vec
     // Integer cycles repeat every 100 seconds at unit speed.
     float cycle = fract(seconds/100.0);
     const vec3 k[3] = vec3[3](vec3(91,-21,12),vec3(-23,34,103),vec3(53,47,-71));
+    // Neighboring headings must not use identical spatial waves. Opposite
+    // travel phases could otherwise erase the whole slope. Spread the
+    // XZ headings and keep integer harmonics for the 128-block wrap.
+    const vec3 crossing[3] = vec3[3](vec3(70,-21,59),vec3(-99,34,36),vec3(24,47,85));
+    // Keep the 1:3 and 1:1 bases intact. Both sectors meet on the same
+    // 2:3 basis, including its spatial filter and integer clock frequency.
+    float crossWeight = sector < 1.5 ? fraction : 1.0-fraction;
+    vec2 outer = sector < 1.5 ? first : next;
+    vec2 inner = sector < 1.5 ? next : first;
+    vec2 weights = vec2(1.0-crossWeight,crossWeight);
     const float a[3] = float[3](0.012,0.009,0.006);
     vec3 gradient = vec3(0.0);
     for (int i=0;i<3;++i) {
+        float scale = a[i]*6.2831853/128.0;
         float band = waterCurrentBand(k[i],dx,dy);
-        if (band<=0.0) continue;
-        float phase = dot(position,k[i])/128.0;
-        float axial = 0.0, current = 0.0;
-        if (blend < 1.0) {
-            vec3 travel = k[i] * sign(velocity) * vec3(1.0,2.0,1.0);
-            vec3 angles = 6.2831853 * fract(vec3(phase)-cycle*travel);
-            axial = dot(weight,cos(angles));
+        if (band>0.0) {
+            float phase = dot(position,k[i])/128.0;
+            float axial = 0.0, current = 0.0;
+            if (blend < 1.0) {
+                vec3 travel = k[i] * sign(velocity) * vec3(1.0,2.0,1.0);
+                vec3 angles = 6.2831853 * fract(vec3(phase)-cycle*travel);
+                axial = dot(weight,cos(angles));
+            }
+            if (blend > 0.0) {
+                float travel = round(dot(k[i].xz,outer)-0.17677670*k[i].y);
+                current = cos(6.2831853 * fract(phase-cycle*travel)) * weights.x;
+            }
+            gradient += scale*k[i]*mix(axial,current,blend)*band;
         }
-        if (blend > 0.0) {
-            vec2 travel = round(vec2(dot(k[i].xz,first),dot(k[i].xz,next))-0.17677670*k[i].y);
-            vec2 pair = cos(6.2831853 * fract(vec2(phase)-cycle*travel));
-            current = mix(pair.x,pair.y,fraction);
+        if (blend * crossWeight > 0.0) {
+            vec3 q = crossing[i];
+            float innerBand = waterCurrentBand(q,dx,dy);
+            if (innerBand<=0.0) continue;
+            float travel = round(dot(q.xz,inner)-0.17677670*q.y);
+            float phase = dot(position,q)/128.0;
+            float wave = cos(6.2831853 * fract(phase-cycle*travel));
+            gradient += scale*q*wave*(blend*weights.y)*innerBand;
         }
-        gradient += (a[i]*6.2831853/128.0)*k[i]*mix(axial,current,blend)*band;
     }
     return gradient;
 }
