@@ -21,22 +21,27 @@ from validate_gpu import require
 W, H = 320, 180
 TIMES = (0., .25, .50)
 HEIGHT = 3.25
-# World Y becomes view Z and world Z becomes -view Y at 90 degrees pitch.
-NORMAL = bench.unit((.125, -.125, 1.))
+# Use the same grade for both headings. (1,3) / sqrt(10) * sqrt(2)/8.
+DIAGONAL = (.125, .125)
+ASYMMETRIC = (.125/math.sqrt(5.), .375/math.sqrt(5.))
 OPTIONS = dict(WATER_OPTICS=1, WATER_WAVES=1, WATER_WAVE_STRENGTH=1.,
                WATER_WAVE_SPEED=1, WATER_FFT=0, WATER_SURFACE_DETAIL=1,
                IRIS_FEATURE_PER_BUFFER_BLENDING=True, WATER_SCREEN_REFLECTIONS=0,
                WATER_DEPTH_TINT=0, FOG_ENABLED=0)
 
 
-def capture(runner, vertex, bindings, t, enabled):
+def capture(runner, vertex, bindings, t, enabled, slope):
     # Translation parallel to the plane. View geometry and window depth
     # remain fixed while every sample follows a point moving downhill.
-    step = 1.28*t/math.sqrt(2.)
-    eye = (8.+step, 64.+HEIGHT-.25*step, 8.+step)
+    sx, sz = slope
+    grade = math.hypot(sx,sz)
+    step = 1.28*t/grade
+    eye = (8.+sx*step, 64.+HEIGHT-grade*1.28*t, 8.+sz*step)
+    # World Y becomes view Z and world Z becomes -view Y at 90 degrees pitch.
+    normal = bench.unit((sx,-sz,1.))
     anchor = tuple(map(math.floor, eye))
     values = dict(cameraPositionInt=anchor, cameraPositionFract=bench.sub(eye, anchor),
-                  benchNormal=NORMAL, benchEyeHeight=(HEIGHT*NORMAL[2],),
+                  benchNormal=normal, benchEyeHeight=(HEIGHT*normal[2],),
                   frameTimeCounter=(t,), viewWidth=(W,), viewHeight=(H,))
     uniforms = [(name,kind,values.get(name,val)) for name,kind,val in bindings]
     textures = [('gtexture',[[(.15,.34,.42,.55)]],'RGBA32F'),
@@ -51,7 +56,8 @@ def capture(runner, vertex, bindings, t, enabled):
     return image, hashlib.sha256(runner.last_output.read_bytes()).hexdigest()
 
 
-def compare(runner, trees):
+def compare(runner, trees, asymmetric=False):
+    slope = ASYMMETRIC if asymmetric else DIAGONAL
     vertex = runner.scratch/'slope.vert'
     gpu.write_text(vertex,VERTEX)
     bindings = bench.make_scene(90.)['uniforms']  # Same projection aspect as the plate.
@@ -61,8 +67,8 @@ def compare(runner, trees):
         frames[name] = []
         samples = []
         for t in TIMES:
-            off, h0 = capture(runner,vertex,bindings,t,0)
-            on, h1 = capture(runner,vertex,bindings,t,1)
+            off, h0 = capture(runner,vertex,bindings,t,0,slope)
+            on, h1 = capture(runner,vertex,bindings,t,1,slope)
             require(disabled.setdefault(t,h0)==h0, 'Flow-off image changed')
             pairs = [(a,b) for ra,rb in zip(off,on) for a,b in zip(ra,rb)]
             require(all(a[3]==b[3] for a,b in pairs), 'Depth changed')
@@ -80,14 +86,17 @@ def compare(runner, trees):
         stats[name] = dict(shader_sha256=digest, samples=samples)
     require(stats['before']['shader_sha256'] != stats['after']['shader_sha256'], 'Supply distinct trees')
     old, new = (s['samples'][-1] for s in stats.values())
-    require(old['correlation']<.5 and old['rms_ratio']<.65, 'Old cancellation missing')
+    require(old['rms_ratio']<.65 and (asymmetric or old['correlation']<.5), 'Old cancellation missing')
     require(new['correlation']>.98 and abs(new['rms_ratio']-1.)<.03, 'Pattern failed to follow slope')
-    return frames, dict(ok=True, shader_sha256=stats['after']['shader_sha256'], graphics=runner.gl,
-                        scope=__doc__, size=[W,H], world_normal_before_normalization=[.125,1.,.125],
-                        horizontal_blocks_per_second=1.28, options=OPTIONS, depth_exact=True,
-                        unchanged_disabled=True, metric='Uncentered similarity and relative RMS of '
-                        'all three components of the normal difference against time zero.',
-                        **stats)
+    report = dict(ok=True, shader_sha256=stats['after']['shader_sha256'], graphics=runner.gl,
+                  scope=__doc__, size=[W,H], world_normal_before_normalization=[slope[0],1.,slope[1]],
+                  horizontal_blocks_per_second=1.28, options=OPTIONS, depth_exact=True,
+                  unchanged_disabled=True, metric='Uncentered similarity and relative RMS of '
+                  'all three components of the normal difference against time zero.',
+                  **stats)
+    if asymmetric:
+        report['direction_xz'] = [1,3]
+    return frames, report
 
 
 def color(p):
@@ -110,8 +119,13 @@ def plate(frames, report, path):
         text(x,y,size,value,ink,400,'Microsoft YaHei UI')
 
     text(28,14,16,'A U R O R A    /    W A T E R    L A B',mint)
-    text(26,38,35,'Following a diagonal current',ink,700)
-    zh(28,89,18,'沿斜坡同步移动镜头，观察同一处水纹在半秒内的变化。')
+    asymmetric = 'direction_xz' in report
+    if asymmetric:
+        text(26,38,35,'Following a 1:3 current   /   X to Z',ink,700)
+        zh(28,89,18,'水平流向 X : Z = 1 : 3，沿坡追踪同一处水纹，观察强度变化。')
+    else:
+        text(26,38,35,'Following a diagonal current',ink,700)
+        zh(28,89,18,'沿斜坡同步移动镜头，观察同一处水纹在半秒内的变化。')
     text(745,30,18,'SYNTHETIC PLANE     /     OPENGL',muted)
     zh(746,61,17,'合成测试平面    ·    法线诊断    ·    非游戏截图')
     xs = (188,520,852)
@@ -122,7 +136,8 @@ def plate(frames, report, path):
         y = ys[i]
         accent = (warm,mint)[i]
         text(28,y+47,27,name.title(),accent)
-        zh(29,y+88,18,('旧版  分轴叠加','新版  顺坡移动')[i],ink)
+        names = ('旧版  斜向混合','新版  顺坡移动') if asymmetric else ('旧版  分轴叠加','新版  顺坡移动')
+        zh(29,y+88,18,names[i],ink)
         for x,sample in zip(xs,report[name]['samples']):
             text(x,y+187,16,f"r   {sample['correlation']:+.5f}",accent)
             text(x+157,y+187,16,f"RMS   {sample['rms_ratio']*100:.3f}%",muted)
@@ -148,6 +163,8 @@ def plate(frames, report, path):
 
 def main():
     p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument('--asymmetric',action='store_true',
+                   help='Use a 1:3 X/Z current at the original grade and horizontal speed')
     p.add_argument('--baseline',type=Path,required=True)
     p.add_argument('--shaders',type=Path,default=gpu.SHADERS)
     p.add_argument('--report',type=Path,required=True)
@@ -161,7 +178,7 @@ def main():
             'Use MinGW and new output paths on the project drive outside both shader trees')
     with tempfile.TemporaryDirectory(prefix='diagonal-',dir=out.parent) as tmp:
         with Sequence(Path(tmp),args.cxx) as runner:
-            frames,report = compare(runner,trees)
+            frames,report = compare(runner,trees,args.asymmetric)
     plate(frames,report,image)
     report['plate_sha256'] = hashlib.sha256(image.read_bytes()).hexdigest()
     gpu.write_text(out,json.dumps(report,indent=2,allow_nan=False)+'\n')

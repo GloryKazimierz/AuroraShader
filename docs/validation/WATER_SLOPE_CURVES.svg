@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 400" width="1120" height="400" role="img">
+  <title>Downstream motion and sun highlight at the tangent</title>
+  <rect width="1120" height="400" rx="18" fill="#091925" />
+  <text x="42" y="38" fill="#a3bfcd" style="font:15px Segoe UI,Arial,sans-serif" text-anchor="start">A U R O R A    /    W A T E R   L A B</text>
+  <text x="42" y="81" fill="#f1f8fc" style="font:23px Segoe UI,Arial,sans-serif" text-anchor="start">Does the ripple follow the current?</text>
+  <text x="591" y="81" fill="#f1f8fc" style="font:23px Segoe UI,Arial,sans-serif" text-anchor="start">How abruptly does sunlight appear?</text>
+  <text x="42" y="107" fill="#a3bfcd" style="font:15px Segoe UI,Arial,sans-serif" text-anchor="start">Lowest similarity in four half-second tracks per direction</text>
+  <text x="591" y="107" fill="#a3bfcd" style="font:15px Segoe UI,Arial,sans-serif" text-anchor="start">Largest RGB channel change from the glint after tone mapping</text>
+  <polyline points="80.000,310.000 520.000,310.000" stroke="#284154" fill="none" stroke-width="1" stroke-linejoin="round" />
+  <text x="68" y="315.0" fill="#a3bfcd" style="font:14px Segoe UI,Arial,sans-serif" text-anchor="end">-0.25</text>
+  <polyline points="80.000,274.000 520.000,274.000" stroke="#284154" fill="none" stroke-width="1" stroke-linejoin="round" />
+  <text x="68" y="279.0" fill="#a3bfcd" style="font:14px Segoe UI,Arial,sans-serif" text-anchor="end">0.0</text>
+  <polyline points="80.000,238.000 520.000,238.000" stroke="#284154" fill="none" stroke-width="1" stroke-linejoin="round" />
+  <text x="68" y="243.0" fill="#a3bfcd" style="font:14px Segoe UI,Arial,sans-serif" text-anchor="end">0.25</text>
+  <polyline points="80.000,202.000 520.000,202.000" stroke="#284154" fill="none" stroke-width="1" stroke-linejoin="round" />
+  <text x="68" y="207.0" fill="#a3bfcd" style="font:14px Segoe UI,Arial,sans-serif" text-anchor="end">0.5</text>
+  <polyline points="80.000,166.000 520.000,166.000" stroke="#284154" fill="none" stroke-width="1" stroke-linejoin="round" />
+  <text x="68" y="171.0" fill="#a3bfcd" style="font:14px Segoe UI,Arial,sans-serif" text-anchor="end">0.75</text>
+  <polyline points="80.000,130.000 520.000,130.000" stroke="#284154" fill="none" stroke-width="1" stroke-linejoin="round" />
+  <text x="68" y="135.0" fill="#a3bfcd" style="font:14px Segoe UI,Arial,sans-serif" text-anchor="end">1.0</text>
+  <text x="80.0" y="333" fill="#a3bfcd" style="font:14px Segoe UI,Arial,sans-serif" text-anchor="middle">0</text>
+  <text x="190.0" y="333" fill="#a3bfcd" style="font:14px Segoe UI,Arial,sans-serif" text-anchor="middle">90</text>
+  <text x="300.0" y="333" fill="#a3bfcd" style="font:14px Segoe UI,Arial,sans-serif" text-anchor="middle">180</text>
+  <text x="410.0" y="333" fill="#a3bfcd" style="font:14px Segoe UI,Arial,sans-serif" text-anchor="middle">270</text>
+  <text x="520.0" y="333" fill="#a3bfcd" style="font:14px Segoe UI,Arial,sans-serif" text-anchor="middle">360</text>
+  <polyline points="629.000,310.000 1069.000,310.000" stroke="#284154" fill="none" stroke-width="1" stroke-linejoin="round" />
+  <text x="617" y="315.0" fill="#a3bfcd" style="font:14px Segoe UI,Arial,sans-serif" text-anchor="end">0.0</text>
+  <polyline points="629.000,274.000 1069.000,274.000" stroke="#284154" fill="none" stroke-width="1" stroke-linejoin="round" />
+  <text x="617" y="279.0" fill="#a3bfcd" style="font:14px Segoe UI,Arial,sans-serif" text-anchor="end">0.1</text>
+  <polyline points="629.000,238.000 1069.000,238.000" stroke="#284154" fill="none" stroke-width="1" stroke-linejoin="round" />
+  <text x="617" y="243.0" fill="#a3bfcd" style="font:14px Segoe UI,Arial,sans-serif" text-anchor="end">0.2</text>
+  <polyline points="629.000,202.000 1069.000,202.000" stroke="#284154" fill="none" stroke-width="1" stroke-linejoin="round" />
+  <text x="617" y="207.0" fill="#a3bfcd" style="font:14px Segoe UI,Arial,sans-serif" text-anchor="end">0.3</text>
+  <polyline points="629.000,166.000 1069.000,166.000" stroke="#284154" fill="none" stroke-width="1" stroke-linejoin="round" />
+  <text x="617" y="171.0" fill="#a3bfcd" style="font:14px Segoe UI,Arial,sans-serif" text-anchor="end">0.4</text>
+  <polyline points="629.000,130.000 1069.000,130.000" stroke="#284154" fill="none" stroke-width="1" stroke-linejoin="round" />
+  <text x="617" y="135.0" fill="#a3bfcd" style="font:14px Segoe UI,Arial,sans-serif" text-anchor="end">0.5</text>
+  <text x="669.0" y="333" fill="#a3bfcd" style="font:14px Segoe UI,Arial,sans-serif" text-anchor="middle">0.000</text>
+  <text x="802.3333333333334" y="333" fill="#a3bfcd" style="font:14px Segoe UI,Arial,sans-serif" text-anchor="middle">0.002</text>
+  <text x="935.6666666666666" y="333" fill="#a3bfcd" style="font:14px Segoe UI,Arial,sans-serif" text-anchor="middle">0.004</text>
+  <text x="1069.0" y="333" fill="#a3bfcd" style="font:14px Segoe UI,Arial,sans-serif" text-anchor="middle">0.006</text>
+  <polyline points="669.000,130.000 669.000,310.000" stroke="#a3bfcd" fill="none" stroke-width="1" stroke-linejoin="round" />
+  <polyline points="850.000,33.000 874.000,33.000" stroke="#ffb174" fill="none" stroke-width="3" stroke-linejoin="round" />
+  <text x="883" y="38" fill="#ffb174" style="font:15px Segoe UI,Arial,sans-serif" text-anchor="start">Before</text>
+  <polyline points="80.000,134.010 86.111,141.997 92.222,162.421 98.333,193.328 104.444,215.762 110.556,206.973 116.667,174.579 122.778,147.497 128.889,133.661 135.000,130.016 141.111,134.734 147.222,157.807 153.333,214.323 159.444,278.810 165.556,244.235 171.667,192.475 177.778,163.351 183.889,140.207 190.000,131.817 196.111,137.474 202.222,158.214 208.333,184.903 214.444,200.490 220.556,220.361 226.667,178.010 232.778,145.773 238.889,132.712 245.000,130.001 251.111,131.880 257.222,138.762 263.333,153.790 269.444,170.232 275.556,168.914 281.667,168.869 287.778,155.074 293.889,143.310 300.000,142.398 306.111,158.646 312.222,190.282 318.333,228.268 324.444,251.035 330.556,234.952 336.667,189.337 342.778,151.814 348.889,134.254 355.000,130.008 361.111,132.633 367.222,140.805 373.333,156.213 379.444,177.778 385.556,190.621 391.667,177.779 397.778,154.371 403.889,139.821 410.000,139.150 416.111,149.187 422.222,166.534 428.333,195.428 434.444,230.401 440.556,198.932 446.667,164.859 452.778,143.680 458.889,132.857 465.000,130.008 471.111,132.304 477.222,141.872 483.333,164.649 489.444,210.826 495.556,203.246 501.667,161.184 507.778,147.871 513.889,136.260 520.000,134.010" stroke="#ffb174" fill="none" stroke-width="2.3" stroke-linejoin="round" />
+  <polyline points="629.000,310.000 642.333,310.000 655.667,310.000 667.667,310.000 669.000,310.000 670.333,155.274 675.667,155.274 682.333,155.274 695.667,155.274 709.000,155.274 722.333,155.274 735.667,155.274 749.000,155.274 762.333,155.274 775.667,155.274 789.000,155.274 802.333,155.274 815.667,155.274 829.000,155.274 842.333,155.274 855.667,155.274 869.000,155.274 882.333,155.274 895.667,155.274 909.000,155.274 922.333,155.274 935.667,155.274 949.000,155.274 962.333,155.274 975.667,155.274 989.000,155.274 1002.333,155.274 1015.667,155.274 1029.000,155.274 1042.333,155.274 1055.667,155.274 1069.000,155.274" stroke="#ffb174" fill="none" stroke-width="2.5" stroke-linejoin="round" />
+  <polyline points="980.000,33.000 1004.000,33.000" stroke="#63ecce" fill="none" stroke-width="3" stroke-linejoin="round" />
+  <text x="1013" y="38" fill="#63ecce" style="font:15px Segoe UI,Arial,sans-serif" text-anchor="start">After</text>
+  <polyline points="80.000,134.010 86.111,136.025 92.222,135.536 98.333,131.042 104.444,130.283 110.556,139.497 116.667,132.980 122.778,130.269 128.889,138.718 135.000,130.016 141.111,132.843 147.222,130.224 153.333,133.944 159.444,143.351 165.556,130.515 171.667,132.713 177.778,161.302 183.889,140.890 190.000,131.817 196.111,134.050 202.222,139.067 208.333,131.302 214.444,130.068 220.556,130.349 226.667,130.190 232.778,130.183 238.889,135.386 245.000,130.001 251.111,131.334 257.222,130.186 263.333,131.857 269.444,133.463 275.556,130.241 281.667,131.256 287.778,136.839 293.889,139.758 300.000,142.398 306.111,147.788 312.222,136.208 318.333,131.144 324.444,130.208 330.556,133.411 336.667,131.687 342.778,130.301 348.889,134.844 355.000,130.008 361.111,130.822 367.222,130.102 373.333,131.698 379.444,133.485 385.556,130.358 391.667,131.404 397.778,137.724 403.889,138.634 410.000,139.150 416.111,147.121 422.222,137.168 428.333,130.780 434.444,130.108 440.556,130.389 446.667,130.188 452.778,130.128 458.889,131.097 465.000,130.008 471.111,130.883 477.222,130.252 483.333,131.026 489.444,132.108 495.556,130.197 501.667,131.346 507.778,138.710 513.889,134.695 520.000,134.010" stroke="#63ecce" fill="none" stroke-width="2.3" stroke-linejoin="round" />
+  <polyline points="629.000,310.000 642.333,310.000 655.667,310.000 667.667,310.000 669.000,310.000 670.333,310.000 675.667,309.999 682.333,309.990 695.667,309.844 709.000,309.220 722.333,307.580 735.667,304.230 749.000,298.404 762.333,289.374 775.667,276.578 789.000,259.697 802.333,238.679 815.667,214.832 829.000,194.348 842.333,178.721 855.667,167.954 869.000,161.352 882.333,157.814 895.667,156.182 909.000,155.548 922.333,155.343 935.667,155.288 949.000,155.277 962.333,155.275 975.667,155.274 989.000,155.274 1002.333,155.274 1015.667,155.274 1029.000,155.274 1042.333,155.274 1055.667,155.274 1069.000,155.274" stroke="#63ecce" fill="none" stroke-width="2.5" stroke-linejoin="round" />
+  <text x="300" y="373" fill="#a3bfcd" style="font:16px Segoe UI,Arial,sans-serif" text-anchor="middle">Heading in degrees, X toward Z</text>
+  <text x="849" y="373" fill="#a3bfcd" style="font:16px Segoe UI,Arial,sans-serif" text-anchor="middle">Normal Z near the view tangent, camera 2.3° down</text>
+</svg>

@@ -399,19 +399,40 @@ def current_cases(tree):
             yield "current-no-waves", program, stage, kind, dict(options, WATER_WAVES=0)
 
 
-def compare_current(reference, candidate):
+SLOPE_HIGHLIGHTS = {"coastal-resolve", "ultra-resolve", "aurora-resolve",
+                    "no-images-aurora-resolve", "slope-no-waves", "slope-roughness"}
+SLOPE_BYPASS = {"slope-off", "slope-no-optics", "slope-ldr"}
+
+
+def slope_cases(tree):
+    for item in current_cases(tree):
+        yield item
+        label, program, stage, kind, options = item
+        if label == "aurora-resolve":
+            for name, overrides in (
+                    ("no-waves", dict(WATER_WAVES=0)),
+                    ("roughness", dict(WATER_DIAGNOSTIC=5)),
+                    ("off", dict(WATER_CELESTIAL_GLINT=0)),
+                    ("no-optics", dict(WATER_OPTICS=0)),
+                    ("ldr", dict(SCENE_COLOR_MODE=0))):
+                yield "slope-"+name, program, stage, kind, dict(options, **overrides)
+
+
+def compare_current(reference, candidate, slope=False):
     old = {item["case"]: item["output_sha256"] for item in reference["linked"]}
     new = {item["case"]: item["output_sha256"] for item in candidate["linked"]}
-    require(len(new) == 20 and new.keys() == old.keys()
-            and CURRENT_ACTIVE | CURRENT_BYPASS <= new.keys(), "Current matrix incomplete")
+    active = CURRENT_ACTIVE | SLOPE_HIGHLIGHTS if slope else CURRENT_ACTIVE
+    bypass = CURRENT_BYPASS | SLOPE_BYPASS if slope else CURRENT_BYPASS
+    require(len(new) == (25 if slope else 20) and new.keys() == old.keys()
+            and (active | bypass) <= new.keys(), "Current matrix incomplete")
     for label, hashes in old.items():
         require(hashes.keys() == new[label].keys(), "Different program stages: "+label)
         changed = {k for k,v in hashes.items() if new[label][k] != v}
-        require(changed == ({"frag"} if label in CURRENT_ACTIVE else set()),
+        require(changed == ({"frag"} if label in active else set()),
                 "Unexpected current transformation: "+label)
     require(reference["compute"]["readback_sha256"] == candidate["compute"]["readback_sha256"],
             "Current affected FFT readback")
-    return sorted(CURRENT_ACTIVE)
+    return sorted(active)
 
 
 def compare_footprint(reference, candidate):
@@ -463,7 +484,7 @@ def validate_tree(location,tree,runner,cp,compiler,binary,footprint=False,worker
     if shore == "clock":
         matrix = clock_cases
     if current:
-        matrix = current_cases
+        matrix = slope_cases if current == "slope" else current_cases
     for label,program,stage,kind,options in matrix(tree):
         folder=location/label
         folder.mkdir()
@@ -495,6 +516,14 @@ def validate_tree(location,tree,runner,cp,compiler,binary,footprint=False,worker
             require((code.count("waterFlowGradient") >= 2) == active,
                     "Unexpected current selection: "+label)
             record["current_active"] = active
+        if current == "slope" and not compute and program == "composite1":
+            code = outputs[-1].read_text(encoding="utf8")
+            active = label in SLOPE_HIGHLIGHTS
+            candidate = location.name == "candidate"
+            require((code.count("waterGlintBRDF") >= 2) == active
+                    and ("edgeWidth" in code) == (candidate and active),
+                    "Wrong highlight edge after Iris patch: "+label)
+            record["view_edge_fade"] = candidate and active
         if footprint and location.name == "candidate" and not compute:
             fragment = outputs[-1].read_text(encoding="utf8")
             active = label in ("ultra-water", "ultra-resolve", "aurora-water", "aurora-resolve")
@@ -606,6 +635,8 @@ def main():
     parser.add_argument("--link-workers", type=int, choices=(1, 2, 3), default=1,
                         help="Maximum parallel native link batches (each uses a separate context)")
     focus = parser.add_mutually_exclusive_group()
+    focus.add_argument("--water-slope", dest="water_current", action="store_const", const="slope",
+                       help="Check directional ripples and the glint edge against the diagonal revision")
     focus.add_argument("--water-current", action="store_true",
                        help="Check slope advection against the pre-diagonal revision")
     focus.add_argument("--shore-clock", dest="shore", action="store_const", const="clock",
@@ -650,7 +681,7 @@ def main():
     if args.shore:
         info["changed_shore_fragments"] = compare_shore(info["reference"], info["candidate"], args.shore)
     if args.water_current:
-        info["changed_current_fragments"] = compare_current(info["reference"], info["candidate"])
+        info["changed_current_fragments"] = compare_current(info["reference"], info["candidate"], args.water_current=="slope")
     if args.fft_footprint:
         info["changed_fft_fragments"] = compare_footprint(info["reference"], info["candidate"])
     if "manual-ripple-off-aurora-water" in new and baseline.startswith("4274e4a"):

@@ -39,7 +39,11 @@ The old axis components could cancel each other. Each quadrant now has one addit
 
 [溪流与交互涟漪 / Current and interaction checks](validation/WATER_DIAGONAL_GPU.json) · [Iris 变换与显卡链接 / Iris patch and link](validation/WATER_DIAGONAL_IRIS.json)
 
+后续的[全方向测量与掠角高光](WATER_SLOPE.md)验证了 1∶3 的问题，并改进了非对称溪流。The [next revision](WATER_SLOPE.md) measures the weaker off-axis streams and compares three interpolation curves.
+
 ## 复现 · Reproduce
+
+本页对应提交 `727a98a`。Use that revision to replay the exact 1∶1 comparison.
 
 沿用[岸线测试环境](WATER_SHORE_SCALE.md)。OLD_SHADERS 指向 `fff41ab830a07f13d8971d82444709cc512db305` 导出的 shaders 目录。Use the previous shaders directory, a full Windows checkout and fresh output names.
 
