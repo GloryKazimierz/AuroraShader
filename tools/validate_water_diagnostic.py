@@ -54,7 +54,14 @@ FOAM_STAGES = (
 )
 
 
-@lru_cache(maxsize=2+len(FOAM_STAGES))
+PRE_DIAGONAL = 'fff41ab830a07f13d8971d82444709cc512db305'
+DIAGONAL_CAPTURES = {
+    "0028696b13c1ffa0b6a17f537aee26a49226f662df550699c9482929af5ee1c7": "1c840d996a7df83f17f642df124d6e8cd254fba4cfeeff2f22f44a13beaa716f",
+    "85792f8d7decac829b3ea0d92b9ec21087934b4bb76c61c74c5537aad199c0d7": "33a8b4db047337be28d58bb55f33d146927f3f0b4b85d25fa98bdc73a4ef2c7d"
+}
+
+
+@lru_cache(maxsize=3+len(FOAM_STAGES))
 def archived_fft(revision):
     data=subprocess.check_output(['git','-C',str(ROOT),'archive','--format=zip',revision,'shaders'])
     with ZipFile(BytesIO(data)) as tree:
@@ -84,6 +91,7 @@ def diagnostic_tests():
     fixture=json.loads((ROOT/'tools/fixtures/water_diagnostic_baseline.json').read_text(encoding='utf-8'))
     checked=set()
     shore_checked=set()
+    currents_checked=set()
     for case in fixture['stages']:
         # This frozen resolve predates reflected sky halos. Compare its original light sources.
         options = dict(case['options'])
@@ -99,6 +107,14 @@ def diagnostic_tests():
                         'Unexpected foam resolve after '+revision+str(options))
                 shore_checked.add((revision,previous))
                 live=previous
+        if name=='gbuffers_water.fsh' and options.get('WATER_FLOW'):
+            previous=stage_fingerprint(archived_fft(PRE_DIAGONAL)[name],options,name)
+            if previous in DIAGONAL_CAPTURES:
+                require(DIAGONAL_CAPTURES[previous]==live, 'Unexpected current capture '+str(options))
+                currents_checked.add(previous)
+            else:
+                require(previous==live, 'Inactive current capture changed '+str(options))
+            live=previous
         if name in CENTERED_STAGES and options.get('WATER_FFT') and options.get('IRIS_FEATURE_COMPUTE_SHADERS') and options.get('IRIS_FEATURE_CUSTOM_IMAGES'):
             require(live==SWELL_STAGES[name],'Swell FFT stage changed: '+name)
             centered=stage_fingerprint(archived_fft(PRE_SWELL)[name],options,name)
@@ -108,6 +124,7 @@ def diagnostic_tests():
         require(live==case['sha256'],'Diagnostic changed normal/legacy stage '+name+str(case['options']))
     require(shore_checked=={(rev,sig) for rev,table in FOAM_STAGES for sig in table},
             'Missing historical foam resolve signatures')
+    require(currents_checked==set(DIAGONAL_CAPTURES),'Missing diagonal current captures')
     require(checked==set(CENTERED_STAGES),'Missing centered spectral diagnostic cases')
     options=option_definitions(ROOT);defaults={k:v['default'] for k,v in options.items()}
     require(defaults['WATER_DIAGNOSTIC']=='0','Diagnostic default must be off')
@@ -150,7 +167,7 @@ def diagnostic_tests():
         scheduled=bool(support and optics and style and not debug)
         require((props.get('program.composite1.enabled','true')=='true')==scheduled,'Diagnostic4 changed native scheduling')
         evidence_checks+=1
-    print(f'PASS: {len(fixture["stages"])} pinned normal/legacy stage comparisons, plus {len(shore_checked)} historical foam resolves, two centered and two swell FFT stages, {checks} auxiliary scheduling and {evidence_checks} existing-evidence cases')
+    print(f'PASS: {len(fixture["stages"])} pinned normal/legacy stage comparisons, plus {len(shore_checked)} historical foam resolves, two diagonal captures, two centered and two swell FFT stages, {checks} auxiliary scheduling and {evidence_checks} existing-evidence cases')
     return dict(pinned_stages=len(fixture['stages']),routing_cases=checks,evidence_cases=evidence_checks)
 
 if __name__=='__main__':diagnostic_tests()

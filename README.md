@@ -4,6 +4,8 @@ AuroraShader pairs azure days, coral sunsets and indigo nights with world-anchor
 
 **Water / Coastal (Medium)** keeps currents, wakes, local foam and sun/moon glints at a lower rendering cost. **Water → Water Body** offers freshwater, glacial turquoise, amber woodland streams, blue open sea and a smooth automatic camera-biome selection. Use **Water / Caustics (Ultra)** for illuminated beds, planar refraction, persistent foam and dual-cascade spectral normals on supported hardware.
 
+Follow the ripples down a sloping stream with **Water Currents**. [Moving camera comparison · 跟着溪流看水纹](docs/WATER_DIAGONAL.md)
+
 On Caustics (Ultra), old foam patches fade after the wave passes. [Tracking 14 frames · 岸沫为什么只活了两帧](docs/WATER_FOAM_CLOCK.md)
 
 Shore foam gathers in moving patches and opens up to reveal the water underneath. [Two-second replay and close-ups · 岸沫随波聚散](docs/WATER_SHORE_BREAKUP.md) · [Shoreline close-ups and measurements · 岸边的白线为什么会突然跳出来](docs/WATER_SHORE_SCALE.md)

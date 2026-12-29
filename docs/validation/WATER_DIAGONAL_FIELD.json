@@ -1,0 +1,194 @@
+{
+  "ok": true,
+  "shader_sha256": "996b97465ed46ae6cddc22a25a1202b9f1b5b4a83dc3db2f088100277fdf0344",
+  "baseline_sha256": "65db8fac8e3e3bdf3fffef78907ea44b1cfce25635b18814b7ae60362d67490e",
+  "graphics": {
+    "vendor": "Intel",
+    "renderer": "Intel(R) Iris(R) Xe Graphics",
+    "version": "3.3.0 - Build 31.0.101.3962",
+    "glsl_version": "3.30 - Build 31.0.101.3962",
+    "major": 3,
+    "minor": 3,
+    "profile_mask": 2,
+    "profile": "compatibility",
+    "max_texture_size": 16384,
+    "max_texture_units": 32,
+    "max_draw_buffers": 8,
+    "max_color_attachments": 8
+  },
+  "scope": "Measure the native slope-current field on four diagonal stream planes.\n\nThe probe calls waterFlowFrame on actual world-space tangents and normals.\nIt isolates the flow perturbation before wind waves, local lighting and reflection.\nAll translations describe an optical target, not a measured Minecraft flow rate.\n",
+  "pixels_per_stream": 4096,
+  "pitch_m": 0.09,
+  "horizontal_speed_m_s": 1.28,
+  "seconds": 0.5,
+  "slope_per_axis": 0.125,
+  "metric": "Cosine similarity and RMS relative to the initial tangent field, all three components",
+  "before": {
+    "sha256": "65db8fac8e3e3bdf3fffef78907ea44b1cfce25635b18814b7ae60362d67490e",
+    "diagonals": {
+      "(1, 1)": {
+        "down": {
+          "correlation": -0.14672624931784517,
+          "rms_ratio": 0.4233455189166871,
+          "relative_error": 1.1416887617468923
+        },
+        "up": {
+          "correlation": -0.07154152502204662,
+          "rms_ratio": 0.424961688977077,
+          "relative_error": 1.114180080466783
+        },
+        "fixed": {
+          "correlation": -0.24013737245039737,
+          "rms_ratio": 0.42441265948789697,
+          "relative_error": 1.176418627573447
+        }
+      },
+      "(-1, 1)": {
+        "down": {
+          "correlation": 0.20527677104798456,
+          "rms_ratio": 0.3888980080104472,
+          "relative_error": 0.9957801996081909
+        },
+        "up": {
+          "correlation": 0.3649227379356223,
+          "rms_ratio": 0.3883831108955803,
+          "relative_error": 0.931333336908422
+        },
+        "fixed": {
+          "correlation": -0.2902547706740681,
+          "rms_ratio": 0.3886687189021966,
+          "relative_error": 1.1733240271976673
+        }
+      },
+      "(-1, -1)": {
+        "down": {
+          "correlation": -0.1769101834493632,
+          "rms_ratio": 0.2704480732563756,
+          "relative_error": 1.0811254306669067
+        },
+        "up": {
+          "correlation": -0.0195933344586835,
+          "rms_ratio": 0.2708077410261,
+          "relative_error": 1.0411286596225753
+        },
+        "fixed": {
+          "correlation": -0.4117152385996829,
+          "rms_ratio": 0.27120654234168495,
+          "relative_error": 1.138803196864553
+        }
+      },
+      "(1, -1)": {
+        "down": {
+          "correlation": 0.528235267006762,
+          "rms_ratio": 0.36418249387352836,
+          "relative_error": 0.8648010262846547
+        },
+        "up": {
+          "correlation": -0.006591827599498889,
+          "rms_ratio": 0.36347792942211277,
+          "relative_error": 1.0662589614492932
+        },
+        "fixed": {
+          "correlation": -0.2712047783703795,
+          "rms_ratio": 0.36374237603316084,
+          "relative_error": 1.1530853641748398
+        }
+      }
+    },
+    "wrap_max": 0.0,
+    "far_max": 0.0,
+    "fall_max": 9.10833477973938e-07,
+    "angle_step_deg": 0.25,
+    "angle_step_peak": 0.0004453100264072418,
+    "peak_at_deg": 89.75
+  },
+  "after": {
+    "sha256": "996b97465ed46ae6cddc22a25a1202b9f1b5b4a83dc3db2f088100277fdf0344",
+    "diagonals": {
+      "(1, 1)": {
+        "down": {
+          "correlation": 0.9999118323669732,
+          "rms_ratio": 1.0000587506145133,
+          "relative_error": 0.013279648996157942
+        },
+        "up": {
+          "correlation": -0.264929360375329,
+          "rms_ratio": 1.0019133877267696,
+          "relative_error": 1.592075055526591
+        },
+        "fixed": {
+          "correlation": -0.30820578038587826,
+          "rms_ratio": 0.9980647716537003,
+          "relative_error": 1.6159678066293626
+        }
+      },
+      "(-1, 1)": {
+        "down": {
+          "correlation": 0.9999932155932397,
+          "rms_ratio": 1.0000003811527818,
+          "relative_error": 0.0036835877631994883
+        },
+        "up": {
+          "correlation": -0.18991821029400532,
+          "rms_ratio": 0.9987428454278335,
+          "relative_error": 1.541702363878477
+        },
+        "fixed": {
+          "correlation": -0.4776231719878635,
+          "rms_ratio": 1.0002014163185136,
+          "relative_error": 1.7192561238463473
+        }
+      },
+      "(-1, -1)": {
+        "down": {
+          "correlation": 0.9999510437926739,
+          "rms_ratio": 1.0000254677960052,
+          "relative_error": 0.009895228993803224
+        },
+        "up": {
+          "correlation": -0.3388822332996216,
+          "rms_ratio": 1.003341257611446,
+          "relative_error": 1.6391225492644965
+        },
+        "fixed": {
+          "correlation": -0.3147831195284734,
+          "rms_ratio": 0.9967505328955792,
+          "relative_error": 1.618960193797457
+        }
+      },
+      "(1, -1)": {
+        "down": {
+          "correlation": 0.9999449641365448,
+          "rms_ratio": 0.9999816306833942,
+          "relative_error": 0.010491427089087495
+        },
+        "up": {
+          "correlation": -0.01796158159679553,
+          "rms_ratio": 0.9989531425950465,
+          "relative_error": 1.4261111239537783
+        },
+        "fixed": {
+          "correlation": -0.6211322235044466,
+          "rms_ratio": 1.0026361612503718,
+          "relative_error": 1.8030026423313148
+        }
+      }
+    },
+    "wrap_max": 0.0,
+    "far_max": 0.0,
+    "fall_max": 9.10833477973938e-07,
+    "angle_step_deg": 0.25,
+    "angle_step_peak": 0.0011380035430192947,
+    "peak_at_deg": 301.0
+  },
+  "control_max_errors": {
+    "(1, 0)": 0.0,
+    "(-1, 0)": 0.0,
+    "(0, 1)": 0.0,
+    "(0, -1)": 0.0,
+    "flat": 0.0,
+    "fall": 0.0,
+    "fall-shifted": 0.0,
+    "fall-moving": 0.0
+  }
+}

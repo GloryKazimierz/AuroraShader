@@ -1,0 +1,97 @@
+{
+  "ok": true,
+  "shader_sha256": "996b97465ed46ae6cddc22a25a1202b9f1b5b4a83dc3db2f088100277fdf0344",
+  "graphics": {
+    "vendor": "Intel",
+    "renderer": "Intel(R) Iris(R) Xe Graphics",
+    "version": "3.3.0 - Build 31.0.101.3962",
+    "glsl_version": "3.30 - Build 31.0.101.3962",
+    "major": 3,
+    "minor": 3,
+    "profile_mask": 2,
+    "profile": "compatibility",
+    "max_texture_size": 16384,
+    "max_texture_units": 32,
+    "max_draw_buffers": 8,
+    "max_color_attachments": 8
+  },
+  "scope": "Follow diagonal water on a synthetic slope using production capture shaders.\n\nUse a full Windows checkout, MinGW and OpenGL 3.3. The plate shows the\nchange in the captured unit normal caused by WATER_FLOW, in false color.\n",
+  "size": [
+    320,
+    180
+  ],
+  "world_normal_before_normalization": [
+    0.125,
+    1.0,
+    0.125
+  ],
+  "horizontal_blocks_per_second": 1.28,
+  "options": {
+    "WATER_OPTICS": 1,
+    "WATER_WAVES": 1,
+    "WATER_WAVE_STRENGTH": 1.0,
+    "WATER_WAVE_SPEED": 1,
+    "WATER_FFT": 0,
+    "WATER_SURFACE_DETAIL": 1,
+    "IRIS_FEATURE_PER_BUFFER_BLENDING": true,
+    "WATER_SCREEN_REFLECTIONS": 0,
+    "WATER_DEPTH_TINT": 0,
+    "FOG_ENABLED": 0
+  },
+  "depth_exact": true,
+  "unchanged_disabled": true,
+  "metric": "Uncentered similarity and relative RMS of all three components of the normal difference against time zero.",
+  "before": {
+    "shader_sha256": "65db8fac8e3e3bdf3fffef78907ea44b1cfce25635b18814b7ae60362d67490e",
+    "samples": [
+      {
+        "time_s": 0.0,
+        "correlation": 1.0,
+        "rms_ratio": 1.0,
+        "off_sha256": "e35bc69b487289b34a7b924efd356dd1021b76985ace7a3040bf609bee86e52d",
+        "on_sha256": "4761ff3128a80818a6f0ca45326645f4a517bc49283c87a93b9d9a19761b0950"
+      },
+      {
+        "time_s": 0.25,
+        "correlation": 0.8996728469541909,
+        "rms_ratio": 0.7029965541581531,
+        "off_sha256": "0c9f9dbcdd900b1bc8e97f526f97e34e6150ba98acffab174ff95cf47339952f",
+        "on_sha256": "1e8a0b5b2429342c8eb71cfebac07773a7d0f3c9f1f98cbc5d111a0bdd21695a"
+      },
+      {
+        "time_s": 0.5,
+        "correlation": -0.11180168303028715,
+        "rms_ratio": 0.4220933508145181,
+        "off_sha256": "5adf175d49a34bbcfd128128c67a76c07c578cb8fef3c23733e7b8096e2ca395",
+        "on_sha256": "0ffd4f7abdefd8b2b025e63ecaec4932ce4687e3f4658e01e4d596e778fd5846"
+      }
+    ]
+  },
+  "after": {
+    "shader_sha256": "996b97465ed46ae6cddc22a25a1202b9f1b5b4a83dc3db2f088100277fdf0344",
+    "samples": [
+      {
+        "time_s": 0.0,
+        "correlation": 1.0,
+        "rms_ratio": 1.0,
+        "off_sha256": "e35bc69b487289b34a7b924efd356dd1021b76985ace7a3040bf609bee86e52d",
+        "on_sha256": "9ac68debb716a03ce87d3210b13ce353c7321f066b6af2b6c80f2abfe0595298"
+      },
+      {
+        "time_s": 0.25,
+        "correlation": 0.9998462010604756,
+        "rms_ratio": 1.0000120986983736,
+        "off_sha256": "0c9f9dbcdd900b1bc8e97f526f97e34e6150ba98acffab174ff95cf47339952f",
+        "on_sha256": "605863378c2cc6bd9ea240cc4e3e11377f8dd36aa1d43f2d0861bd4d1fd45261"
+      },
+      {
+        "time_s": 0.5,
+        "correlation": 0.9997284859707531,
+        "rms_ratio": 0.999931218496465,
+        "off_sha256": "5adf175d49a34bbcfd128128c67a76c07c578cb8fef3c23733e7b8096e2ca395",
+        "on_sha256": "9927a6997aee9c7a489e18f53186ce409d7e48554257a6a8e88fbbb7cf7f6628"
+      }
+    ]
+  },
+  "plate_sha256": "ecc5a053b980fd4c71656b5ab328341c64b482c6a706ec6d93752936e93877b3"
+}

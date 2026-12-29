@@ -383,6 +383,37 @@ def compare_shore(reference, candidate, focus):
     return sorted(expected)
 
 
+# The diagnostic turns off artistic streaks but still captures the flow normal.
+CURRENT_ACTIVE = {"falling-water-diagnostic", "coastal-water", "ultra-water", "aurora-water", "no-images-aurora-water",
+                  *("falling-water-"+str(i) for i in range(4))}
+CURRENT_BYPASS = {"falling-water-no-flow", "current-no-waves"}
+
+
+def current_cases(tree):
+    yield from footprint_cases(tree)
+    for item in core_cases(tree):
+        label, program, stage, kind, options = item
+        if label.startswith("falling-water-"):
+            yield item
+        if label == "aurora-water":
+            yield "current-no-waves", program, stage, kind, dict(options, WATER_WAVES=0)
+
+
+def compare_current(reference, candidate):
+    old = {item["case"]: item["output_sha256"] for item in reference["linked"]}
+    new = {item["case"]: item["output_sha256"] for item in candidate["linked"]}
+    require(len(new) == 20 and new.keys() == old.keys()
+            and CURRENT_ACTIVE | CURRENT_BYPASS <= new.keys(), "Current matrix incomplete")
+    for label, hashes in old.items():
+        require(hashes.keys() == new[label].keys(), "Different program stages: "+label)
+        changed = {k for k,v in hashes.items() if new[label][k] != v}
+        require(changed == ({"frag"} if label in CURRENT_ACTIVE else set()),
+                "Unexpected current transformation: "+label)
+    require(reference["compute"]["readback_sha256"] == candidate["compute"]["readback_sha256"],
+            "Current affected FFT readback")
+    return sorted(CURRENT_ACTIVE)
+
+
 def compare_footprint(reference, candidate):
     expected = {"ultra-water", "ultra-resolve", "aurora-water", "aurora-resolve"}
     swell = reference["compute"]["field_width"] == 128 and candidate["compute"]["field_width"] == 192
@@ -425,12 +456,14 @@ def link_batches(location, runner, pairs, workers):
     return total
 
 
-def validate_tree(location,tree,runner,cp,compiler,binary,footprint=False,workers=1,shore=False):
+def validate_tree(location,tree,runner,cp,compiler,binary,footprint=False,workers=1,shore=False,current=False):
     location.mkdir()
     items=[]
     matrix = shore_cases if shore else footprint_cases if footprint else cases
     if shore == "clock":
         matrix = clock_cases
+    if current:
+        matrix = current_cases
     for label,program,stage,kind,options in matrix(tree):
         folder=location/label
         folder.mkdir()
@@ -456,6 +489,12 @@ def validate_tree(location,tree,runner,cp,compiler,binary,footprint=False,worker
             native_pairs.append(" ".join(map(quote, (label,*outputs))))
         record = dict(case=label, entry=program, patch=kind,
                       output_sha256={out.suffix[1:]: sha256(out.read_bytes()).hexdigest() for out in outputs})
+        if current and not compute and program == "gbuffers_water":
+            code = outputs[-1].read_text(encoding="utf8")
+            active = label in CURRENT_ACTIVE
+            require((code.count("waterFlowGradient") >= 2) == active,
+                    "Unexpected current selection: "+label)
+            record["current_active"] = active
         if footprint and location.name == "candidate" and not compute:
             fragment = outputs[-1].read_text(encoding="utf8")
             active = label in ("ultra-water", "ultra-resolve", "aurora-water", "aurora-resolve")
@@ -567,6 +606,8 @@ def main():
     parser.add_argument("--link-workers", type=int, choices=(1, 2, 3), default=1,
                         help="Maximum parallel native link batches (each uses a separate context)")
     focus = parser.add_mutually_exclusive_group()
+    focus.add_argument("--water-current", action="store_true",
+                       help="Check slope advection against the pre-diagonal revision")
     focus.add_argument("--shore-clock", dest="shore", action="store_const", const="clock",
                        help="Compare the foam time fix against the pre-clock revision")
     focus.add_argument("--shore-breakup", dest="shore", action="store_const", const="breakup",
@@ -590,8 +631,8 @@ def main():
         checked([args.cxx,"-std=c++17","-O2","-static",ROOT/"tools/gpu_fft_dynamics_harness.cpp",
                  "-lopengl32","-lgdi32","-luser32","-o",binary],work)
         info=dict(ok=True,shader_sha256=before,reference_commit=baseline,iris=iris,
-                  reference=validate_tree(work/"previous",tree,runner,cp,args.compiler,binary,args.fft_footprint,args.link_workers,args.shore),
-                  candidate=validate_tree(work/"candidate",ROOT,runner,cp,args.compiler,binary,args.fft_footprint,args.link_workers,args.shore),
+                  reference=validate_tree(work/"previous",tree,runner,cp,args.compiler,binary,args.fft_footprint,args.link_workers,args.shore,args.water_current),
+                  candidate=validate_tree(work/"candidate",ROOT,runner,cp,args.compiler,binary,args.fft_footprint,args.link_workers,args.shore,args.water_current),
                   scope="Public Iris patchSodium, patchComposite and patchCompute on real pack sources after "
                         "option selection and Iris Jcpp preprocessing. Empty texture-rename overrides, Sodium "
                         "AlphaTest.ALWAYS. Only the Iris application host is replaced with real IrisLogging "
@@ -608,6 +649,8 @@ def main():
     info["candidate_only_cases"] = sorted(new.keys() - old.keys())
     if args.shore:
         info["changed_shore_fragments"] = compare_shore(info["reference"], info["candidate"], args.shore)
+    if args.water_current:
+        info["changed_current_fragments"] = compare_current(info["reference"], info["candidate"])
     if args.fft_footprint:
         info["changed_fft_fragments"] = compare_footprint(info["reference"], info["candidate"])
     if "manual-ripple-off-aurora-water" in new and baseline.startswith("4274e4a"):

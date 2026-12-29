@@ -19,12 +19,17 @@ float waterCurrentBand(vec3 k, vec3 dx, vec3 dy) {
          * (1.0-smoothstep(0.25,0.5,frequency));
 }
 vec3 waterFlowGradient(vec3 position, vec3 velocity, float seconds, vec3 dx, vec3 dy) {
-    // Blend independently advected world-axis patterns. Neighboring triangles
-    // share phase in each direction, even when their estimated flow changes.
-    // Horizontal bands travel 1.28 blocks/s and falling bands 2.56 blocks/s.
-    // Integer harmonics close after 100 s and across the Iris time wrap.
+    // Keep a common phase for adjacent facets. Cross-fading X and Z alone
+    // makes diagonal water beat in place. Fade toward one downhill carrier
+    // per quadrant on sloping tops, leaving axial streams and falls alone.
+    // The reference diagonal drops a quarter block per (1,1) step. Integer
+    // harmonics travel about 1.28 horizontal blocks/s and close after 100 s.
     vec3 weight = abs(velocity);
     weight /= max(dot(weight,vec3(1.0)),1e-6);
+    float diagonal = min(weight.x,weight.z) / max(max(weight.x,weight.z),1e-6);
+    float top = length(velocity.xz) / max(length(velocity),1e-6);
+    float blend = smoothstep(0.0,1.0,diagonal) * smoothstep(0.5,0.95,top);
+    vec3 direction = vec3(sign(velocity.x),-0.25,sign(velocity.z)) * 0.70710678;
     float cycle = fract(seconds/100.0);
     const vec3 k[3] = vec3[3](vec3(91,-21,12),vec3(-23,34,103),vec3(53,47,-71));
     const float a[3] = float[3](0.012,0.009,0.006);
@@ -35,7 +40,10 @@ vec3 waterFlowGradient(vec3 position, vec3 velocity, float seconds, vec3 dx, vec
         float phase = dot(position,k[i])/128.0;
         vec3 travel = k[i] * sign(velocity) * vec3(1.0,2.0,1.0);
         vec3 angles = 6.2831853 * fract(vec3(phase)-cycle*travel);
-        gradient += (a[i]*6.2831853/128.0)*k[i]*dot(weight,cos(angles))*band;
+        float axial = dot(weight,cos(angles));
+        float harmonic = round(dot(k[i],direction));
+        float aligned = cos(6.2831853 * fract(phase-cycle*harmonic));
+        gradient += (a[i]*6.2831853/128.0)*k[i]*mix(axial,aligned,blend)*band;
     }
     return gradient;
 }

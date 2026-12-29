@@ -37,7 +37,7 @@ The fixed plane loses its dry bank after frame one. Each of the 13 updates reads
 
 ## 复现 · Reproduce
 
-沿用[岸线测试环境](WATER_SHORE_SCALE.md)，OLD_SHADERS 指向提交 `5425d4f` 导出的 shaders 文件夹。Use Python 3.10+, a full checkout, the previous shaders directory, the installed Iris jar and new output filenames.
+沿用[岸线测试环境](WATER_SHORE_SCALE.md)，OLD_SHADERS 指向提交 `5425d4f` 导出的 shaders 文件夹。Run these checks at commit `fff41ab830a07f13d8971d82444709cc512db305` to match the original capture and resolve pair. Use Python 3.10+, a full checkout, the previous shaders directory, the installed Iris jar and new output filenames.
 
 ```powershell
 python -B tools/validate.py --historical
