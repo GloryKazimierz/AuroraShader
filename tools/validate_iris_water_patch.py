@@ -557,17 +557,17 @@ FILTER_TRANSMISSION = {'ultra-resolve','filter-march','filter-rgb'}
 FILTER_RESOLVES = FILTER_TRANSMISSION | {'coastal-resolve','aurora-resolve'}
 
 
-def compare_filters(reference, candidate):
+def compare_filters(reference, candidate, changed=FILTER_RESOLVES):
     old,new = ({r['case']: r['output_sha256'] for r in run['linked']} for run in (reference,candidate))
     require(old.keys()==new.keys() and FILTER_RESOLVES <= old.keys() and len(old)==14,
             'Incomplete optical filter matrix')
     for name, hashes in old.items():
         require(hashes.keys()==new[name].keys(),'Changed program stages: '+name)
         diff = {k for k,v in hashes.items() if new[name][k]!=v}
-        require(diff==({'frag'} if name in FILTER_RESOLVES else set()),'Unexpected optical change: '+name)
+        require(diff==({'frag'} if name in changed else set()),'Unexpected optical change: '+name)
     fields = candidate['compute']['readback_sha256']
     require(fields==reference['compute']['readback_sha256'] and len(fields)==10,'Changed wave simulation')
-    return sorted(FILTER_RESOLVES)
+    return sorted(changed)
 
 
 def ssr_cases(tree):
@@ -669,7 +669,7 @@ def validate_tree(location,tree,runner,cp,compiler,binary,footprint=False,worker
     matrix = shore_cases if shore else footprint_cases if footprint else cases
     if shore == "clock":
         matrix = clock_cases
-    if current in ("filters", "pool"):
+    if current in ("filters", "pool", "clip"):
         matrix = optical_filter_cases
     elif current == "glow":
         matrix = glow_cases
@@ -705,7 +705,16 @@ def validate_tree(location,tree,runner,cp,compiler,binary,footprint=False,worker
             native_pairs.append(" ".join(map(quote, (label,*outputs))))
         record = dict(case=label, entry=program, patch=kind,
                       output_sha256={out.suffix[1:]: sha256(out.read_bytes()).hexdigest() for out in outputs})
-        if current == "pool" and not compute:
+        if current == "clip" and not compute:
+            body = outputs[-1].read_text(encoding="utf8")
+            underwater = label in ("ultra-resolve", "aurora-resolve")
+            fade = location.name == "candidate" and underwater
+            require(("waterSameCellExit" in body) == underwater
+                    and ("exitWeight" in body) == fade
+                    and ("waterTerraceWitness" in body) == (label in FILTER_RESOLVES),
+                    "Unexpected near-plane weight: "+label)
+            record.update(exit_weight=fade)
+        elif current == "pool" and not compute:
             body = outputs[-1].read_text(encoding="utf8")
             new = location.name == "candidate"
             terrace = new and label in FILTER_RESOLVES
@@ -892,6 +901,8 @@ def main(runner_type=Runner, compute_driver=None):
                        help="Inspect local and persistent impact lights and the bypass paths")
     focus.add_argument("--foam-history", action="store_true",
                        help="Compare animated foam and ripple history routes with the pre-foam-mask revision")
+    focus.add_argument("--water-clip", dest="water_current", action="store_const", const="clip",
+                       help="Only enabled finite exits should change near the camera")
     focus.add_argument("--water-pool", dest="water_current", action="store_const", const="pool",
                        help="Check submerged terraces and finite exit receivers with the filter matrix")
     focus.add_argument("--water-filters", dest="water_current", action="store_const", const="filters",
@@ -963,7 +974,13 @@ def main(runner_type=Runner, compute_driver=None):
         info["changed_shore_fragments"] = compare_shore(info["reference"], info["candidate"], args.shore)
     if args.foam_history:
         info["changed_foam_history_fragments"] = compare_foam_history(info["reference"], info["candidate"])
-    if args.water_current in ("filters", "pool"):
+    if args.water_current == "clip":
+        active = {"aurora-resolve", "ultra-resolve"}
+        info["changed_exit_fragments"] = compare_filters(info["reference"],info["candidate"],active)
+        for key,labels in (("reference",set()),("candidate",active)):
+            hits = {r["case"] for r in info[key]["linked"] if r["patch"]!="compute" and r["exit_weight"]}
+            require(hits == labels, "Near-plane selection changed")
+    elif args.water_current in ("filters", "pool"):
         info["changed_filter_fragments"] = compare_filters(info["reference"], info["candidate"])
         if args.water_current == "pool":
             for version, labels in (("reference", set()), ("candidate", FILTER_RESOLVES)):

@@ -1,0 +1,505 @@
+{
+  "before": {
+    "digest": "e87f36196335a975fed6e9e5aa28e340f4cdcd7a39de7da1a60d8d0c9388d03f",
+    "transmission": {
+      "baseline": true,
+      "draws": 19,
+      "cases": [
+        {
+          "near_m": 0.05,
+          "peak_channel_jump_0p2mm": 1.0375902652740479,
+          "rows": [
+            {
+              "immersion_m": 0.03,
+              "expected_weight": 0.0,
+              "measured_weight": 0.0,
+              "max_oblique_weight_error": 0.0,
+              "center_rgb": [
+                0.0625,
+                0.125,
+                0.25
+              ],
+              "max_rgb_error": 0.0
+            },
+            {
+              "immersion_m": 0.0499,
+              "expected_weight": 0.0,
+              "measured_weight": 0.0,
+              "max_oblique_weight_error": 0.0,
+              "center_rgb": [
+                0.0625,
+                0.125,
+                0.25
+              ],
+              "max_rgb_error": 0.0
+            },
+            {
+              "immersion_m": 0.050100000000000006,
+              "expected_weight": 1.0,
+              "measured_weight": 0.9999999669493989,
+              "max_oblique_weight_error": 7.855006078916205e-08,
+              "center_rgb": [
+                1.1000902652740479,
+                0.44266724586486816,
+                0.22162486612796783
+              ],
+              "max_rgb_error": 8.146028207534073e-08
+            },
+            {
+              "immersion_m": 0.054375,
+              "expected_weight": 1.0,
+              "measured_weight": 0.999999965945809,
+              "max_oblique_weight_error": 6.467796409559412e-08,
+              "center_rgb": [
+                1.0992019176483154,
+                0.44253483414649963,
+                0.22158345580101013
+              ],
+              "max_rgb_error": 6.701382404550316e-08
+            },
+            {
+              "immersion_m": 0.058750000000000004,
+              "expected_weight": 1.0,
+              "measured_weight": 0.9999999632531169,
+              "max_oblique_weight_error": 1.3412352661834603e-07,
+              "center_rgb": [
+                1.0982935428619385,
+                0.44239935278892517,
+                0.22154104709625244
+              ],
+              "max_rgb_error": 1.3883933713820795e-07
+            },
+            {
+              "immersion_m": 0.063125,
+              "expected_weight": 1.0,
+              "measured_weight": 0.9999999146990975,
+              "max_oblique_weight_error": 9.720517091249548e-08,
+              "center_rgb": [
+                1.0973858833312988,
+                0.4422639310359955,
+                0.22149866819381714
+              ],
+              "max_rgb_error": 1.0053017240885254e-07
+            },
+            {
+              "immersion_m": 0.0675,
+              "expected_weight": 1.0,
+              "measured_weight": 0.9999999360742288,
+              "max_oblique_weight_error": 6.8280062714976e-08,
+              "center_rgb": [
+                1.096479058265686,
+                0.44212856888771057,
+                0.22145630419254303
+              ],
+              "max_rgb_error": 7.05505569520426e-08
+            },
+            {
+              "immersion_m": 0.1,
+              "expected_weight": 1.0,
+              "measured_weight": 0.9999999264945163,
+              "max_oblique_weight_error": 1.3413756239089025e-07,
+              "center_rgb": [
+                1.089766263961792,
+                0.44112429022789,
+                0.2211417853832245
+              ],
+              "max_rgb_error": 1.3765156081646523e-07
+            }
+          ]
+        },
+        {
+          "near_m": 0.07,
+          "peak_channel_jump_0p2mm": 1.0334405899047852,
+          "rows": [
+            {
+              "immersion_m": 0.03,
+              "expected_weight": 0.0,
+              "measured_weight": 0.0,
+              "max_oblique_weight_error": 0.0,
+              "center_rgb": [
+                0.0625,
+                0.125,
+                0.25
+              ],
+              "max_rgb_error": 0.0
+            },
+            {
+              "immersion_m": 0.0699,
+              "expected_weight": 0.0,
+              "measured_weight": 0.0,
+              "max_oblique_weight_error": 0.0,
+              "center_rgb": [
+                0.0625,
+                0.125,
+                0.25
+              ],
+              "max_rgb_error": 0.0
+            },
+            {
+              "immersion_m": 0.07010000000000001,
+              "expected_weight": 1.0,
+              "measured_weight": 1.0000000301410985,
+              "max_oblique_weight_error": 8.240225168876236e-08,
+              "center_rgb": [
+                1.0959405899047852,
+                0.4420481324195862,
+                0.22143110632896423
+              ],
+              "max_rgb_error": 8.50956933806657e-08
+            },
+            {
+              "immersion_m": 0.076125,
+              "expected_weight": 1.0,
+              "measured_weight": 0.9999999729883923,
+              "max_oblique_weight_error": 8.494718151119685e-08,
+              "center_rgb": [
+                1.0946935415267944,
+                0.4418618083000183,
+                0.2213727831840515
+              ],
+              "max_rgb_error": 8.761245684496544e-08
+            },
+            {
+              "immersion_m": 0.08225000000000002,
+              "expected_weight": 1.0,
+              "measured_weight": 1.0000000569933083,
+              "max_oblique_weight_error": 5.150882986804106e-08,
+              "center_rgb": [
+                1.0934274196624756,
+                0.44167250394821167,
+                0.2213135063648224
+              ],
+              "max_rgb_error": 5.8755960985479305e-08
+            },
+            {
+              "immersion_m": 0.08837500000000001,
+              "expected_weight": 1.0,
+              "measured_weight": 0.9999999694165285,
+              "max_oblique_weight_error": 4.9668563040228264e-08,
+              "center_rgb": [
+                1.0921626091003418,
+                0.4414832592010498,
+                0.22125424444675446
+              ],
+              "max_rgb_error": 5.10948168219727e-08
+            },
+            {
+              "immersion_m": 0.09450000000000001,
+              "expected_weight": 1.0,
+              "measured_weight": 0.9999999431607919,
+              "max_oblique_weight_error": 2.304648527573505e-08,
+              "center_rgb": [
+                1.0908993482589722,
+                0.4412940740585327,
+                0.22119499742984772
+              ],
+              "max_rgb_error": 5.8453407891789766e-08
+            },
+            {
+              "immersion_m": 0.1,
+              "expected_weight": 1.0,
+              "measured_weight": 0.9999999264945163,
+              "max_oblique_weight_error": 1.3413756239089025e-07,
+              "center_rgb": [
+                1.089766263961792,
+                0.44112429022789,
+                0.2211417853832245
+              ],
+              "max_rgb_error": 1.3765156081646523e-07
+            }
+          ]
+        }
+      ],
+      "probes_per_frame": 5,
+      "max_rgb_error": 1.3883933713820795e-07,
+      "controls": [
+        "clipped",
+        "underwater-off",
+        "trace-off",
+        "overlay"
+      ],
+      "scope": "Synthetic composite1 underwater transmission, fixed native RGB, reflection strength zero"
+    }
+  },
+  "after": {
+    "digest": "5bff2b4256d13525390992658f1336888c70ce8609d95374f6893561161b32b4",
+    "transmission": {
+      "baseline": false,
+      "draws": 19,
+      "cases": [
+        {
+          "near_m": 0.05,
+          "peak_channel_jump_0p2mm": 0.00010126084089279175,
+          "rows": [
+            {
+              "immersion_m": 0.03,
+              "expected_weight": 0.0,
+              "measured_weight": 0.0,
+              "max_oblique_weight_error": 0.0,
+              "center_rgb": [
+                0.0625,
+                0.125,
+                0.25
+              ],
+              "max_rgb_error": 0.0
+            },
+            {
+              "immersion_m": 0.0499,
+              "expected_weight": 0.0,
+              "measured_weight": 0.0,
+              "max_oblique_weight_error": 0.0,
+              "center_rgb": [
+                0.0625,
+                0.125,
+                0.25
+              ],
+              "max_rgb_error": 0.0
+            },
+            {
+              "immersion_m": 0.050100000000000006,
+              "expected_weight": 9.758600583090397e-05,
+              "measured_weight": 9.759231648083661e-05,
+              "max_oblique_weight_error": 2.4923830397270957e-10,
+              "center_rgb": [
+                0.06260126084089279,
+                0.1250309944152832,
+                0.24999722838401794
+              ],
+              "max_rgb_error": 6.5478691496645425e-09
+            },
+            {
+              "immersion_m": 0.054375,
+              "expected_weight": 0.15624999999999972,
+              "measured_weight": 0.1562499587449796,
+              "max_oblique_weight_error": 3.8869452628764734e-08,
+              "center_rgb": [
+                0.2244846373796463,
+                0.1746148020029068,
+                0.2455599159002304
+              ],
+              "max_rgb_error": 4.2769159935840406e-08
+            },
+            {
+              "immersion_m": 0.058750000000000004,
+              "expected_weight": 0.5000000000000001,
+              "measured_weight": 0.49999986653674544,
+              "max_oblique_weight_error": 1.8222199577033749e-07,
+              "center_rgb": [
+                0.5803966522216797,
+                0.283699631690979,
+                0.23577052354812622
+              ],
+              "max_rgb_error": 1.8862895823090753e-07
+            },
+            {
+              "immersion_m": 0.063125,
+              "expected_weight": 0.84375,
+              "measured_weight": 0.8437499424262072,
+              "max_oblique_weight_error": 9.642517329044864e-08,
+              "center_rgb": [
+                0.9356849789619446,
+                0.392691433429718,
+                0.22595199942588806
+              ],
+              "max_rgb_error": 9.972349412912251e-08
+            },
+            {
+              "immersion_m": 0.0675,
+              "expected_weight": 1.0,
+              "measured_weight": 0.9999999360742288,
+              "max_oblique_weight_error": 6.8280062714976e-08,
+              "center_rgb": [
+                1.096479058265686,
+                0.44212856888771057,
+                0.22145630419254303
+              ],
+              "max_rgb_error": 7.05505569520426e-08
+            },
+            {
+              "immersion_m": 0.1,
+              "expected_weight": 1.0,
+              "measured_weight": 0.9999999264945163,
+              "max_oblique_weight_error": 1.3413756239089025e-07,
+              "center_rgb": [
+                1.089766263961792,
+                0.44112429022789,
+                0.2211417853832245
+              ],
+              "max_rgb_error": 1.3765156081646523e-07
+            }
+          ]
+        },
+        {
+          "near_m": 0.07,
+          "peak_channel_jump_0p2mm": 5.151331424713135e-05,
+          "rows": [
+            {
+              "immersion_m": 0.03,
+              "expected_weight": 0.0,
+              "measured_weight": 0.0,
+              "max_oblique_weight_error": 0.0,
+              "center_rgb": [
+                0.0625,
+                0.125,
+                0.25
+              ],
+              "max_rgb_error": 0.0
+            },
+            {
+              "immersion_m": 0.0699,
+              "expected_weight": 0.0,
+              "measured_weight": 0.0,
+              "max_oblique_weight_error": 0.0,
+              "center_rgb": [
+                0.0625,
+                0.125,
+                0.25
+              ],
+              "max_rgb_error": 0.0
+            },
+            {
+              "immersion_m": 0.07010000000000001,
+              "expected_weight": 4.984317758757875e-05,
+              "measured_weight": 4.984642204206953e-05,
+              "max_oblique_weight_error": 3.5678113784141647e-09,
+              "center_rgb": [
+                0.06255151331424713,
+                0.12501581013202667,
+                0.2499985694885254
+              ],
+              "max_rgb_error": 7.443708982535213e-09
+            },
+            {
+              "immersion_m": 0.076125,
+              "expected_weight": 0.15624999999999972,
+              "measured_weight": 0.15625012931615376,
+              "max_oblique_weight_error": 1.4691561078805648e-07,
+              "center_rgb": [
+                0.22378037869930267,
+                0.1745097041130066,
+                0.2455269992351532
+              ],
+              "max_rgb_error": 1.5152518770267243e-07
+            },
+            {
+              "immersion_m": 0.08225000000000002,
+              "expected_weight": 0.5000000000000001,
+              "measured_weight": 0.49999991286359013,
+              "max_oblique_weight_error": 1.4148656363177636e-07,
+              "center_rgb": [
+                0.5779635906219482,
+                0.28333622217178345,
+                0.2356567531824112
+              ],
+              "max_rgb_error": 1.457374889657359e-07
+            },
+            {
+              "immersion_m": 0.08837500000000001,
+              "expected_weight": 0.84375,
+              "measured_weight": 0.8437496702855727,
+              "max_oblique_weight_error": 3.533399122179759e-07,
+              "center_rgb": [
+                0.9312775135040283,
+                0.392032653093338,
+                0.2257457822561264
+              ],
+              "max_rgb_error": 3.634862173473863e-07
+            },
+            {
+              "immersion_m": 0.09450000000000001,
+              "expected_weight": 1.0,
+              "measured_weight": 0.9999999431607919,
+              "max_oblique_weight_error": 2.304648527573505e-08,
+              "center_rgb": [
+                1.0908993482589722,
+                0.4412940740585327,
+                0.22119499742984772
+              ],
+              "max_rgb_error": 5.8453407891789766e-08
+            },
+            {
+              "immersion_m": 0.1,
+              "expected_weight": 1.0,
+              "measured_weight": 0.9999999264945163,
+              "max_oblique_weight_error": 1.3413756239089025e-07,
+              "center_rgb": [
+                1.089766263961792,
+                0.44112429022789,
+                0.2211417853832245
+              ],
+              "max_rgb_error": 1.3765156081646523e-07
+            }
+          ]
+        }
+      ],
+      "probes_per_frame": 5,
+      "max_rgb_error": 3.634862173473863e-07,
+      "controls": [
+        "clipped",
+        "underwater-off",
+        "trace-off",
+        "overlay"
+      ],
+      "scope": "Synthetic composite1 underwater transmission, fixed native RGB, reflection strength zero"
+    }
+  },
+  "internal_reflection": [
+    {
+      "pitch": -5.0,
+      "depth_m": 0.04,
+      "active": 2054,
+      "transition": 422,
+      "plateau": 1546,
+      "max_error": 2.3648845881574232e-08
+    },
+    {
+      "pitch": -5.0,
+      "depth_m": 0.03,
+      "active": 1600,
+      "transition": 350,
+      "plateau": 1162,
+      "max_error": 5.282789300453672e-08
+    },
+    {
+      "pitch": -20.0,
+      "depth_m": 0.028,
+      "active": 742,
+      "transition": 0,
+      "plateau": 690,
+      "max_error": 1.2822009370916376e-08
+    },
+    {
+      "pitch": -30.0,
+      "depth_m": 0.032,
+      "active": 0,
+      "transition": 0,
+      "plateau": 0,
+      "max_error": 0.0
+    },
+    {
+      "pitch": -10.0,
+      "depth_m": 0.017,
+      "active": 844,
+      "transition": 172,
+      "plateau": 672,
+      "max_error": 3.99381414883937e-08
+    }
+  ],
+  "ok": true,
+  "scope": "Near-plane continuity of the underwater exit path shared by HIGH and ULTRA.\n\nThe caller selects the shader tree. No shader patching or file output here.\nEach readback is production composite1 with authored screen attachments.\n",
+  "shader_sha256": "5bff2b4256d13525390992658f1336888c70ce8609d95374f6893561161b32b4",
+  "graphics": {
+    "vendor": "Intel",
+    "renderer": "Intel(R) Iris(R) Xe Graphics",
+    "version": "3.3.0 - Build 31.0.101.3962",
+    "glsl_version": "3.30 - Build 31.0.101.3962",
+    "major": 3,
+    "minor": 3,
+    "profile_mask": 2,
+    "profile": "compatibility",
+    "max_texture_size": 16384,
+    "max_texture_units": 32,
+    "max_draw_buffers": 8,
+    "max_color_attachments": 8
+  }
+}

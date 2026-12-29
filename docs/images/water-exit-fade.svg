@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="420" viewBox="0 0 1000 420" role="img">
+  <title>Approaching the surface from below · 从水下靠近水面</title>
+  <desc>Two projection settings. The old exit contribution jumps to full strength when it becomes visible. The new weight fades to zero at the near plane. Dots are GPU readbacks.</desc>
+  <rect width="1000" height="420" rx="16" fill="#091925"/>
+  <text x="38" y="36" fill="#50e1cb" font-size="14" text-anchor="start" font-family="Segoe UI, Microsoft YaHei, sans-serif">A U R O R A    /    W A T E R    L A B</text>
+  <text x="38" y="75" fill="#eaf3fc" font-size="27" text-anchor="start" font-family="Segoe UI, Microsoft YaHei, sans-serif">Approaching the surface    ·    从水下靠近水面</text>
+  <text x="38" y="106" fill="#a6bed2" font-size="16" text-anchor="start" font-family="Segoe UI, Microsoft YaHei, sans-serif">Optical weight   /   水下光学贡献</text>
+  <path d="M652 66 h34" fill="none" stroke="#ffb477" stroke-width="3" stroke-dasharray="6 4"/>
+  <text x="697" y="72" fill="#ffb477" font-size="16" text-anchor="start" font-family="Segoe UI, Microsoft YaHei, sans-serif">Before  修复前</text>
+  <text x="82" y="147" fill="#eaf3fc" font-size="17" text-anchor="start" font-family="Segoe UI, Microsoft YaHei, sans-serif">5 cm near plane   /   近裁剪距离 5 厘米</text>
+  <rect x="191.71" y="176" width="96.00" height="148" fill="#103139"/>
+  <path d="M82 324 h384" fill="none" stroke="#274356" stroke-width="1" />
+  <text x="70" y="329" fill="#a6bed2" font-size="14" text-anchor="end" font-family="Segoe UI, Microsoft YaHei, sans-serif">0%</text>
+  <path d="M82 250 h384" fill="none" stroke="#274356" stroke-width="1" />
+  <text x="70" y="255" fill="#a6bed2" font-size="14" text-anchor="end" font-family="Segoe UI, Microsoft YaHei, sans-serif">50%</text>
+  <path d="M82 176 h384" fill="none" stroke="#274356" stroke-width="1" />
+  <text x="70" y="181" fill="#a6bed2" font-size="14" text-anchor="end" font-family="Segoe UI, Microsoft YaHei, sans-serif">100%</text>
+  <text x="82" y="348" fill="#a6bed2" font-size="14" text-anchor="middle" font-family="Segoe UI, Microsoft YaHei, sans-serif">3</text>
+  <text x="191.71" y="348" fill="#a6bed2" font-size="14" text-anchor="middle" font-family="Segoe UI, Microsoft YaHei, sans-serif">5</text>
+  <text x="301.43" y="348" fill="#a6bed2" font-size="14" text-anchor="middle" font-family="Segoe UI, Microsoft YaHei, sans-serif">7</text>
+  <text x="411.14" y="348" fill="#a6bed2" font-size="14" text-anchor="middle" font-family="Segoe UI, Microsoft YaHei, sans-serif">9</text>
+  <text x="466" y="348" fill="#a6bed2" font-size="14" text-anchor="middle" font-family="Segoe UI, Microsoft YaHei, sans-serif">10</text>
+  <path d="M82 324 H191.71 V176 H466" fill="none" stroke="#ffb477" stroke-width="2.6" stroke-dasharray="7 4"/>
+  <path d="M82 324 L188.97 324 L191.71 324 L194.46 323.64 L197.2 322.61 L199.94 320.92 L202.69 318.64 L205.43 315.8 L208.17 312.44 L210.91 308.61 L213.66 304.34 L216.4 299.67 L219.14 294.66 L221.89 289.33 L224.63 283.74 L227.37 277.91 L230.11 271.9 L232.86 265.75 L235.6 259.49 L238.34 253.17 L241.09 246.83 L243.83 240.51 L246.57 234.25 L249.31 228.1 L252.06 222.09 L254.8 216.26 L257.54 210.67 L260.29 205.34 L263.03 200.33 L265.77 195.66 L268.51 191.39 L271.26 187.56 L274 184.2 L276.74 181.36 L279.49 179.08 L282.23 177.39 L284.97 176.36 L287.71 176 L466 176" fill="none" stroke="#50e1cb" stroke-width="3.2" />
+  <circle cx="82" cy="324" r="4.5" fill="#ffb477" stroke="#091925" stroke-width="1.5"/>
+  <circle cx="191.17" cy="324" r="4.5" fill="#ffb477" stroke="#091925" stroke-width="1.5"/>
+  <circle cx="192.26" cy="176" r="4.5" fill="#ffb477" stroke="#091925" stroke-width="1.5"/>
+  <circle cx="215.71" cy="176" r="4.5" fill="#ffb477" stroke="#091925" stroke-width="1.5"/>
+  <circle cx="239.71" cy="176" r="4.5" fill="#ffb477" stroke="#091925" stroke-width="1.5"/>
+  <circle cx="263.71" cy="176" r="4.5" fill="#ffb477" stroke="#091925" stroke-width="1.5"/>
+  <circle cx="287.71" cy="176" r="4.5" fill="#ffb477" stroke="#091925" stroke-width="1.5"/>
+  <circle cx="466" cy="176" r="4.5" fill="#ffb477" stroke="#091925" stroke-width="1.5"/>
+  <circle cx="82" cy="324" r="4.5" fill="#50e1cb" stroke="#091925" stroke-width="1.5"/>
+  <circle cx="191.17" cy="324" r="4.5" fill="#50e1cb" stroke="#091925" stroke-width="1.5"/>
+  <circle cx="192.26" cy="323.99" r="4.5" fill="#50e1cb" stroke="#091925" stroke-width="1.5"/>
+  <circle cx="215.71" cy="300.88" r="4.5" fill="#50e1cb" stroke="#091925" stroke-width="1.5"/>
+  <circle cx="239.71" cy="250" r="4.5" fill="#50e1cb" stroke="#091925" stroke-width="1.5"/>
+  <circle cx="263.71" cy="199.13" r="4.5" fill="#50e1cb" stroke="#091925" stroke-width="1.5"/>
+  <circle cx="287.71" cy="176" r="4.5" fill="#50e1cb" stroke="#091925" stroke-width="1.5"/>
+  <circle cx="466" cy="176" r="4.5" fill="#50e1cb" stroke="#091925" stroke-width="1.5"/>
+  <path d="M819 66 h34" fill="none" stroke="#50e1cb" stroke-width="3" />
+  <text x="864" y="72" fill="#50e1cb" font-size="16" text-anchor="start" font-family="Segoe UI, Microsoft YaHei, sans-serif">After  修复后</text>
+  <text x="556" y="147" fill="#eaf3fc" font-size="17" text-anchor="start" font-family="Segoe UI, Microsoft YaHei, sans-serif">7 cm near plane   /   近裁剪距离 7 厘米</text>
+  <rect x="775.43" y="176" width="134.40" height="148" fill="#103139"/>
+  <path d="M556 324 h384" fill="none" stroke="#274356" stroke-width="1" />
+  <text x="544" y="329" fill="#a6bed2" font-size="14" text-anchor="end" font-family="Segoe UI, Microsoft YaHei, sans-serif">0%</text>
+  <path d="M556 250 h384" fill="none" stroke="#274356" stroke-width="1" />
+  <text x="544" y="255" fill="#a6bed2" font-size="14" text-anchor="end" font-family="Segoe UI, Microsoft YaHei, sans-serif">50%</text>
+  <path d="M556 176 h384" fill="none" stroke="#274356" stroke-width="1" />
+  <text x="544" y="181" fill="#a6bed2" font-size="14" text-anchor="end" font-family="Segoe UI, Microsoft YaHei, sans-serif">100%</text>
+  <text x="556" y="348" fill="#a6bed2" font-size="14" text-anchor="middle" font-family="Segoe UI, Microsoft YaHei, sans-serif">3</text>
+  <text x="665.71" y="348" fill="#a6bed2" font-size="14" text-anchor="middle" font-family="Segoe UI, Microsoft YaHei, sans-serif">5</text>
+  <text x="775.43" y="348" fill="#a6bed2" font-size="14" text-anchor="middle" font-family="Segoe UI, Microsoft YaHei, sans-serif">7</text>
+  <text x="885.14" y="348" fill="#a6bed2" font-size="14" text-anchor="middle" font-family="Segoe UI, Microsoft YaHei, sans-serif">9</text>
+  <text x="940" y="348" fill="#a6bed2" font-size="14" text-anchor="middle" font-family="Segoe UI, Microsoft YaHei, sans-serif">10</text>
+  <path d="M556 324 H775.43 V176 H940" fill="none" stroke="#ffb477" stroke-width="2.6" stroke-dasharray="7 4"/>
+  <path d="M556 324 L772.69 324 L775.43 324 L778.17 323.82 L780.91 323.28 L783.66 322.4 L786.4 321.2 L789.14 319.69 L791.89 317.89 L794.63 315.8 L797.37 313.45 L800.11 310.86 L802.86 308.02 L805.6 304.97 L808.34 301.72 L811.09 298.28 L813.83 294.66 L816.57 290.88 L819.31 286.97 L822.06 282.92 L824.8 278.76 L827.54 274.5 L830.29 270.16 L833.03 265.75 L835.77 261.29 L838.51 256.79 L841.26 252.26 L844 247.74 L846.74 243.21 L849.49 238.71 L852.23 234.25 L854.97 229.84 L857.71 225.5 L860.46 221.24 L863.2 217.08 L865.94 213.03 L868.69 209.12 L871.43 205.34 L874.17 201.72 L876.91 198.28 L879.66 195.03 L882.4 191.98 L885.14 189.14 L887.89 186.55 L890.63 184.2 L893.37 182.11 L896.11 180.31 L898.86 178.8 L901.6 177.6 L904.34 176.72 L907.09 176.18 L909.83 176 L912.57 176 L940 176" fill="none" stroke="#50e1cb" stroke-width="3.2" />
+  <circle cx="556" cy="324" r="4.5" fill="#ffb477" stroke="#091925" stroke-width="1.5"/>
+  <circle cx="774.88" cy="324" r="4.5" fill="#ffb477" stroke="#091925" stroke-width="1.5"/>
+  <circle cx="775.98" cy="176" r="4.5" fill="#ffb477" stroke="#091925" stroke-width="1.5"/>
+  <circle cx="809.03" cy="176" r="4.5" fill="#ffb477" stroke="#091925" stroke-width="1.5"/>
+  <circle cx="842.63" cy="176" r="4.5" fill="#ffb477" stroke="#091925" stroke-width="1.5"/>
+  <circle cx="876.23" cy="176" r="4.5" fill="#ffb477" stroke="#091925" stroke-width="1.5"/>
+  <circle cx="909.83" cy="176" r="4.5" fill="#ffb477" stroke="#091925" stroke-width="1.5"/>
+  <circle cx="940" cy="176" r="4.5" fill="#ffb477" stroke="#091925" stroke-width="1.5"/>
+  <circle cx="556" cy="324" r="4.5" fill="#50e1cb" stroke="#091925" stroke-width="1.5"/>
+  <circle cx="774.88" cy="324" r="4.5" fill="#50e1cb" stroke="#091925" stroke-width="1.5"/>
+  <circle cx="775.98" cy="323.99" r="4.5" fill="#50e1cb" stroke="#091925" stroke-width="1.5"/>
+  <circle cx="809.03" cy="300.87" r="4.5" fill="#50e1cb" stroke="#091925" stroke-width="1.5"/>
+  <circle cx="842.63" cy="250" r="4.5" fill="#50e1cb" stroke="#091925" stroke-width="1.5"/>
+  <circle cx="876.23" cy="199.13" r="4.5" fill="#50e1cb" stroke="#091925" stroke-width="1.5"/>
+  <circle cx="909.83" cy="176" r="4.5" fill="#50e1cb" stroke="#091925" stroke-width="1.5"/>
+  <circle cx="940" cy="176" r="4.5" fill="#50e1cb" stroke="#091925" stroke-width="1.5"/>
+  <text x="500" y="381" fill="#eaf3fc" font-size="16" text-anchor="middle" font-family="Segoe UI, Microsoft YaHei, sans-serif">Distance below surface (cm)    /    镜头距水面深度（厘米）</text>
+  <text x="500" y="406" fill="#a6bed2" font-size="14" text-anchor="middle" font-family="Segoe UI, Microsoft YaHei, sans-serif">Curves show the model. Dots show measured samples.    /    曲线为理论值，圆点为显卡读回。</text>
+</svg>

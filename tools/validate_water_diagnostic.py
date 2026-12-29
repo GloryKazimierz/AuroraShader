@@ -79,6 +79,13 @@ REFLECTION_STAGES = {
 }
 
 
+PRE_EXIT_FADE = '402408f5c3ab56cbbc189d76a8f988d074e47c6a'
+EXIT_FADE_STAGES = {
+    "28c84f1721b9bb1f87070f6fd802c8f7a4bbea9ae0906f873db30bd142cd4468": "4df36bb20dcb57011b25e57c3484a014b454a5bea863017dcc4233ed2608e608",
+    "0460daed7dc8fac7c6024d91c611f232d475a2ffaa1d0c63958a663b35309907": "5377e9f49148c23c7a6b7b49aa9f36bdb8f1b2600b02468e4ae645104271845f"
+}
+
+
 PRE_POOL = '33c98ff1cfcb4eb4755ed29824d8636bee9b1043'
 POOL_STAGES = {
     "3a18a3c40ef52b254e075ba9d8826b20830a469d9c8816e61c0280b4bb985898": "28c84f1721b9bb1f87070f6fd802c8f7a4bbea9ae0906f873db30bd142cd4468",
@@ -123,7 +130,7 @@ RAPID_CAPTURES = {
 }
 
 
-@lru_cache(maxsize=11+len(FOAM_STAGES))
+@lru_cache(maxsize=12+len(FOAM_STAGES))
 def archived_fft(revision):
     data=subprocess.check_output(['git','-C',str(ROOT),'archive','--format=zip',revision,'shaders'])
     with ZipFile(BytesIO(data)) as tree:
@@ -152,7 +159,8 @@ def diagnostic_tests():
     from validate_settings_profiles import option_definitions,parse_properties,load_profiles
     fixture=json.loads((ROOT/'tools/fixtures/water_diagnostic_baseline.json').read_text(encoding='utf-8'))
     checked=set()
-    optical_history=((PRE_POOL,POOL_STAGES),(PRE_FILTER,FILTER_STAGES),(PRE_LEVEL,LEVEL_STAGES))
+    optical_history=((PRE_EXIT_FADE,EXIT_FADE_STAGES),(PRE_POOL,POOL_STAGES),
+                     (PRE_FILTER,FILTER_STAGES),(PRE_LEVEL,LEVEL_STAGES))
     optical_checked=set()
     shore_checked=set()
     currents_checked=set()

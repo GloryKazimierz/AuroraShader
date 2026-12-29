@@ -33,6 +33,15 @@ def pool_cases():
             WATER_SCREEN_REFLECTIONS=1, WATER_REFLECTION_STEPS=128, WATER_FOAM=0)
 
 
+def clip_cases():
+    from validate_gpu_water_clip_edge import OPTIONS, _pool
+    from validate_gpu_water_underwater import finite_pool_scene
+    for label,h in (("clipped",.0499),("midpoint",.05875),("full",.10)):
+        yield label, _pool(.05,h), OPTIONS
+    yield 'internal',finite_pool_scene(96,64,pitch=-5.,eye_height=-.04),dict(
+        OPTIONS,WATER_REFLECTION_STRENGTH=1.,WATER_REFLECTION_STEPS=128)
+
+
 def filter_cases():
     pool = slab_scene(192,108,2.,55.,block=.5,sun_cosine=.4)
     pool['textures']['colortex9'] = [[(((x+3*y)%16)/16.,0.,0.,1.) for x in range(192)] for y in range(108)]
@@ -41,11 +50,12 @@ def filter_cases():
     yield 'dispersion',pool,dict(WATER_REFRACTION=3)
 
 
-def test(timer, roots, pools=False):
+def test(timer, roots, pools=False, clip=False):
     hashes = {k:bind(path) for k,path in roots.items()}
     require(len(set(hashes.values()))==2,'Compare distinct shader trees')
     results = {}
-    for index,(name,scene,settings) in enumerate(pool_cases() if pools else filter_cases()):
+    scenes = clip_cases() if clip else pool_cases() if pools else filter_cases()
+    for index,(name,scene,settings) in enumerate(scenes):
         draws,images = {},{}
         timer.draws = []
         for label,path in roots.items():
@@ -57,7 +67,12 @@ def test(timer, roots, pools=False):
         require(all(p[3]==q[3] for r,s in zip(a,b) for p,q in zip(r,s)),'Alpha changed')
         changed = sum(p!=q for r,s in zip(a,b) for p,q in zip(r,s))
         peak = max(abs(i-j) for r,s in zip(a,b) for p,q in zip(r,s) for i,j in zip(p,q))
-        if name=='level':
+        if clip:
+            if name in ('full','clipped'):
+                require(changed==0, 'Stable exit or fully clipped background changed')
+            else:
+                require(changed>100, 'Missing exit fade')
+        elif name=='level':
             # This timer captures diagnostic FP32. The refraction suite checks
             # actual RGBA16F writes on the independent six-view flat controls.
             require(peak<=2.**-23,'Level pool radiance changed')
@@ -72,6 +87,8 @@ def test(timer, roots, pools=False):
     require(hashes=={k:bind(path) for k,path in roots.items()},'Tree changed')
     scope = ('Synthetic level, stepped and underwater pools. Only composite1 GPU time. '
              'Excludes uploads, readbacks and the rest of the game.') if pools else __doc__
+    if clip:
+        scope = 'Synthetic camera near-plane views, composite1 GPU time only. No game scheduling.'
     return dict(ok=True,scope=scope,baseline_sha256=hashes['baseline'],
                 shader_sha256=hashes['candidate'],graphics=timer.gl,
                 queries_per_version_per_case=64,cases=results)
@@ -79,7 +96,9 @@ def test(timer, roots, pools=False):
 
 def main(timer=CaptureTimer):
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument('--pool',action='store_true',help='Time above-water and submerged pool views')
+    group = p.add_mutually_exclusive_group()
+    group.add_argument('--clip',action='store_true',help='Time the near-plane exit fade')
+    group.add_argument('--pool',action='store_true',help='Time above-water and submerged pool views')
     p.add_argument('--baseline',type=Path,required=True)
     p.add_argument('--shaders',type=Path,default=gpu.SHADERS)
     p.add_argument('--report',type=Path,required=True)
@@ -90,7 +109,7 @@ def main(timer=CaptureTimer):
     require(args.cxx and not path.exists() and all(t not in path.parents for t in roots.values()),
             'Use a fresh report outside the shader trees')
     with tempfile.TemporaryDirectory(dir=gpu.ROOT.parent,prefix='aurora-water-edges-') as tmp:
-        data = test(timer(Path(tmp),args.cxx),roots,args.pool)
+        data = test(timer(Path(tmp),args.cxx),roots,args.pool,args.clip)
     with path.open('x',encoding='utf8',newline='\n') as out:
         out.write(json.dumps(data,indent=2,allow_nan=False)+'\n')
 

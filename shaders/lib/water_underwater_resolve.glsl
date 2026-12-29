@@ -161,6 +161,14 @@ vec3 resolveWaterUnderwater(vec3 nativeScene,ivec2 pixel,ivec2 size) {
     vec3 up=celestialUnit(upPosition),incident=celestialUnit(surface);
     float cameraMeters=length(surface)*waterParams().worldBlockMeters;
     if(dot(normal,up)<.65||dot(incident,up)<=.03||cameraMeters<=.01||cameraMeters>=64.0)return nativeScene;
+    // Only the visible part of the exit can supply a new optical path.
+    // Match clipping in view Z, not Euclidean distance along an oblique ray.
+    vec4 clipNear = gbufferProjectionInverse * vec4(0.0, 0.0, -1.0, 1.0);
+    if (!waterTraceFinite4(clipNear) || clipNear.w <= 1e-6) return nativeScene;
+    float nearDepth = -clipNear.z / clipNear.w;
+    if (!(nearDepth > 0.0) || !waterMediumFinite(nearDepth)) return nativeScene;
+    float exitWeight = smoothstep(0.0, 0.35 * nearDepth, -surface.z - nearDepth);
+    if (exitWeight <= 0.0) return nativeScene;
     WaterParams params=waterParams();
     WaterInterfaceScatter scatter=scatterWaterInterface(incident,-normal,params.refractiveIndex,1.0);
     if(!scatter.valid)return nativeScene;
@@ -193,13 +201,13 @@ vec3 resolveWaterUnderwater(vec3 nativeScene,ivec2 pixel,ivec2 size) {
         if(!reflectedHit)return nativeScene;
         // A proven TIR ray has F=1. Nonzero artistic strength cannot create
         // a forbidden air-transmission term; only missing data blends fallback.
-        return mix(nativeScene,reflected,reflectionConfidence);
+        return mix(nativeScene,reflected,reflectionConfidence * exitWeight);
     }
     if(!transmittedHit)return nativeScene;
     float weight=scatter.fresnel*strength;
     vec3 result=mix(transmitted,mix(nativeScene,reflected,reflectionConfidence),weight);
     if(!waterTraceFinite3(result)||any(lessThan(result,vec3(0)))||any(greaterThan(result,vec3(65504))))return nativeScene;
-    return mix(nativeScene,result,transmissionConfidence);
+    return mix(nativeScene,result,transmissionConfidence * exitWeight);
 }
 #endif
 #endif
