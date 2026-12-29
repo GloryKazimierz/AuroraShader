@@ -4,12 +4,12 @@
 
 ## Controls and rendering
 
-`WATER_FOAM=0` is off, `1` is local evidence, `2` adds persistent high-quality coverage. Both active choices require the existing Water Optics capability/style/HDR/debug gates. Profiles do not change this option. The compositor applies foam after M1/M3 optical transport and before the unchanged bloom passes. It preserves scene alpha exactly. Underwater/lava views, invalid fronts, multiple water layers and overlay blockers fall back conservatively. M3B can later own underwater optics independently; M5 does not invent a submerged foam layer.
+`WATER_FOAM=0` is off, `1` is local evidence, `2` adds persistent high-quality coverage. Both active choices require the existing Water Optics capability/style/HDR/debug gates. Coastal (Medium) and Aurora Coast use local foam. Caustics (Ultra) enables history. The compositor applies foam after M1/M3 optical transport and before the unchanged bloom passes. It preserves scene alpha exactly. Underwater/lava views, invalid fronts, multiple water layers and overlay blockers fall back conservatively. M3B can later own underwater optics independently; M5 does not invent a submerged foam layer.
 
 Local coverage has two sources:
 
 - Compression of a declared horizontal material-flow map, not height or normal steepness masquerading as compression.
-- Nearby known visible opaque geometry at approximately the water surface's height. Four projected samples around a 0.45-block ring must have matched W1 depth/color, a valid source share, zero transparent ownership and matching final/opaque depth. The measured XZ distance is a local supported-contact estimate, not a world shoreline distance field. A same-pixel bottom gap alone cannot create shore foam; hidden/off-screen shorelines remain unknown.
+- [Visible banks](WATER_SHORE_SCALE.md) near the height of the water. Four projected probes use a 0.55 m range. A short search estimates the boundary between wet and dry pixels, retaining the opaque depth, color, lighting share and ownership checks. A bottom gap alone cannot generate foam. Narrow, hidden or off-screen banks may be missed.
 
 The flow map is `X(q,t)=q+1.5*s*sum(A_i*khat_i*cos(phi_i))`, using W2's six modes with fixed-footprint filtering. Its analytic 2-by-2 Jacobian and material velocity are evaluated directly. `1.5*sum(A_i*|kappa_i|)=0.1778662224`, so the map cannot fold; the determinant lower bound exceeds 0.675. Three bounded Newton steps find material coordinates at a visible surface point. Foam creation thresholds are artistic surrogates for compression, not a simulation of air entrainment. Minecraft vertices remain unchanged.
 

@@ -1,0 +1,165 @@
+{
+  "native_gpu": {
+    "vendor": "Intel",
+    "renderer": "Intel(R) Iris(R) Xe Graphics",
+    "version": "3.3.0 - Build 31.0.101.3962",
+    "glsl_version": "3.30 - Build 31.0.101.3962",
+    "major": 3,
+    "minor": 3,
+    "profile_mask": 2,
+    "profile": "compatibility",
+    "max_texture_size": 16384,
+    "max_texture_units": 32,
+    "max_draw_buffers": 8,
+    "max_color_attachments": 8
+  },
+  "scope": "Synthetic MRT, top-down, waves off, no Iris/Minecraft",
+  "draws": 1,
+  "controls": 336,
+  "control_panels": [
+    "open",
+    "glass",
+    "two_layers",
+    "depth_mismatch",
+    "snapshot_depth",
+    "snapshot_alpha",
+    "bad_share",
+    "sunken",
+    "blocked_receiver"
+  ],
+  "max_pitch_error": 7.705688476578043e-06,
+  "transition": 0.273703772679147,
+  "max_adjacent_step": 0.273703772679147,
+  "max_error": [
+    0.5268789347099839,
+    0.10952019036620969
+  ],
+  "checks": {
+    "step_below_004": false,
+    "first_error_below_008": false,
+    "second_error_below_008": false,
+    "shore_brighter": false
+  },
+  "passed": false,
+  "columns": [
+    "m_per_px",
+    "first_distance",
+    "first_coverage",
+    "first_normalized",
+    "first_ideal",
+    "second_normalized",
+    "second_ideal"
+  ],
+  "samples": [
+    [
+      0.27,
+      0.539987,
+      0.000384,
+      0.000634,
+      0.527513,
+      0.000635,
+      0.110155
+    ],
+    [
+      0.28,
+      0.559997,
+      0.0,
+      0.0,
+      0.521653,
+      0.0,
+      0.090586
+    ],
+    [
+      0.29,
+      0.579986,
+      0.0,
+      0.0,
+      0.515618,
+      0.0,
+      0.072487
+    ],
+    [
+      0.295,
+      0.589996,
+      0.0,
+      0.0,
+      0.512537,
+      0.0,
+      0.064039
+    ],
+    [
+      0.299,
+      0.598006,
+      0.0,
+      0.0,
+      0.510042,
+      0.0,
+      0.057588
+    ],
+    [
+      0.2995,
+      0.598994,
+      0.0,
+      0.0,
+      0.509728,
+      0.0,
+      0.056801
+    ],
+    [
+      0.3005,
+      0.300503,
+      0.242069,
+      0.273704,
+      0.509099,
+      0.0,
+      0.055242
+    ],
+    [
+      0.301,
+      0.301002,
+      0.201395,
+      0.27286,
+      0.508784,
+      0.0,
+      0.054469
+    ],
+    [
+      0.305,
+      0.304993,
+      0.163263,
+      0.266114,
+      0.50625,
+      0.0,
+      0.048449
+    ],
+    [
+      0.31,
+      0.310003,
+      0.19424,
+      0.257669,
+      0.503046,
+      0.0,
+      0.041348
+    ],
+    [
+      0.32,
+      0.319996,
+      0.177748,
+      0.240918,
+      0.496521,
+      0.0,
+      0.028634
+    ],
+    [
+      0.33,
+      0.329993,
+      0.151625,
+      0.224332,
+      0.489845,
+      0.0,
+      0.018043
+    ]
+  ],
+  "shader_sha256": "fb9901cf2aabf82d12ce2b0924637925077baa4b2804880f8e21858a0e4ad2f5",
+  "baseline": true
+}

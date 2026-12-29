@@ -22,7 +22,16 @@ CENTERED_STAGES = {
 }
 
 
-@lru_cache(maxsize=2)
+# Preserve both pre-shore signatures (with and without FFT) as well as
+# the original independent checks below. Only the foam resolve changed.
+PRE_SHORE = '814b42e636b20e6f9c34fd4732efd237b0baabb7'
+SHORE_RESOLVES = {
+    "242f8f16a4f023bd9bcbaf057916d13d6c18f2e37b6532cdef5eae0b204dc4a8": "58301e2b13934669cfead5ef10ba4ebdddee094c9d15922cab2d9747f3975b15",
+    "29c97d1dea8090fb302ec399d86e7c11c22b54379d243fe70a212084ce221c2d": "88842b9df1a2ef2a0eb028772f1cb231dc13c6d4548e782fc52b07716e7898c7"
+}
+
+
+@lru_cache(maxsize=3)
 def archived_fft(revision):
     data=subprocess.check_output(['git','-C',str(ROOT),'archive','--format=zip',revision,'shaders'])
     with ZipFile(BytesIO(data)) as tree:
@@ -51,6 +60,7 @@ def diagnostic_tests():
     from validate_settings_profiles import option_definitions,parse_properties,load_profiles
     fixture=json.loads((ROOT/'tools/fixtures/water_diagnostic_baseline.json').read_text(encoding='utf-8'))
     checked=set()
+    shore_checked=set()
     for case in fixture['stages']:
         # This frozen resolve predates reflected sky halos. Compare its original light sources.
         options = dict(case['options'])
@@ -59,6 +69,12 @@ def diagnostic_tests():
         name=case['program']
         source=expand(SHADERS/name)
         live=stage_fingerprint(source,options,legacy_program=name)
+        if name=='composite1.fsh' and options.get('WATER_FOAM',0) and not options.get('DEBUG_VIEW',0):
+            previous=stage_fingerprint(archived_fft(PRE_SHORE)[name],options,name)
+            require(previous in SHORE_RESOLVES and SHORE_RESOLVES[previous]==live,
+                    'Unexpected shoreline resolve '+str(options))
+            shore_checked.add(previous)
+            live=previous
         if name in CENTERED_STAGES and options.get('WATER_FFT') and options.get('IRIS_FEATURE_COMPUTE_SHADERS') and options.get('IRIS_FEATURE_CUSTOM_IMAGES'):
             require(live==SWELL_STAGES[name],'Swell FFT stage changed: '+name)
             centered=stage_fingerprint(archived_fft(PRE_SWELL)[name],options,name)
@@ -66,6 +82,7 @@ def diagnostic_tests():
             checked.add(name)
             live=stage_fingerprint(archived_fft(PRE_CENTER)[name],options,name)
         require(live==case['sha256'],'Diagnostic changed normal/legacy stage '+name+str(case['options']))
+    require(shore_checked==set(SHORE_RESOLVES),'Missing shoreline resolve signatures')
     require(checked==set(CENTERED_STAGES),'Missing centered spectral diagnostic cases')
     options=option_definitions(ROOT);defaults={k:v['default'] for k,v in options.items()}
     require(defaults['WATER_DIAGNOSTIC']=='0','Diagnostic default must be off')
@@ -108,7 +125,7 @@ def diagnostic_tests():
         scheduled=bool(support and optics and style and not debug)
         require((props.get('program.composite1.enabled','true')=='true')==scheduled,'Diagnostic4 changed native scheduling')
         evidence_checks+=1
-    print(f'PASS: {len(fixture["stages"])} pinned normal/legacy stage comparisons, plus two centered and two swell FFT stages, {checks} auxiliary scheduling and {evidence_checks} existing-evidence cases')
+    print(f'PASS: {len(fixture["stages"])} pinned normal/legacy stage comparisons, plus two shore resolves, two centered and two swell FFT stages, {checks} auxiliary scheduling and {evidence_checks} existing-evidence cases')
     return dict(pinned_stages=len(fixture['stages']),routing_cases=checks,evidence_cases=evidence_checks)
 
 if __name__=='__main__':diagnostic_tests()

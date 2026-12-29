@@ -328,6 +328,43 @@ def footprint_cases(tree):
             yield "no-images-"+label, program, stage, kind, dict(options, IRIS_FEATURE_CUSTOM_IMAGES=False)
 
 
+SHORE_RESOLVES = {"coastal-resolve", "ultra-resolve", "aurora-resolve",
+                  "shore-frozen", "shore-visualize", "shore-history"}
+
+
+def shore_cases(tree):
+    for item in core_cases(tree):
+        label, program, stage, kind, options = item
+        if kind == "compute" or label in SHORE_RESOLVES or label in (
+                "aurora-water", "ultra-temporal", "ultra-shadow", "aurora-final"):
+            yield item
+        if label == "aurora-resolve":
+            for mode, overrides in (
+                    ("frozen", dict(WATER_WAVES=0)),
+                    ("visualize", dict(WATER_DIAGNOSTIC=3)),
+                    ("history", dict(WATER_FOAM=2, WATER_TEMPORAL=1)),
+                    ("off", dict(WATER_FOAM=0)),
+                    ("no-blend", dict(IRIS_FEATURE_PER_BUFFER_BLENDING=False)),
+                    ("no-optics", dict(WATER_OPTICS=0)),
+                    ("ldr", dict(SCENE_COLOR_MODE=0))):
+                yield "shore-"+mode, program, stage, kind, dict(options, **overrides)
+
+
+def compare_shore(reference, candidate):
+    old = {item["case"]: item["output_sha256"] for item in reference["linked"]}
+    new = {item["case"]: item["output_sha256"] for item in candidate["linked"]}
+    require(len(old) == 18 and old.keys() == new.keys() and SHORE_RESOLVES <= new.keys(),
+            "Incomplete shoreline matrix")
+    for label, hashes in old.items():
+        require(hashes.keys() == new[label].keys(), "Iris stages changed: "+label)
+        changed = {key for key, value in hashes.items() if value != new[label][key]}
+        require(changed == ({"frag"} if label in SHORE_RESOLVES else set()),
+                "Unexpected Iris shoreline change: "+label)
+    require(reference["compute"]["readback_sha256"] == candidate["compute"]["readback_sha256"],
+            "Shoreline change affected spectral compute")
+    return sorted(SHORE_RESOLVES)
+
+
 def compare_footprint(reference, candidate):
     expected = {"ultra-water", "ultra-resolve", "aurora-water", "aurora-resolve"}
     swell = reference["compute"]["field_width"] == 128 and candidate["compute"]["field_width"] == 192
@@ -370,10 +407,11 @@ def link_batches(location, runner, pairs, workers):
     return total
 
 
-def validate_tree(location,tree,runner,cp,compiler,binary,footprint=False,workers=1):
+def validate_tree(location,tree,runner,cp,compiler,binary,footprint=False,workers=1,shore=False):
     location.mkdir()
     items=[]
-    for label,program,stage,kind,options in (footprint_cases if footprint else cases)(tree):
+    matrix = shore_cases if shore else footprint_cases if footprint else cases
+    for label,program,stage,kind,options in matrix(tree):
         folder=location/label
         folder.mkdir()
         compute=kind=="compute"
@@ -409,6 +447,11 @@ def validate_tree(location,tree,runner,cp,compiler,binary,footprint=False,worker
                 hits = fragment.count("waterFftBandWeights")
                 require(hits >= 2 if use_swell else hits == 0, "Wrong swell path after Iris patch: "+label)
                 record["swell_filter"] = use_swell
+        if shore and location.name == "candidate" and not compute:
+            calls = outputs[-1].read_text(encoding="utf8").count("waterFoamBankDistance")
+            require(calls >= 2 if label in SHORE_RESOLVES else calls == 0,
+                    "Wrong bank search path after Iris patch: "+label)
+            record["bank_search"] = calls >= 2
         if label.startswith("impact-history-route-"):
             foam,temporal,speed,ripples = map(int,label.split("-")[3:7])
             moving = bool(temporal and speed and ripples)
@@ -491,7 +534,10 @@ def main():
     parser.add_argument("--cxx",default=shutil.which("g++"))
     parser.add_argument("--link-workers", type=int, choices=(1, 2, 3), default=1,
                         help="Maximum parallel native link batches (each uses a separate context)")
-    parser.add_argument("--fft-footprint", action="store_true",
+    focus = parser.add_mutually_exclusive_group()
+    focus.add_argument("--shore", action="store_true",
+                       help="Check bank search against the pre-shore commit")
+    focus.add_argument("--fft-footprint", action="store_true",
                         help="Check FFT profiles against the pre-centering or pre-swell commit")
     parser.add_argument("--expected-digest", help="Require this normalized shader SHA-256 before running")
     args=parser.parse_args()
@@ -508,8 +554,8 @@ def main():
         checked([args.cxx,"-std=c++17","-O2","-static",ROOT/"tools/gpu_fft_dynamics_harness.cpp",
                  "-lopengl32","-lgdi32","-luser32","-o",binary],work)
         info=dict(ok=True,shader_sha256=before,reference_commit=baseline,iris=iris,
-                  reference=validate_tree(work/"previous",tree,runner,cp,args.compiler,binary,args.fft_footprint,args.link_workers),
-                  candidate=validate_tree(work/"candidate",ROOT,runner,cp,args.compiler,binary,args.fft_footprint,args.link_workers),
+                  reference=validate_tree(work/"previous",tree,runner,cp,args.compiler,binary,args.fft_footprint,args.link_workers,args.shore),
+                  candidate=validate_tree(work/"candidate",ROOT,runner,cp,args.compiler,binary,args.fft_footprint,args.link_workers,args.shore),
                   scope="Public Iris patchSodium, patchComposite and patchCompute on real pack sources after "
                         "option selection and Iris Jcpp preprocessing. Empty texture-rename overrides, Sodium "
                         "AlphaTest.ALWAYS. Only the Iris application host is replaced with real IrisLogging "
@@ -524,6 +570,8 @@ def main():
     info["shared_cases"] = {name: {"patched_sources_identical": old[name]["output_sha256"] == new[name]["output_sha256"]}
                             for name in sorted(old)}
     info["candidate_only_cases"] = sorted(new.keys() - old.keys())
+    if args.shore:
+        info["changed_shore_fragments"] = compare_shore(info["reference"], info["candidate"])
     if args.fft_footprint:
         info["changed_fft_fragments"] = compare_footprint(info["reference"], info["candidate"])
     if "manual-ripple-off-aurora-water" in new and baseline.startswith("4274e4a"):

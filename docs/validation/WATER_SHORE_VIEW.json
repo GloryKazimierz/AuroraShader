@@ -1,0 +1,146 @@
+{
+  "scope": "Synthetic horizontal bank, native OpenGL composite1 plus shared final; no Iris or Minecraft",
+  "gpu": {
+    "vendor": "Intel",
+    "renderer": "Intel(R) Iris(R) Xe Graphics",
+    "version": "3.3.0 - Build 31.0.101.3962",
+    "glsl_version": "3.30 - Build 31.0.101.3962",
+    "major": 3,
+    "minor": 3,
+    "profile_mask": 2,
+    "profile": "compatibility",
+    "max_texture_size": 16384,
+    "max_texture_units": 32,
+    "max_draw_buffers": 8,
+    "max_color_attachments": 8
+  },
+  "pitch_degrees": 90,
+  "scales_m_per_pixel": [
+    0.2995,
+    0.3005,
+    0.06
+  ],
+  "crop_columns": 56,
+  "options": {
+    "WATER_OPTICS": 1,
+    "FOG_ENABLED": 0,
+    "WATER_REFLECTION_STRENGTH": 0.0,
+    "WATER_SCREEN_REFLECTIONS": 0,
+    "SKY_STYLE": 0,
+    "WATER_WAVES": 0,
+    "WATER_IMPACT_FOAM": 0,
+    "WATER_IMPACT_RIPPLES": 0,
+    "WATER_BIOLUMINESCENCE": 0,
+    "SHADOWS_ENABLED": false,
+    "IRIS_FEATURE_PER_BUFFER_BLENDING": true,
+    "SCENE_COLOR_MODE": 1
+  },
+  "foam_modes": [
+    0,
+    1
+  ],
+  "controls": "Identical off, invariant alpha, dry bank and open water",
+  "metric": "Mean absolute change of linear luminance (foam on vs off), by water row",
+  "strip_gain": 1.6,
+  "before": {
+    "shader_sha256": "fb9901cf2aabf82d12ce2b0924637925077baa4b2804880f8e21858a0e4ad2f5",
+    "first_pixel_mean": [
+      0.0,
+      0.20287797436795993,
+      0.021010251312064267
+    ],
+    "jump": 0.20287797436795993,
+    "profile": [
+      [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.20287797436795993,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.021010251312064267,
+        0.019926914379260096,
+        0.020249188662346984,
+        0.020410592297098733,
+        0.020549681331297115,
+        0.020616539069744096,
+        0.020509504132963978,
+        0.020550337027505573,
+        0.0,
+        0.0,
+        0.0
+      ]
+    ]
+  },
+  "after": {
+    "shader_sha256": "bfa814e2ade47b9acb8971e65f32c29d98bd8f9c4a8dcad0535d9fc698638087",
+    "first_pixel_mean": [
+      0.37783117216312595,
+      0.3773553428009886,
+      0.43977869358037447
+    ],
+    "jump": 0.0004758293621373588,
+    "profile": [
+      [
+        0.37783117216312595,
+        0.041711844062865044,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.3773553428009886,
+        0.0405633855608558,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.43977869358037447,
+        0.39761607843286895,
+        0.3602369987731932,
+        0.30219674498716237,
+        0.23355661542645784,
+        0.16150770464125758,
+        0.09384973229479181,
+        0.04020402594123568,
+        0.007022328886895307,
+        0.0,
+        0.0
+      ]
+    ]
+  },
+  "plate_sha256": "5500c0b16d038187d129e409b52790758a4a02bd61aa832f61a7b004083a7cc0"
+}

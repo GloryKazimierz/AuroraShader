@@ -10,32 +10,76 @@
 #endif
 
 #ifdef AURORA_WATER_FOAM_ACTIVE
-float waterFoamShoreDistance(vec3 waterView, ivec2 size, vec2 worldDx, vec2 worldDy) {
-    // Evidence from four known visible land points around a 0.45-block ring.
-    // This is NOT a world shoreline SDF and never uses the water-to-bottom gap.
-    if(max(length(worldDx),length(worldDy))>0.35)return -1.0;
-    float nearest=1e10;
-    mat3 worldToView=inverse(mat3(gbufferModelViewInverse));
-    const vec2 offsets[4]=vec2[4](vec2(-.45,0),vec2(.45,0),vec2(0,-.45),vec2(0,.45));
-    for(int tap=0;tap<4;++tap){
-        vec3 sampleView=waterView+worldToView*vec3(offsets[tap].x,0,offsets[tap].y);
-        vec2 screen;vec3 q;float reciprocal;
-        if(!waterTraceProject(sampleView,size,screen,q,reciprocal))continue;
-        ivec2 p=ivec2(floor(screen));
-        if(any(lessThan(p,ivec2(0)))||any(greaterThanEqual(p,size)))continue;
-        vec4 owner=texelFetch(colortex8,p,0);
-        if(!waterTraceFinite4(owner)||owner!=vec4(0.0))continue;
-        float raw=texelFetch(depthtex0,p,0).r;
-        if(!waterFoamFinite(raw)||raw!=texelFetch(depthtex1,p,0).r)continue;
-        float share=texelFetch(colortex9,p,0).r;
-        if(!waterFoamFinite(share)||share<0.0||share>1.0)continue;
-        vec3 radiance,landView;
-        if(!waterResolveSnapshot(p,size,radiance,landView))continue;
-        vec3 delta=mat3(gbufferModelViewInverse)*(landView-waterView);
-        if(!waterFoamFinite3(delta)||abs(delta.y)>0.12)continue;
-        nearest=min(nearest,length(delta.xz));
+// Refine a projected water-to-land bracket. Only use the owner for the
+// search. The winning dry texel must still pass every snapshot/depth test.
+bool waterFoamBankDistance(ivec2 pixel, ivec2 size, vec3 waterView,
+                           vec2 ray, out float distanceXZ) {
+    distanceXZ = 0.0;
+    float span = max(abs(ray.x),abs(ray.y));
+    if (!waterFoamFinite(span) || span < 0.5) return false;
+    vec2 stepUV = ray / span;
+    // Limit the search to visible texel centres even at the viewport edge.
+    vec2 room = mix(vec2(pixel),vec2(size-1-pixel),greaterThan(stepUV,vec2(0.0)));
+    vec2 limits = (room+0.499) / max(abs(stepUV),vec2(1e-6));
+    int dry = int(min(floor(span+0.5),min(limits.x,limits.y)));
+    if (dry < 1) return false;
+    int wet = 0;
+    ivec2 p = pixel + ivec2(round(stepUV*float(dry)));
+    if (any(lessThan(p,ivec2(0))) || any(greaterThanEqual(p,size))) return false;
+    vec4 owner = texelFetch(colortex8,p,0);
+    if (!waterTraceFinite4(owner)) return false;
+    if (owner != vec4(0.0)) {
+        // A thin strip can lie between the water pixel and the end probe.
+        if (dry == 1) return false;
+        dry = 1;
+        p = pixel + ivec2(round(stepUV));
+        owner = texelFetch(colortex8,p,0);
+        if (!waterTraceFinite4(owner) || owner != vec4(0.0)) return false;
     }
-    return nearest<=0.65?nearest:-1.0;
+    for (int i=0; i<5 && dry-wet>1; ++i) {
+        int mid = (wet+dry)/2;
+        ivec2 q = pixel + ivec2(round(stepUV*float(mid)));
+        vec4 tag = texelFetch(colortex8,q,0);
+        if (!waterTraceFinite4(tag)) return false;
+        if (tag == vec4(0.0)) {
+            dry = mid;
+            p = q;
+        } else {
+            if (abs(tag.r*255.0-1.0)>.002 || tag.a!=0.0) return false;
+            wet = mid;
+        }
+    }
+    float raw = texelFetch(depthtex0,p,0).r;
+    if (!waterFoamFinite(raw) || raw!=texelFetch(depthtex1,p,0).r) return false;
+    float share = texelFetch(colortex9,p,0).r;
+    if (!waterFoamFinite(share) || share<0.0 || share>1.0) return false;
+    vec3 radiance, landView;
+    if (!waterResolveSnapshot(p,size,radiance,landView)) return false;
+    vec3 delta = mat3(gbufferModelViewInverse)*(landView-waterView);
+    if (!waterFoamFinite3(delta) || abs(delta.y)>0.12) return false;
+    // The bank lies between the two centres. Use their midpoint, including
+    // the half-pixel correction when the very first neighbour is land.
+    distanceXZ = length(delta.xz) * (0.5+0.5*float(wet)/float(dry));
+    return waterFoamFinite(distanceXZ);
+}
+
+float waterFoamShoreDistance(ivec2 pixel, vec3 waterView, ivec2 size, vec2 worldDx, vec2 worldDy) {
+    float footprint = max(length(worldDx),length(worldDy));
+    if (footprint>=0.55) return -1.0;
+    float nearest = 0.55;
+    mat3 worldToView = inverse(mat3(gbufferModelViewInverse));
+    const vec2 offsets[4] = vec2[4](vec2(-.55,0),vec2(.55,0),vec2(0,-.55),vec2(0,.55));
+    for (int tap=0; tap<4; ++tap) {
+        vec3 probe = waterView+worldToView*vec3(offsets[tap].x,0,offsets[tap].y);
+        vec2 screen; vec3 q; float reciprocal;
+        if (!waterTraceProject(probe,size,screen,q,reciprocal)) continue;
+        float distanceXZ;
+        if (waterFoamBankDistance(pixel,size,waterView,screen-vec2(pixel)-0.5,distanceXZ))
+            nearest = min(nearest,distanceXZ);
+    }
+    if (nearest>=0.55) return -1.0;
+    // Fade only the shore term as the whole foam band becomes subpixel.
+    return mix(nearest,0.55,smoothstep(0.35,0.55,footprint));
 }
 #endif
 #ifdef AURORA_WATER_IMPACT_RIPPLES_ACTIVE
@@ -105,7 +149,7 @@ vec3 resolveWaterFoam(vec3 resolvedScene, ivec2 pixel, ivec2 size, out vec4 hist
 #endif
     vec2 material;WaterFoamFlow flow;
     if(!waterFoamMaterialPoint(position,frameTimeCounter,strength,float(WATER_WAVE_SPEED),dx,dy,material,flow))return resolvedScene;
-    float shore=waterFoamShoreDistance(point,size,dx,dy);
+    float shore=waterFoamShoreDistance(pixel,point,size,dx,dy);
     float grain=.5+.25*sin(6.28318530718*fract(dot(material,vec2(37,17))/128.0))*waterWavePixelFilter(vec2(37,17),dx,dy)
                   +.25*sin(6.28318530718*fract(dot(material,vec2(23,-41))/128.0))*waterWavePixelFilter(vec2(23,-41),dx,dy);
     float coverage=waterFoamEvidence(flow.areaRatio,shore,grain,float(WATER_WAVE_SPEED));

@@ -371,7 +371,11 @@ def foam_tests(runner, plate_path=None):
     if plate_path is not None:
         image=Path(results['local_composite']['plate']).read_bytes()
         with Path(plate_path).open('xb') as stream:stream.write(image)
-        results['local_composite']['plate']=str(plate_path)
+        results['local_composite']['plate']=Path(plate_path).resolve().relative_to(
+            Path(__file__).resolve().parents[1]).as_posix()
+    else:
+        # A scratch image disappears with the runner. Do not publish its local path.
+        results['local_composite'].pop('plate')
     return results
 
 def main():
