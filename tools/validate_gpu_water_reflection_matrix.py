@@ -14,7 +14,7 @@ from validate_gpu_water_transport import reflection_tests, reflected_fog_tests
 from validate_gpu_water_underwater import underwater_tests
 
 
-def main():
+def main(sequence=Sequence):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--report", required=True, type=Path)
     parser.add_argument("--cxx", default=shutil.which("g++"))
@@ -24,7 +24,7 @@ def main():
     digest = gpu.shader_digest()
     results = {}
     with tempfile.TemporaryDirectory(dir=gpu.ROOT.parent, prefix="aurora-reflection-") as tmp:
-        with Sequence(Path(tmp), args.cxx) as runner:
+        with sequence(Path(tmp), args.cxx) as runner:
             for label, suite in (("screen", screen_reflection_tests),
                                  ("stability", stability_tests),
                                  ("bounds", bounds_tests),

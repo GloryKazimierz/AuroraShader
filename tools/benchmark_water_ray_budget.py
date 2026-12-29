@@ -132,7 +132,7 @@ def run(runner,trees,equivalent=False):
                 cases=cases)
 
 
-if __name__=='__main__':
+def main(timer=CaptureTimer):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--shaders',type=Path,default=gpu.SHADERS)
     parser.add_argument('--baseline',type=Path,required=True)
@@ -146,7 +146,11 @@ if __name__=='__main__':
     require(args.cxx and not path.exists() and all(t not in path.parents for t in trees.values()),
             'Use a new report outside both shader trees and an installed compiler')
     with tempfile.TemporaryDirectory(dir=path.parent,prefix='ray-timer-') as tmp:
-        result = run(CaptureTimer(Path(tmp),args.cxx),trees,args.equivalent)
+        result = run(timer(Path(tmp),args.cxx),trees,args.equivalent)
     with path.open('x',encoding='utf8') as stream:
         json.dump(result,stream,indent=2,allow_nan=False)
         stream.write('\n')
+
+
+if __name__=='__main__':
+    main()

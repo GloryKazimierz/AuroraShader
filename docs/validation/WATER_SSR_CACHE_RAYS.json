@@ -1,0 +1,249 @@
+{
+  "ok": true,
+  "scope": "Compare water SSR traversal before and after reusing a segment endpoint.\n\nOne native draw per fixture and budget/tile variant captures all twelve\nreturn values from the production classified trace. Compare raw bytes, not\na tolerance or an image metric. Synthetic inputs only, no gameplay or timing.\nUse --cpu-only to inspect fixtures and compile the probes without a GPU.\n",
+  "baseline": "339e4ab8e58a0abfff653cd76a0841ffbb002413604a83a303ee850b4ba1bd4a",
+  "shader_sha256": "e263554d238529594ee5633d12c2f08755b6fd2ffdda8fd8feb9e9381184d5e6",
+  "graphics": {
+    "vendor": "Intel",
+    "renderer": "Intel(R) Iris(R) Xe Graphics",
+    "version": "3.3.0 - Build 31.0.101.3962",
+    "glsl_version": "3.30 - Build 31.0.101.3962",
+    "major": 3,
+    "minor": 3,
+    "profile_mask": 2,
+    "profile": "compatibility",
+    "max_texture_size": 16384,
+    "max_texture_units": 32,
+    "max_draw_buffers": 8,
+    "max_color_attachments": 8
+  },
+  "channels": [
+    [
+      "outcome",
+      "pixel_x",
+      "pixel_y",
+      "confidence"
+    ],
+    [
+      "red",
+      "green",
+      "blue",
+      "steps"
+    ],
+    [
+      "view_x",
+      "view_y",
+      "view_z",
+      "distance"
+    ]
+  ],
+  "retry": {
+    "original_sha256": "c56a49b2196baf266b82391b3335d7d68cff01c47e3492a9b16faaf8592e07df",
+    "control_sha256": "339e4ab8e58a0abfff653cd76a0841ffbb002413604a83a303ee850b4ba1bd4a",
+    "changed": 0,
+    "by_fixture": {}
+  },
+  "queries": 3136,
+  "changed": 0,
+  "compared_bytes": 150528,
+  "draws": {
+    "limits64-64-0": {
+      "queries": 102,
+      "outcomes": {
+        "start-blocked/occluded": 12,
+        "start-blocked/unresolved": 4,
+        "start-past/unresolved": 16,
+        "start-late/hit": 12,
+        "start-late/occluded": 4,
+        "start-empty/unresolved": 16,
+        "start-double/occluded": 2,
+        "middle-tie/hit": 4,
+        "middle-skip/hit": 12,
+        "middle-side/occluded": 4,
+        "middle-side/hit": 4,
+        "invalid-record/invalid": 12
+      },
+      "baseline_sha256": "40d86176a7df1243bee8782b45620b60c727afd4728757d324c06907bafcffdb",
+      "candidate_sha256": "40d86176a7df1243bee8782b45620b60c727afd4728757d324c06907bafcffdb"
+    },
+    "limits64-64-1": {
+      "queries": 102,
+      "outcomes": {
+        "start-blocked/occluded": 12,
+        "start-blocked/unresolved": 4,
+        "start-past/unresolved": 16,
+        "start-late/hit": 12,
+        "start-late/occluded": 4,
+        "start-empty/unresolved": 16,
+        "start-double/occluded": 2,
+        "middle-tie/hit": 4,
+        "middle-skip/hit": 12,
+        "middle-side/occluded": 4,
+        "middle-side/hit": 4,
+        "invalid-record/invalid": 12
+      },
+      "baseline_sha256": "40d86176a7df1243bee8782b45620b60c727afd4728757d324c06907bafcffdb",
+      "candidate_sha256": "40d86176a7df1243bee8782b45620b60c727afd4728757d324c06907bafcffdb"
+    },
+    "limits128-128-0": {
+      "queries": 102,
+      "outcomes": {
+        "start-blocked/occluded": 12,
+        "start-blocked/unresolved": 4,
+        "start-past/unresolved": 16,
+        "start-late/hit": 12,
+        "start-late/occluded": 4,
+        "start-empty/unresolved": 16,
+        "start-double/occluded": 2,
+        "middle-tie/hit": 4,
+        "middle-skip/hit": 12,
+        "middle-side/occluded": 4,
+        "middle-side/hit": 4,
+        "invalid-record/invalid": 12
+      },
+      "baseline_sha256": "24bad8baaff0abf10d726acf894317ab930bbf31f6184e5d7468971dfb8033f4",
+      "candidate_sha256": "24bad8baaff0abf10d726acf894317ab930bbf31f6184e5d7468971dfb8033f4"
+    },
+    "limits128-128-1": {
+      "queries": 102,
+      "outcomes": {
+        "start-blocked/occluded": 12,
+        "start-blocked/unresolved": 4,
+        "start-past/unresolved": 16,
+        "start-late/hit": 12,
+        "start-late/occluded": 4,
+        "start-empty/unresolved": 16,
+        "start-double/occluded": 2,
+        "middle-tie/hit": 4,
+        "middle-skip/hit": 12,
+        "middle-side/occluded": 4,
+        "middle-side/hit": 4,
+        "invalid-record/invalid": 12
+      },
+      "baseline_sha256": "24bad8baaff0abf10d726acf894317ab930bbf31f6184e5d7468971dfb8033f4",
+      "candidate_sha256": "24bad8baaff0abf10d726acf894317ab930bbf31f6184e5d7468971dfb8033f4"
+    },
+    "wall-64-0": {
+      "queries": 468,
+      "outcomes": {
+        "diagonal/hit": 216,
+        "fade/hit": 9,
+        "beyond/unresolved": 18,
+        "diagonal/unresolved": 216,
+        "fade/unresolved": 9
+      },
+      "baseline_sha256": "06558d10bef762facd26fc9242039fd746bdc66daf36866faa8c49a6f743a5ac",
+      "candidate_sha256": "06558d10bef762facd26fc9242039fd746bdc66daf36866faa8c49a6f743a5ac"
+    },
+    "wall-64-1": {
+      "queries": 468,
+      "outcomes": {
+        "diagonal/hit": 216,
+        "fade/hit": 9,
+        "beyond/unresolved": 18,
+        "diagonal/unresolved": 216,
+        "fade/unresolved": 9
+      },
+      "baseline_sha256": "785204d4d78d653a71a965cb20517d9658570f8798e05966fb07d3877baf5f2f",
+      "candidate_sha256": "785204d4d78d653a71a965cb20517d9658570f8798e05966fb07d3877baf5f2f"
+    },
+    "wall-128-0": {
+      "queries": 468,
+      "outcomes": {
+        "diagonal/hit": 432,
+        "fade/hit": 18,
+        "beyond/hit": 9,
+        "beyond/unresolved": 9
+      },
+      "baseline_sha256": "906cdc90710fc3048667a20606eeb636fddc3333e762174d5f06bc718700cf30",
+      "candidate_sha256": "906cdc90710fc3048667a20606eeb636fddc3333e762174d5f06bc718700cf30"
+    },
+    "wall-128-1": {
+      "queries": 468,
+      "outcomes": {
+        "diagonal/hit": 432,
+        "fade/hit": 18,
+        "beyond/hit": 9,
+        "beyond/unresolved": 9
+      },
+      "baseline_sha256": "9a76fbbdd570c9bf291aacded9823347952014a288215386a659c256d641eb77",
+      "candidate_sha256": "9a76fbbdd570c9bf291aacded9823347952014a288215386a659c256d641eb77"
+    },
+    "slanted-64-0": {
+      "queries": 16,
+      "outcomes": {
+        "slanted/hit": 16
+      },
+      "baseline_sha256": "56bfc044472c0b8e205cd7d69bc97438a419949437d485e67c3f27622d1c6429",
+      "candidate_sha256": "56bfc044472c0b8e205cd7d69bc97438a419949437d485e67c3f27622d1c6429"
+    },
+    "slanted-64-1": {
+      "queries": 16,
+      "outcomes": {
+        "slanted/hit": 16
+      },
+      "baseline_sha256": "56bfc044472c0b8e205cd7d69bc97438a419949437d485e67c3f27622d1c6429",
+      "candidate_sha256": "56bfc044472c0b8e205cd7d69bc97438a419949437d485e67c3f27622d1c6429"
+    },
+    "slanted-128-0": {
+      "queries": 16,
+      "outcomes": {
+        "slanted/hit": 16
+      },
+      "baseline_sha256": "56bfc044472c0b8e205cd7d69bc97438a419949437d485e67c3f27622d1c6429",
+      "candidate_sha256": "56bfc044472c0b8e205cd7d69bc97438a419949437d485e67c3f27622d1c6429"
+    },
+    "slanted-128-1": {
+      "queries": 16,
+      "outcomes": {
+        "slanted/hit": 16
+      },
+      "baseline_sha256": "56bfc044472c0b8e205cd7d69bc97438a419949437d485e67c3f27622d1c6429",
+      "candidate_sha256": "56bfc044472c0b8e205cd7d69bc97438a419949437d485e67c3f27622d1c6429"
+    },
+    "wide-near-64-0": {
+      "queries": 198,
+      "outcomes": {
+        "near/invalid": 48,
+        "near/hit": 144,
+        "invalid-origin/invalid": 3,
+        "invalid-direction/invalid": 3
+      },
+      "baseline_sha256": "7269ebb54365421396bd09501e0b5fe2f69ea5183693cf0b6c8c9a99d1430448",
+      "candidate_sha256": "7269ebb54365421396bd09501e0b5fe2f69ea5183693cf0b6c8c9a99d1430448"
+    },
+    "wide-near-64-1": {
+      "queries": 198,
+      "outcomes": {
+        "near/invalid": 48,
+        "near/hit": 144,
+        "invalid-origin/invalid": 3,
+        "invalid-direction/invalid": 3
+      },
+      "baseline_sha256": "7269ebb54365421396bd09501e0b5fe2f69ea5183693cf0b6c8c9a99d1430448",
+      "candidate_sha256": "7269ebb54365421396bd09501e0b5fe2f69ea5183693cf0b6c8c9a99d1430448"
+    },
+    "wide-near-128-0": {
+      "queries": 198,
+      "outcomes": {
+        "near/invalid": 48,
+        "near/hit": 144,
+        "invalid-origin/invalid": 3,
+        "invalid-direction/invalid": 3
+      },
+      "baseline_sha256": "7269ebb54365421396bd09501e0b5fe2f69ea5183693cf0b6c8c9a99d1430448",
+      "candidate_sha256": "7269ebb54365421396bd09501e0b5fe2f69ea5183693cf0b6c8c9a99d1430448"
+    },
+    "wide-near-128-1": {
+      "queries": 198,
+      "outcomes": {
+        "near/invalid": 48,
+        "near/hit": 144,
+        "invalid-origin/invalid": 3,
+        "invalid-direction/invalid": 3
+      },
+      "baseline_sha256": "7269ebb54365421396bd09501e0b5fe2f69ea5183693cf0b6c8c9a99d1430448",
+      "candidate_sha256": "7269ebb54365421396bd09501e0b5fe2f69ea5183693cf0b6c8c9a99d1430448"
+    }
+  }
+}

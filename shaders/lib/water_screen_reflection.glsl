@@ -171,6 +171,9 @@ bool traceWaterScene(vec3 originView, vec3 directionView, out ivec2 hitPixel,
     // grazing a grid corner must still check both cells for occlusion.
     // Monotone DDA visits at most 2*N-1 cells inside an N by N footprint.
     ivec2 firstCell = cell;
+    // Consecutive intervals share the same perspective-correct endpoint.
+    vec3 segmentEnd = vec3(0.0);
+    bool haveSegmentEnd = false;
     // At most two leading sub-precision intervals (one per axis)
     // precede the first real sample. Leave room for 255 more cells.
     for (int iteration = 0; iteration < 257; ++iteration) {
@@ -202,6 +205,8 @@ bool traceWaterScene(vec3 originView, vec3 directionView, out ivec2 hitPixel,
                 if (crossings[axis] <= exitFraction) cell[axis] += stepDirection[axis];
             }
 #ifdef AURORA_WATER_OPTICS_ACTIVE
+            // A skipped sliver advances enterFraction without evaluating its endpoint.
+            haveSegmentEnd = false;
             if (stepsTaken == 0) firstCell = cell;
 #endif
             continue;
@@ -220,9 +225,16 @@ bool traceWaterScene(vec3 originView, vec3 directionView, out ivec2 hitPixel,
 #else
         if (any(lessThan(pixel, ivec2(0))) || any(greaterThanEqual(pixel, size))) return false;
 #endif
+#ifdef AURORA_WATER_OPTICS_ACTIVE
+        vec3 segmentStart = segmentEnd;
+        if (!haveSegmentEnd && !waterTracePoint(q0, q1, k0, k1, enterFraction, segmentStart)) return false;
+        if (!waterTracePoint(q0, q1, k0, k1, exitFraction, segmentEnd)) return false;
+        haveSegmentEnd = true;
+#else
         vec3 segmentStart, segmentEnd;
         if (!waterTracePoint(q0, q1, k0, k1, enterFraction, segmentStart)
             || !waterTracePoint(q0, q1, k0, k1, exitFraction, segmentEnd)) return false;
+#endif
         float rayDepthMin = min(-segmentStart.z, -segmentEnd.z);
         float rayDepthMax = max(-segmentStart.z, -segmentEnd.z);
         // Bound uncertainty from one depth sample over this pixel's ray span.
@@ -257,6 +269,11 @@ bool traceWaterScene(vec3 originView, vec3 directionView, out ivec2 hitPixel,
                 && rayDepthMin <= frontDepth + thickness) {
                 // Solve the bounded depth slab against the ACTUAL 3D ray, then
                 // confirm that the candidate belongs to this sampled screen cell.
+#ifdef AURORA_WATER_OPTICS_ACTIVE
+                // Re-evaluate only a prospective hit in its own interval.
+                // A carried endpoint may round differently across iterations.
+                if (!waterTracePoint(q0, q1, k0, k1, enterFraction, segmentStart)) return false;
+#endif
                 float firstT = max(minimumTravel, dot(segmentStart - originView, direction));
                 float lastT = min(endTravel, dot(segmentEnd - originView, direction));
                 float depthSlope = -direction.z;
@@ -284,6 +301,16 @@ bool traceWaterScene(vec3 originView, vec3 directionView, out ivec2 hitPixel,
                         candidate = originView + direction * firstT;
                         if (!waterTraceProject(candidate, size, candidateScreen, candidateQ, candidateK)) return false;
                     }
+#ifdef AURORA_WATER_OPTICS_ACTIVE
+                    // A very short overlap can round the small inset back onto
+                    // the excluded pixel boundary. Try an interior point only
+                    // after both earlier projections missed this exact cell.
+                    if (any(notEqual(ivec2(floor(candidateScreen)), pixel)) && lastT > firstT) {
+                        firstT = mix(firstT, lastT, 0.5);
+                        candidate = originView + direction * firstT;
+                        if (!waterTraceProject(candidate, size, candidateScreen, candidateQ, candidateK)) return false;
+                    }
+#endif
                     if (all(equal(ivec2(floor(candidateScreen)), pixel))) {
 #ifdef AURORA_WATER_OPTICS_ACTIVE
                         // A zero-confidence color sample still establishes blockage.

@@ -1,0 +1,597 @@
+{
+  "ok": true,
+  "scope": "Test cache parity at unpaired blockers and paired slab limits.\n\nEach row owns one obstacle. The analytic ray reaches one cell edge at a\nknown positive depth and crosses the other at a second known depth.\nSweep the actual R32F depth record by adjacent binary32 values around the\nanalytic threshold. Only bracketing samples have prescribed classifications.\nAt representational ties, compare the complete trace against the old shader.\nNo game or Iris runtime. --cpu-only uses no compiler and no graphics context.\n",
+  "baseline": "339e4ab8e58a0abfff653cd76a0841ffbb002413604a83a303ee850b4ba1bd4a",
+  "shader_sha256": "e263554d238529594ee5633d12c2f08755b6fd2ffdda8fd8feb9e9381184d5e6",
+  "graphics": {
+    "vendor": "Intel",
+    "renderer": "Intel(R) Iris(R) Xe Graphics",
+    "version": "3.3.0 - Build 31.0.101.3962",
+    "glsl_version": "3.30 - Build 31.0.101.3962",
+    "major": 3,
+    "minor": 3,
+    "profile_mask": 2,
+    "profile": "compatibility",
+    "max_texture_size": 16384,
+    "max_texture_units": 32,
+    "max_draw_buffers": 8,
+    "max_color_attachments": 8
+  },
+  "channels": [
+    [
+      "outcome",
+      "pixel_x",
+      "pixel_y",
+      "confidence"
+    ],
+    [
+      "red",
+      "green",
+      "blue",
+      "steps"
+    ],
+    [
+      "view_x",
+      "view_y",
+      "view_z",
+      "distance"
+    ]
+  ],
+  "retry": {
+    "original_sha256": "c56a49b2196baf266b82391b3335d7d68cff01c47e3492a9b16faaf8592e07df",
+    "control_sha256": "339e4ab8e58a0abfff653cd76a0841ffbb002413604a83a303ee850b4ba1bd4a",
+    "changed": 444,
+    "by_fixture": {
+      "front": 232,
+      "back": 212
+    },
+    "original_control_misses": [
+      {
+        "draw": "knees-64-0",
+        "index": 43,
+        "sample": {
+          "span": "lower",
+          "dx": -1,
+          "dz": -1,
+          "kind": "front",
+          "depth_ulp": -32,
+          "origin_ulp": 0,
+          "pixel": [
+            238,
+            114
+          ],
+          "limit": 8.0,
+          "raw": 0.994136393070221
+        },
+        "expected": "hit",
+        "observed": "unresolved"
+      },
+      {
+        "draw": "knees-64-1",
+        "index": 43,
+        "sample": {
+          "span": "lower",
+          "dx": -1,
+          "dz": -1,
+          "kind": "front",
+          "depth_ulp": -32,
+          "origin_ulp": 0,
+          "pixel": [
+            238,
+            114
+          ],
+          "limit": 8.0,
+          "raw": 0.994136393070221
+        },
+        "expected": "hit",
+        "observed": "unresolved"
+      },
+      {
+        "draw": "knees-128-0",
+        "index": 43,
+        "sample": {
+          "span": "lower",
+          "dx": -1,
+          "dz": -1,
+          "kind": "front",
+          "depth_ulp": -32,
+          "origin_ulp": 0,
+          "pixel": [
+            238,
+            114
+          ],
+          "limit": 8.0,
+          "raw": 0.994136393070221
+        },
+        "expected": "hit",
+        "observed": "unresolved"
+      },
+      {
+        "draw": "knees-128-1",
+        "index": 43,
+        "sample": {
+          "span": "lower",
+          "dx": -1,
+          "dz": -1,
+          "kind": "front",
+          "depth_ulp": -32,
+          "origin_ulp": 0,
+          "pixel": [
+            238,
+            114
+          ],
+          "limit": 8.0,
+          "raw": 0.994136393070221
+        },
+        "expected": "hit",
+        "observed": "unresolved"
+      }
+    ]
+  },
+  "offsets": [
+    -128,
+    -32,
+    -8,
+    -4,
+    -2,
+    -1,
+    0,
+    1,
+    2,
+    4,
+    8,
+    32,
+    128
+  ],
+  "origin_offsets": [
+    -1,
+    0,
+    1
+  ],
+  "spans": [
+    [
+      "floor",
+      6.625,
+      0.075
+    ],
+    [
+      "linear",
+      13.0,
+      0.25
+    ],
+    [
+      "cap",
+      27.0,
+      0.65
+    ],
+    [
+      "lower",
+      8.0,
+      0.15
+    ],
+    [
+      "upper",
+      22.0,
+      0.5
+    ]
+  ],
+  "controls": {
+    "bands": {
+      "unpaired/occluded": 72,
+      "unpaired/unresolved": 72,
+      "front/hit": 72,
+      "front/unresolved": 72,
+      "back/unresolved": 72,
+      "back/hit": 72
+    },
+    "knees": {
+      "unpaired/occluded": 48,
+      "unpaired/unresolved": 48,
+      "front/hit": 48,
+      "front/unresolved": 48,
+      "back/unresolved": 48,
+      "back/hit": 48
+    }
+  },
+  "reference": {
+    "bands-64-0": {
+      "brackets": {
+        "unpaired/occluded": 72,
+        "unpaired/unresolved": 72,
+        "front/hit": 72,
+        "front/unresolved": 72,
+        "back/unresolved": 72,
+        "back/hit": 72
+      },
+      "within_one_ulp": {
+        "unpaired/occluded": 66,
+        "unpaired/unresolved": 42,
+        "front/hit": 66,
+        "front/unresolved": 42,
+        "back/unresolved": 54,
+        "back/hit": 54
+      }
+    },
+    "bands-64-1": {
+      "brackets": {
+        "unpaired/occluded": 72,
+        "unpaired/unresolved": 72,
+        "front/hit": 72,
+        "front/unresolved": 72,
+        "back/unresolved": 72,
+        "back/hit": 72
+      },
+      "within_one_ulp": {
+        "unpaired/occluded": 66,
+        "unpaired/unresolved": 42,
+        "front/hit": 66,
+        "front/unresolved": 42,
+        "back/unresolved": 54,
+        "back/hit": 54
+      }
+    },
+    "bands-128-0": {
+      "brackets": {
+        "unpaired/occluded": 72,
+        "unpaired/unresolved": 72,
+        "front/hit": 72,
+        "front/unresolved": 72,
+        "back/unresolved": 72,
+        "back/hit": 72
+      },
+      "within_one_ulp": {
+        "unpaired/occluded": 66,
+        "unpaired/unresolved": 42,
+        "front/hit": 66,
+        "front/unresolved": 42,
+        "back/unresolved": 54,
+        "back/hit": 54
+      }
+    },
+    "bands-128-1": {
+      "brackets": {
+        "unpaired/occluded": 72,
+        "unpaired/unresolved": 72,
+        "front/hit": 72,
+        "front/unresolved": 72,
+        "back/unresolved": 72,
+        "back/hit": 72
+      },
+      "within_one_ulp": {
+        "unpaired/occluded": 66,
+        "unpaired/unresolved": 42,
+        "front/hit": 66,
+        "front/unresolved": 42,
+        "back/unresolved": 54,
+        "back/hit": 54
+      }
+    },
+    "knees-64-0": {
+      "brackets": {
+        "unpaired/occluded": 48,
+        "unpaired/unresolved": 48,
+        "front/hit": 48,
+        "front/unresolved": 48,
+        "back/unresolved": 48,
+        "back/hit": 48
+      },
+      "within_one_ulp": {
+        "unpaired/occluded": 42,
+        "unpaired/unresolved": 30,
+        "front/hit": 42,
+        "front/unresolved": 30,
+        "back/unresolved": 42,
+        "back/hit": 30
+      }
+    },
+    "knees-64-1": {
+      "brackets": {
+        "unpaired/occluded": 48,
+        "unpaired/unresolved": 48,
+        "front/hit": 48,
+        "front/unresolved": 48,
+        "back/unresolved": 48,
+        "back/hit": 48
+      },
+      "within_one_ulp": {
+        "unpaired/occluded": 42,
+        "unpaired/unresolved": 30,
+        "front/hit": 42,
+        "front/unresolved": 30,
+        "back/unresolved": 42,
+        "back/hit": 30
+      }
+    },
+    "knees-128-0": {
+      "brackets": {
+        "unpaired/occluded": 48,
+        "unpaired/unresolved": 48,
+        "front/hit": 48,
+        "front/unresolved": 48,
+        "back/unresolved": 48,
+        "back/hit": 48
+      },
+      "within_one_ulp": {
+        "unpaired/occluded": 42,
+        "unpaired/unresolved": 30,
+        "front/hit": 42,
+        "front/unresolved": 30,
+        "back/unresolved": 42,
+        "back/hit": 30
+      }
+    },
+    "knees-128-1": {
+      "brackets": {
+        "unpaired/occluded": 48,
+        "unpaired/unresolved": 48,
+        "front/hit": 48,
+        "front/unresolved": 48,
+        "back/unresolved": 48,
+        "back/hit": 48
+      },
+      "within_one_ulp": {
+        "unpaired/occluded": 42,
+        "unpaired/unresolved": 30,
+        "front/hit": 42,
+        "front/unresolved": 30,
+        "back/unresolved": 42,
+        "back/hit": 30
+      }
+    }
+  },
+  "candidate": {
+    "bands-64-0": {
+      "brackets": {
+        "unpaired/occluded": 72,
+        "unpaired/unresolved": 72,
+        "front/hit": 72,
+        "front/unresolved": 72,
+        "back/unresolved": 72,
+        "back/hit": 72
+      },
+      "within_one_ulp": {
+        "unpaired/occluded": 66,
+        "unpaired/unresolved": 42,
+        "front/hit": 66,
+        "front/unresolved": 42,
+        "back/unresolved": 54,
+        "back/hit": 54
+      }
+    },
+    "bands-64-1": {
+      "brackets": {
+        "unpaired/occluded": 72,
+        "unpaired/unresolved": 72,
+        "front/hit": 72,
+        "front/unresolved": 72,
+        "back/unresolved": 72,
+        "back/hit": 72
+      },
+      "within_one_ulp": {
+        "unpaired/occluded": 66,
+        "unpaired/unresolved": 42,
+        "front/hit": 66,
+        "front/unresolved": 42,
+        "back/unresolved": 54,
+        "back/hit": 54
+      }
+    },
+    "bands-128-0": {
+      "brackets": {
+        "unpaired/occluded": 72,
+        "unpaired/unresolved": 72,
+        "front/hit": 72,
+        "front/unresolved": 72,
+        "back/unresolved": 72,
+        "back/hit": 72
+      },
+      "within_one_ulp": {
+        "unpaired/occluded": 66,
+        "unpaired/unresolved": 42,
+        "front/hit": 66,
+        "front/unresolved": 42,
+        "back/unresolved": 54,
+        "back/hit": 54
+      }
+    },
+    "bands-128-1": {
+      "brackets": {
+        "unpaired/occluded": 72,
+        "unpaired/unresolved": 72,
+        "front/hit": 72,
+        "front/unresolved": 72,
+        "back/unresolved": 72,
+        "back/hit": 72
+      },
+      "within_one_ulp": {
+        "unpaired/occluded": 66,
+        "unpaired/unresolved": 42,
+        "front/hit": 66,
+        "front/unresolved": 42,
+        "back/unresolved": 54,
+        "back/hit": 54
+      }
+    },
+    "knees-64-0": {
+      "brackets": {
+        "unpaired/occluded": 48,
+        "unpaired/unresolved": 48,
+        "front/hit": 48,
+        "front/unresolved": 48,
+        "back/unresolved": 48,
+        "back/hit": 48
+      },
+      "within_one_ulp": {
+        "unpaired/occluded": 42,
+        "unpaired/unresolved": 30,
+        "front/hit": 42,
+        "front/unresolved": 30,
+        "back/unresolved": 42,
+        "back/hit": 30
+      }
+    },
+    "knees-64-1": {
+      "brackets": {
+        "unpaired/occluded": 48,
+        "unpaired/unresolved": 48,
+        "front/hit": 48,
+        "front/unresolved": 48,
+        "back/unresolved": 48,
+        "back/hit": 48
+      },
+      "within_one_ulp": {
+        "unpaired/occluded": 42,
+        "unpaired/unresolved": 30,
+        "front/hit": 42,
+        "front/unresolved": 30,
+        "back/unresolved": 42,
+        "back/hit": 30
+      }
+    },
+    "knees-128-0": {
+      "brackets": {
+        "unpaired/occluded": 48,
+        "unpaired/unresolved": 48,
+        "front/hit": 48,
+        "front/unresolved": 48,
+        "back/unresolved": 48,
+        "back/hit": 48
+      },
+      "within_one_ulp": {
+        "unpaired/occluded": 42,
+        "unpaired/unresolved": 30,
+        "front/hit": 42,
+        "front/unresolved": 30,
+        "back/unresolved": 42,
+        "back/hit": 30
+      }
+    },
+    "knees-128-1": {
+      "brackets": {
+        "unpaired/occluded": 48,
+        "unpaired/unresolved": 48,
+        "front/hit": 48,
+        "front/unresolved": 48,
+        "back/unresolved": 48,
+        "back/hit": 48
+      },
+      "within_one_ulp": {
+        "unpaired/occluded": 42,
+        "unpaired/unresolved": 30,
+        "front/hit": 42,
+        "front/unresolved": 30,
+        "back/unresolved": 42,
+        "back/hit": 30
+      }
+    }
+  },
+  "queries": 9360,
+  "changed": 0,
+  "compared_bytes": 449280,
+  "draws": {
+    "bands-64-0": {
+      "queries": 1404,
+      "outcomes": {
+        "unpaired/occluded": 246,
+        "unpaired/unresolved": 222,
+        "front/hit": 246,
+        "front/unresolved": 222,
+        "back/unresolved": 234,
+        "back/hit": 234
+      },
+      "baseline_sha256": "6170a5ddf677905a53d08dd857c0ad66a9a2a9d46e7321d30a351ca9340e8750",
+      "candidate_sha256": "6170a5ddf677905a53d08dd857c0ad66a9a2a9d46e7321d30a351ca9340e8750"
+    },
+    "bands-64-1": {
+      "queries": 1404,
+      "outcomes": {
+        "unpaired/occluded": 246,
+        "unpaired/unresolved": 222,
+        "front/hit": 246,
+        "front/unresolved": 222,
+        "back/unresolved": 234,
+        "back/hit": 234
+      },
+      "baseline_sha256": "6170a5ddf677905a53d08dd857c0ad66a9a2a9d46e7321d30a351ca9340e8750",
+      "candidate_sha256": "6170a5ddf677905a53d08dd857c0ad66a9a2a9d46e7321d30a351ca9340e8750"
+    },
+    "bands-128-0": {
+      "queries": 1404,
+      "outcomes": {
+        "unpaired/occluded": 246,
+        "unpaired/unresolved": 222,
+        "front/hit": 246,
+        "front/unresolved": 222,
+        "back/unresolved": 234,
+        "back/hit": 234
+      },
+      "baseline_sha256": "c57aab55615043c89df4f59d43c92d12085dc1e378d64b5d36babc432e498543",
+      "candidate_sha256": "c57aab55615043c89df4f59d43c92d12085dc1e378d64b5d36babc432e498543"
+    },
+    "bands-128-1": {
+      "queries": 1404,
+      "outcomes": {
+        "unpaired/occluded": 246,
+        "unpaired/unresolved": 222,
+        "front/hit": 246,
+        "front/unresolved": 222,
+        "back/unresolved": 234,
+        "back/hit": 234
+      },
+      "baseline_sha256": "c57aab55615043c89df4f59d43c92d12085dc1e378d64b5d36babc432e498543",
+      "candidate_sha256": "c57aab55615043c89df4f59d43c92d12085dc1e378d64b5d36babc432e498543"
+    },
+    "knees-64-0": {
+      "queries": 936,
+      "outcomes": {
+        "unpaired/occluded": 162,
+        "unpaired/unresolved": 150,
+        "front/hit": 162,
+        "front/unresolved": 150,
+        "back/unresolved": 162,
+        "back/hit": 150
+      },
+      "baseline_sha256": "3f739f80fce3da836f0fac413aa34873ebde43d96dba640f266c57982617ea9c",
+      "candidate_sha256": "3f739f80fce3da836f0fac413aa34873ebde43d96dba640f266c57982617ea9c"
+    },
+    "knees-64-1": {
+      "queries": 936,
+      "outcomes": {
+        "unpaired/occluded": 162,
+        "unpaired/unresolved": 150,
+        "front/hit": 162,
+        "front/unresolved": 150,
+        "back/unresolved": 162,
+        "back/hit": 150
+      },
+      "baseline_sha256": "3f739f80fce3da836f0fac413aa34873ebde43d96dba640f266c57982617ea9c",
+      "candidate_sha256": "3f739f80fce3da836f0fac413aa34873ebde43d96dba640f266c57982617ea9c"
+    },
+    "knees-128-0": {
+      "queries": 936,
+      "outcomes": {
+        "unpaired/occluded": 162,
+        "unpaired/unresolved": 150,
+        "front/hit": 162,
+        "front/unresolved": 150,
+        "back/unresolved": 162,
+        "back/hit": 150
+      },
+      "baseline_sha256": "c4d45a3a03e9c58d343fcb7b61eecfe934627d38f1ef35998312aa9426788c36",
+      "candidate_sha256": "c4d45a3a03e9c58d343fcb7b61eecfe934627d38f1ef35998312aa9426788c36"
+    },
+    "knees-128-1": {
+      "queries": 936,
+      "outcomes": {
+        "unpaired/occluded": 162,
+        "unpaired/unresolved": 150,
+        "front/hit": 162,
+        "front/unresolved": 150,
+        "back/unresolved": 162,
+        "back/hit": 150
+      },
+      "baseline_sha256": "c4d45a3a03e9c58d343fcb7b61eecfe934627d38f1ef35998312aa9426788c36",
+      "candidate_sha256": "c4d45a3a03e9c58d343fcb7b61eecfe934627d38f1ef35998312aa9426788c36"
+    }
+  }
+}

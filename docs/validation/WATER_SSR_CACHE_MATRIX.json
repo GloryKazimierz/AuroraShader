@@ -1,0 +1,3211 @@
+{
+  "ok": true,
+  "shader_sha256": "e263554d238529594ee5633d12c2f08755b6fd2ffdda8fd8feb9e9381184d5e6",
+  "graphics": {
+    "vendor": "Intel",
+    "renderer": "Intel(R) Iris(R) Xe Graphics",
+    "version": "3.3.0 - Build 31.0.101.3962",
+    "glsl_version": "3.30 - Build 31.0.101.3962",
+    "major": 3,
+    "minor": 3,
+    "profile_mask": 2,
+    "profile": "compatibility",
+    "max_texture_size": 16384,
+    "max_texture_units": 32,
+    "max_draw_buffers": 8,
+    "max_color_attachments": 8
+  },
+  "draws": 586,
+  "scope": "Synthetic OpenGL regression draws. No Iris runtime or FPS measurement.",
+  "results": {
+    "screen": {
+      "scene_configurations": 56,
+      "queries": 270,
+      "hits": 214,
+      "misses": 56,
+      "cases": [
+        {
+          "scene": "wall-wide",
+          "budget": 64,
+          "queries": 20,
+          "hits": 20
+        },
+        {
+          "scene": "wall-wide",
+          "budget": 128,
+          "queries": 20,
+          "hits": 20
+        },
+        {
+          "scene": "wall-tall",
+          "budget": 64,
+          "queries": 16,
+          "hits": 16
+        },
+        {
+          "scene": "wall-tall",
+          "budget": 128,
+          "queries": 16,
+          "hits": 16
+        },
+        {
+          "scene": "wall-square",
+          "budget": 64,
+          "queries": 16,
+          "hits": 16
+        },
+        {
+          "scene": "wall-square",
+          "budget": 128,
+          "queries": 16,
+          "hits": 16
+        },
+        {
+          "scene": "slanted",
+          "budget": 64,
+          "queries": 16,
+          "hits": 16
+        },
+        {
+          "scene": "slanted",
+          "budget": 128,
+          "queries": 16,
+          "hits": 16
+        },
+        {
+          "scene": "floor",
+          "budget": 64,
+          "queries": 12,
+          "hits": 12
+        },
+        {
+          "scene": "floor",
+          "budget": 128,
+          "queries": 12,
+          "hits": 12
+        },
+        {
+          "scene": "thin-poles",
+          "budget": 64,
+          "queries": 8,
+          "hits": 8
+        },
+        {
+          "scene": "thin-poles",
+          "budget": 128,
+          "queries": 8,
+          "hits": 8
+        },
+        {
+          "scene": "masked-rectangles",
+          "budget": 64,
+          "queries": 12,
+          "hits": 8
+        },
+        {
+          "scene": "masked-rectangles",
+          "budget": 128,
+          "queries": 12,
+          "hits": 8
+        },
+        {
+          "scene": "unknown-occluder",
+          "budget": 64,
+          "queries": 1,
+          "hits": 0
+        },
+        {
+          "scene": "unknown-occluder",
+          "budget": 128,
+          "queries": 1,
+          "hits": 0
+        },
+        {
+          "scene": "unknown-sky-gap",
+          "budget": 64,
+          "queries": 1,
+          "hits": 1
+        },
+        {
+          "scene": "unknown-sky-gap",
+          "budget": 128,
+          "queries": 1,
+          "hits": 1
+        },
+        {
+          "scene": "invalid-alpha",
+          "budget": 64,
+          "queries": 1,
+          "hits": 0
+        },
+        {
+          "scene": "invalid-alpha",
+          "budget": 128,
+          "queries": 1,
+          "hits": 0
+        },
+        {
+          "scene": "invalid-nan-color",
+          "budget": 64,
+          "queries": 1,
+          "hits": 0
+        },
+        {
+          "scene": "invalid-nan-color",
+          "budget": 128,
+          "queries": 1,
+          "hits": 0
+        },
+        {
+          "scene": "invalid-infinite-color",
+          "budget": 64,
+          "queries": 1,
+          "hits": 0
+        },
+        {
+          "scene": "invalid-infinite-color",
+          "budget": 128,
+          "queries": 1,
+          "hits": 0
+        },
+        {
+          "scene": "invalid-negative-color",
+          "budget": 64,
+          "queries": 1,
+          "hits": 0
+        },
+        {
+          "scene": "invalid-negative-color",
+          "budget": 128,
+          "queries": 1,
+          "hits": 0
+        },
+        {
+          "scene": "invalid-clear-color",
+          "budget": 64,
+          "queries": 1,
+          "hits": 0
+        },
+        {
+          "scene": "invalid-clear-color",
+          "budget": 128,
+          "queries": 1,
+          "hits": 0
+        },
+        {
+          "scene": "invalid-depth",
+          "budget": 64,
+          "queries": 1,
+          "hits": 0
+        },
+        {
+          "scene": "invalid-depth",
+          "budget": 128,
+          "queries": 1,
+          "hits": 0
+        },
+        {
+          "scene": "invalid-raw-depth",
+          "budget": 64,
+          "queries": 1,
+          "hits": 0
+        },
+        {
+          "scene": "invalid-raw-depth",
+          "budget": 128,
+          "queries": 1,
+          "hits": 0
+        },
+        {
+          "scene": "mismatched-recorded-depth",
+          "budget": 64,
+          "queries": 1,
+          "hits": 0
+        },
+        {
+          "scene": "mismatched-recorded-depth",
+          "budget": 128,
+          "queries": 1,
+          "hits": 0
+        },
+        {
+          "scene": "dimension-mismatch",
+          "budget": 64,
+          "queries": 1,
+          "hits": 0
+        },
+        {
+          "scene": "dimension-mismatch",
+          "budget": 128,
+          "queries": 1,
+          "hits": 0
+        },
+        {
+          "scene": "budget",
+          "budget": 64,
+          "queries": 4,
+          "hits": 0
+        },
+        {
+          "scene": "budget",
+          "budget": 128,
+          "queries": 4,
+          "hits": 4
+        },
+        {
+          "scene": "borders",
+          "budget": 64,
+          "queries": 4,
+          "hits": 4
+        },
+        {
+          "scene": "borders",
+          "budget": 128,
+          "queries": 4,
+          "hits": 4
+        },
+        {
+          "scene": "self-near-and-invalid-rays",
+          "budget": 64,
+          "queries": 8,
+          "hits": 0
+        },
+        {
+          "scene": "self-near-and-invalid-rays",
+          "budget": 128,
+          "queries": 8,
+          "hits": 0
+        },
+        {
+          "scene": "distance-60",
+          "budget": 64,
+          "queries": 1,
+          "hits": 1
+        },
+        {
+          "scene": "distance-60",
+          "budget": 128,
+          "queries": 1,
+          "hits": 1
+        },
+        {
+          "scene": "distance-72",
+          "budget": 64,
+          "queries": 1,
+          "hits": 0
+        },
+        {
+          "scene": "distance-72",
+          "budget": 128,
+          "queries": 1,
+          "hits": 0
+        },
+        {
+          "scene": "finite-slab-behind-rectangle",
+          "budget": 64,
+          "queries": 2,
+          "hits": 0
+        },
+        {
+          "scene": "finite-slab-behind-rectangle",
+          "budget": 128,
+          "queries": 2,
+          "hits": 0
+        },
+        {
+          "scene": "diagonal-unknown-pixel",
+          "budget": 64,
+          "queries": 1,
+          "hits": 0
+        },
+        {
+          "scene": "diagonal-unknown-pixel",
+          "budget": 128,
+          "queries": 1,
+          "hits": 0
+        },
+        {
+          "scene": "diagonal-sky-pixel",
+          "budget": 64,
+          "queries": 1,
+          "hits": 1
+        },
+        {
+          "scene": "diagonal-sky-pixel",
+          "budget": 128,
+          "queries": 1,
+          "hits": 1
+        },
+        {
+          "scene": "valid-black",
+          "budget": 64,
+          "queries": 1,
+          "hits": 1
+        },
+        {
+          "scene": "valid-black",
+          "budget": 128,
+          "queries": 1,
+          "hits": 1
+        },
+        {
+          "scene": "valid-fp16-maximum",
+          "budget": 64,
+          "queries": 1,
+          "hits": 1
+        },
+        {
+          "scene": "valid-fp16-maximum",
+          "budget": 128,
+          "queries": 1,
+          "hits": 1
+        }
+      ],
+      "comparisons": [
+        {
+          "label": "screen-reflection-wall-wide-64-0",
+          "channels": 80,
+          "max_absolute_error": 1.0273235808710979e-06,
+          "max_tolerance_fraction": 0.0014215464775005544,
+          "tolerance": {
+            "half_ulps": 0,
+            "absolute": 0.0005,
+            "relative": 2e-05
+          }
+        },
+        {
+          "label": "screen-reflection-wall-wide-64-1",
+          "channels": 80,
+          "max_absolute_error": 9.688219435588508e-07,
+          "max_tolerance_fraction": 0.0013031293802872933,
+          "tolerance": {
+            "half_ulps": 0,
+            "absolute": 0.0005,
+            "relative": 2e-05
+          }
+        },
+        {
+          "label": "screen-reflection-wall-wide-64-2",
+          "channels": 80,
+          "max_absolute_error": 0.0,
+          "max_tolerance_fraction": 0.0,
+          "tolerance": {
+            "half_ulps": 0,
+            "absolute": 0.0005,
+            "relative": 2e-05
+          }
+        },
+        {
+          "label": "screen-reflection-wall-wide-128-0",
+          "channels": 80,
+          "max_absolute_error": 1.0273235808710979e-06,
+          "max_tolerance_fraction": 0.0014215464775005544,
+          "tolerance": {
+            "half_ulps": 0,
+            "absolute": 0.0005,
+            "relative": 2e-05
+          }
+        },
+        {
+          "label": "screen-reflection-wall-wide-128-1",
+          "channels": 80,
+          "max_absolute_error": 9.688219435588508e-07,
+          "max_tolerance_fraction": 0.0013031293802872933,
+          "tolerance": {
+            "half_ulps": 0,
+            "absolute": 0.0005,
+            "relative": 2e-05
+          }
+        },
+        {
+          "label": "screen-reflection-wall-wide-128-2",
+          "channels": 80,
+          "max_absolute_error": 0.0,
+          "max_tolerance_fraction": 0.0,
+          "tolerance": {
+            "half_ulps": 0,
+            "absolute": 0.0005,
+            "relative": 2e-05
+          }
+        },
+        {
+          "label": "screen-reflection-wall-tall-64-0",
+          "channels": 64,
+          "max_absolute_error": 1.4937506467305184e-06,
+          "max_tolerance_fraction": 0.0021588826919151974,
+          "tolerance": {
+            "half_ulps": 0,
+            "absolute": 0.0005,
+            "relative": 2e-05
+          }
+        },
+        {
+          "label": "screen-reflection-wall-tall-64-1",
+          "channels": 64,
+          "max_absolute_error": 1.6474570703195468e-06,
+          "max_tolerance_fraction": 0.0022109053551677845,
+          "tolerance": {
+            "half_ulps": 0,
+            "absolute": 0.0005,
+            "relative": 2e-05
+          }
+        },
+        {
+          "label": "screen-reflection-wall-tall-64-2",
+          "channels": 64,
+          "max_absolute_error": 0.0,
+          "max_tolerance_fraction": 0.0,
+          "tolerance": {
+            "half_ulps": 0,
+            "absolute": 0.0005,
+            "relative": 2e-05
+          }
+        },
+        {
+          "label": "screen-reflection-wall-tall-128-0",
+          "channels": 64,
+          "max_absolute_error": 1.4937506467305184e-06,
+          "max_tolerance_fraction": 0.0021588826919151974,
+          "tolerance": {
+            "half_ulps": 0,
+            "absolute": 0.0005,
+            "relative": 2e-05
+          }
+        },
+        {
+          "label": "screen-reflection-wall-tall-128-1",
+          "channels": 64,
+          "max_absolute_error": 1.6474570703195468e-06,
+          "max_tolerance_fraction": 0.0022109053551677845,
+          "tolerance": {
+            "half_ulps": 0,
+            "absolute": 0.0005,
+            "relative": 2e-05
+          }
+        },
+        {
+          "label": "screen-reflection-wall-tall-128-2",
+          "channels": 64,
+          "max_absolute_error": 0.0,
+          "max_tolerance_fraction": 0.0,
+          "tolerance": {
+            "half_ulps": 0,
+            "absolute": 0.0005,
+            "relative": 2e-05
+          }
+        },
+        {
+          "label": "screen-reflection-wall-square-64-0",
+          "channels": 64,
+          "max_absolute_error": 0.00025527322283913634,
+          "max_tolerance_fraction": 0.36697811201933944,
+          "tolerance": {
+            "half_ulps": 0,
+            "absolute": 0.0005,
+            "relative": 2e-05
+          }
+        },
+        {
+          "label": "screen-reflection-wall-square-64-1",
+          "channels": 64,
+          "max_absolute_error": 0.00020301233923980533,
+          "max_tolerance_fraction": 0.2728411836037279,
+          "tolerance": {
+            "half_ulps": 0,
+            "absolute": 0.0005,
+            "relative": 2e-05
+          }
+        },
+        {
+          "label": "screen-reflection-wall-square-64-2",
+          "channels": 64,
+          "max_absolute_error": 0.0,
+          "max_tolerance_fraction": 0.0,
+          "tolerance": {
+            "half_ulps": 0,
+            "absolute": 0.0005,
+            "relative": 2e-05
+          }
+        },
+        {
+          "label": "screen-reflection-wall-square-128-0",
+          "channels": 64,
+          "max_absolute_error": 0.00025527322283913634,
+          "max_tolerance_fraction": 0.36697811201933944,
+          "tolerance": {
+            "half_ulps": 0,
+            "absolute": 0.0005,
+            "relative": 2e-05
+          }
+        },
+        {
+          "label": "screen-reflection-wall-square-128-1",
+          "channels": 64,
+          "max_absolute_error": 0.00020301233923980533,
+          "max_tolerance_fraction": 0.2728411836037279,
+          "tolerance": {
+            "half_ulps": 0,
+            "absolute": 0.0005,
+            "relative": 2e-05
+          }
+        },
+        {
+          "label": "screen-reflection-wall-square-128-2",
+          "channels": 64,
+          "max_absolute_error": 0.0,
+          "max_tolerance_fraction": 0.0,
+          "tolerance": {
+            "half_ulps": 0,
+            "absolute": 0.0005,
+            "relative": 2e-05
+          }
+        },
+        {
+          "label": "screen-reflection-slanted-64-0",
+          "channels": 64,
+          "max_absolute_error": 0.0005614089265382205,
+          "max_tolerance_fraction": 0.796284848999164,
+          "tolerance": {
+            "half_ulps": 0,
+            "absolute": 0.0005,
+            "relative": 2e-05
+          }
+        },
+        {
+          "label": "screen-reflection-slanted-64-1",
+          "channels": 64,
+          "max_absolute_error": 0.0004891733956267075,
+          "max_tolerance_fraction": 0.6808791451458028,
+          "tolerance": {
+            "half_ulps": 0,
+            "absolute": 0.0005,
+            "relative": 2e-05
+          }
+        },
+        {
+          "label": "screen-reflection-slanted-64-2",
+          "channels": 64,
+          "max_absolute_error": 0.0,
+          "max_tolerance_fraction": 0.0,
+          "tolerance": {
+            "half_ulps": 0,
+            "absolute": 0.0005,
+            "relative": 2e-05
+          }
+        },
+        {
+          "label": "screen-reflection-slanted-128-0",
+          "channels": 64,
+          "max_absolute_error": 0.0005614089265382205,
+          "max_tolerance_fraction": 0.796284848999164,
+          "tolerance": {
+            "half_ulps": 0,
+            "absolute": 0.0005,
+            "relative": 2e-05
+          }
+        },
+        {
+          "label": "screen-reflection-slanted-128-1",
+          "channels": 64,
+          "max_absolute_error": 0.0004891733956267075,
+          "max_tolerance_fraction": 0.6808791451458028,
+          "tolerance": {
+            "half_ulps": 0,
+            "absolute": 0.0005,
+            "relative": 2e-05
+          }
+        },
+        {
+          "label": "screen-reflection-slanted-128-2",
+          "channels": 64,
+          "max_absolute_error": 0.0,
+          "max_tolerance_fraction": 0.0,
+          "tolerance": {
+            "half_ulps": 0,
+            "absolute": 0.0005,
+            "relative": 2e-05
+          }
+        },
+        {
+          "label": "screen-reflection-floor-64-0",
+          "channels": 48,
+          "max_absolute_error": 1.6822853137199445e-06,
+          "max_tolerance_fraction": 0.002449750092110645,
+          "tolerance": {
+            "half_ulps": 0,
+            "absolute": 0.0005,
+            "relative": 2e-05
+          }
+        },
+        {
+          "label": "screen-reflection-floor-64-1",
+          "channels": 48,
+          "max_absolute_error": 1.8304007802782962e-06,
+          "max_tolerance_fraction": 0.0023885327866970335,
+          "tolerance": {
+            "half_ulps": 0,
+            "absolute": 0.0005,
+            "relative": 2e-05
+          }
+        },
+        {
+          "label": "screen-reflection-floor-64-2",
+          "channels": 48,
+          "max_absolute_error": 0.0,
+          "max_tolerance_fraction": 0.0,
+          "tolerance": {
+            "half_ulps": 0,
+            "absolute": 0.0005,
+            "relative": 2e-05
+          }
+        },
+        {
+          "label": "screen-reflection-floor-128-0",
+          "channels": 48,
+          "max_absolute_error": 1.6822853137199445e-06,
+          "max_tolerance_fraction": 0.002449750092110645,
+          "tolerance": {
+            "half_ulps": 0,
+            "absolute": 0.0005,
+            "relative": 2e-05
+          }
+        },
+        {
+          "label": "screen-reflection-floor-128-1",
+          "channels": 48,
+          "max_absolute_error": 1.8304007802782962e-06,
+          "max_tolerance_fraction": 0.0023885327866970335,
+          "tolerance": {
+            "half_ulps": 0,
+            "absolute": 0.0005,
+            "relative": 2e-05
+          }
+        },
+        {
+          "label": "screen-reflection-floor-128-2",
+          "channels": 48,
+          "max_absolute_error": 0.0,
+          "max_tolerance_fraction": 0.0,
+          "tolerance": {
+            "half_ulps": 0,
+            "absolute": 0.0005,
+            "relative": 2e-05
+          }
+        },
+        {
+          "label": "screen-reflection-thin-poles-64-0",
+          "channels": 32,
+          "max_absolute_error": 3.9769390625110645e-07,
+          "max_tolerance_fraction": 0.0005627681337506647,
+          "tolerance": {
+            "half_ulps": 0,
+            "absolute": 0.0005,
+            "relative": 2e-05
+          }
+        },
+        {
+          "label": "screen-reflection-thin-poles-64-1",
+          "channels": 32,
+          "max_absolute_error": 8.343430035750998e-07,
+          "max_tolerance_fraction": 0.0011274893792946941,
+          "tolerance": {
+            "half_ulps": 0,
+            "absolute": 0.0005,
+            "relative": 2e-05
+          }
+        },
+        {
+          "label": "screen-reflection-thin-poles-64-2",
+          "channels": 32,
+          "max_absolute_error": 0.0,
+          "max_tolerance_fraction": 0.0,
+          "tolerance": {
+            "half_ulps": 0,
+            "absolute": 0.0005,
+            "relative": 2e-05
+          }
+        },
+        {
+          "label": "screen-reflection-thin-poles-128-0",
+          "channels": 32,
+          "max_absolute_error": 3.9769390625110645e-07,
+          "max_tolerance_fraction": 0.0005627681337506647,
+          "tolerance": {
+            "half_ulps": 0,
+            "absolute": 0.0005,
+            "relative": 2e-05
+          }
+        },
+        {
+          "label": "screen-reflection-thin-poles-128-1",
+          "channels": 32,
+          "max_absolute_error": 8.343430035750998e-07,
+          "max_tolerance_fraction": 0.0011274893792946941,
+          "tolerance": {
+            "half_ulps": 0,
+            "absolute": 0.0005,
+            "relative": 2e-05
+          }
+        },
+        {
+          "label": "screen-reflection-thin-poles-128-2",
+          "channels": 32,
+          "max_absolute_error": 0.0,
+          "max_tolerance_fraction": 0.0,
+          "tolerance": {
+            "half_ulps": 0,
+            "absolute": 0.0005,
+            "relative": 2e-05
+          }
+        },
+        {
+          "label": "screen-reflection-masked-rectangles-64-0",
+          "channels": 48,
+          "max_absolute_error": 1.2172069450144818e-06,
+          "max_tolerance_fraction": 0.001658660112266353,
+          "tolerance": {
+            "half_ulps": 0,
+            "absolute": 0.0005,
+            "relative": 2e-05
+          }
+        },
+        {
+          "label": "screen-reflection-masked-rectangles-64-1",
+          "channels": 48,
+          "max_absolute_error": 1.0730056292374002e-06,
+          "max_tolerance_fraction": 0.0014500061074458255,
+          "tolerance": {
+            "half_ulps": 0,
+            "absolute": 0.0005,
+            "relative": 2e-05
+          }
+        },
+        {
+          "label": "screen-reflection-masked-rectangles-64-2",
+          "channels": 48,
+          "max_absolute_error": 0.0,
+          "max_tolerance_fraction": 0.0,
+          "tolerance": {
+            "half_ulps": 0,
+            "absolute": 0.0005,
+            "relative": 2e-05
+          }
+        },
+        {
+          "label": "screen-reflection-masked-rectangles-128-0",
+          "channels": 48,
+          "max_absolute_error": 1.2172069450144818e-06,
+          "max_tolerance_fraction": 0.001658660112266353,
+          "tolerance": {
+            "half_ulps": 0,
+            "absolute": 0.0005,
+            "relative": 2e-05
+          }
+        },
+        {
+          "label": "screen-reflection-masked-rectangles-128-1",
+          "channels": 48,
+          "max_absolute_error": 1.0730056292374002e-06,
+          "max_tolerance_fraction": 0.0014500061074458255,
+          "tolerance": {
+            "half_ulps": 0,
+            "absolute": 0.0005,
+            "relative": 2e-05
+          }
+        },
+        {
+          "label": "screen-reflection-masked-rectangles-128-2",
+          "channels": 48,
+          "max_absolute_error": 0.0,
+          "max_tolerance_fraction": 0.0,
+          "tolerance": {
+            "half_ulps": 0,
+            "absolute": 0.0005,
+            "relative": 2e-05
+          }
+        },
+        {
+          "label": "screen-reflection-unknown-occluder-64-0",
+          "channels": 4,
+          "max_absolute_error": 0.0,
+          "max_tolerance_fraction": 0.0,
+          "tolerance": {
+            "half_ulps": 0,
+            "absolute": 0.0005,
+            "relative": 2e-05
+          }
+        },
+        {
+          "label": "screen-reflection-unknown-occluder-64-1",
+          "channels": 4,
+          "max_absolute_error": 0.0,
+          "max_tolerance_fraction": 0.0,
+          "tolerance": {
+            "half_ulps": 0,
+            "absolute": 0.0005,
+            "relative": 2e-05
+          }
+        },
+        {
+          "label": "screen-reflection-unknown-occluder-64-2",
+          "channels": 4,
+          "max_absolute_error": 0.0,
+          "max_tolerance_fraction": 0.0,
+          "tolerance": {
+            "half_ulps": 0,
+            "absolute": 0.0005,
+            "relative": 2e-05
+          }
+        },
+        {
+          "label": "screen-reflection-unknown-occluder-128-0",
+          "channels": 4,
+          "max_absolute_error": 0.0,
+          "max_tolerance_fraction": 0.0,
+          "tolerance": {
+            "half_ulps": 0,
+            "absolute": 0.0005,
+            "relative": 2e-05
+          }
+        },
+        {
+          "label": "screen-reflection-unknown-occluder-128-1",
+          "channels": 4,
+          "max_absolute_error": 0.0,
+          "max_tolerance_fraction": 0.0,
+          "tolerance": {
+            "half_ulps": 0,
+            "absolute": 0.0005,
+            "relative": 2e-05
+          }
+        },
+        {
+          "label": "screen-reflection-unknown-occluder-128-2",
+          "channels": 4,
+          "max_absolute_error": 0.0,
+          "max_tolerance_fraction": 0.0,
+          "tolerance": {
+            "half_ulps": 0,
+            "absolute": 0.0005,
+            "relative": 2e-05
+          }
+        },
+        {
+          "label": "screen-reflection-unknown-sky-gap-64-0",
+          "channels": 4,
+          "max_absolute_error": 9.127429034805346e-07,
+          "max_tolerance_fraction": 0.0012023280542437817,
+          "tolerance": {
+            "half_ulps": 0,
+            "absolute": 0.0005,
+            "relative": 2e-05
+          }
+        },
+        {
+          "label": "screen-reflection-unknown-sky-gap-64-1",
+          "channels": 4,
+          "max_absolute_error": 3.4951883698397523e-07,
+          "max_tolerance_fraction": 0.0005285102187374396,
+          "tolerance": {
+            "half_ulps": 0,
+            "absolute": 0.0005,
+            "relative": 2e-05
+          }
+        },
+        {
+          "label": "screen-reflection-unknown-sky-gap-64-2",
+          "channels": 4,
+          "max_absolute_error": 0.0,
+          "max_tolerance_fraction": 0.0,
+          "tolerance": {
+            "half_ulps": 0,
+            "absolute": 0.0005,
+            "relative": 2e-05
+          }
+        },
+        {
+          "label": "screen-reflection-unknown-sky-gap-128-0",
+          "channels": 4,
+          "max_absolute_error": 9.127429034805346e-07,
+          "max_tolerance_fraction": 0.0012023280542437817,
+          "tolerance": {
+            "half_ulps": 0,
+            "absolute": 0.0005,
+            "relative": 2e-05
+          }
+        },
+        {
+          "label": "screen-reflection-unknown-sky-gap-128-1",
+          "channels": 4,
+          "max_absolute_error": 3.4951883698397523e-07,
+          "max_tolerance_fraction": 0.0005285102187374396,
+          "tolerance": {
+            "half_ulps": 0,
+            "absolute": 0.0005,
+            "relative": 2e-05
+          }
+        },
+        {
+          "label": "screen-reflection-unknown-sky-gap-128-2",
+          "channels": 4,
+          "max_absolute_error": 0.0,
+          "max_tolerance_fraction": 0.0,
+          "tolerance": {
+            "half_ulps": 0,
+            "absolute": 0.0005,
+            "relative": 2e-05
+          }
+        },
+        {
+          "label": "screen-reflection-invalid-alpha-64-0",
+          "channels": 4,
+          "max_absolute_error": 0.0,
+          "max_tolerance_fraction": 0.0,
+          "tolerance": {
+            "half_ulps": 0,
+            "absolute": 0.0005,
+            "relative": 2e-05
+          }
+        },
+        {
+          "label": "screen-reflection-invalid-alpha-64-1",
+          "channels": 4,
+          "max_absolute_error": 0.0,
+          "max_tolerance_fraction": 0.0,
+          "tolerance": {
+            "half_ulps": 0,
+            "absolute": 0.0005,
+            "relative": 2e-05
+          }
+        },
+        {
+          "label": "screen-reflection-invalid-alpha-64-2",
+          "channels": 4,
+          "max_absolute_error": 0.0,
+          "max_tolerance_fraction": 0.0,
+          "tolerance": {
+            "half_ulps": 0,
+            "absolute": 0.0005,
+            "relative": 2e-05
+          }
+        },
+        {
+          "label": "screen-reflection-invalid-alpha-128-0",
+          "channels": 4,
+          "max_absolute_error": 0.0,
+          "max_tolerance_fraction": 0.0,
+          "tolerance": {
+            "half_ulps": 0,
+            "absolute": 0.0005,
+            "relative": 2e-05
+          }
+        },
+        {
+          "label": "screen-reflection-invalid-alpha-128-1",
+          "channels": 4,
+          "max_absolute_error": 0.0,
+          "max_tolerance_fraction": 0.0,
+          "tolerance": {
+            "half_ulps": 0,
+            "absolute": 0.0005,
+            "relative": 2e-05
+          }
+        },
+        {
+          "label": "screen-reflection-invalid-alpha-128-2",
+          "channels": 4,
+          "max_absolute_error": 0.0,
+          "max_tolerance_fraction": 0.0,
+          "tolerance": {
+            "half_ulps": 0,
+            "absolute": 0.0005,
+            "relative": 2e-05
+          }
+        },
+        {
+          "label": "screen-reflection-invalid-nan-color-64-0",
+          "channels": 4,
+          "max_absolute_error": 0.0,
+          "max_tolerance_fraction": 0.0,
+          "tolerance": {
+            "half_ulps": 0,
+            "absolute": 0.0005,
+            "relative": 2e-05
+          }
+        },
+        {
+          "label": "screen-reflection-invalid-nan-color-64-1",
+          "channels": 4,
+          "max_absolute_error": 0.0,
+          "max_tolerance_fraction": 0.0,
+          "tolerance": {
+            "half_ulps": 0,
+            "absolute": 0.0005,
+            "relative": 2e-05
+          }
+        },
+        {
+          "label": "screen-reflection-invalid-nan-color-64-2",
+          "channels": 4,
+          "max_absolute_error": 0.0,
+          "max_tolerance_fraction": 0.0,
+          "tolerance": {
+            "half_ulps": 0,
+            "absolute": 0.0005,
+            "relative": 2e-05
+          }
+        },
+        {
+          "label": "screen-reflection-invalid-nan-color-128-0",
+          "channels": 4,
+          "max_absolute_error": 0.0,
+          "max_tolerance_fraction": 0.0,
+          "tolerance": {
+            "half_ulps": 0,
+            "absolute": 0.0005,
+            "relative": 2e-05
+          }
+        },
+        {
+          "label": "screen-reflection-invalid-nan-color-128-1",
+          "channels": 4,
+          "max_absolute_error": 0.0,
+          "max_tolerance_fraction": 0.0,
+          "tolerance": {
+            "half_ulps": 0,
+            "absolute": 0.0005,
+            "relative": 2e-05
+          }
+        },
+        {
+          "label": "screen-reflection-invalid-nan-color-128-2",
+          "channels": 4,
+          "max_absolute_error": 0.0,
+          "max_tolerance_fraction": 0.0,
+          "tolerance": {
+            "half_ulps": 0,
+            "absolute": 0.0005,
+            "relative": 2e-05
+          }
+        },
+        {
+          "label": "screen-reflection-invalid-infinite-color-64-0",
+          "channels": 4,
+          "max_absolute_error": 0.0,
+          "max_tolerance_fraction": 0.0,
+          "tolerance": {
+            "half_ulps": 0,
+            "absolute": 0.0005,
+            "relative": 2e-05
+          }
+        },
+        {
+          "label": "screen-reflection-invalid-infinite-color-64-1",
+          "channels": 4,
+          "max_absolute_error": 0.0,
+          "max_tolerance_fraction": 0.0,
+          "tolerance": {
+            "half_ulps": 0,
+            "absolute": 0.0005,
+            "relative": 2e-05
+          }
+        },
+        {
+          "label": "screen-reflection-invalid-infinite-color-64-2",
+          "channels": 4,
+          "max_absolute_error": 0.0,
+          "max_tolerance_fraction": 0.0,
+          "tolerance": {
+            "half_ulps": 0,
+            "absolute": 0.0005,
+            "relative": 2e-05
+          }
+        },
+        {
+          "label": "screen-reflection-invalid-infinite-color-128-0",
+          "channels": 4,
+          "max_absolute_error": 0.0,
+          "max_tolerance_fraction": 0.0,
+          "tolerance": {
+            "half_ulps": 0,
+            "absolute": 0.0005,
+            "relative": 2e-05
+          }
+        },
+        {
+          "label": "screen-reflection-invalid-infinite-color-128-1",
+          "channels": 4,
+          "max_absolute_error": 0.0,
+          "max_tolerance_fraction": 0.0,
+          "tolerance": {
+            "half_ulps": 0,
+            "absolute": 0.0005,
+            "relative": 2e-05
+          }
+        },
+        {
+          "label": "screen-reflection-invalid-infinite-color-128-2",
+          "channels": 4,
+          "max_absolute_error": 0.0,
+          "max_tolerance_fraction": 0.0,
+          "tolerance": {
+            "half_ulps": 0,
+            "absolute": 0.0005,
+            "relative": 2e-05
+          }
+        },
+        {
+          "label": "screen-reflection-invalid-negative-color-64-0",
+          "channels": 4,
+          "max_absolute_error": 0.0,
+          "max_tolerance_fraction": 0.0,
+          "tolerance": {
+            "half_ulps": 0,
+            "absolute": 0.0005,
+            "relative": 2e-05
+          }
+        },
+        {
+          "label": "screen-reflection-invalid-negative-color-64-1",
+          "channels": 4,
+          "max_absolute_error": 0.0,
+          "max_tolerance_fraction": 0.0,
+          "tolerance": {
+            "half_ulps": 0,
+            "absolute": 0.0005,
+            "relative": 2e-05
+          }
+        },
+        {
+          "label": "screen-reflection-invalid-negative-color-64-2",
+          "channels": 4,
+          "max_absolute_error": 0.0,
+          "max_tolerance_fraction": 0.0,
+          "tolerance": {
+            "half_ulps": 0,
+            "absolute": 0.0005,
+            "relative": 2e-05
+          }
+        },
+        {
+          "label": "screen-reflection-invalid-negative-color-128-0",
+          "channels": 4,
+          "max_absolute_error": 0.0,
+          "max_tolerance_fraction": 0.0,
+          "tolerance": {
+            "half_ulps": 0,
+            "absolute": 0.0005,
+            "relative": 2e-05
+          }
+        },
+        {
+          "label": "screen-reflection-invalid-negative-color-128-1",
+          "channels": 4,
+          "max_absolute_error": 0.0,
+          "max_tolerance_fraction": 0.0,
+          "tolerance": {
+            "half_ulps": 0,
+            "absolute": 0.0005,
+            "relative": 2e-05
+          }
+        },
+        {
+          "label": "screen-reflection-invalid-negative-color-128-2",
+          "channels": 4,
+          "max_absolute_error": 0.0,
+          "max_tolerance_fraction": 0.0,
+          "tolerance": {
+            "half_ulps": 0,
+            "absolute": 0.0005,
+            "relative": 2e-05
+          }
+        },
+        {
+          "label": "screen-reflection-invalid-clear-color-64-0",
+          "channels": 4,
+          "max_absolute_error": 0.0,
+          "max_tolerance_fraction": 0.0,
+          "tolerance": {
+            "half_ulps": 0,
+            "absolute": 0.0005,
+            "relative": 2e-05
+          }
+        },
+        {
+          "label": "screen-reflection-invalid-clear-color-64-1",
+          "channels": 4,
+          "max_absolute_error": 0.0,
+          "max_tolerance_fraction": 0.0,
+          "tolerance": {
+            "half_ulps": 0,
+            "absolute": 0.0005,
+            "relative": 2e-05
+          }
+        },
+        {
+          "label": "screen-reflection-invalid-clear-color-64-2",
+          "channels": 4,
+          "max_absolute_error": 0.0,
+          "max_tolerance_fraction": 0.0,
+          "tolerance": {
+            "half_ulps": 0,
+            "absolute": 0.0005,
+            "relative": 2e-05
+          }
+        },
+        {
+          "label": "screen-reflection-invalid-clear-color-128-0",
+          "channels": 4,
+          "max_absolute_error": 0.0,
+          "max_tolerance_fraction": 0.0,
+          "tolerance": {
+            "half_ulps": 0,
+            "absolute": 0.0005,
+            "relative": 2e-05
+          }
+        },
+        {
+          "label": "screen-reflection-invalid-clear-color-128-1",
+          "channels": 4,
+          "max_absolute_error": 0.0,
+          "max_tolerance_fraction": 0.0,
+          "tolerance": {
+            "half_ulps": 0,
+            "absolute": 0.0005,
+            "relative": 2e-05
+          }
+        },
+        {
+          "label": "screen-reflection-invalid-clear-color-128-2",
+          "channels": 4,
+          "max_absolute_error": 0.0,
+          "max_tolerance_fraction": 0.0,
+          "tolerance": {
+            "half_ulps": 0,
+            "absolute": 0.0005,
+            "relative": 2e-05
+          }
+        },
+        {
+          "label": "screen-reflection-invalid-depth-64-0",
+          "channels": 4,
+          "max_absolute_error": 0.0,
+          "max_tolerance_fraction": 0.0,
+          "tolerance": {
+            "half_ulps": 0,
+            "absolute": 0.0005,
+            "relative": 2e-05
+          }
+        },
+        {
+          "label": "screen-reflection-invalid-depth-64-1",
+          "channels": 4,
+          "max_absolute_error": 0.0,
+          "max_tolerance_fraction": 0.0,
+          "tolerance": {
+            "half_ulps": 0,
+            "absolute": 0.0005,
+            "relative": 2e-05
+          }
+        },
+        {
+          "label": "screen-reflection-invalid-depth-64-2",
+          "channels": 4,
+          "max_absolute_error": 0.0,
+          "max_tolerance_fraction": 0.0,
+          "tolerance": {
+            "half_ulps": 0,
+            "absolute": 0.0005,
+            "relative": 2e-05
+          }
+        },
+        {
+          "label": "screen-reflection-invalid-depth-128-0",
+          "channels": 4,
+          "max_absolute_error": 0.0,
+          "max_tolerance_fraction": 0.0,
+          "tolerance": {
+            "half_ulps": 0,
+            "absolute": 0.0005,
+            "relative": 2e-05
+          }
+        },
+        {
+          "label": "screen-reflection-invalid-depth-128-1",
+          "channels": 4,
+          "max_absolute_error": 0.0,
+          "max_tolerance_fraction": 0.0,
+          "tolerance": {
+            "half_ulps": 0,
+            "absolute": 0.0005,
+            "relative": 2e-05
+          }
+        },
+        {
+          "label": "screen-reflection-invalid-depth-128-2",
+          "channels": 4,
+          "max_absolute_error": 0.0,
+          "max_tolerance_fraction": 0.0,
+          "tolerance": {
+            "half_ulps": 0,
+            "absolute": 0.0005,
+            "relative": 2e-05
+          }
+        },
+        {
+          "label": "screen-reflection-invalid-raw-depth-64-0",
+          "channels": 4,
+          "max_absolute_error": 0.0,
+          "max_tolerance_fraction": 0.0,
+          "tolerance": {
+            "half_ulps": 0,
+            "absolute": 0.0005,
+            "relative": 2e-05
+          }
+        },
+        {
+          "label": "screen-reflection-invalid-raw-depth-64-1",
+          "channels": 4,
+          "max_absolute_error": 0.0,
+          "max_tolerance_fraction": 0.0,
+          "tolerance": {
+            "half_ulps": 0,
+            "absolute": 0.0005,
+            "relative": 2e-05
+          }
+        },
+        {
+          "label": "screen-reflection-invalid-raw-depth-64-2",
+          "channels": 4,
+          "max_absolute_error": 0.0,
+          "max_tolerance_fraction": 0.0,
+          "tolerance": {
+            "half_ulps": 0,
+            "absolute": 0.0005,
+            "relative": 2e-05
+          }
+        },
+        {
+          "label": "screen-reflection-invalid-raw-depth-128-0",
+          "channels": 4,
+          "max_absolute_error": 0.0,
+          "max_tolerance_fraction": 0.0,
+          "tolerance": {
+            "half_ulps": 0,
+            "absolute": 0.0005,
+            "relative": 2e-05
+          }
+        },
+        {
+          "label": "screen-reflection-invalid-raw-depth-128-1",
+          "channels": 4,
+          "max_absolute_error": 0.0,
+          "max_tolerance_fraction": 0.0,
+          "tolerance": {
+            "half_ulps": 0,
+            "absolute": 0.0005,
+            "relative": 2e-05
+          }
+        },
+        {
+          "label": "screen-reflection-invalid-raw-depth-128-2",
+          "channels": 4,
+          "max_absolute_error": 0.0,
+          "max_tolerance_fraction": 0.0,
+          "tolerance": {
+            "half_ulps": 0,
+            "absolute": 0.0005,
+            "relative": 2e-05
+          }
+        },
+        {
+          "label": "screen-reflection-mismatched-recorded-depth-64-0",
+          "channels": 4,
+          "max_absolute_error": 0.0,
+          "max_tolerance_fraction": 0.0,
+          "tolerance": {
+            "half_ulps": 0,
+            "absolute": 0.0005,
+            "relative": 2e-05
+          }
+        },
+        {
+          "label": "screen-reflection-mismatched-recorded-depth-64-1",
+          "channels": 4,
+          "max_absolute_error": 0.0,
+          "max_tolerance_fraction": 0.0,
+          "tolerance": {
+            "half_ulps": 0,
+            "absolute": 0.0005,
+            "relative": 2e-05
+          }
+        },
+        {
+          "label": "screen-reflection-mismatched-recorded-depth-64-2",
+          "channels": 4,
+          "max_absolute_error": 0.0,
+          "max_tolerance_fraction": 0.0,
+          "tolerance": {
+            "half_ulps": 0,
+            "absolute": 0.0005,
+            "relative": 2e-05
+          }
+        },
+        {
+          "label": "screen-reflection-mismatched-recorded-depth-128-0",
+          "channels": 4,
+          "max_absolute_error": 0.0,
+          "max_tolerance_fraction": 0.0,
+          "tolerance": {
+            "half_ulps": 0,
+            "absolute": 0.0005,
+            "relative": 2e-05
+          }
+        },
+        {
+          "label": "screen-reflection-mismatched-recorded-depth-128-1",
+          "channels": 4,
+          "max_absolute_error": 0.0,
+          "max_tolerance_fraction": 0.0,
+          "tolerance": {
+            "half_ulps": 0,
+            "absolute": 0.0005,
+            "relative": 2e-05
+          }
+        },
+        {
+          "label": "screen-reflection-mismatched-recorded-depth-128-2",
+          "channels": 4,
+          "max_absolute_error": 0.0,
+          "max_tolerance_fraction": 0.0,
+          "tolerance": {
+            "half_ulps": 0,
+            "absolute": 0.0005,
+            "relative": 2e-05
+          }
+        },
+        {
+          "label": "screen-reflection-dimension-mismatch-64-0",
+          "channels": 4,
+          "max_absolute_error": 0.0,
+          "max_tolerance_fraction": 0.0,
+          "tolerance": {
+            "half_ulps": 0,
+            "absolute": 0.0005,
+            "relative": 2e-05
+          }
+        },
+        {
+          "label": "screen-reflection-dimension-mismatch-64-1",
+          "channels": 4,
+          "max_absolute_error": 0.0,
+          "max_tolerance_fraction": 0.0,
+          "tolerance": {
+            "half_ulps": 0,
+            "absolute": 0.0005,
+            "relative": 2e-05
+          }
+        },
+        {
+          "label": "screen-reflection-dimension-mismatch-64-2",
+          "channels": 4,
+          "max_absolute_error": 0.0,
+          "max_tolerance_fraction": 0.0,
+          "tolerance": {
+            "half_ulps": 0,
+            "absolute": 0.0005,
+            "relative": 2e-05
+          }
+        },
+        {
+          "label": "screen-reflection-dimension-mismatch-128-0",
+          "channels": 4,
+          "max_absolute_error": 0.0,
+          "max_tolerance_fraction": 0.0,
+          "tolerance": {
+            "half_ulps": 0,
+            "absolute": 0.0005,
+            "relative": 2e-05
+          }
+        },
+        {
+          "label": "screen-reflection-dimension-mismatch-128-1",
+          "channels": 4,
+          "max_absolute_error": 0.0,
+          "max_tolerance_fraction": 0.0,
+          "tolerance": {
+            "half_ulps": 0,
+            "absolute": 0.0005,
+            "relative": 2e-05
+          }
+        },
+        {
+          "label": "screen-reflection-dimension-mismatch-128-2",
+          "channels": 4,
+          "max_absolute_error": 0.0,
+          "max_tolerance_fraction": 0.0,
+          "tolerance": {
+            "half_ulps": 0,
+            "absolute": 0.0005,
+            "relative": 2e-05
+          }
+        },
+        {
+          "label": "screen-reflection-budget-64-0",
+          "channels": 16,
+          "max_absolute_error": 0.0,
+          "max_tolerance_fraction": 0.0,
+          "tolerance": {
+            "half_ulps": 0,
+            "absolute": 0.0005,
+            "relative": 2e-05
+          }
+        },
+        {
+          "label": "screen-reflection-budget-64-1",
+          "channels": 16,
+          "max_absolute_error": 0.0,
+          "max_tolerance_fraction": 0.0,
+          "tolerance": {
+            "half_ulps": 0,
+            "absolute": 0.0005,
+            "relative": 2e-05
+          }
+        },
+        {
+          "label": "screen-reflection-budget-64-2",
+          "channels": 16,
+          "max_absolute_error": 0.0,
+          "max_tolerance_fraction": 0.0,
+          "tolerance": {
+            "half_ulps": 0,
+            "absolute": 0.0005,
+            "relative": 2e-05
+          }
+        },
+        {
+          "label": "screen-reflection-budget-128-0",
+          "channels": 16,
+          "max_absolute_error": 9.06487878538087e-07,
+          "max_tolerance_fraction": 0.0012868285756082829,
+          "tolerance": {
+            "half_ulps": 0,
+            "absolute": 0.0005,
+            "relative": 2e-05
+          }
+        },
+        {
+          "label": "screen-reflection-budget-128-1",
+          "channels": 16,
+          "max_absolute_error": 1.0730056292374002e-06,
+          "max_tolerance_fraction": 0.0014500061074458255,
+          "tolerance": {
+            "half_ulps": 0,
+            "absolute": 0.0005,
+            "relative": 2e-05
+          }
+        },
+        {
+          "label": "screen-reflection-budget-128-2",
+          "channels": 16,
+          "max_absolute_error": 0.0,
+          "max_tolerance_fraction": 0.0,
+          "tolerance": {
+            "half_ulps": 0,
+            "absolute": 0.0005,
+            "relative": 2e-05
+          }
+        },
+        {
+          "label": "screen-reflection-borders-64-0",
+          "channels": 16,
+          "max_absolute_error": 7.562162700480712e-07,
+          "max_tolerance_fraction": 0.0009204520441359892,
+          "tolerance": {
+            "half_ulps": 0,
+            "absolute": 0.0005,
+            "relative": 2e-05
+          }
+        },
+        {
+          "label": "screen-reflection-borders-64-1",
+          "channels": 16,
+          "max_absolute_error": 1.0730056292374002e-06,
+          "max_tolerance_fraction": 0.0014500061074458255,
+          "tolerance": {
+            "half_ulps": 0,
+            "absolute": 0.0005,
+            "relative": 2e-05
+          }
+        },
+        {
+          "label": "screen-reflection-borders-64-2",
+          "channels": 16,
+          "max_absolute_error": 0.0,
+          "max_tolerance_fraction": 0.0,
+          "tolerance": {
+            "half_ulps": 0,
+            "absolute": 0.0005,
+            "relative": 2e-05
+          }
+        },
+        {
+          "label": "screen-reflection-borders-128-0",
+          "channels": 16,
+          "max_absolute_error": 7.562162700480712e-07,
+          "max_tolerance_fraction": 0.0009204520441359892,
+          "tolerance": {
+            "half_ulps": 0,
+            "absolute": 0.0005,
+            "relative": 2e-05
+          }
+        },
+        {
+          "label": "screen-reflection-borders-128-1",
+          "channels": 16,
+          "max_absolute_error": 1.0730056292374002e-06,
+          "max_tolerance_fraction": 0.0014500061074458255,
+          "tolerance": {
+            "half_ulps": 0,
+            "absolute": 0.0005,
+            "relative": 2e-05
+          }
+        },
+        {
+          "label": "screen-reflection-borders-128-2",
+          "channels": 16,
+          "max_absolute_error": 0.0,
+          "max_tolerance_fraction": 0.0,
+          "tolerance": {
+            "half_ulps": 0,
+            "absolute": 0.0005,
+            "relative": 2e-05
+          }
+        },
+        {
+          "label": "screen-reflection-self-near-and-invalid-rays-64-0",
+          "channels": 32,
+          "max_absolute_error": 0.0,
+          "max_tolerance_fraction": 0.0,
+          "tolerance": {
+            "half_ulps": 0,
+            "absolute": 0.0005,
+            "relative": 2e-05
+          }
+        },
+        {
+          "label": "screen-reflection-self-near-and-invalid-rays-64-1",
+          "channels": 32,
+          "max_absolute_error": 0.0,
+          "max_tolerance_fraction": 0.0,
+          "tolerance": {
+            "half_ulps": 0,
+            "absolute": 0.0005,
+            "relative": 2e-05
+          }
+        },
+        {
+          "label": "screen-reflection-self-near-and-invalid-rays-64-2",
+          "channels": 32,
+          "max_absolute_error": 0.0,
+          "max_tolerance_fraction": 0.0,
+          "tolerance": {
+            "half_ulps": 0,
+            "absolute": 0.0005,
+            "relative": 2e-05
+          }
+        },
+        {
+          "label": "screen-reflection-self-near-and-invalid-rays-128-0",
+          "channels": 32,
+          "max_absolute_error": 0.0,
+          "max_tolerance_fraction": 0.0,
+          "tolerance": {
+            "half_ulps": 0,
+            "absolute": 0.0005,
+            "relative": 2e-05
+          }
+        },
+        {
+          "label": "screen-reflection-self-near-and-invalid-rays-128-1",
+          "channels": 32,
+          "max_absolute_error": 0.0,
+          "max_tolerance_fraction": 0.0,
+          "tolerance": {
+            "half_ulps": 0,
+            "absolute": 0.0005,
+            "relative": 2e-05
+          }
+        },
+        {
+          "label": "screen-reflection-self-near-and-invalid-rays-128-2",
+          "channels": 32,
+          "max_absolute_error": 0.0,
+          "max_tolerance_fraction": 0.0,
+          "tolerance": {
+            "half_ulps": 0,
+            "absolute": 0.0005,
+            "relative": 2e-05
+          }
+        },
+        {
+          "label": "screen-reflection-distance-60-64-0",
+          "channels": 4,
+          "max_absolute_error": 7.684832681320586e-06,
+          "max_tolerance_fraction": 0.004523318635448076,
+          "tolerance": {
+            "half_ulps": 0,
+            "absolute": 0.0005,
+            "relative": 2e-05
+          }
+        },
+        {
+          "label": "screen-reflection-distance-60-64-1",
+          "channels": 4,
+          "max_absolute_error": 7.077264569943509e-06,
+          "max_tolerance_fraction": 0.004163030453527369,
+          "tolerance": {
+            "half_ulps": 0,
+            "absolute": 0.0005,
+            "relative": 2e-05
+          }
+        },
+        {
+          "label": "screen-reflection-distance-60-64-2",
+          "channels": 4,
+          "max_absolute_error": 0.0,
+          "max_tolerance_fraction": 0.0,
+          "tolerance": {
+            "half_ulps": 0,
+            "absolute": 0.0005,
+            "relative": 2e-05
+          }
+        },
+        {
+          "label": "screen-reflection-distance-60-128-0",
+          "channels": 4,
+          "max_absolute_error": 7.684832681320586e-06,
+          "max_tolerance_fraction": 0.004523318635448076,
+          "tolerance": {
+            "half_ulps": 0,
+            "absolute": 0.0005,
+            "relative": 2e-05
+          }
+        },
+        {
+          "label": "screen-reflection-distance-60-128-1",
+          "channels": 4,
+          "max_absolute_error": 7.077264569943509e-06,
+          "max_tolerance_fraction": 0.004163030453527369,
+          "tolerance": {
+            "half_ulps": 0,
+            "absolute": 0.0005,
+            "relative": 2e-05
+          }
+        },
+        {
+          "label": "screen-reflection-distance-60-128-2",
+          "channels": 4,
+          "max_absolute_error": 0.0,
+          "max_tolerance_fraction": 0.0,
+          "tolerance": {
+            "half_ulps": 0,
+            "absolute": 0.0005,
+            "relative": 2e-05
+          }
+        },
+        {
+          "label": "screen-reflection-distance-72-64-0",
+          "channels": 4,
+          "max_absolute_error": 0.0,
+          "max_tolerance_fraction": 0.0,
+          "tolerance": {
+            "half_ulps": 0,
+            "absolute": 0.0005,
+            "relative": 2e-05
+          }
+        },
+        {
+          "label": "screen-reflection-distance-72-64-1",
+          "channels": 4,
+          "max_absolute_error": 0.0,
+          "max_tolerance_fraction": 0.0,
+          "tolerance": {
+            "half_ulps": 0,
+            "absolute": 0.0005,
+            "relative": 2e-05
+          }
+        },
+        {
+          "label": "screen-reflection-distance-72-64-2",
+          "channels": 4,
+          "max_absolute_error": 0.0,
+          "max_tolerance_fraction": 0.0,
+          "tolerance": {
+            "half_ulps": 0,
+            "absolute": 0.0005,
+            "relative": 2e-05
+          }
+        },
+        {
+          "label": "screen-reflection-distance-72-128-0",
+          "channels": 4,
+          "max_absolute_error": 0.0,
+          "max_tolerance_fraction": 0.0,
+          "tolerance": {
+            "half_ulps": 0,
+            "absolute": 0.0005,
+            "relative": 2e-05
+          }
+        },
+        {
+          "label": "screen-reflection-distance-72-128-1",
+          "channels": 4,
+          "max_absolute_error": 0.0,
+          "max_tolerance_fraction": 0.0,
+          "tolerance": {
+            "half_ulps": 0,
+            "absolute": 0.0005,
+            "relative": 2e-05
+          }
+        },
+        {
+          "label": "screen-reflection-distance-72-128-2",
+          "channels": 4,
+          "max_absolute_error": 0.0,
+          "max_tolerance_fraction": 0.0,
+          "tolerance": {
+            "half_ulps": 0,
+            "absolute": 0.0005,
+            "relative": 2e-05
+          }
+        },
+        {
+          "label": "screen-reflection-finite-slab-behind-rectangle-64-0",
+          "channels": 8,
+          "max_absolute_error": 0.0,
+          "max_tolerance_fraction": 0.0,
+          "tolerance": {
+            "half_ulps": 0,
+            "absolute": 0.0005,
+            "relative": 2e-05
+          }
+        },
+        {
+          "label": "screen-reflection-finite-slab-behind-rectangle-64-1",
+          "channels": 8,
+          "max_absolute_error": 0.0,
+          "max_tolerance_fraction": 0.0,
+          "tolerance": {
+            "half_ulps": 0,
+            "absolute": 0.0005,
+            "relative": 2e-05
+          }
+        },
+        {
+          "label": "screen-reflection-finite-slab-behind-rectangle-64-2",
+          "channels": 8,
+          "max_absolute_error": 0.0,
+          "max_tolerance_fraction": 0.0,
+          "tolerance": {
+            "half_ulps": 0,
+            "absolute": 0.0005,
+            "relative": 2e-05
+          }
+        },
+        {
+          "label": "screen-reflection-finite-slab-behind-rectangle-128-0",
+          "channels": 8,
+          "max_absolute_error": 0.0,
+          "max_tolerance_fraction": 0.0,
+          "tolerance": {
+            "half_ulps": 0,
+            "absolute": 0.0005,
+            "relative": 2e-05
+          }
+        },
+        {
+          "label": "screen-reflection-finite-slab-behind-rectangle-128-1",
+          "channels": 8,
+          "max_absolute_error": 0.0,
+          "max_tolerance_fraction": 0.0,
+          "tolerance": {
+            "half_ulps": 0,
+            "absolute": 0.0005,
+            "relative": 2e-05
+          }
+        },
+        {
+          "label": "screen-reflection-finite-slab-behind-rectangle-128-2",
+          "channels": 8,
+          "max_absolute_error": 0.0,
+          "max_tolerance_fraction": 0.0,
+          "tolerance": {
+            "half_ulps": 0,
+            "absolute": 0.0005,
+            "relative": 2e-05
+          }
+        },
+        {
+          "label": "screen-reflection-diagonal-unknown-pixel-64-0",
+          "channels": 4,
+          "max_absolute_error": 0.0,
+          "max_tolerance_fraction": 0.0,
+          "tolerance": {
+            "half_ulps": 0,
+            "absolute": 0.0005,
+            "relative": 2e-05
+          }
+        },
+        {
+          "label": "screen-reflection-diagonal-unknown-pixel-64-1",
+          "channels": 4,
+          "max_absolute_error": 0.0,
+          "max_tolerance_fraction": 0.0,
+          "tolerance": {
+            "half_ulps": 0,
+            "absolute": 0.0005,
+            "relative": 2e-05
+          }
+        },
+        {
+          "label": "screen-reflection-diagonal-unknown-pixel-64-2",
+          "channels": 4,
+          "max_absolute_error": 0.0,
+          "max_tolerance_fraction": 0.0,
+          "tolerance": {
+            "half_ulps": 0,
+            "absolute": 0.0005,
+            "relative": 2e-05
+          }
+        },
+        {
+          "label": "screen-reflection-diagonal-unknown-pixel-128-0",
+          "channels": 4,
+          "max_absolute_error": 0.0,
+          "max_tolerance_fraction": 0.0,
+          "tolerance": {
+            "half_ulps": 0,
+            "absolute": 0.0005,
+            "relative": 2e-05
+          }
+        },
+        {
+          "label": "screen-reflection-diagonal-unknown-pixel-128-1",
+          "channels": 4,
+          "max_absolute_error": 0.0,
+          "max_tolerance_fraction": 0.0,
+          "tolerance": {
+            "half_ulps": 0,
+            "absolute": 0.0005,
+            "relative": 2e-05
+          }
+        },
+        {
+          "label": "screen-reflection-diagonal-unknown-pixel-128-2",
+          "channels": 4,
+          "max_absolute_error": 0.0,
+          "max_tolerance_fraction": 0.0,
+          "tolerance": {
+            "half_ulps": 0,
+            "absolute": 0.0005,
+            "relative": 2e-05
+          }
+        },
+        {
+          "label": "screen-reflection-diagonal-sky-pixel-64-0",
+          "channels": 4,
+          "max_absolute_error": 1.417466403808021e-06,
+          "max_tolerance_fraction": 0.0015391675384509391,
+          "tolerance": {
+            "half_ulps": 0,
+            "absolute": 0.0005,
+            "relative": 2e-05
+          }
+        },
+        {
+          "label": "screen-reflection-diagonal-sky-pixel-64-1",
+          "channels": 4,
+          "max_absolute_error": 6.192226571499759e-07,
+          "max_tolerance_fraction": 0.000688023211274454,
+          "tolerance": {
+            "half_ulps": 0,
+            "absolute": 0.0005,
+            "relative": 2e-05
+          }
+        },
+        {
+          "label": "screen-reflection-diagonal-sky-pixel-64-2",
+          "channels": 4,
+          "max_absolute_error": 0.0,
+          "max_tolerance_fraction": 0.0,
+          "tolerance": {
+            "half_ulps": 0,
+            "absolute": 0.0005,
+            "relative": 2e-05
+          }
+        },
+        {
+          "label": "screen-reflection-diagonal-sky-pixel-128-0",
+          "channels": 4,
+          "max_absolute_error": 1.417466403808021e-06,
+          "max_tolerance_fraction": 0.0015391675384509391,
+          "tolerance": {
+            "half_ulps": 0,
+            "absolute": 0.0005,
+            "relative": 2e-05
+          }
+        },
+        {
+          "label": "screen-reflection-diagonal-sky-pixel-128-1",
+          "channels": 4,
+          "max_absolute_error": 6.192226571499759e-07,
+          "max_tolerance_fraction": 0.000688023211274454,
+          "tolerance": {
+            "half_ulps": 0,
+            "absolute": 0.0005,
+            "relative": 2e-05
+          }
+        },
+        {
+          "label": "screen-reflection-diagonal-sky-pixel-128-2",
+          "channels": 4,
+          "max_absolute_error": 0.0,
+          "max_tolerance_fraction": 0.0,
+          "tolerance": {
+            "half_ulps": 0,
+            "absolute": 0.0005,
+            "relative": 2e-05
+          }
+        },
+        {
+          "label": "screen-reflection-valid-black-64-0",
+          "channels": 4,
+          "max_absolute_error": 9.073046474128432e-07,
+          "max_tolerance_fraction": 0.001278321346888992,
+          "tolerance": {
+            "half_ulps": 0,
+            "absolute": 0.0005,
+            "relative": 2e-05
+          }
+        },
+        {
+          "label": "screen-reflection-valid-black-64-1",
+          "channels": 4,
+          "max_absolute_error": 1.0730056292374002e-06,
+          "max_tolerance_fraction": 0.0014500061074458255,
+          "tolerance": {
+            "half_ulps": 0,
+            "absolute": 0.0005,
+            "relative": 2e-05
+          }
+        },
+        {
+          "label": "screen-reflection-valid-black-64-2",
+          "channels": 4,
+          "max_absolute_error": 0.0,
+          "max_tolerance_fraction": 0.0,
+          "tolerance": {
+            "half_ulps": 0,
+            "absolute": 0.0005,
+            "relative": 2e-05
+          }
+        },
+        {
+          "label": "screen-reflection-valid-black-128-0",
+          "channels": 4,
+          "max_absolute_error": 9.073046474128432e-07,
+          "max_tolerance_fraction": 0.001278321346888992,
+          "tolerance": {
+            "half_ulps": 0,
+            "absolute": 0.0005,
+            "relative": 2e-05
+          }
+        },
+        {
+          "label": "screen-reflection-valid-black-128-1",
+          "channels": 4,
+          "max_absolute_error": 1.0730056292374002e-06,
+          "max_tolerance_fraction": 0.0014500061074458255,
+          "tolerance": {
+            "half_ulps": 0,
+            "absolute": 0.0005,
+            "relative": 2e-05
+          }
+        },
+        {
+          "label": "screen-reflection-valid-black-128-2",
+          "channels": 4,
+          "max_absolute_error": 0.0,
+          "max_tolerance_fraction": 0.0,
+          "tolerance": {
+            "half_ulps": 0,
+            "absolute": 0.0005,
+            "relative": 2e-05
+          }
+        },
+        {
+          "label": "screen-reflection-valid-fp16-maximum-64-0",
+          "channels": 4,
+          "max_absolute_error": 9.073046474128432e-07,
+          "max_tolerance_fraction": 0.001278321346888992,
+          "tolerance": {
+            "half_ulps": 0,
+            "absolute": 0.0005,
+            "relative": 2e-05
+          }
+        },
+        {
+          "label": "screen-reflection-valid-fp16-maximum-64-1",
+          "channels": 4,
+          "max_absolute_error": 1.0730056292374002e-06,
+          "max_tolerance_fraction": 0.0014500061074458255,
+          "tolerance": {
+            "half_ulps": 0,
+            "absolute": 0.0005,
+            "relative": 2e-05
+          }
+        },
+        {
+          "label": "screen-reflection-valid-fp16-maximum-64-2",
+          "channels": 4,
+          "max_absolute_error": 0.0,
+          "max_tolerance_fraction": 0.0,
+          "tolerance": {
+            "half_ulps": 0,
+            "absolute": 0.0005,
+            "relative": 2e-05
+          }
+        },
+        {
+          "label": "screen-reflection-valid-fp16-maximum-128-0",
+          "channels": 4,
+          "max_absolute_error": 9.073046474128432e-07,
+          "max_tolerance_fraction": 0.001278321346888992,
+          "tolerance": {
+            "half_ulps": 0,
+            "absolute": 0.0005,
+            "relative": 2e-05
+          }
+        },
+        {
+          "label": "screen-reflection-valid-fp16-maximum-128-1",
+          "channels": 4,
+          "max_absolute_error": 1.0730056292374002e-06,
+          "max_tolerance_fraction": 0.0014500061074458255,
+          "tolerance": {
+            "half_ulps": 0,
+            "absolute": 0.0005,
+            "relative": 2e-05
+          }
+        },
+        {
+          "label": "screen-reflection-valid-fp16-maximum-128-2",
+          "channels": 4,
+          "max_absolute_error": 0.0,
+          "max_tolerance_fraction": 0.0,
+          "tolerance": {
+            "half_ulps": 0,
+            "absolute": 0.0005,
+            "relative": 2e-05
+          }
+        }
+      ],
+      "scope": "Actual GLSL ray helper, frozen synthetic RGBA16F/R32F scene inputs and MRT diagnostic readback. CPU fixture geometry has independent analytic ray-plane truth; no Iris transforms/world."
+    },
+    "style": {
+      "configurations": 10,
+      "pixels_per_configuration": 8,
+      "changed_pixels": 32,
+      "cases": [
+        {
+          "case": "local-day",
+          "hits": 8,
+          "changed_pixels": 8
+        },
+        {
+          "case": "cave",
+          "hits": 8,
+          "changed_pixels": 8
+        },
+        {
+          "case": "sky-style-off",
+          "hits": 8,
+          "changed_pixels": 8
+        },
+        {
+          "case": "sky-blend-zero",
+          "hits": 8,
+          "changed_pixels": 8
+        },
+        {
+          "case": "scene-miss",
+          "hits": 0,
+          "changed_pixels": 0
+        },
+        {
+          "case": "nonwater",
+          "hits": 0,
+          "changed_pixels": 0
+        },
+        {
+          "case": "underwater",
+          "hits": 0,
+          "changed_pixels": 0
+        },
+        {
+          "case": "debug",
+          "hits": 0,
+          "changed_pixels": 0
+        },
+        {
+          "case": "legacy",
+          "hits": 0,
+          "changed_pixels": 0
+        },
+        {
+          "case": "water-off",
+          "hits": 0,
+          "changed_pixels": 0
+        }
+      ],
+      "comparisons": [
+        {
+          "label": "water-style-local-day",
+          "channels": 32,
+          "max_absolute_error": 1.628718560020559e-08,
+          "max_tolerance_fraction": 0.0004071796400051397,
+          "tolerance": {
+            "half_ulps": 0,
+            "absolute": 4e-05,
+            "relative": 0.0
+          }
+        },
+        {
+          "label": "water-style-cave",
+          "channels": 32,
+          "max_absolute_error": 1.628718560020559e-08,
+          "max_tolerance_fraction": 0.0004071796400051397,
+          "tolerance": {
+            "half_ulps": 0,
+            "absolute": 4e-05,
+            "relative": 0.0
+          }
+        },
+        {
+          "label": "water-style-sky-style-off",
+          "channels": 32,
+          "max_absolute_error": 1.628718560020559e-08,
+          "max_tolerance_fraction": 0.0004071796400051397,
+          "tolerance": {
+            "half_ulps": 0,
+            "absolute": 4e-05,
+            "relative": 0.0
+          }
+        },
+        {
+          "label": "water-style-sky-blend-zero",
+          "channels": 32,
+          "max_absolute_error": 1.628718560020559e-08,
+          "max_tolerance_fraction": 0.0004071796400051397,
+          "tolerance": {
+            "half_ulps": 0,
+            "absolute": 4e-05,
+            "relative": 0.0
+          }
+        },
+        {
+          "label": "water-style-scene-miss",
+          "channels": 32,
+          "max_absolute_error": 0.0,
+          "max_tolerance_fraction": 0.0,
+          "tolerance": {
+            "half_ulps": 0,
+            "absolute": 4e-05,
+            "relative": 0.0
+          }
+        },
+        {
+          "label": "water-style-scene-miss-exact-fallback",
+          "channels": 32,
+          "max_absolute_error": 0.0,
+          "max_tolerance_fraction": 0.0,
+          "tolerance": {
+            "half_ulps": 0,
+            "absolute": 0.0,
+            "relative": 0.0
+          }
+        },
+        {
+          "label": "water-style-nonwater",
+          "channels": 32,
+          "max_absolute_error": 0.0,
+          "max_tolerance_fraction": 0.0,
+          "tolerance": {
+            "half_ulps": 0,
+            "absolute": 4e-05,
+            "relative": 0.0
+          }
+        },
+        {
+          "label": "water-style-nonwater-exact-fallback",
+          "channels": 32,
+          "max_absolute_error": 0.0,
+          "max_tolerance_fraction": 0.0,
+          "tolerance": {
+            "half_ulps": 0,
+            "absolute": 0.0,
+            "relative": 0.0
+          }
+        },
+        {
+          "label": "water-style-underwater",
+          "channels": 32,
+          "max_absolute_error": 0.0,
+          "max_tolerance_fraction": 0.0,
+          "tolerance": {
+            "half_ulps": 0,
+            "absolute": 4e-05,
+            "relative": 0.0
+          }
+        },
+        {
+          "label": "water-style-underwater-exact-fallback",
+          "channels": 32,
+          "max_absolute_error": 0.0,
+          "max_tolerance_fraction": 0.0,
+          "tolerance": {
+            "half_ulps": 0,
+            "absolute": 0.0,
+            "relative": 0.0
+          }
+        },
+        {
+          "label": "water-style-debug",
+          "channels": 32,
+          "max_absolute_error": 0.0,
+          "max_tolerance_fraction": 0.0,
+          "tolerance": {
+            "half_ulps": 0,
+            "absolute": 4e-05,
+            "relative": 0.0
+          }
+        },
+        {
+          "label": "water-style-debug-exact-fallback",
+          "channels": 32,
+          "max_absolute_error": 0.0,
+          "max_tolerance_fraction": 0.0,
+          "tolerance": {
+            "half_ulps": 0,
+            "absolute": 0.0,
+            "relative": 0.0
+          }
+        },
+        {
+          "label": "water-style-legacy",
+          "channels": 32,
+          "max_absolute_error": 0.0,
+          "max_tolerance_fraction": 0.0,
+          "tolerance": {
+            "half_ulps": 0,
+            "absolute": 4e-05,
+            "relative": 0.0
+          }
+        },
+        {
+          "label": "water-style-legacy-exact-fallback",
+          "channels": 32,
+          "max_absolute_error": 0.0,
+          "max_tolerance_fraction": 0.0,
+          "tolerance": {
+            "half_ulps": 0,
+            "absolute": 0.0,
+            "relative": 0.0
+          }
+        },
+        {
+          "label": "water-style-water-off",
+          "channels": 32,
+          "max_absolute_error": 0.0,
+          "max_tolerance_fraction": 0.0,
+          "tolerance": {
+            "half_ulps": 0,
+            "absolute": 4e-05,
+            "relative": 0.0
+          }
+        },
+        {
+          "label": "water-style-water-off-exact-fallback",
+          "channels": 32,
+          "max_absolute_error": 0.0,
+          "max_tolerance_fraction": 0.0,
+          "tolerance": {
+            "half_ulps": 0,
+            "absolute": 0.0,
+            "relative": 0.0
+          }
+        }
+      ],
+      "actual_fragment_regression": {
+        "configurations": 4,
+        "pixels_per_configuration": 120,
+        "changed_detailed_pixels": 48,
+        "comparisons": [
+          {
+            "label": "water-fragment-original-exact-W1",
+            "channels": 480,
+            "max_absolute_error": 0.0,
+            "max_tolerance_fraction": 0.0,
+            "tolerance": {
+              "half_ulps": 0,
+              "absolute": 0.0,
+              "relative": 0.0
+            }
+          },
+          {
+            "label": "water-fragment-disabled-exact-W1",
+            "channels": 480,
+            "max_absolute_error": 0.0,
+            "max_tolerance_fraction": 0.0,
+            "tolerance": {
+              "half_ulps": 0,
+              "absolute": 0.0,
+              "relative": 0.0
+            }
+          },
+          {
+            "label": "water-fragment-zero-exact-W1",
+            "channels": 480,
+            "max_absolute_error": 0.0,
+            "max_tolerance_fraction": 0.0,
+            "tolerance": {
+              "half_ulps": 0,
+              "absolute": 0.0,
+              "relative": 0.0
+            }
+          }
+        ],
+        "scope": "Actual pack fragment with synthetic water vertex/material/atlas inputs; original, off and zero exact against W1."
+      },
+      "scope": "Actual water-style helper on synthetic surface inputs: Fresnel-weighted replacement, cave/sky controls, misses, gates and exact source alpha. Actual fragment regressions use SSR off."
+    },
+    "stability": {
+      "footprint": {
+        "cases": [
+          {
+            "scene": "flat-x",
+            "comparison": {
+              "label": "M2 footprint flat-x",
+              "channels": 256,
+              "max_absolute_error": 1.2389761868902838e-05,
+              "max_tolerance_fraction": 0.07931743753803021,
+              "tolerance": {
+                "half_ulps": 0,
+                "absolute": 7e-05,
+                "relative": 2e-05
+              }
+            },
+            "nearest_rms_error": 2.0322458156668732,
+            "nearest_max_frame_step": 8.0,
+            "filtered_rms_error": 7.124896401360042e-06,
+            "filtered_max_frame_step": 0.7051849365234375
+          },
+          {
+            "scene": "flat-y",
+            "comparison": {
+              "label": "M2 footprint flat-y",
+              "channels": 256,
+              "max_absolute_error": 2.22497845676628e-05,
+              "max_tolerance_fraction": 0.17697384245490042,
+              "tolerance": {
+                "half_ulps": 0,
+                "absolute": 7e-05,
+                "relative": 2e-05
+              }
+            },
+            "nearest_rms_error": 2.0322458156668732,
+            "nearest_max_frame_step": 8.0,
+            "filtered_rms_error": 1.0343749591385398e-05,
+            "filtered_max_frame_step": 0.7051849365234375
+          },
+          {
+            "scene": "flat-corner",
+            "comparison": {
+              "label": "M2 footprint flat-corner",
+              "channels": 256,
+              "max_absolute_error": 1.2809285330817044e-05,
+              "max_tolerance_fraction": 0.1648295934456122,
+              "tolerance": {
+                "half_ulps": 0,
+                "absolute": 7e-05,
+                "relative": 2e-05
+              }
+            },
+            "nearest_rms_error": 1.3206627124288774,
+            "nearest_max_frame_step": 0.0,
+            "filtered_rms_error": 5.2541062351039115e-06,
+            "filtered_max_frame_step": 0.3150753378868103,
+            "nearest_lost_subpixel_detail": true
+          },
+          {
+            "scene": "flat-slanted",
+            "comparison": {
+              "label": "M2 footprint flat-slanted",
+              "channels": 256,
+              "max_absolute_error": 1.2389761868902838e-05,
+              "max_tolerance_fraction": 0.07931743753803021,
+              "tolerance": {
+                "half_ulps": 0,
+                "absolute": 7e-05,
+                "relative": 2e-05
+              }
+            },
+            "nearest_rms_error": 2.0322458156668732,
+            "nearest_max_frame_step": 8.0,
+            "filtered_rms_error": 7.124896401360042e-06,
+            "filtered_max_frame_step": 0.7051849365234375
+          },
+          {
+            "scene": "depth-step",
+            "comparison": {
+              "label": "M2 footprint depth-step",
+              "channels": 256,
+              "max_absolute_error": 0.0,
+              "max_tolerance_fraction": 0.0,
+              "tolerance": {
+                "half_ulps": 0,
+                "absolute": 7e-05,
+                "relative": 2e-05
+              }
+            }
+          },
+          {
+            "scene": "crease",
+            "comparison": {
+              "label": "M2 footprint crease",
+              "channels": 256,
+              "max_absolute_error": 0.0,
+              "max_tolerance_fraction": 0.0,
+              "tolerance": {
+                "half_ulps": 0,
+                "absolute": 7e-05,
+                "relative": 2e-05
+              }
+            }
+          },
+          {
+            "scene": "constant",
+            "comparison": {
+              "label": "M2 footprint constant",
+              "channels": 256,
+              "max_absolute_error": 0.0,
+              "max_tolerance_fraction": 0.0,
+              "tolerance": {
+                "half_ulps": 0,
+                "absolute": 7e-05,
+                "relative": 2e-05
+              }
+            }
+          },
+          {
+            "scene": "invalid-neighbor",
+            "comparison": {
+              "label": "M2 footprint invalid-neighbor",
+              "channels": 256,
+              "max_absolute_error": 0.0,
+              "max_tolerance_fraction": 0.0,
+              "tolerance": {
+                "half_ulps": 0,
+                "absolute": 7e-05,
+                "relative": 2e-05
+              }
+            }
+          }
+        ],
+        "frames_per_case": 64,
+        "reference": "Independent unit-pixel box integral of a moving step/corner; depth steps and normal creases remain unfiltered"
+      },
+      "classifications": [
+        {
+          "scene": "unknown-occluder",
+          "outcome": 2,
+          "queries": 1
+        },
+        {
+          "scene": "diagonal-unknown-pixel",
+          "outcome": 2,
+          "queries": 1
+        },
+        {
+          "scene": "unknown-sky-gap",
+          "outcome": 1,
+          "queries": 1
+        },
+        {
+          "scene": "diagonal-sky-pixel",
+          "outcome": 1,
+          "queries": 1
+        },
+        {
+          "scene": "invalid-alpha",
+          "outcome": 3,
+          "queries": 1
+        },
+        {
+          "scene": "invalid-depth",
+          "outcome": 3,
+          "queries": 1
+        },
+        {
+          "scene": "valid-black",
+          "outcome": 1,
+          "queries": 1
+        },
+        {
+          "scene": "observed-sky-still-unresolved",
+          "outcome": 0,
+          "queries": 1
+        }
+      ],
+      "cave_fallback": {
+        "cases": [
+          {
+            "kind": "unknown",
+            "known_opaque_pixels": 1447,
+            "max_sky_leak_error": 0.0,
+            "visible_roof_pixels": 2176
+          },
+          {
+            "kind": "contaminated",
+            "known_opaque_pixels": 154,
+            "max_sky_leak_error": 0.0,
+            "visible_roof_pixels": 2176
+          },
+          {
+            "kind": "open",
+            "known_opaque_pixels": 0,
+            "max_sky_leak_error": 0.0,
+            "visible_roof_pixels": 2176
+          }
+        ],
+        "paired_opaque_vs_unresolved_pixels": 1374,
+        "max_removed_false_sky_change": 0.008400626480579376,
+        "scope": "Actual composite, analytical horizontal roof above the camera. Local sky access64/255 in both cases; unresolved exits are not proof of open sky."
+      },
+      "slope_variance": {
+        "scope": "Exact fixed-affine-footprint tile/phase mean; not instantaneous local variance or implemented roughness.",
+        "modes": 6,
+        "quadrature_grid": [
+          37,
+          41
+        ],
+        "cases": [
+          {
+            "dx": [
+              0.25,
+              0
+            ],
+            "dy": [
+              0,
+              0.25
+            ],
+            "strength": 0.3,
+            "analytic": 5.028501837945638e-06,
+            "quadrature": 5.028501837945675e-06,
+            "error": 3.7269449679189215e-20
+          },
+          {
+            "dx": [
+              0.25,
+              0
+            ],
+            "dy": [
+              0,
+              0.25
+            ],
+            "strength": 1.0,
+            "analytic": 5.587224264384042e-05,
+            "quadrature": 5.5872242643840794e-05,
+            "error": 3.7269449679189215e-19
+          },
+          {
+            "dx": [
+              1,
+              0.3
+            ],
+            "dy": [
+              -0.2,
+              0.5
+            ],
+            "strength": 0.3,
+            "analytic": 3.097267034091491e-05,
+            "quadrature": 3.097267034091506e-05,
+            "error": 1.4907779871675686e-19
+          },
+          {
+            "dx": [
+              1,
+              0.3
+            ],
+            "dy": [
+              -0.2,
+              0.5
+            ],
+            "strength": 1.0,
+            "analytic": 0.00034414078156572126,
+            "quadrature": 0.0003441407815657226,
+            "error": 1.3552527156068805e-18
+          },
+          {
+            "dx": [
+              8,
+              0
+            ],
+            "dy": [
+              0,
+              8
+            ],
+            "strength": 0.3,
+            "analytic": 0.00011791482153705439,
+            "quadrature": 0.00011791482153705427,
+            "error": 1.2197274440461925e-19
+          },
+          {
+            "dx": [
+              8,
+              0
+            ],
+            "dy": [
+              0,
+              8
+            ],
+            "strength": 1.0,
+            "analytic": 0.0013101646837450488,
+            "quadrature": 0.00131016468374505,
+            "error": 1.0842021724855044e-18
+          }
+        ],
+        "full_unresolved_variance_at_strength1": 0.0013101646837450488,
+        "max_absolute_error": 1.3552527156068805e-18
+      }
+    },
+    "bounds": {
+      "scenes": 29,
+      "rays": 272,
+      "hits": 214,
+      "verified_early_exits": 18,
+      "odd_viewport": [
+        17,
+        11
+      ],
+      "checked_tile_shapes": [
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    "radiance": {
+      "changed_scene_reflection_pixels": 993,
+      "invalid_hit_share_exact_fallbacks": [
+        "early-overlay",
+        "nonfinite-share",
+        "excess-share"
+      ],
+      "input": "W3 authored plane/AABB snapshot. Actual M1 composite traces visible opaque targets; invalid direct-share at hit rejects contaminated reflections."
+    },
+    "reflected_fog": {
+      "samples": 130,
+      "comparisons": [
+        {
+          "label": "reflected air path 0",
+          "channels": 260,
+          "max_absolute_error": 0.0,
+          "max_tolerance_fraction": 0.0,
+          "tolerance": {
+            "half_ulps": 0,
+            "absolute": 3e-07,
+            "relative": 3e-06
+          }
+        },
+        {
+          "label": "reflected air path 1",
+          "channels": 260,
+          "max_absolute_error": 4.000499564948967e-08,
+          "max_tolerance_fraction": 0.03196109172896565,
+          "tolerance": {
+            "half_ulps": 0,
+            "absolute": 3e-07,
+            "relative": 3e-06
+          }
+        }
+      ],
+      "scope": "Actual reflected-segment helper, constant-height air path. Independent exponential fog reference; camera exemption deliberately 64 m."
+    },
+    "underwater": {
+      "scattering": {
+        "valid_cases": 72,
+        "invalid_cases": 6,
+        "critical_degrees": 48.60662639169028,
+        "comparisons": [
+          {
+            "label": "Independent angle-space interface 0",
+            "channels": 312,
+            "max_absolute_error": 4.280932347177496e-06,
+            "max_tolerance_fraction": 0.42734355195157525,
+            "tolerance": {
+              "half_ulps": 0,
+              "absolute": 1e-05,
+              "relative": 1e-06
+            }
+          },
+          {
+            "label": "Independent angle-space interface 1",
+            "channels": 312,
+            "max_absolute_error": 7.170626181718376e-08,
+            "max_tolerance_fraction": 0.006697071700375567,
+            "tolerance": {
+              "half_ulps": 0,
+              "absolute": 1e-05,
+              "relative": 1e-06
+            }
+          },
+          {
+            "label": "Critical-angle conditioned Fresnel",
+            "max_absolute_error": 2.3845931388488673e-05,
+            "maximum_bound": 0.00018097181803772088,
+            "normalized_cosine_uncertainty": 4.76837158203125e-07
+          }
+        ],
+        "reference": "Angle-space Snell invariant, independent exact polarization Fresnel and radiance index ratio"
+      },
+      "producer": {
+        "cases": [
+          {
+            "case": "exit-reversed",
+            "covered": 2112,
+            "color": {
+              "label": "Exit metadata color0 exit-reversed",
+              "channels": 12288,
+              "max_absolute_error": 0.0,
+              "max_tolerance_fraction": 0.0,
+              "tolerance": {
+                "half_ulps": 0,
+                "absolute": 0.0,
+                "relative": 0.0
+              }
+            }
+          },
+          {
+            "case": "exit-up",
+            "covered": 2112,
+            "color": {
+              "label": "Exit metadata color0 exit-up",
+              "channels": 12288,
+              "max_absolute_error": 0.0,
+              "max_tolerance_fraction": 0.0,
+              "tolerance": {
+                "half_ulps": 0,
+                "absolute": 0.0,
+                "relative": 0.0
+              }
+            }
+          },
+          {
+            "case": "real-bottom",
+            "covered": 2112,
+            "color": {
+              "label": "Exit metadata color0 real-bottom",
+              "channels": 12288,
+              "max_absolute_error": 0.0,
+              "max_tolerance_fraction": 0.0,
+              "tolerance": {
+                "half_ulps": 0,
+                "absolute": 0.0,
+                "relative": 0.0
+              }
+            }
+          },
+          {
+            "case": "glass",
+            "covered": 2112,
+            "color": {
+              "label": "Exit metadata color0 glass",
+              "channels": 12288,
+              "max_absolute_error": 0.0,
+              "max_tolerance_fraction": 0.0,
+              "tolerance": {
+                "half_ulps": 0,
+                "absolute": 0.0,
+                "relative": 0.0
+              }
+            }
+          },
+          {
+            "case": "side",
+            "covered": 2112,
+            "color": {
+              "label": "Exit metadata color0 side",
+              "channels": 12288,
+              "max_absolute_error": 0.0,
+              "max_tolerance_fraction": 0.0,
+              "tolerance": {
+                "half_ulps": 0,
+                "absolute": 0.0,
+                "relative": 0.0
+              }
+            }
+          },
+          {
+            "case": "above",
+            "covered": 2112,
+            "color": {
+              "label": "Exit metadata color0 above",
+              "channels": 12288,
+              "max_absolute_error": 0.0,
+              "max_tolerance_fraction": 0.0,
+              "tolerance": {
+                "half_ulps": 0,
+                "absolute": 0.0,
+                "relative": 0.0
+              }
+            }
+          },
+          {
+            "case": "lava",
+            "covered": 2112,
+            "color": {
+              "label": "Exit metadata color0 lava",
+              "channels": 12288,
+              "max_absolute_error": 0.0,
+              "max_tolerance_fraction": 0.0,
+              "tolerance": {
+                "half_ulps": 0,
+                "absolute": 0.0,
+                "relative": 0.0
+              }
+            }
+          },
+          {
+            "case": "blind",
+            "covered": 2112,
+            "color": {
+              "label": "Exit metadata color0 blind",
+              "channels": 12288,
+              "max_absolute_error": 0.0,
+              "max_tolerance_fraction": 0.0,
+              "tolerance": {
+                "half_ulps": 0,
+                "absolute": 0.0,
+                "relative": 0.0
+              }
+            }
+          },
+          {
+            "case": "unknown-blend",
+            "covered": 2112,
+            "color": {
+              "label": "Exit metadata color0 unknown-blend",
+              "channels": 12288,
+              "max_absolute_error": 0.0,
+              "max_tolerance_fraction": 0.0,
+              "tolerance": {
+                "half_ulps": 0,
+                "absolute": 0.0,
+                "relative": 0.0
+              }
+            }
+          }
+        ],
+        "spectral_exit_normals": 0
+      },
+      "composite": {
+        "changed_pixels": 1702,
+        "tir_pixels": 694,
+        "transmission_pixels": 1008,
+        "controls": [
+          {
+            "label": "M3B fallback missing-exit",
+            "channels": 24576,
+            "max_absolute_error": 0.0,
+            "max_tolerance_fraction": 0.0,
+            "tolerance": {
+              "half_ulps": 0,
+              "absolute": 0.0,
+              "relative": 0.0
+            }
+          },
+          {
+            "label": "M3B fallback double-water",
+            "channels": 24576,
+            "max_absolute_error": 0.0,
+            "max_tolerance_fraction": 0.0,
+            "tolerance": {
+              "half_ulps": 0,
+              "absolute": 0.0,
+              "relative": 0.0
+            }
+          },
+          {
+            "label": "M3B fallback overlay",
+            "channels": 24576,
+            "max_absolute_error": 0.0,
+            "max_tolerance_fraction": 0.0,
+            "tolerance": {
+              "half_ulps": 0,
+              "absolute": 0.0,
+              "relative": 0.0
+            }
+          },
+          {
+            "label": "M3B fallback wrong-front",
+            "channels": 24576,
+            "max_absolute_error": 0.0,
+            "max_tolerance_fraction": 0.0,
+            "tolerance": {
+              "half_ulps": 0,
+              "absolute": 0.0,
+              "relative": 0.0
+            }
+          },
+          {
+            "label": "M3B fallback invalid-normal",
+            "channels": 24576,
+            "max_absolute_error": 0.0,
+            "max_tolerance_fraction": 0.0,
+            "tolerance": {
+              "half_ulps": 0,
+              "absolute": 0.0,
+              "relative": 0.0
+            }
+          },
+          {
+            "label": "M3B fallback above-water",
+            "channels": 24576,
+            "max_absolute_error": 0.0,
+            "max_tolerance_fraction": 0.0,
+            "tolerance": {
+              "half_ulps": 0,
+              "absolute": 0.0,
+              "relative": 0.0
+            }
+          },
+          {
+            "label": "M3B fallback lava",
+            "channels": 24576,
+            "max_absolute_error": 0.0,
+            "max_tolerance_fraction": 0.0,
+            "tolerance": {
+              "half_ulps": 0,
+              "absolute": 0.0,
+              "relative": 0.0
+            }
+          },
+          {
+            "label": "M3B fallback blindness",
+            "channels": 24576,
+            "max_absolute_error": 0.0,
+            "max_tolerance_fraction": 0.0,
+            "tolerance": {
+              "half_ulps": 0,
+              "absolute": 0.0,
+              "relative": 0.0
+            }
+          },
+          {
+            "label": "M3B fallback ceiling",
+            "channels": 24576,
+            "max_absolute_error": 0.0,
+            "max_tolerance_fraction": 0.0,
+            "tolerance": {
+              "half_ulps": 0,
+              "absolute": 0.0,
+              "relative": 0.0
+            }
+          },
+          {
+            "label": "M3B fallback no-screen-rays",
+            "channels": 24576,
+            "max_absolute_error": 0.0,
+            "max_tolerance_fraction": 0.0,
+            "tolerance": {
+              "half_ulps": 0,
+              "absolute": 0.0,
+              "relative": 0.0
+            }
+          }
+        ],
+        "alpha_exact": true,
+        "no_exit_exact": true,
+        "tir_strength_checks": [
+          {
+            "strength": 0.35,
+            "exact_tir_pixels": 2694
+          },
+          {
+            "strength": 0.2,
+            "exact_tir_pixels": 2694
+          },
+          {
+            "strength": 0.75,
+            "exact_tir_pixels": 2694
+          },
+          {
+            "strength": 0.0,
+            "exact_tir_pixels": 2694
+          }
+        ]
+      },
+      "boundary": {
+        "samples": [
+          {
+            "eye_y": -0.2,
+            "visible_exit_pixels": 1636,
+            "changed_pixels": 914
+          },
+          {
+            "eye_y": -0.05,
+            "visible_exit_pixels": 1536,
+            "changed_pixels": 880
+          },
+          {
+            "eye_y": -0.01,
+            "visible_exit_pixels": 320,
+            "changed_pixels": 0
+          },
+          {
+            "eye_y": -0.001,
+            "visible_exit_pixels": 0,
+            "changed_pixels": 0
+          },
+          {
+            "eye_y": 0.0,
+            "visible_exit_pixels": 0,
+            "changed_pixels": 0
+          },
+          {
+            "eye_y": 0.001,
+            "visible_exit_pixels": 0,
+            "changed_pixels": 0
+          },
+          {
+            "eye_y": 0.05,
+            "visible_exit_pixels": 0,
+            "changed_pixels": 0
+          },
+          {
+            "eye_y": 0.2,
+            "visible_exit_pixels": 0,
+            "changed_pixels": 0
+          }
+        ],
+        "scope": "Actual finite raster exits only. Near-clipped pixels deliberately retain native rendering; no inferred closure."
+      }
+    }
+  }
+}

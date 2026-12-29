@@ -283,8 +283,11 @@ def compute_comparison(location, binary, environment):
         out.mkdir()
         paths=[location/p/filename for p in COMPUTE]
         args=list(map(str,[binary,"--run",*paths,out,"0","17"]))
-        run=subprocess.run(args,env=environment,capture_output=True,text=True,encoding="utf8",timeout=100,check=True)
-        driver=json.loads(run.stdout)
+        if callable(binary):
+            driver=binary(*args[1:])
+        else:
+            run=subprocess.run(args,env=environment,capture_output=True,text=True,encoding="utf8",timeout=100,check=True)
+            driver=json.loads(run.stdout)
         require(driver["ok"] and driver["frames"]==2,"Two native ocean frames required")
         fields[label]=out
     maxima={}
@@ -466,10 +469,12 @@ SSR_RESOLVE = {"ultra-resolve", "aurora-resolve", "no-images-aurora-resolve",
 SSR_FILTER_ONLY = {"coastal-resolve", "ssr-off"}
 
 
-def compare_ssr(reference, candidate):
+def compare_ssr(reference, candidate, cache=False):
     old = {item["case"]: item["output_sha256"] for item in reference["linked"]}
     new = {item["case"]: item["output_sha256"] for item in candidate["linked"]}
-    active = SSR_CAPTURE | SSR_RESOLVE | SSR_FILTER_ONLY
+    active = SSR_CAPTURE | SSR_RESOLVE
+    if not cache:
+        active = active | SSR_FILTER_ONLY
     require(len(new) == 27 and new.keys() == old.keys() and active <= new.keys(),
             "SSR matrix incomplete")
     for label, hashes in old.items():
@@ -530,7 +535,7 @@ def validate_tree(location,tree,runner,cp,compiler,binary,footprint=False,worker
     matrix = shore_cases if shore else footprint_cases if footprint else cases
     if shore == "clock":
         matrix = clock_cases
-    if current == "ssr":
+    if current in ("ssr", "cache"):
         matrix = ssr_cases
     elif current:
         matrix = slope_cases if current == "slope" else current_cases
@@ -559,11 +564,16 @@ def validate_tree(location,tree,runner,cp,compiler,binary,footprint=False,worker
             native_pairs.append(" ".join(map(quote, (label,*outputs))))
         record = dict(case=label, entry=program, patch=kind,
                       output_sha256={out.suffix[1:]: sha256(out.read_bytes()).hexdigest() for out in outputs})
-        if current == "ssr" and not compute:
+        if current in ("ssr", "cache") and not compute:
             code = outputs[-1].read_text(encoding="utf8")
             candidate = location.name == "candidate"
-            reach = candidate and label in SSR_CAPTURE | SSR_RESOLVE
-            fade = candidate and label in SSR_RESOLVE
+            improved = candidate or current == "cache"
+            reach = improved and label in SSR_CAPTURE | SSR_RESOLVE
+            fade = improved and label in SSR_RESOLVE
+            if current == "cache":
+                reuse = candidate and reach
+                require(("haveSegmentEnd" in code) == reuse, "Wrong endpoint reuse: "+label)
+                record["endpoint_reuse"] = reuse
             require(("travelCells" in code) == reach and ("sceneFacing" in code) == fade
                     and ("waterReflectionSample" in code) == (label in SSR_RESOLVE | SSR_FILTER_ONLY),
                     "Wrong SSR path after Iris patch: "+label)
@@ -683,7 +693,8 @@ def compare_impact_fronts(reference, candidate):
     }
 
 
-def main():
+def main(runner_type=Runner, compute_driver=None):
+    """Allow the same native graphics and compute tests to run in-process."""
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--iris-jar",required=True,type=Path)
     parser.add_argument("--report",required=True,type=Path)
@@ -693,6 +704,8 @@ def main():
     parser.add_argument("--link-workers", type=int, choices=(1, 2, 3), default=1,
                         help="Maximum parallel native link batches (each uses a separate context)")
     focus = parser.add_mutually_exclusive_group()
+    focus.add_argument("--water-cache", dest="water_current", action="store_const", const="cache",
+                       help="Check shared traversal endpoints against the pixel-reach revision")
     focus.add_argument("--water-ssr", dest="water_current", action="store_const", const="ssr",
                        help="Check pixel reach, reconstruction and grazing coverage against the slope revision")
     focus.add_argument("--water-slope", dest="water_current", action="store_const", const="slope",
@@ -726,10 +739,14 @@ def main():
         work=Path(tmp)
         cp,iris=prepare_java(work,args.iris_jar)
         baseline,tree=archived_tree(work,args.reference)
-        runner=Runner(work,args.cxx)
-        binary=work/"ocean.exe"
-        checked([args.cxx,"-std=c++17","-O2","-static",ROOT/"tools/gpu_fft_dynamics_harness.cpp",
-                 "-lopengl32","-lgdi32","-luser32","-o",binary],work)
+        runner=runner_type(work,args.cxx)
+        binary=compute_driver
+        if binary is None:
+            binary=work/"ocean.exe"
+            checked([args.cxx,"-std=c++17","-O2","-static",ROOT/"tools/gpu_fft_dynamics_harness.cpp",
+                     "-lopengl32","-lgdi32","-luser32","-o",binary],work)
+        else:
+            require(callable(binary) and args.link_workers == 1, "In-process drivers use a single worker")
         info=dict(ok=True,shader_sha256=before,reference_commit=baseline,iris=iris,
                   reference=validate_tree(work/"previous",tree,runner,cp,args.compiler,binary,args.fft_footprint,args.link_workers,args.shore,args.water_current),
                   candidate=validate_tree(work/"candidate",candidate,runner,cp,args.compiler,binary,args.fft_footprint,args.link_workers,args.shore,args.water_current),
@@ -739,6 +756,7 @@ def main():
                         "and a default uninitialized IrisConfig (no config disk I/O). glslang link and native "
                         "driver link for each pair; two persistent compute frames compared before/after patching. "
                         "Game scheduling, buffer binding and world visuals require an actual Iris runtime.")
+        info["harness"] = runner.build
     old = {row["case"]: row for row in info["reference"]["linked"]}
     new = {row["case"]: row for row in info["candidate"]["linked"]}
     require(len(old) == len(info["reference"]["linked"]) and len(new) == len(info["candidate"]["linked"]),
@@ -749,8 +767,9 @@ def main():
     info["candidate_only_cases"] = sorted(new.keys() - old.keys())
     if args.shore:
         info["changed_shore_fragments"] = compare_shore(info["reference"], info["candidate"], args.shore)
-    if args.water_current == "ssr":
-        info["changed_ssr_fragments"] = compare_ssr(info["reference"], info["candidate"])
+    if args.water_current in ("ssr", "cache"):
+        info["changed_ssr_fragments"] = compare_ssr(info["reference"], info["candidate"],
+                                                    args.water_current == "cache")
     elif args.water_current:
         info["changed_current_fragments"] = compare_current(info["reference"], info["candidate"], args.water_current=="slope")
     if args.fft_footprint:

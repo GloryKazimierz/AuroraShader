@@ -1,0 +1,143 @@
+"""Use the repository's OpenGL harness in one Windows process with MSVC.
+
+Run from an x64 Visual Studio Developer shell. Supply a Khronos header root
+with GL/glext.h, GL/wglext.h and KHR/khrplatform.h, followed by a suite name
+and its usual arguments. The ordinary standalone tools still use MinGW.
+"""
+import argparse
+import ctypes as ct
+from hashlib import sha256
+import json
+import os
+from pathlib import Path
+import shutil
+import subprocess
+import sys
+import tempfile
+
+import benchmark_water_ray_budget as ray_cost
+import benchmark_water_reflection_resolve as resolve_cost
+import validate_gpu as gpu
+import validate_gpu_water_reflection_matrix as matrix
+import validate_gpu_water_trace_cache as cache
+import validate_gpu_water_trace_edges as edges
+import validate_iris_water_patch as iris
+
+
+# gpu_fft_dynamics_harness.cpp already includes the graphics harness. Only
+# rename the compute entry point, keeping both render implementations intact.
+BRIDGE = r"""
+extern "C" __declspec(dllexport) const char* invokeTest(int argc, char** argv) {
+    static std::string payload;
+    std::ostringstream output;
+    auto prevOut = std::cout.rdbuf(output.rdbuf());
+    auto prevErr = std::cerr.rdbuf(output.rdbuf());
+    try {
+        if (argc>1 && std::string(argv[1])=="--run") auroraComputeHarnessMain(argc,argv);
+        else auroraGraphicsHarnessMain(argc,argv);
+    } catch (...) { output << "Unexpected native exception"; }
+    std::cout.rdbuf(prevOut);
+    std::cerr.rdbuf(prevErr);
+    payload = output.str();
+    return payload.c_str();
+}
+"""
+
+
+def build(root, cl, headers):
+    # Copy only the extension declarations. MSVC supplies its own CRT and SDK.
+    includes = root/"headers"
+    for name in ("GL/glext.h", "GL/wglext.h", "KHR/khrplatform.h"):
+        (includes/name).parent.mkdir(exist_ok=True, parents=True)
+        shutil.copyfile(headers/name, includes/name)
+    sources = gpu.ROOT/"tools"
+    source = (sources/"gpu_fft_dynamics_harness.cpp").read_text("utf8")
+    entry = "int main(int argc,char** argv)"
+    gpu.require(source.count(entry)==1, "Compute harness entry changed")
+    unit = root/"native_bench.cpp"
+    unit.write_text(source.replace(entry,entry.replace("main","auroraComputeHarnessMain"))+BRIDGE,
+                    encoding="utf8", newline="\n")
+    binary = root/"native_bench.dll"
+    flags = ["/nologo","/std:c++17","/EHsc","/O2","/MT","/utf-8","/LD"]
+    subprocess.run([cl,*flags,"/I"+str(includes),"/I"+str(sources),str(unit),
+                    "/Fo"+str(unit.with_suffix(".obj")),"/Fe"+str(binary),"/link",
+                    "opengl32.lib","gdi32.lib","user32.lib"], cwd=root,
+                   env=dict(os.environ, TMP=str(root), TEMP=str(root)), check=True, timeout=120)
+    return binary
+
+
+def run(library, suite):
+    # One call at a time. The ABI returns a borrowed JSON string copied by ctypes.
+    entry = library.invokeTest
+    entry.argtypes = [ct.c_int,ct.POINTER(ct.c_char_p)]
+    entry.restype = ct.c_char_p
+
+    def invoke(*args):
+        argv = [b"aurora"]+[str(arg).encode("utf8") for arg in args]
+        data = (ct.c_char_p*(len(argv)+1))(*argv,None)
+        result = json.loads(entry(len(argv),data))
+        gpu.require(result["ok"],str(result))
+        return result
+
+    class Local:
+        def __init__(self,scratch,cxx):
+            self.scratch = scratch
+            self.sequence = 0
+            self.gl = self.last_manifest = self.last_output = None
+            self.environment = dict(os.environ, TMP=str(scratch), TEMP=str(scratch))
+            self.build = dict(compiler="MSVC",mode="in-process",
+                              source_sha256=sha256((gpu.ROOT/"tools/gpu_harness.cpp").read_bytes()).hexdigest())
+
+        def call(self,*args):
+            result = invoke(*args)
+            gpu.require(isinstance(result["gl"],dict), "Invalid GPU identity")
+            if self.gl is None:
+                self.gl = result["gl"]
+            gpu.require(result["gl"]==self.gl,"Driver changed")
+            return result
+
+        def __enter__(self):
+            return self
+
+        def __exit__(self,*args):
+            pass
+
+    class Draw(Local,gpu.Runner):
+        pass
+
+    class Timer(Local,ray_cost.CaptureTimer):
+        pass
+
+    if suite == "iris":
+        iris.main(runner_type=Draw,compute_driver=invoke)
+    elif suite in ("rays","edges","matrix"):
+        {"rays":cache,"edges":edges,"matrix":matrix}[suite].main(sequence=Draw)
+    elif suite in ("resolve","cost"):
+        {"resolve":resolve_cost,"cost":ray_cost}[suite].main(timer=Timer)
+    else:
+        print(json.dumps(invoke("--probe"),indent=2))
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("headers",type=Path)
+    parser.add_argument("suite",choices=("probe","rays","edges","matrix","iris","resolve","cost"))
+    parser.add_argument("options",nargs=argparse.REMAINDER)
+    args = parser.parse_args()
+    cl = shutil.which("cl.exe")
+    gpu.require(os.name=="nt" and cl and ct.sizeof(ct.c_void_p)==8, "Need x64 MSVC and Python")
+    sys.argv = [args.suite,*args.options,"--cxx",cl]
+    with tempfile.TemporaryDirectory(dir=gpu.ROOT.parent,prefix="aurora-msvc-") as tmp:
+        library = ct.CDLL(str(build(Path(tmp),cl,args.headers.resolve(strict=True))))
+        try:
+            run(library,args.suite)
+        finally:
+            # Unload our own temporary DLL before Windows removes its directory.
+            release = ct.WinDLL("kernel32").FreeLibrary
+            release.argtypes = [ct.c_void_p]
+            release.restype = ct.c_int
+            gpu.require(release(library._handle), "Native test library still open")
+
+
+if __name__ == "__main__":
+    main()
