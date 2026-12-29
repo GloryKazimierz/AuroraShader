@@ -5,7 +5,7 @@
 #include "/lib/water_impact_ripple.glsl"
 #endif
 #ifdef AURORA_WATER_IMPACT_TEMPORAL_ACTIVE
-// Per-fragment evidence survives zero crossings of the travelling sine.
+// Use geometric evidence across all phases of the ripples and the aerated seam.
 bool waterHasMovingImpact = false;
 #endif
 
@@ -136,6 +136,10 @@ float waterImpactCoverage(vec3 viewPoint, vec3 playerPoint, ivec2 size,
 #ifdef AURORA_WATER_IMPACT_RIPPLES_ACTIVE
         // The geometric disturbance reaches farther than the illuminated, aerated strip.
         if (!foamLit || across >= 0.36) continue;
+#endif
+#ifdef AURORA_WATER_IMPACT_TEMPORAL_ACTIVE
+        // Foam moves even in the calm first 2.5 cm and with optical ripples off.
+        waterHasMovingImpact = true;
 #endif
         // A dense aerated seam opens into travelling, broken bands. Integer
         // cycles per 128-block tile keep the variation continuous at wrap.

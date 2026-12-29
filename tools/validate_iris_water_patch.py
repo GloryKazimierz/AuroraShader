@@ -276,6 +276,60 @@ def cases(tree):
                 yield name,entry,"COMPOSITE_AND_FINAL","graphics",settings
 
 
+# (foam mode, impact foam, ripples, temporal filter, wave speed).
+# Preserve the historical 20 routing labels above for comparisons with older packs.
+FOAM_HISTORY = {
+    "local":          (1,1,0,1,1),
+    "persistent":     (2,1,0,1,2),
+    "local-both":     (1,1,1,1,1),
+    "persistent-both":(2,1,1,1,1),
+    "ripple-only":    (0,1,1,1,1),
+    "ripple-local":   (1,0,1,1,1),
+    "impact-off":     (2,0,0,1,1),
+    "foam-off":       (0,1,0,1,1),
+    "frozen":         (1,1,0,1,0),
+    "frozen-both":    (2,1,1,1,0),
+    "unfiltered":     (2,1,0,0,1),
+    "unfiltered-both":(1,1,1,0,1),
+}
+
+
+def foam_history_cases(tree):
+    for label,program,stage,kind,options in core_cases(tree):
+        if kind == "compute":
+            yield label,program,stage,kind,options
+        if label == "coastal-resolve":
+            for name,(foam,impact,ripples,temporal,speed) in FOAM_HISTORY.items():
+                settings = dict(options, WATER_DIAGNOSTIC=0, WATER_FOAM=foam, WATER_IMPACT_FOAM=impact,
+                                WATER_IMPACT_RIPPLES=ripples, WATER_TEMPORAL=temporal,
+                                WATER_WAVE_SPEED=speed)
+                for entry in ("composite1","composite5"):
+                    yield f"impact-history-route-{name}-{entry}",entry,stage,kind,settings
+
+
+def compare_foam_history(reference, candidate):
+    # With ripples the reader already uses the mask. Only the writer now
+    # covers the aerated seam. Without ripples both stages gain the mask.
+    # In the two ripple controls the same output moved after both resolve
+    # branches. The source differs even when mask coverage stays identical.
+    prefix = "impact-history-route-"
+    changed = {prefix+name+"-composite1" for name in ("local","persistent","local-both","persistent-both",
+                                                           "ripple-only","ripple-local")}
+    changed.update(prefix+name+"-composite5" for name in ("local","persistent"))
+    labels = {prefix+name+"-"+entry for name in FOAM_HISTORY for entry in ("composite1","composite5")}
+    old = {r["case"]: r["output_sha256"] for r in reference["linked"]}
+    new = {r["case"]: r["output_sha256"] for r in candidate["linked"]}
+    require(old.keys() == new.keys() == labels | set(COMPUTE), "Incomplete foam history comparison")
+    for name, hashes in old.items():
+        require(hashes.keys() == new[name].keys(), "Different program stages: "+name)
+        actual = {stage for stage,digest in hashes.items() if new[name][stage] != digest}
+        require(actual == ({"frag"} if name in changed else set()), "Unexpected foam history change: "+name)
+    fields = candidate["compute"]["readback_sha256"]
+    require(fields == reference["compute"]["readback_sha256"] and len(fields) == 10,
+            "Foam history affected FFT readback")
+    return sorted(changed)
+
+
 def compute_comparison(location, binary, environment):
     fields={}
     for label,filename in (("original","COMPUTE.glsl"),("patched","out.comp")):
@@ -529,13 +583,15 @@ def link_batches(location, runner, pairs, workers):
     return total
 
 
-def validate_tree(location,tree,runner,cp,compiler,binary,footprint=False,workers=1,shore=False,current=False):
+def validate_tree(location,tree,runner,cp,compiler,binary,footprint=False,workers=1,shore=False,current=False,foam_history=False):
     location.mkdir()
     items=[]
     matrix = shore_cases if shore else footprint_cases if footprint else cases
     if shore == "clock":
         matrix = clock_cases
-    if current in ("ssr", "cache"):
+    if foam_history:
+        matrix = foam_history_cases
+    elif current in ("ssr", "cache"):
         matrix = ssr_cases
     elif current:
         matrix = slope_cases if current == "slope" else current_cases
@@ -621,8 +677,14 @@ def validate_tree(location,tree,runner,cp,compiler,binary,footprint=False,worker
                 require(hits >= 2 if active else hits == 0,
                         "Wrong bank breakup path after Iris patch: "+label)
         if label.startswith("impact-history-route-"):
-            foam,temporal,speed,ripples = map(int,label.split("-")[3:7])
-            moving = bool(temporal and speed and ripples)
+            if foam_history:
+                name = label.removeprefix("impact-history-route-").removesuffix("-"+program)
+                foam,impact,ripples,temporal,speed = FOAM_HISTORY[name]
+                seam = bool(location.name == "candidate" and foam and impact)
+                moving = bool(temporal and speed and (ripples or seam))
+            else:
+                foam,temporal,speed,ripples = map(int,label.split("-")[3:7])
+                moving = bool(temporal and speed and ripples)
             route = [int(value) for value in (folder/"iris-route.txt").read_text().split(",")]
             fragment = outputs[-1].read_text(encoding="utf8")
             if program == "composite1":
@@ -630,6 +692,13 @@ def validate_tree(location,tree,runner,cp,compiler,binary,footprint=False,worker
                 slot = re.search(r"layout\s*\(\s*location\s*=\s*(\d+)\s*\)\s*out\s+float\s+impactHistoryMask\b", fragment)
                 require((int(slot[1]) if slot else None) == (len(target)-1 if moving else None),
                         "Incorrect transformed mask output slot: "+label)
+                if foam_history:
+                    # In combined mode the output slot does not change.
+                    # Verify that both sources of motion survive transformation.
+                    marks = len(re.findall(r"\bwaterHasMovingImpact\s*=\s*true\b", fragment))
+                    require(marks == (ripples + int(seam) if moving else 0),
+                            "Unexpected transformed impact mask assignments: "+label)
+                    record["impact_mask_assignments"] = marks
             else:
                 target = [0,12] if temporal else [0]
                 samples_mask = bool(re.search(r"texelFetch\s*\(\s*(?:\w*_)?colortex9\b", fragment))
@@ -704,6 +773,8 @@ def main(runner_type=Runner, compute_driver=None):
     parser.add_argument("--link-workers", type=int, choices=(1, 2, 3), default=1,
                         help="Maximum parallel native link batches (each uses a separate context)")
     focus = parser.add_mutually_exclusive_group()
+    focus.add_argument("--foam-history", action="store_true",
+                       help="Compare animated foam and ripple history routes with the pre-foam-mask revision")
     focus.add_argument("--water-cache", dest="water_current", action="store_const", const="cache",
                        help="Check shared traversal endpoints against the pixel-reach revision")
     focus.add_argument("--water-ssr", dest="water_current", action="store_const", const="ssr",
@@ -748,8 +819,8 @@ def main(runner_type=Runner, compute_driver=None):
         else:
             require(callable(binary) and args.link_workers == 1, "In-process drivers use a single worker")
         info=dict(ok=True,shader_sha256=before,reference_commit=baseline,iris=iris,
-                  reference=validate_tree(work/"previous",tree,runner,cp,args.compiler,binary,args.fft_footprint,args.link_workers,args.shore,args.water_current),
-                  candidate=validate_tree(work/"candidate",candidate,runner,cp,args.compiler,binary,args.fft_footprint,args.link_workers,args.shore,args.water_current),
+                  reference=validate_tree(work/"previous",tree,runner,cp,args.compiler,binary,args.fft_footprint,args.link_workers,args.shore,args.water_current,args.foam_history),
+                  candidate=validate_tree(work/"candidate",candidate,runner,cp,args.compiler,binary,args.fft_footprint,args.link_workers,args.shore,args.water_current,args.foam_history),
                   scope="Public Iris patchSodium, patchComposite and patchCompute on real pack sources after "
                         "option selection and Iris Jcpp preprocessing. Empty texture-rename overrides, Sodium "
                         "AlphaTest.ALWAYS. Only the Iris application host is replaced with real IrisLogging "
@@ -767,6 +838,8 @@ def main(runner_type=Runner, compute_driver=None):
     info["candidate_only_cases"] = sorted(new.keys() - old.keys())
     if args.shore:
         info["changed_shore_fragments"] = compare_shore(info["reference"], info["candidate"], args.shore)
+    if args.foam_history:
+        info["changed_foam_history_fragments"] = compare_foam_history(info["reference"], info["candidate"])
     if args.water_current in ("ssr", "cache"):
         info["changed_ssr_fragments"] = compare_ssr(info["reference"], info["candidate"],
                                                     args.water_current == "cache")

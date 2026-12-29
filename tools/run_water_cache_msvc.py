@@ -108,7 +108,16 @@ def run(library, suite):
     class Timer(Local,ray_cost.CaptureTimer):
         pass
 
-    if suite == "chute":
+    if suite == "foam-cost":
+        import benchmark_water_foam_history
+        benchmark_water_foam_history.main(sequence=Draw)
+    elif suite == "foam-strip":
+        import render_water_foam_history
+        render_water_foam_history.main(sequence=Draw)
+    elif suite == "foam":
+        import validate_gpu_impact_foam_temporal
+        validate_gpu_impact_foam_temporal.main(sequence=Draw)
+    elif suite == "chute":
         import render_water_rapids
         render_water_rapids.main(timer=Timer)
     elif suite == "rapids":
@@ -137,7 +146,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("headers",type=Path)
     parser.add_argument("suite",choices=("probe","rays","edges","matrix","iris","resolve","cost",
-                                         "currents","stream","capture","rapids","chute"))
+                                         "currents","stream","capture","rapids","chute","foam",
+                                         "foam-strip","foam-cost"))
     parser.add_argument("options",nargs=argparse.REMAINDER)
     args = parser.parse_args()
     cl = shutil.which("cl.exe")

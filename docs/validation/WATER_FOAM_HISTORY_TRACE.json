@@ -1,0 +1,430 @@
+{
+  "ok": true,
+  "scope": "Visualize temporal lag on one verified row of a synthetic waterfall.\n\nTake the 223 pixels along the illuminated lip. Stack their values over time,\nthen measure the largest absolute linear RGB channel difference at each\npixel against the unfiltered water. The first frame without waterfall tags is separate.\n",
+  "shader_sha256": "8fec6ada024b06fe1eb6b618756285581a9ffb0209c2f601b8ec1575aaa62bea",
+  "baseline_sha256": "37e02c8c426efd340a4cef17639416fc6f36131b47d25855606a62015788c49a",
+  "plate_sha256": "54c21451b1c97fb75a7a05d6d35315f5d890f94857be4a6a371d2029dabfe63f",
+  "scene_sha256": "d4cc328fc688eedf6a81191f859e13c987d33463a2874dd875d1d777da784dd4",
+  "graphics": {
+    "vendor": "Intel",
+    "renderer": "Intel(R) Iris(R) Xe Graphics",
+    "version": "3.3.0 - Build 31.0.101.3962",
+    "glsl_version": "3.30 - Build 31.0.101.3962",
+    "major": 3,
+    "minor": 3,
+    "profile_mask": 2,
+    "profile": "compatibility",
+    "max_texture_size": 16384,
+    "max_texture_units": 32,
+    "max_draw_buffers": 8,
+    "max_color_attachments": 8
+  },
+  "frames_per_second": 60,
+  "zero_based_frames": true,
+  "trace": {
+    "baseline": [
+      {
+        "frame": 0,
+        "sheet_tag": true,
+        "lip_mean": 0.00770192509809417,
+        "lip_max": 0.028564453125,
+        "inner_mean": 0.0069446563720703125,
+        "inner_max": 0.026123046875
+      },
+      {
+        "frame": 1,
+        "sheet_tag": true,
+        "lip_mean": 0.006455494149383408,
+        "lip_max": 0.0264892578125,
+        "inner_mean": 0.00737463194748451,
+        "inner_max": 0.022705078125
+      },
+      {
+        "frame": 2,
+        "sheet_tag": true,
+        "lip_mean": 0.007251961883408072,
+        "lip_max": 0.027587890625,
+        "inner_mean": 0.007706839462806438,
+        "inner_max": 0.0228271484375
+      },
+      {
+        "frame": 3,
+        "sheet_tag": true,
+        "lip_mean": 0.008377417320627802,
+        "lip_max": 0.0283203125,
+        "inner_mean": 0.008086763579269936,
+        "inner_max": 0.0260009765625
+      },
+      {
+        "frame": 4,
+        "sheet_tag": true,
+        "lip_mean": 0.009212750490470852,
+        "lip_max": 0.029052734375,
+        "inner_mean": 0.008289041190311826,
+        "inner_max": 0.0233154296875
+      },
+      {
+        "frame": 5,
+        "sheet_tag": true,
+        "lip_mean": 0.01024241083940583,
+        "lip_max": 0.0302734375,
+        "inner_mean": 0.008366223039298222,
+        "inner_max": 0.024658203125
+      },
+      {
+        "frame": 6,
+        "sheet_tag": true,
+        "lip_mean": 0.011646493133408072,
+        "lip_max": 0.031005859375,
+        "inner_mean": 0.008544724563072467,
+        "inner_max": 0.026123046875
+      },
+      {
+        "frame": 7,
+        "sheet_tag": true,
+        "lip_mean": 0.013027037205717488,
+        "lip_max": 0.03173828125,
+        "inner_mean": 0.008578234705431708,
+        "inner_max": 0.024658203125
+      },
+      {
+        "frame": 8,
+        "sheet_tag": true,
+        "lip_mean": 0.01453786259809417,
+        "lip_max": 0.0322265625,
+        "inner_mean": 0.008591947884395205,
+        "inner_max": 0.026123046875
+      },
+      {
+        "frame": 9,
+        "sheet_tag": true,
+        "lip_mean": 0.015807831768497756,
+        "lip_max": 0.03271484375,
+        "inner_mean": 0.008570835508149246,
+        "inner_max": 0.0247802734375
+      },
+      {
+        "frame": 10,
+        "sheet_tag": true,
+        "lip_mean": 0.0166573973514574,
+        "lip_max": 0.033203125,
+        "inner_mean": 0.008417524140456626,
+        "inner_max": 0.0244140625
+      },
+      {
+        "frame": 11,
+        "sheet_tag": true,
+        "lip_mean": 0.016637690933295965,
+        "lip_max": 0.033203125,
+        "inner_mean": 0.008297821571087015,
+        "inner_max": 0.0234375
+      },
+      {
+        "frame": 12,
+        "sheet_tag": true,
+        "lip_mean": 0.017015397281390135,
+        "lip_max": 0.033935546875,
+        "inner_mean": 0.00812658770331021,
+        "inner_max": 0.0245361328125
+      },
+      {
+        "frame": 13,
+        "sheet_tag": true,
+        "lip_mean": 0.01677837286294843,
+        "lip_max": 0.034912109375,
+        "inner_mean": 0.00798869955128637,
+        "inner_max": 0.0235595703125
+      },
+      {
+        "frame": 14,
+        "sheet_tag": true,
+        "lip_mean": 0.016710495200392375,
+        "lip_max": 0.033203125,
+        "inner_mean": 0.007835190871666217,
+        "inner_max": 0.022216796875
+      },
+      {
+        "frame": 15,
+        "sheet_tag": true,
+        "lip_mean": 0.016470733779428252,
+        "lip_max": 0.03369140625,
+        "inner_mean": 0.007760015027276401,
+        "inner_max": 0.02294921875
+      },
+      {
+        "frame": 16,
+        "sheet_tag": true,
+        "lip_mean": 0.017207534858464126,
+        "lip_max": 0.033203125,
+        "inner_mean": 0.007658892664416083,
+        "inner_max": 0.0244140625
+      },
+      {
+        "frame": 17,
+        "sheet_tag": true,
+        "lip_mean": 0.017455507286995516,
+        "lip_max": 0.03369140625,
+        "inner_mean": 0.007542939021669585,
+        "inner_max": 0.0216064453125
+      },
+      {
+        "frame": 18,
+        "sheet_tag": true,
+        "lip_mean": 0.01797115856221973,
+        "lip_max": 0.03466796875,
+        "inner_mean": 0.007568556686927532,
+        "inner_max": 0.0220947265625
+      },
+      {
+        "frame": 19,
+        "sheet_tag": true,
+        "lip_mean": 0.017957473549607625,
+        "lip_max": 0.036376953125,
+        "inner_mean": 0.007614365939436288,
+        "inner_max": 0.022705078125
+      },
+      {
+        "frame": 20,
+        "sheet_tag": true,
+        "lip_mean": 0.01818628696048206,
+        "lip_max": 0.036376953125,
+        "inner_mean": 0.0076808929443359375,
+        "inner_max": 0.020751953125
+      },
+      {
+        "frame": 21,
+        "sheet_tag": true,
+        "lip_mean": 0.01883933576233184,
+        "lip_max": 0.0341796875,
+        "inner_mean": 0.007615023645861396,
+        "inner_max": 0.019775390625
+      },
+      {
+        "frame": 22,
+        "sheet_tag": true,
+        "lip_mean": 0.01821529918721973,
+        "lip_max": 0.03369140625,
+        "inner_mean": 0.007537118319807382,
+        "inner_max": 0.0208740234375
+      },
+      {
+        "frame": 23,
+        "sheet_tag": true,
+        "lip_mean": 0.01742321065723094,
+        "lip_max": 0.035400390625,
+        "inner_mean": 0.007554744852000269,
+        "inner_max": 0.0208740234375
+      },
+      {
+        "frame": 24,
+        "sheet_tag": false,
+        "lip_mean": 2.983332749439462e-05,
+        "lip_max": 0.00592041015625,
+        "inner_mean": 0.0019236926374764278,
+        "inner_max": 0.0087890625
+      }
+    ],
+    "candidate": [
+      {
+        "frame": 0,
+        "sheet_tag": true,
+        "lip_mean": 0.0,
+        "lip_max": 0.0,
+        "inner_mean": 0.0,
+        "inner_max": 0.0
+      },
+      {
+        "frame": 1,
+        "sheet_tag": true,
+        "lip_mean": 0.0,
+        "lip_max": 0.0,
+        "inner_mean": 0.0,
+        "inner_max": 0.0
+      },
+      {
+        "frame": 2,
+        "sheet_tag": true,
+        "lip_mean": 0.0,
+        "lip_max": 0.0,
+        "inner_mean": 0.0,
+        "inner_max": 0.0
+      },
+      {
+        "frame": 3,
+        "sheet_tag": true,
+        "lip_mean": 0.0,
+        "lip_max": 0.0,
+        "inner_mean": 0.0,
+        "inner_max": 0.0
+      },
+      {
+        "frame": 4,
+        "sheet_tag": true,
+        "lip_mean": 0.0,
+        "lip_max": 0.0,
+        "inner_mean": 0.0,
+        "inner_max": 0.0
+      },
+      {
+        "frame": 5,
+        "sheet_tag": true,
+        "lip_mean": 0.0,
+        "lip_max": 0.0,
+        "inner_mean": 0.0,
+        "inner_max": 0.0
+      },
+      {
+        "frame": 6,
+        "sheet_tag": true,
+        "lip_mean": 0.0,
+        "lip_max": 0.0,
+        "inner_mean": 0.0,
+        "inner_max": 0.0
+      },
+      {
+        "frame": 7,
+        "sheet_tag": true,
+        "lip_mean": 0.0,
+        "lip_max": 0.0,
+        "inner_mean": 0.0,
+        "inner_max": 0.0
+      },
+      {
+        "frame": 8,
+        "sheet_tag": true,
+        "lip_mean": 0.0,
+        "lip_max": 0.0,
+        "inner_mean": 0.0,
+        "inner_max": 0.0
+      },
+      {
+        "frame": 9,
+        "sheet_tag": true,
+        "lip_mean": 0.0,
+        "lip_max": 0.0,
+        "inner_mean": 0.0,
+        "inner_max": 0.0
+      },
+      {
+        "frame": 10,
+        "sheet_tag": true,
+        "lip_mean": 0.0,
+        "lip_max": 0.0,
+        "inner_mean": 0.0,
+        "inner_max": 0.0
+      },
+      {
+        "frame": 11,
+        "sheet_tag": true,
+        "lip_mean": 0.0,
+        "lip_max": 0.0,
+        "inner_mean": 0.0,
+        "inner_max": 0.0
+      },
+      {
+        "frame": 12,
+        "sheet_tag": true,
+        "lip_mean": 0.0,
+        "lip_max": 0.0,
+        "inner_mean": 0.0,
+        "inner_max": 0.0
+      },
+      {
+        "frame": 13,
+        "sheet_tag": true,
+        "lip_mean": 0.0,
+        "lip_max": 0.0,
+        "inner_mean": 0.0,
+        "inner_max": 0.0
+      },
+      {
+        "frame": 14,
+        "sheet_tag": true,
+        "lip_mean": 0.0,
+        "lip_max": 0.0,
+        "inner_mean": 0.0,
+        "inner_max": 0.0
+      },
+      {
+        "frame": 15,
+        "sheet_tag": true,
+        "lip_mean": 0.0,
+        "lip_max": 0.0,
+        "inner_mean": 0.0,
+        "inner_max": 0.0
+      },
+      {
+        "frame": 16,
+        "sheet_tag": true,
+        "lip_mean": 0.0,
+        "lip_max": 0.0,
+        "inner_mean": 0.0,
+        "inner_max": 0.0
+      },
+      {
+        "frame": 17,
+        "sheet_tag": true,
+        "lip_mean": 0.0,
+        "lip_max": 0.0,
+        "inner_mean": 0.0,
+        "inner_max": 0.0
+      },
+      {
+        "frame": 18,
+        "sheet_tag": true,
+        "lip_mean": 0.0,
+        "lip_max": 0.0,
+        "inner_mean": 0.0,
+        "inner_max": 0.0
+      },
+      {
+        "frame": 19,
+        "sheet_tag": true,
+        "lip_mean": 0.0,
+        "lip_max": 0.0,
+        "inner_mean": 0.0,
+        "inner_max": 0.0
+      },
+      {
+        "frame": 20,
+        "sheet_tag": true,
+        "lip_mean": 0.0,
+        "lip_max": 0.0,
+        "inner_mean": 0.0,
+        "inner_max": 0.0
+      },
+      {
+        "frame": 21,
+        "sheet_tag": true,
+        "lip_mean": 0.0,
+        "lip_max": 0.0,
+        "inner_mean": 0.0,
+        "inner_max": 0.0
+      },
+      {
+        "frame": 22,
+        "sheet_tag": true,
+        "lip_mean": 0.0,
+        "lip_max": 0.0,
+        "inner_mean": 0.0,
+        "inner_max": 0.0
+      },
+      {
+        "frame": 23,
+        "sheet_tag": true,
+        "lip_mean": 0.0,
+        "lip_max": 0.0,
+        "inner_mean": 0.0,
+        "inner_max": 0.0
+      },
+      {
+        "frame": 24,
+        "sheet_tag": false,
+        "lip_mean": 0.0,
+        "lip_max": 0.0,
+        "inner_mean": 0.0,
+        "inner_max": 0.0
+      }
+    ]
+  }
+}

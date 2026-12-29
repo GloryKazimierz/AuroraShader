@@ -38,11 +38,6 @@ void main() {
     vec2 nextFoamMetadata;
     vec3 foamRadiance=resolveWaterFoam(vec3(0.0),pixel,textureSize(colortex0,0),nextFoamState,nextFoamMetadata,
         impactNormal,foamWeight);
-#ifdef AURORA_WATER_IMPACT_TEMPORAL_ACTIVE
-    // This pass samples the opaque lighting share from #9's current side.
-    // Its alternate side now carries the moving contact mask to composite5.
-    impactHistoryMask = waterHasMovingImpact ? 1.0 : 0.0;
-#endif
     color.rgb = resolveWaterOptics(scene.rgb,pixel,textureSize(colortex0,0),impactNormal);
 #elif defined(AURORA_WATER_OPTICS_ACTIVE)
     color.rgb = resolveWaterOptics(scene.rgb, pixel, textureSize(colortex0, 0));
@@ -70,6 +65,11 @@ void main() {
 #ifdef AURORA_WATER_FOAM_HISTORY
     foamState=nextFoamState;foamMetadata=nextFoamMetadata;
 #endif
+#endif
+#ifdef AURORA_WATER_IMPACT_TEMPORAL_ACTIVE
+    // This pass samples the opaque lighting share from #9's current side.
+    // Its alternate side now carries the moving contact mask to composite5.
+    impactHistoryMask = waterHasMovingImpact ? 1.0 : 0.0;
 #endif
 #ifdef AURORA_WATER_DIAGNOSTIC_ACTIVE
     color.rgb=waterDiagnosticColor();

@@ -148,6 +148,14 @@ def water_temporal_configurations():
         {'IRIS_FEATURE_PER_BUFFER_BLENDING':False},{'SCENE_COLOR_MODE':0},
         {'DEBUG_VIEW':8},{'WATER_STYLE':0},{'BLOOM_ENABLED':0},{'BLOOM_STRENGTH':0.0})
     for variant in variants:yield 'composite5',dict(enabled,**variant)
+    # A writer and its reader must also compile when just one contact
+    # effect is active. Include frozen and unfiltered controls.
+    for speed,foam,history,ripples,impact in product((0,1,2),(0,1,2),(0,1),(0,1),(0,1)):
+        settings=dict(enabled, WATER_STYLE=1, SCENE_COLOR_MODE=1, WATER_FOAM=foam,
+                      WATER_WAVE_SPEED=speed, WATER_TEMPORAL=history,
+                      WATER_IMPACT_RIPPLES=ripples, WATER_IMPACT_FOAM=impact)
+        for program in ('composite1','composite5'):
+            yield program,settings
 
 
 def water_diagnostic_configurations():
