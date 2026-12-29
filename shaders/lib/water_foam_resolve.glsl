@@ -10,6 +10,24 @@
 #endif
 
 #ifdef AURORA_WATER_FOAM_ACTIVE
+#if WATER_WAVES != 0
+// Erode the bank contribution in material coordinates. The bubbles move with the existing horizontal wave map.
+// Integer wave vectors make each phase repeat cleanly over 128 m.
+float waterBankFoamFraction(vec2 material, vec2 dx, vec2 dy, float grain,
+                            float areaRatio, float strength) {
+    const vec2 k0 = vec2(127.0, 97.0);
+    const vec2 k1 = vec2(-191.0, 117.0);
+    vec2 phase = fract(vec2(dot(k0,material), dot(k1,material)) / 128.0);
+    vec2 detail = sin(6.28318530718 * phase);
+    vec2 filterWeight = vec2(waterWavePixelFilter(k0,dx,dy), waterWavePixelFilter(k1,dx,dy));
+    // Keep compression secondary. The FFT cell derivative is piecewise
+    // continuous, and velocity can be unavailable on the first frame.
+    float compression = clamp(1.0 - areaRatio, -0.085, 0.085);
+    float density = grain + 0.12 * dot(detail,filterWeight) + 1.65 * compression;
+    float fraction = smoothstep(0.22, 0.86, density);
+    return mix(1.0, fraction, smoothstep(0.0, 0.3, strength));
+}
+#endif
 // Refine a projected water-to-land bracket. Only use the owner for the
 // search. The winning dry texel must still pass every snapshot/depth test.
 bool waterFoamBankDistance(ivec2 pixel, ivec2 size, vec3 waterView,
@@ -153,6 +171,15 @@ vec3 resolveWaterFoam(vec3 resolvedScene, ivec2 pixel, ivec2 size, out vec4 hist
     float grain=.5+.25*sin(6.28318530718*fract(dot(material,vec2(37,17))/128.0))*waterWavePixelFilter(vec2(37,17),dx,dy)
                   +.25*sin(6.28318530718*fract(dot(material,vec2(23,-41))/128.0))*waterWavePixelFilter(vec2(23,-41),dx,dy);
     float coverage=waterFoamEvidence(flow.areaRatio,shore,grain,float(WATER_WAVE_SPEED));
+#if WATER_WAVES != 0
+    if (shore >= 0.0 && strength > 0.0) {
+        float fraction = waterBankFoamFraction(material,dx,dy,grain,flow.areaRatio,strength);
+        // A negative distance isolates the crest. With fraction in [0,1],
+        // max(crest, fraction*max(crest,bank)) preserves the entire crest.
+        float crest = waterFoamEvidence(flow.areaRatio,-1.0,grain,float(WATER_WAVE_SPEED));
+        coverage = max(crest, coverage * fraction);
+    }
+#endif
 #ifdef AURORA_WATER_FOAM_HISTORY
     vec3 worldNormal=normalize(transpose(inverse(mat3(gbufferModelViewInverse)))*normal);
     vec2 previous=vec2(0.0);

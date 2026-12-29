@@ -46,7 +46,7 @@ def fixture(bank):
     return scene
 
 
-def check(scene, bank, off, on):
+def check(scene, bank, off, on, waves):
     changed = [0, 0]
     for y in range(HEIGHT):
         for x in range(WIDTH):
@@ -59,8 +59,10 @@ def check(scene, bank, off, on):
                 changed[int(x >= WIDTH//2)] += 1
     if bank:
         require(min(changed) > HEIGHT, 'Expected visible foam along both banks')
-    else:
+    elif not waves:
         require(on == off, 'Foam appeared on flat open water')
+    else:
+        require(sum(changed) > 0, 'No independent crest foam in the open-water control')
     return dict(changed_water_pixels=sum(changed), changed_per_half=changed,
                 alpha_exact=True, finite=True, land_unchanged=True)
 
@@ -80,7 +82,10 @@ def measure(runner, draws, start):
                 timed_readbacks_match=True)
 
 
-def run(runner, trees):
+def run(runner, trees, waves=False):
+    opts = dict(OPTIONS)
+    if waves:
+        opts.update(WATER_WAVES=1, WATER_WAVE_SPEED=1, WATER_WAVE_STRENGTH=.6, WATER_FFT=0)
     hashes = {name: bind(path) for name, path in trees.items()}
     require(hashes['baseline'] != hashes['candidate'], 'Choose distinct shader sources')
     scenes = {}
@@ -90,11 +95,11 @@ def run(runner, trees):
         for version, tree in trees.items():
             require(bind(tree) == hashes[version], 'Shader source changed')
             runner.draws = []
-            off, on = [transport.render_resolve(runner, scene, dict(OPTIONS, WATER_FOAM=mode),
+            off, on = [transport.render_resolve(runner, scene, dict(opts, WATER_FOAM=mode),
                                                 label=name+' '+version) for mode in (0, 1)]
             require(len(runner.draws) == 2, 'Expected two composite1 draws')
             draws['off'][version], draws['on'][version] = runner.draws
-            checks[version] = check(scene, bank, off, on)
+            checks[version] = check(scene, bank, off, on, waves)
             checks[version]['readback_sha256'] = {
                 mode: hashlib.sha256(pair[version][1].read_bytes()).hexdigest()
                 for mode, pair in draws.items()}
@@ -109,10 +114,10 @@ def run(runner, trees):
                             foam_off=measure(runner, draws['off'], start+4))
     require(hashes == {name: bind(path) for name, path in trees.items()}, 'Shader source changed')
     return dict(ok=True, gl=runner.gl, shader_sha256=hashes, crop=[WIDTH, HEIGHT],
-                pitch_deg=55., depth_m=2., time_s=17., options=OPTIONS, scenes=scenes,
+                pitch_deg=55., depth_m=2., time_s=17., options=opts, scenes=scenes,
                 warmups_per_batch=6, queries_per_batch=25,
                 scope='GL_TIME_ELAPSED for complete composite1 draws with WATER_FOAM=1 and 0. '
-                      'Shared GPU, separate contexts, synthetic flat water, no waves or SSR. '
+                      'Shared GPU, separate contexts, synthetic plane, no SSR. '
                       'Excludes compilation, transfers and all other passes. No game FPS estimate.')
 
 
@@ -122,6 +127,7 @@ def main():
     parser.add_argument('--shaders', type=Path, default=glsl.SHADERS)
     parser.add_argument('--report', type=Path, required=True)
     parser.add_argument('--cxx', default=shutil.which('g++') or 'g++')
+    parser.add_argument('--waves', action='store_true', help='Use animated six-mode waves and crest foam')
     args = parser.parse_args()
     trees = dict(baseline=args.baseline.resolve(), candidate=args.shaders.resolve())
     path = args.report.resolve()
@@ -129,7 +135,7 @@ def main():
     require(not path.exists() and not any(t in path.parents for t in trees.values()),
             'Choose a fresh report outside the shader trees')
     with tempfile.TemporaryDirectory(dir=path.parent, prefix='shore-cost-') as folder:
-        result = run(Timer(Path(folder), args.cxx), trees)
+        result = run(Timer(Path(folder), args.cxx), trees, args.waves)
     gpu.write_text(path, json.dumps(result, indent=2, allow_nan=False)+'\n')
     for name, row in result['scenes'].items():
         for mode in ('foam_on', 'foam_off'):

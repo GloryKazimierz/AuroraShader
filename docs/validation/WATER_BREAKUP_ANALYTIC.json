@@ -1,0 +1,134 @@
+{
+  "shader_sha256": {
+    "before": "bfa814e2ade47b9acb8971e65f32c29d98bd8f9c4a8dcad0535d9fc698638087",
+    "after": "6a3a27a4cf3a9a3523d2ec60bf5241b6074c4b94a2e7d27ec1f7e4f0205c1a5d"
+  },
+  "shared_sources": {
+    "gbuffers_water.fsh": "2c66d0975e07a15e0911d919af57c81ab4a875c90396a615b411faba239a90f3",
+    "final.vsh": "e368d337d7d36b2458f72e750f540620ac2bf87a47985e9e81a2368acfe1e3d6",
+    "final.fsh": "eebeaddf4706ba6d8a5aa12ddc6caf2a5b3d3f2312a9fa272677830e4dacfc44"
+  },
+  "width": 464,
+  "height": 124,
+  "near_far_spans_m": [
+    13.698122008147589,
+    20.95916853589928
+  ],
+  "pitch": 57.0,
+  "eye_m": 4.0,
+  "seconds": [
+    17.0,
+    19.0
+  ],
+  "prior_dt_s": null,
+  "options": {
+    "WATER_OPTICS": 1,
+    "IRIS_FEATURE_PER_BUFFER_BLENDING": true,
+    "IRIS_FEATURE_COMPUTE_SHADERS": true,
+    "IRIS_FEATURE_CUSTOM_IMAGES": true,
+    "WATER_FFT": 0,
+    "WATER_FOAM": 1,
+    "WATER_CELESTIAL_GLINT": 0,
+    "WATER_REFRACTION": 0,
+    "WATER_REFLECTION_STRENGTH": 0.5,
+    "WATER_SCREEN_REFLECTIONS": 0,
+    "WATER_TRACE_TILES": 0,
+    "WATER_WAVE_STRENGTH": 0.6,
+    "WATER_FLOW": 0,
+    "WATER_INTERACTIONS": 0,
+    "WATER_CAUSTICS": 0,
+    "WATER_BODY": 1,
+    "WATER_UNDERWATER": 0,
+    "WATER_BIOLUMINESCENCE": 0,
+    "FOG_ENABLED": 0,
+    "SHADOWS_ENABLED": false,
+    "BLOOM_ENABLED": 0,
+    "AURORA_ENABLED": 0,
+    "SCENE_COLOR_MODE": 1,
+    "DEBUG_VIEW": 0,
+    "WATER_WAVES": 1,
+    "WATER_WAVE_SPEED": 1,
+    "WATER_IMPACT_RIPPLES": 0,
+    "WATER_IMPACT_FOAM": 0,
+    "SKY_STYLE": 0
+  },
+  "graphics": {
+    "vendor": "Intel",
+    "renderer": "Intel(R) Iris(R) Xe Graphics",
+    "version": "3.3.0 - Build 31.0.101.3962",
+    "glsl_version": "3.30 - Build 31.0.101.3962",
+    "major": 3,
+    "minor": 3,
+    "profile_mask": 2,
+    "profile": "compatibility",
+    "max_texture_size": 16384,
+    "max_texture_units": 32,
+    "max_draw_buffers": 8,
+    "max_color_attachments": 8
+  },
+  "compute": null,
+  "alpha_invariant": true,
+  "identical_disabled_output": true,
+  "unchanged_land": true,
+  "scope": "Native plane fragment, fixed mask and CPU source-alpha composition, composite1 and final. Synthetic bed and two horizontal banks. No Minecraft world or Iris scheduling.",
+  "ok": true,
+  "measurements": {
+    "before": {
+      "edge_mean": [
+        0.3662143846419839,
+        0.3664098285282297
+      ],
+      "edge_sigma": [
+        0.056368849818062276,
+        0.0561012720532144
+      ],
+      "edge_below_005_fraction": [
+        0,
+        0
+      ],
+      "edge_mean_absolute_time_difference": 0.004534014869714158,
+      "near_edge_mean": [
+        0.36975525186170954,
+        0.37026885784956226
+      ],
+      "far_edge_mean": [
+        0.3626735174222583,
+        0.3625507992068971
+      ]
+    },
+    "after": {
+      "edge_mean": [
+        0.20048006486991238,
+        0.19226864502293173
+      ],
+      "edge_sigma": [
+        0.1689737521999913,
+        0.17054446964974615
+      ],
+      "edge_below_005_fraction": [
+        0.29799107142857145,
+        0.34375
+      ],
+      "edge_mean_absolute_time_difference": 0.019923639542258544,
+      "near_edge_mean": [
+        0.20511125353520204,
+        0.19612286405260673
+      ],
+      "far_edge_mean": [
+        0.1958488762046227,
+        0.18841442599325672
+      ]
+    },
+    "display_pixels_changed": [
+      9100,
+      9461
+    ],
+    "center_pixels_changed": [
+      0,
+      0
+    ],
+    "metric": "Absolute change of linear luminance with foam enabled versus disabled, first water row on both banks, 8-pixel crop at the two ends.",
+    "edge_samples_per_frame": 896
+  },
+  "plate_sha256": "c79c77eeb453f9a2d6fab5b76950c6f155be2b9b9acbe16b40506d3d6d11f8a0"
+}

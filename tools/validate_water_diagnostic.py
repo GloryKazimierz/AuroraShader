@@ -31,7 +31,14 @@ SHORE_RESOLVES = {
 }
 
 
-@lru_cache(maxsize=3)
+PRE_BREAKUP = 'f58b8b12189a004778a12990f8236c9934c0fd38'
+BREAKUP_RESOLVES = {
+    "58301e2b13934669cfead5ef10ba4ebdddee094c9d15922cab2d9747f3975b15": "c388e1b464590bd9939a6a6c043ac7564aa9a9c289638b5fedb3d34fe46475de",
+    "88842b9df1a2ef2a0eb028772f1cb231dc13c6d4548e782fc52b07716e7898c7": "c3ff3ffc093e89870136d8456d1459171e7ead0281b5e9cb728db113e3efc409"
+}
+
+
+@lru_cache(maxsize=4)
 def archived_fft(revision):
     data=subprocess.check_output(['git','-C',str(ROOT),'archive','--format=zip',revision,'shaders'])
     with ZipFile(BytesIO(data)) as tree:
@@ -70,6 +77,10 @@ def diagnostic_tests():
         source=expand(SHADERS/name)
         live=stage_fingerprint(source,options,legacy_program=name)
         if name=='composite1.fsh' and options.get('WATER_FOAM',0) and not options.get('DEBUG_VIEW',0):
+            shore=stage_fingerprint(archived_fft(PRE_BREAKUP)[name],options,name)
+            require(shore in BREAKUP_RESOLVES and BREAKUP_RESOLVES[shore]==live,
+                    'Unexpected breakup resolve '+str(options))
+            live=shore
             previous=stage_fingerprint(archived_fft(PRE_SHORE)[name],options,name)
             require(previous in SHORE_RESOLVES and SHORE_RESOLVES[previous]==live,
                     'Unexpected shoreline resolve '+str(options))
@@ -125,7 +136,7 @@ def diagnostic_tests():
         scheduled=bool(support and optics and style and not debug)
         require((props.get('program.composite1.enabled','true')=='true')==scheduled,'Diagnostic4 changed native scheduling')
         evidence_checks+=1
-    print(f'PASS: {len(fixture["stages"])} pinned normal/legacy stage comparisons, plus two shore resolves, two centered and two swell FFT stages, {checks} auxiliary scheduling and {evidence_checks} existing-evidence cases')
+    print(f'PASS: {len(fixture["stages"])} pinned normal/legacy stage comparisons, plus two breakup resolves, two shore resolves, two centered and two swell FFT stages, {checks} auxiliary scheduling and {evidence_checks} existing-evidence cases')
     return dict(pinned_stages=len(fixture['stages']),routing_cases=checks,evidence_cases=evidence_checks)
 
 if __name__=='__main__':diagnostic_tests()

@@ -1,5 +1,7 @@
 # 岸边的白线为什么会突然跳出来 · Shore foam across scales
 
+本页记录 f58b8b1 的岸距修正。[后续的岸沫聚散](WATER_SHORE_BREAKUP.md)保留了这里的关波对照。See the [animated comparison](WATER_SHORE_BREAKUP.md) for the follow-up with waves enabled.
+
 **从水边慢慢升高。** 盯住岸边第一排水像素。理想情况下，白沫在近处有宽度，拉远后平滑变细。选择 **Water / Coastal (Medium)** 或 **Water / Aurora Coast** 可观察当前帧的泡沫。**Water / Caustics (Ultra)** 会保留泡沫历史，适合看浪过后的衰减。
 
 **Rise slowly above the bank.** Watch the first wet pixel. A band of foam should narrow smoothly as you pull away. For instantaneous foam choose **Water / Coastal (Medium)** or **Water / Aurora Coast**. **Water / Caustics (Ultra)** adds persistent foam to show the decay after a wave passes.

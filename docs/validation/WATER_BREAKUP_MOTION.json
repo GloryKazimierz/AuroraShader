@@ -1,0 +1,262 @@
+{
+  "ok": true,
+  "shader_sha256": {
+    "before": "bfa814e2ade47b9acb8971e65f32c29d98bd8f9c4a8dcad0535d9fc698638087",
+    "after": "6a3a27a4cf3a9a3523d2ec60bf5241b6074c4b94a2e7d27ec1f7e4f0205c1a5d"
+  },
+  "shared_sources": {
+    "gbuffers_water.fsh": "e9a80df210c97487eacc766fc997195c09802a5cd76f6a3a186d0131d11d8c10",
+    "final.vsh": "e368d337d7d36b2458f72e750f540620ac2bf87a47985e9e81a2368acfe1e3d6",
+    "final.fsh": "f59cc4fdb4a1cfc876e604d1eeedfe289a06b0e473ac18301ff8d4c80ddd98f5",
+    "setup.csh": "38382aac8e67a118725deb92fc6a9d824263bd5c3a0e05d672c87993b5b6db6d",
+    "begin.csh": "cc2669d633eccc5a1021a6f6b93d17b0108bb4fdbb9455dbf484a8728f3ac31d",
+    "begin1.csh": "606e9071cf1b1b75975847b3059352f556b53e141470c15086bbc6fecb42014a",
+    "begin2.csh": "bf0cedaed927ca20d94e112eeb9d82bad1ac763aea5b739472aeccc41f3cb396"
+  },
+  "frames": [
+    {
+      "seconds": 17.0,
+      "before_edge_mean": 0.4920770395616668,
+      "after_edge_mean": 0.31744212403772565
+    },
+    {
+      "seconds": 17.08333396911621,
+      "before_edge_mean": 0.49226193293295134,
+      "before_mean_step": 0.0017733652059254894,
+      "after_edge_mean": 0.316051748677492,
+      "after_mean_step": 0.0037348169072472966
+    },
+    {
+      "seconds": 17.16666603088379,
+      "before_edge_mean": 0.49237916580167196,
+      "before_mean_step": 0.0016247057808097454,
+      "after_edge_mean": 0.31530028574597835,
+      "after_mean_step": 0.0032704504962561506
+    },
+    {
+      "seconds": 17.25,
+      "before_edge_mean": 0.4924592033371329,
+      "before_mean_step": 0.001704525997542907,
+      "after_edge_mean": 0.3152078442760768,
+      "after_mean_step": 0.0033692820192730445
+    },
+    {
+      "seconds": 17.33333396911621,
+      "before_edge_mean": 0.49260203707221495,
+      "before_mean_step": 0.0020177199064554396,
+      "after_edge_mean": 0.3158532771816361,
+      "after_mean_step": 0.003990691488293566
+    },
+    {
+      "seconds": 17.41666603088379,
+      "before_edge_mean": 0.49275195149190587,
+      "before_mean_step": 0.002344144747446158,
+      "after_edge_mean": 0.3172057949362589,
+      "after_mean_step": 0.004758213305709484
+    },
+    {
+      "seconds": 17.5,
+      "before_edge_mean": 0.4928656693346066,
+      "before_mean_step": 0.0025660170892386537,
+      "after_edge_mean": 0.31905753022518973,
+      "after_mean_step": 0.005138175340519022
+    },
+    {
+      "seconds": 17.58333396911621,
+      "before_edge_mean": 0.4929351454043162,
+      "before_mean_step": 0.002636489523840803,
+      "after_edge_mean": 0.32096161541737633,
+      "after_mean_step": 0.005003639075559994
+    },
+    {
+      "seconds": 17.66666603088379,
+      "before_edge_mean": 0.4929567351834183,
+      "before_mean_step": 0.002502493755871964,
+      "after_edge_mean": 0.3227423216962555,
+      "after_mean_step": 0.004554409444752049
+    },
+    {
+      "seconds": 17.75,
+      "before_edge_mean": 0.4929325155889815,
+      "before_mean_step": 0.0022541410579944793,
+      "after_edge_mean": 0.32423152110434267,
+      "after_mean_step": 0.004105487409307219
+    },
+    {
+      "seconds": 17.83333396911621,
+      "before_edge_mean": 0.4928666560055089,
+      "before_mean_step": 0.00201517216639061,
+      "after_edge_mean": 0.3254695016736406,
+      "after_mean_step": 0.003913297844783771
+    },
+    {
+      "seconds": 17.91666603088379,
+      "before_edge_mean": 0.49276787739430683,
+      "before_mean_step": 0.0018883042559094195,
+      "after_edge_mean": 0.32643874596575206,
+      "after_mean_step": 0.003897356017648211
+    },
+    {
+      "seconds": 18.0,
+      "before_edge_mean": 0.49262657883974853,
+      "before_mean_step": 0.001979015558439176,
+      "after_edge_mean": 0.32707203281547825,
+      "after_mean_step": 0.00393003763164743
+    },
+    {
+      "seconds": 18.08333396911621,
+      "before_edge_mean": 0.49245824553015904,
+      "before_mean_step": 0.0021173414487724303,
+      "after_edge_mean": 0.32730597631161384,
+      "after_mean_step": 0.004300486983897695
+    },
+    {
+      "seconds": 18.16666603088379,
+      "before_edge_mean": 0.4922451397311807,
+      "before_mean_step": 0.002167670988530985,
+      "after_edge_mean": 0.3272464999084169,
+      "after_mean_step": 0.004791350598101105
+    },
+    {
+      "seconds": 18.25,
+      "before_edge_mean": 0.49201977206684777,
+      "before_mean_step": 0.0021891370961974795,
+      "after_edge_mean": 0.32706790270112684,
+      "after_mean_step": 0.005049713724035869
+    },
+    {
+      "seconds": 18.33333396911621,
+      "before_edge_mean": 0.49178013482473654,
+      "before_mean_step": 0.002217903343654637,
+      "after_edge_mean": 0.3265874532862849,
+      "after_mean_step": 0.00489219053055193
+    },
+    {
+      "seconds": 18.41666603088379,
+      "before_edge_mean": 0.49151186829655696,
+      "before_mean_step": 0.0022352509084556777,
+      "after_edge_mean": 0.32584344713156127,
+      "after_mean_step": 0.004701193824431227
+    },
+    {
+      "seconds": 18.5,
+      "before_edge_mean": 0.4912450099200941,
+      "before_mean_step": 0.00209376155060184,
+      "after_edge_mean": 0.3248522900937657,
+      "after_mean_step": 0.004415539842618664
+    },
+    {
+      "seconds": 18.58333396911621,
+      "before_edge_mean": 0.49101884325539824,
+      "before_mean_step": 0.0019777704855493674,
+      "after_edge_mean": 0.3239783614968332,
+      "after_mean_step": 0.004221170414827897
+    },
+    {
+      "seconds": 18.66666603088379,
+      "before_edge_mean": 0.4908275684904706,
+      "before_mean_step": 0.002068883979606574,
+      "after_edge_mean": 0.3231575861478008,
+      "after_mean_step": 0.004199262987120476
+    },
+    {
+      "seconds": 18.75,
+      "before_edge_mean": 0.49066153336171325,
+      "before_mean_step": 0.0021928604103757868,
+      "after_edge_mean": 0.3221247105985256,
+      "after_mean_step": 0.004264949675557105
+    },
+    {
+      "seconds": 18.83333396911621,
+      "before_edge_mean": 0.4905823579237064,
+      "before_mean_step": 0.0022994154950005128,
+      "after_edge_mean": 0.320879412565836,
+      "after_mean_step": 0.004467684819473651
+    },
+    {
+      "seconds": 18.91666603088379,
+      "before_edge_mean": 0.49068165440184197,
+      "before_mean_step": 0.0022030759735631638,
+      "after_edge_mean": 0.3196434160976679,
+      "after_mean_step": 0.004253100003885006
+    },
+    {
+      "seconds": 19.0,
+      "before_edge_mean": 0.49087911347148805,
+      "before_mean_step": 0.0020908636344663294,
+      "after_edge_mean": 0.31840312024071876,
+      "after_mean_step": 0.00392200659779649
+    }
+  ],
+  "fps": 12,
+  "resolution": [
+    976,
+    662
+  ],
+  "native_crop": [
+    464,
+    124
+  ],
+  "options": {
+    "WATER_OPTICS": 1,
+    "IRIS_FEATURE_PER_BUFFER_BLENDING": true,
+    "IRIS_FEATURE_COMPUTE_SHADERS": true,
+    "IRIS_FEATURE_CUSTOM_IMAGES": true,
+    "WATER_FFT": 1,
+    "WATER_FOAM": 1,
+    "WATER_CELESTIAL_GLINT": 0,
+    "WATER_REFRACTION": 0,
+    "WATER_REFLECTION_STRENGTH": 0.5,
+    "WATER_SCREEN_REFLECTIONS": 0,
+    "WATER_TRACE_TILES": 0,
+    "WATER_WAVE_STRENGTH": 0.6,
+    "WATER_FLOW": 0,
+    "WATER_INTERACTIONS": 0,
+    "WATER_CAUSTICS": 0,
+    "WATER_BODY": 1,
+    "WATER_UNDERWATER": 0,
+    "WATER_BIOLUMINESCENCE": 0,
+    "FOG_ENABLED": 0,
+    "SHADOWS_ENABLED": false,
+    "BLOOM_ENABLED": 0,
+    "AURORA_ENABLED": 0,
+    "SCENE_COLOR_MODE": 1,
+    "DEBUG_VIEW": 0,
+    "WATER_WAVES": 1,
+    "WATER_WAVE_SPEED": 1,
+    "WATER_IMPACT_RIPPLES": 0,
+    "WATER_IMPACT_FOAM": 0,
+    "SKY_STYLE": 0
+  },
+  "compute": {
+    "vendor": "Intel",
+    "renderer": "Intel(R) Iris(R) Xe Graphics",
+    "version": "4.3.0 - Build 31.0.101.3962",
+    "glsl_version": "4.30 - Build 31.0.101.3962",
+    "major": 4,
+    "minor": 3,
+    "profile_mask": 2,
+    "profile": "compatibility",
+    "max_texture_size": 16384,
+    "max_texture_units": 32,
+    "max_draw_buffers": 8,
+    "max_color_attachments": 8
+  },
+  "graphics": {
+    "vendor": "Intel",
+    "renderer": "Intel(R) Iris(R) Xe Graphics",
+    "version": "3.3.0 - Build 31.0.101.3962",
+    "glsl_version": "3.30 - Build 31.0.101.3962",
+    "major": 3,
+    "minor": 3,
+    "profile_mask": 2,
+    "profile": "compatibility",
+    "max_texture_size": 16384,
+    "max_texture_units": 32,
+    "max_draw_buffers": 8,
+    "max_color_attachments": 8
+  },
+  "identical_land_and_center": true,
+  "scope": "Native FFT, plane capture, two production resolves, shared final. First water rows in linear luminance. Fixed synthetic camera, no interpolation or historical foam. Playback speed is unrelated to game FPS.",
+  "apng_sha256": "edbed7fa19b5d708f5856fa5ce1634ef3f417a9d1aa464430a428e9d64357f6f"
+}

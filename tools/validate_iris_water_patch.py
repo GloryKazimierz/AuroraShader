@@ -350,7 +350,8 @@ def shore_cases(tree):
                 yield "shore-"+mode, program, stage, kind, dict(options, **overrides)
 
 
-def compare_shore(reference, candidate):
+def compare_shore(reference, candidate, breakup=False):
+    expected = SHORE_RESOLVES - {"shore-frozen"} if breakup else SHORE_RESOLVES
     old = {item["case"]: item["output_sha256"] for item in reference["linked"]}
     new = {item["case"]: item["output_sha256"] for item in candidate["linked"]}
     require(len(old) == 18 and old.keys() == new.keys() and SHORE_RESOLVES <= new.keys(),
@@ -358,11 +359,11 @@ def compare_shore(reference, candidate):
     for label, hashes in old.items():
         require(hashes.keys() == new[label].keys(), "Iris stages changed: "+label)
         changed = {key for key, value in hashes.items() if value != new[label][key]}
-        require(changed == ({"frag"} if label in SHORE_RESOLVES else set()),
+        require(changed == ({"frag"} if label in expected else set()),
                 "Unexpected Iris shoreline change: "+label)
     require(reference["compute"]["readback_sha256"] == candidate["compute"]["readback_sha256"],
             "Shoreline change affected spectral compute")
-    return sorted(SHORE_RESOLVES)
+    return sorted(expected)
 
 
 def compare_footprint(reference, candidate):
@@ -452,6 +453,12 @@ def validate_tree(location,tree,runner,cp,compiler,binary,footprint=False,worker
             require(calls >= 2 if label in SHORE_RESOLVES else calls == 0,
                     "Wrong bank search path after Iris patch: "+label)
             record["bank_search"] = calls >= 2
+            hits = outputs[-1].read_text(encoding="utf8").count("waterBankFoamFraction")
+            record["shore_breakup"] = hits >= 2
+            if shore == "breakup":
+                active = label in SHORE_RESOLVES and label != "shore-frozen"
+                require(hits >= 2 if active else hits == 0,
+                        "Wrong bank breakup path after Iris patch: "+label)
         if label.startswith("impact-history-route-"):
             foam,temporal,speed,ripples = map(int,label.split("-")[3:7])
             moving = bool(temporal and speed and ripples)
@@ -535,6 +542,8 @@ def main():
     parser.add_argument("--link-workers", type=int, choices=(1, 2, 3), default=1,
                         help="Maximum parallel native link batches (each uses a separate context)")
     focus = parser.add_mutually_exclusive_group()
+    focus.add_argument("--shore-breakup", dest="shore", action="store_const", const="breakup",
+                       help="Check foam breakup against the bank-distance commit")
     focus.add_argument("--shore", action="store_true",
                        help="Check bank search against the pre-shore commit")
     focus.add_argument("--fft-footprint", action="store_true",
@@ -571,7 +580,7 @@ def main():
                             for name in sorted(old)}
     info["candidate_only_cases"] = sorted(new.keys() - old.keys())
     if args.shore:
-        info["changed_shore_fragments"] = compare_shore(info["reference"], info["candidate"])
+        info["changed_shore_fragments"] = compare_shore(info["reference"], info["candidate"], args.shore=="breakup")
     if args.fft_footprint:
         info["changed_fft_fragments"] = compare_footprint(info["reference"], info["candidate"])
     if "manual-ripple-off-aurora-water" in new and baseline.startswith("4274e4a"):

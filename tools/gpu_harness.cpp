@@ -1156,6 +1156,29 @@ std::string depthStorageCheck(const GlApi& gl, const std::string& vertex, const 
     }
     rows << ']';return rows.str();
 }
+
+void emitRenderFields(const RenderSpec& spec, const std::vector<std::string>& inactiveBindings) {
+    std::cout << ",\"width\":" << spec.target.width << ",\"height\":" << spec.target.height
+              << ",\"format\":" << jsonQuote(spec.target.format)
+              << ",\"output\":" << jsonQuote(spec.target.path)
+              << ",\"row_order\":\"bottom_to_top\",\"pixel_type\":\"RGBA_float32_little_endian\""
+              << ",\"read_target\":" << spec.readTarget
+              << ",\"read_format\":" << jsonQuote(selectedTarget(spec).format);
+    std::cout << ",\"color_targets\":[";
+    for (std::size_t index = 0; index < spec.colorTargets.size(); ++index) {
+        if (index) std::cout << ',';
+        const auto& target = spec.colorTargets[index];
+        std::cout << "{\"slot\":" << target.slot << ",\"attachment\":" << target.attachment
+                  << ",\"format\":" << jsonQuote(target.format) << '}';
+    }
+    std::cout << ']';
+    std::cout << ",\"inactive_bindings\":[";
+    for (std::size_t index = 0; index < inactiveBindings.size(); ++index) {
+        if (index) std::cout << ',';
+        std::cout << jsonQuote(inactiveBindings[index]);
+    }
+    std::cout << ']';
+}
 } // namespace
 
 int main(int argc, char** argv) {
@@ -1170,7 +1193,7 @@ int main(int argc, char** argv) {
         std::vector<std::string> inactiveBindings;
         if ((command == "--water-blend-check" || command == "--depth-storage-check") && argc == 4) {
             absolutePath(argv[2]); absolutePath(argv[3]);
-        } else if (command == "--probe" && argc == 2) {
+        } else if ((command == "--probe" || command == "--render-stream") && argc == 2) {
         } else if (command == "--compile" && argc == 4) {
             cases.push_back({"single", argv[2], argv[3]});
             absolutePath(argv[2]); absolutePath(argv[3]);
@@ -1183,11 +1206,25 @@ int main(int argc, char** argv) {
                 throw Failure("arguments", "Draw-buffer counts must be positive");
         } else if ((command == "--render" || command == "--time-render") && argc == 3) {
             spec = readRender(argv[2]);
-        } else throw Failure("arguments", "Usage: --probe | --compile VERTEX FRAGMENT | --compile-batch MANIFEST | --render MANIFEST | --time-render MANIFEST | --time-render-pair MANIFEST VERTEX_B FRAGMENT_B [DRAW_COUNT_A DRAW_COUNT_B] | --water-blend-check VERTEX FRAGMENT | --depth-storage-check VERTEX FRAGMENT");
+        } else throw Failure("arguments", "Usage: --probe | --compile VERTEX FRAGMENT | --compile-batch MANIFEST | --render MANIFEST | --render-stream | --time-render MANIFEST | --time-render-pair MANIFEST VERTEX_B FRAGMENT_B [DRAW_COUNT_A DRAW_COUNT_B] | --water-blend-check VERTEX FRAGMENT | --depth-storage-check VERTEX FRAGMENT");
         Context context;
         context.initialize(info);
         GlApi gl;
         gl.initialize();
+        // Reuse one GL context for frame sequences. Each pass gets a fresh
+        // program, textures, and FBO through the same renderer as --render.
+        if (command == "--render-stream") {
+            std::string path;
+            while (std::getline(std::cin, path)) {
+                if (path.empty()) throw Failure("manifest", "Missing stream path");
+                const auto frame = readRender(path);
+                const auto inactive = render(gl, info, frame);
+                std::cout << "{\"ok\":true,\"command\":\"--render-stream\",\"gl\":" << info.json();
+                emitRenderFields(frame, inactive);
+                std::cout << "}" << std::endl;
+            }
+            return 0;
+        }
         for (const auto& entry : cases) {
             activeCase = entry.label;
             Program program(gl);
@@ -1219,26 +1256,7 @@ int main(int argc, char** argv) {
         if (!waterBlendResult.empty()) std::cout << ",\"water_blend\":" << waterBlendResult;
         if (!cases.empty()) std::cout << ",\"compiled\":" << completed << ",\"case_count\":" << cases.size();
         if (command == "--render" || command == "--time-render" || command == "--time-render-pair") {
-            std::cout << ",\"width\":" << spec.target.width << ",\"height\":" << spec.target.height
-                      << ",\"format\":" << jsonQuote(spec.target.format)
-                      << ",\"output\":" << jsonQuote(spec.target.path)
-                      << ",\"row_order\":\"bottom_to_top\",\"pixel_type\":\"RGBA_float32_little_endian\""
-                      << ",\"read_target\":" << spec.readTarget
-                      << ",\"read_format\":" << jsonQuote(selectedTarget(spec).format);
-            std::cout << ",\"color_targets\":[";
-            for (std::size_t index = 0; index < spec.colorTargets.size(); ++index) {
-                if (index) std::cout << ',';
-                const auto& target = spec.colorTargets[index];
-                std::cout << "{\"slot\":" << target.slot << ",\"attachment\":" << target.attachment
-                          << ",\"format\":" << jsonQuote(target.format) << '}';
-            }
-            std::cout << ']';
-            std::cout << ",\"inactive_bindings\":[";
-            for (std::size_t index = 0; index < inactiveBindings.size(); ++index) {
-                if (index) std::cout << ',';
-                std::cout << jsonQuote(inactiveBindings[index]);
-            }
-            std::cout << ']';
+            emitRenderFields(spec, inactiveBindings);
         }
         std::cout << "}" << std::endl;
         return 0;
