@@ -79,6 +79,26 @@ REFLECTION_STAGES = {
 }
 
 
+# The sky window joins four programs. Only the resolve has a second
+# (FFT) snapshot. Check the full chain before replaying earlier optics.
+PRE_WINDOW = '0689ff45a68f0494b7b55c932245457500971203'
+WINDOW_STAGES = {
+    "gbuffers_skybasic.fsh": {
+        "366ac4ebb1754923046af38acb1f15cc3fd1df3a6862ae8ca298d253cb330656": "af733030be28c9fbc333c21e361a8c6cb03963f56c8eff6a2bdd46b961cd25f9"
+    },
+    "deferred.fsh": {
+        "03bfa479f828865b4249a49d959364180dcb250ce9ab9c48b5a47455521c31c1": "a34c8c23bd9124d2e6b1a132c1432f6722eadb95673b26e8cbeb5fa407110394"
+    },
+    "composite.fsh": {
+        "614001376cabfd43b189d9dabaad5894d299c59fdd9ce1b60050b6b1e7bedc68": "fdee05968ebcfb640a2632b3168e02ce75b8b2ff2abcdbf6892f244b38fa2957"
+    },
+    "composite1.fsh": {
+        "4df36bb20dcb57011b25e57c3484a014b454a5bea863017dcc4233ed2608e608": "a9b6f17a04d9c87360afebba58403bc90623e91fbb67f0721d78c4cf898bd269",
+        "5377e9f49148c23c7a6b7b49aa9f36bdb8f1b2600b02468e4ae645104271845f": "faed22b90d0d45edd5cff755c1c4f95d42c9ae822575e0d5e9262ab69626b4fb"
+    }
+}
+
+
 PRE_EXIT_FADE = '402408f5c3ab56cbbc189d76a8f988d074e47c6a'
 EXIT_FADE_STAGES = {
     "28c84f1721b9bb1f87070f6fd802c8f7a4bbea9ae0906f873db30bd142cd4468": "4df36bb20dcb57011b25e57c3484a014b454a5bea863017dcc4233ed2608e608",
@@ -130,7 +150,7 @@ RAPID_CAPTURES = {
 }
 
 
-@lru_cache(maxsize=12+len(FOAM_STAGES))
+@lru_cache(maxsize=13+len(FOAM_STAGES))
 def archived_fft(revision):
     data=subprocess.check_output(['git','-C',str(ROOT),'archive','--format=zip',revision,'shaders'])
     with ZipFile(BytesIO(data)) as tree:
@@ -138,7 +158,8 @@ def archived_fft(revision):
         def resolve(path):
             text=tree.read('shaders/'+path).decode('utf8').replace('\r\n','\n')
             return re.sub(r'^#include "([^"]+)"\s*$',lambda m:resolve(m[1].lstrip('/')),text,flags=re.M)
-        return {program:resolve(program) for program in SWELL_STAGES}
+        programs = WINDOW_STAGES if revision == PRE_WINDOW else SWELL_STAGES
+        return {program:resolve(program) for program in programs}
 
 
 def stage_fingerprint(source,options,legacy_program=None):
@@ -161,6 +182,7 @@ def diagnostic_tests():
     checked=set()
     optical_history=((PRE_EXIT_FADE,EXIT_FADE_STAGES),(PRE_POOL,POOL_STAGES),
                      (PRE_FILTER,FILTER_STAGES),(PRE_LEVEL,LEVEL_STAGES))
+    window_checked=set()
     optical_checked=set()
     shore_checked=set()
     currents_checked=set()
@@ -177,6 +199,13 @@ def diagnostic_tests():
         name=case['program']
         source=expand(SHADERS/name)
         live=stage_fingerprint(source,options,legacy_program=name)
+        if name in WINDOW_STAGES:
+            previous=stage_fingerprint(archived_fft(PRE_WINDOW)[name],options,name)
+            mapping=WINDOW_STAGES[name]
+            require(mapping.get(previous,previous)==live, 'Unexpected sky window stage '+name+str(options))
+            if previous in mapping:
+                window_checked.add((name,previous))
+            live=previous
         if name=='composite1.fsh':
             for revision, mapping in optical_history:
                 previous=stage_fingerprint(archived_fft(revision)[name],options,name)
@@ -235,6 +264,8 @@ def diagnostic_tests():
             checked.add(name)
             live=stage_fingerprint(archived_fft(PRE_CENTER)[name],options,name)
         require(live==case['sha256'],'Diagnostic changed normal/legacy stage '+name+str(case['options']))
+    require(window_checked=={(name,sig) for name,table in WINDOW_STAGES.items() for sig in table},
+            'Missing historical sky window signatures')
     require(optical_checked=={(rev,sig) for rev,table in optical_history for sig in table},
             'Missing level-bed or subpixel resolve signatures')
     require(shore_checked=={(rev,sig) for rev,table in FOAM_STAGES for sig in table},
@@ -250,6 +281,29 @@ def diagnostic_tests():
     require(defaults['WATER_DIAGNOSTIC']=='0','Diagnostic default must be off')
     require(all('WATER_DIAGNOSTIC' not in p for p in load_profiles(ROOT).values()),'Unrequested profile override')
     checks=0;source=(SHADERS/'shaders.properties').read_text(encoding='utf-8')
+    # The underwater and planar views share colortex11 but have independent
+    # eligibility. The opaque-depth acceleration switch controls colortex10 only.
+    window_checks=0
+    for refraction,underwater,sky,rays,tiles,diagnostic in product((0,1),repeat=6):
+        case={FEATURE:True,'WATER_OPTICS':1,'WATER_STYLE':1,'SCENE_COLOR_MODE':1,
+              'DEBUG_VIEW':0,'WATER_DIAGNOSTIC':diagnostic,'WATER_SCREEN_REFLECTIONS':rays,
+              'WATER_UNDERWATER':underwater,'SKY_STYLE':sky,'WATER_TRACE_TILES':tiles,
+              'WATER_REFRACTION':refraction}
+        visible=bool(underwater and sky and rays and not diagnostic)
+        scheduled=bool(refraction or visible)
+        values=dict(defaults,**case)
+        values.pop(FEATURE)
+        props=parse_properties(select(source,case,values)[0])
+        require((props.get('program.composite.enabled','true')=='true')==scheduled,
+                'Post-water stage scheduling differs')
+        require(props.get('size.buffer.colortex11')==('0.125 0.125' if scheduled else None),
+                'Unexpected post-water tile extent')
+        body,macros=select(expand(SHADERS/'composite.fsh'),case)
+        require(routing(body)==((11,) if scheduled else (0,)),'Shared target routing differs')
+        require(('AURORA_WATER_WINDOW_ACTIVE' in macros)==visible,'Underwater window gate')
+        require(('const int colortex11Format = RGBA32F;' in body)==scheduled,'Shared target storage')
+        window_checks+=1
+    print(f'PASS: {window_checks} shared underwater sky and planar tile schedules')
     for mode,support,hdr,debug,optics,style in product((1,2,3,5),(False,True),(0,1),(0,7),(0,1),(0,1)):
         case=dict(WATER_DIAGNOSTIC=mode,IRIS_FEATURE_PER_BUFFER_BLENDING=support,SCENE_COLOR_MODE=hdr,
                   DEBUG_VIEW=debug,WATER_OPTICS=optics,WATER_STYLE=style)
@@ -287,7 +341,7 @@ def diagnostic_tests():
         scheduled=bool(support and optics and style and not debug)
         require((props.get('program.composite1.enabled','true')=='true')==scheduled,'Diagnostic4 changed native scheduling')
         evidence_checks+=1
-    print(f'PASS: {len(fixture["stages"])} pinned normal/legacy stage comparisons, plus {len(optical_checked)} optical and {len(shore_checked)} historical foam resolves, two diagonal captures, {len(rapids_checked)} rapid captures, {len(harmonic_checked)} harmonic captures, {len(endpoint_checked)} endpoint stages, {len(reflection_checked)} reflection stages, {len(slope_checked)} slope stages, two centered and two swell FFT stages, {checks} auxiliary scheduling and {evidence_checks} existing-evidence cases')
+    print(f'PASS: {len(fixture["stages"])} pinned normal/legacy stage comparisons, plus {len(window_checked)} sky window stages, {len(optical_checked)} optical and {len(shore_checked)} historical foam resolves, two diagonal captures, {len(rapids_checked)} rapid captures, {len(harmonic_checked)} harmonic captures, {len(endpoint_checked)} endpoint stages, {len(reflection_checked)} reflection stages, {len(slope_checked)} slope stages, two centered and two swell FFT stages, {checks} auxiliary scheduling and {evidence_checks} existing-evidence cases')
     return dict(pinned_stages=len(fixture['stages']),routing_cases=checks,evidence_cases=evidence_checks)
 
 if __name__=='__main__':diagnostic_tests()

@@ -2,12 +2,13 @@
 #include "/lib/water_optics_settings.glsl"
 #include "/lib/water_impact_owner.glsl"
 #include "/lib/water_refraction_settings.glsl"
+#include "/lib/water_window_settings.glsl"
 uniform sampler2D colortex1, colortex5, colortex6, colortex7, colortex8, colortex9;
 uniform sampler2D depthtex0, depthtex1;
 uniform mat4 gbufferProjectionInverse;
 uniform vec3 upPosition;
 layout(location=0) out vec4 planarBounds;
-#if defined(AURORA_WATER_OPTICS_ACTIVE) && WATER_REFRACTION > 0
+#if defined(AURORA_WATER_OPTICS_ACTIVE) && WATER_REFRACTION > 0 || defined(AURORA_WATER_WINDOW_ACTIVE)
 /* RENDERTARGETS: 11 */
 /*
 const int colortex11Format = RGBA32F;
@@ -22,9 +23,39 @@ bool pointAt(ivec2 pixel,float depth,ivec2 size,out vec3 point){
     if(!finite4(h)||h.w<=1e-6)return false;
     point=h.xyz/h.w;return !any(isnan(point))&&!any(isinf(point));
 }
+#ifdef AURORA_WATER_WINDOW_ACTIVE
+uniform int isEyeInWater;
+#include "/lib/water_sky_witness.glsl"
+// Underwater, the above-water bed interval has no consumers. Reuse the
+// same RGBA32F target. Reversed Z/W is invalid to every planar bed reader.
+vec4 waterSkyInterval(ivec2 tile) {
+    const vec4 unknown = vec4(1e20,-1e20,1e20,-1e20);
+    ivec2 size = textureSize(colortex7,0);
+    ivec2 origin = tile*8;
+    if (any(greaterThan(origin+8,size)) || any(notEqual(size,textureSize(colortex5,0)))
+        || any(notEqual(size,textureSize(colortex6,0))) || any(notEqual(size,textureSize(colortex8,0)))
+        || any(notEqual(size,textureSize(colortex9,0))) || any(notEqual(size,textureSize(depthtex0,0)))
+        || any(notEqual(size,textureSize(depthtex1,0))) || any(isnan(upPosition))
+        || any(isinf(upPosition)) || dot(upPosition,upPosition)<=1e-12) return unknown;
+    vec3 up = normalize(upPosition);
+    vec2 bounds = vec2(64.0,0.0);
+    for (int y=0; y<8; ++y) for (int x=0; x<8; ++x) {
+        float height;
+        if (!waterSkyWitness(origin+ivec2(x,y), size, up, height)) return unknown;
+        bounds = vec2(min(bounds.x,height),max(bounds.y,height));
+    }
+    return vec4(bounds,1.0,-1.0);
+}
+#endif
 void main(){
     // Invalid interval has min > max. Every scheduled output texel is written.
     planarBounds=vec4(1e20,-1e20,1e20,-1e20);
+#ifdef AURORA_WATER_WINDOW_ACTIVE
+    if (isEyeInWater==1) {
+        planarBounds=waterSkyInterval(ivec2(gl_FragCoord.xy));
+        return;
+    }
+#endif
 #if defined(AURORA_WATER_OPTICS_ACTIVE) && WATER_REFRACTION > 0
     ivec2 size=textureSize(colortex7,0),origin=ivec2(gl_FragCoord.xy)*8;
     if(any(lessThan(size,ivec2(10)))||any(lessThan(origin,ivec2(1)))||any(greaterThanEqual(origin+8,size)))return;

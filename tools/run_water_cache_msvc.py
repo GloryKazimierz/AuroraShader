@@ -108,7 +108,10 @@ def run(library, suite):
     class Timer(Local,ray_cost.CaptureTimer):
         pass
 
-    if suite == "clip-edge":
+    if suite == "window":
+        import validate_gpu_water_window
+        validate_gpu_water_window.main(sequence=Draw)
+    elif suite == "clip-edge":
         import validate_gpu_water_clip_edge
         validate_gpu_water_clip_edge.main(sequence=Draw)
     elif suite == "pool-crops":
@@ -123,6 +126,9 @@ def run(library, suite):
     elif suite == "wall":
         import validate_gpu_water_refraction_wall
         validate_gpu_water_refraction_wall.main(sequence=Draw)
+    elif suite == "window-cost":
+        import benchmark_water_window
+        benchmark_water_window.main(timer=Timer)
     elif suite == "filter-cost":
         import benchmark_water_filters
         benchmark_water_filters.main(timer=Timer)
@@ -184,7 +190,7 @@ def main():
     parser.add_argument("suite",choices=("probe","rays","edges","matrix","iris","resolve","cost",
                                          "currents","stream","capture","rapids","chute","foam",
                                          "foam-strip","foam-cost","glow","glow-replay","level",
-                                         "filters","filter-cost","subpixel","stencil","wall","inlay","pool","pool-crops","clip-edge"))
+                                         "filters","filter-cost","window-cost","subpixel","stencil","wall","inlay","pool","pool-crops","clip-edge","window"))
     parser.add_argument("options",nargs=argparse.REMAINDER)
     args = parser.parse_args()
     cl = shutil.which("cl.exe")

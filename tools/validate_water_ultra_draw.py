@@ -1,4 +1,4 @@
-"""Draw the shipped Ultra water resolve with all 19 samplers and two history frames."""
+"""Draw the shipped Ultra water resolve with its full sampler set and two history frames."""
 import argparse
 import json
 import math
@@ -11,9 +11,17 @@ from validate_gpu import Runner, half, require, shader_digest
 from validate_gpu_depth import matrix_uniform
 from validate_gpu_water_caustics import combined_scene, shadow_scene, shadow_uniforms
 from validate_gpu_water_planar import prepare_tiles
-from validate_gpu_water_transport import FORMATS
+from validate_gpu_water_transport import FORMATS, tile_modes
 from validate_settings_profiles import load_profiles
 from validate_water_depth import inverse_matrix
+
+
+ULTRA_SAMPLERS = {
+    'colortex0','colortex1','colortex5','colortex6','colortex7','colortex8','colortex9',
+    'colortex10','colortex11','colortex13','colortex14','depthtex0','depthtex1',
+    'shadowtex0','shadowtex1','shadowcolor0','shadowcolor1',
+    'waterFftDisplacementSampler','waterFftPreviousDisplacementSampler','waterFftMomentSampler',
+}
 
 
 def ultra_inputs(runner, scene, options):
@@ -31,13 +39,20 @@ def ultra_inputs(runner, scene, options):
     require(any(p[0]>0 for row in fields['colortex10'] for p in row), 'No matched reflection depth tiles')
     require(any(p[0]<=p[1] and p[2]<=p[3] for row in fields['colortex11'] for p in row), 'No verified refraction tiles')
     formats = dict(FORMATS, colortex0='RGBA16F', colortex10='R32F')
-    return [(name, data, formats[name]) for name,data in fields.items()] + shadow_scene(2., .08, -4.)
+    shadows = shadow_scene(2., .08, -4.)
+    # Caustics occupy shadowcolor0. The authored bed has no lake-top records.
+    depth = next(data for name,data,_ in shadows if name == 'shadowtex1')
+    shadows.append(('shadowcolor1',[[(0.,)*4]*len(row) for row in depth],'R32F'))
+    return [(name, data, formats[name]) for name,data in fields.items()] + shadows
 
 
 def test(runner, cxx):
     options = {name:int(value) if isinstance(value,str) else value
                for name,value in load_profiles(ROOT)['WATER_ULTRA'].items()}
     options.update(IRIS_FEATURE_PER_BUFFER_BLENDING=True, IRIS_FEATURE_COMPUTE_SHADERS=True, IRIS_FEATURE_CUSTOM_IMAGES=True)
+    options.setdefault('SKY_STYLE',1)
+    require(tile_modes(options)==(True,True) and options['WATER_LAKE_GUARD']==1,
+            'Expected Ultra to share bed and sky tiles with lake guard enabled')
     scene = combined_scene()
     fixed = ultra_inputs(runner,scene,options)
     width,height=scene['width'],scene['height']
@@ -60,7 +75,7 @@ def test(runner, cxx):
                       ('waterFftPreviousDisplacementSampler',frame['previous'],'RG32F'),
                       ('waterFftMomentSampler',frame['moments'],'RGBA32F')]
         samplers=sorted(name for name,_,_ in fields)
-        require(len(set(samplers))==19 and len(samplers)==19,'Unexpected simultaneous Ultra binding set')
+        require(samplers==sorted(ULTRA_SAMPLERS),'Unexpected Ultra bindings: '+str(samplers))
         uniforms.update(frameTimeCounter=('f1',(times[index],)),frameTime=('f1',(times[3]-times[2],)),frameCounter=('i1',(counter,)))
         values=[(name,kind,value) for name,(kind,value) in uniforms.items()]
         def draw(program,slot,optional=()):

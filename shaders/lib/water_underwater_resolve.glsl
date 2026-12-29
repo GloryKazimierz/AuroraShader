@@ -3,6 +3,10 @@
 #include "/lib/water_underwater_settings.glsl"
 #ifdef AURORA_WATER_UNDERWATER_ACTIVE
 #include "/lib/water_interface_scatter.glsl"
+#include "/lib/water_window_settings.glsl"
+#ifdef AURORA_WATER_WINDOW_ACTIVE
+#include "/lib/water_sky_transmission.glsl"
+#endif
 // An observed finite top exit, never a guessed infinite water plane. Byte alpha
 // identifies the exit while the independent red counter still rejects overlap.
 bool waterExitRecord(ivec2 pixel,ivec2 size,out vec3 position,out vec3 normal,out vec2 lights) {
@@ -135,6 +139,10 @@ bool waterUnderwaterTrace(vec3 origin,vec3 direction,vec3 surface,vec3 up,bool i
     if (outcome == WATER_TRACE_UNRESOLVED)
         traceWaterSceneClassified(origin, direction, hitPixel, hitView, hitRGB,
                                   hitDistance, hitConfidence, steps, outcome);
+#ifdef AURORA_WATER_WINDOW_ACTIVE
+    if (outcome == WATER_TRACE_UNRESOLVED && !inWater)
+        return waterSkyTransmission(direction,surface,up,sourcePixel,size,radiance,confidence);
+#endif
     bool hit = outcome == WATER_TRACE_HIT;
     if (!hit || !waterReceiverVisible(hitPixel, size, surface, up, inWater)) return false;
     share=texelFetch(colortex9,hitPixel,0).r;

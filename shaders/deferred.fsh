@@ -6,6 +6,7 @@
 #include "/lib/fog.glsl"
 #include "/lib/water_scene_snapshot.glsl"
 #include "/lib/water_optics_capture.glsl"
+#include "/lib/water_window_settings.glsl"
 uniform sampler2D colortex0;
 uniform sampler2D colortex1;
 uniform sampler2D colortex2;
@@ -74,6 +75,20 @@ void main() {
     waterOpticsSurfaceReset = vec4(0.0);
     waterOpticsOwnershipReset = vec4(0.0);
     waterOpticsDirectionalData = -1.0;
+#ifdef AURORA_WATER_WINDOW_ACTIVE
+    // The water draw replaces #7 and #8. Keep a separate positive sky
+    // observation in #9, leaving W1 completely empty for the geometry DDA.
+    if (isEyeInWater == 1 && surface.a == 0.0) {
+        ivec2 extent = textureSize(colortex0,0);
+        if (all(equal(extent,textureSize(colortex8,0))) && all(equal(extent,textureSize(colortex1,0)))
+            && all(equal(extent,textureSize(depthtex1,0))) && all(equal(extent,textureSize(depthtex2,0)))) {
+            vec4 waterClearSkyTag = floor(texelFetch(colortex8,pixel,0)*255.0+0.5);
+            if (all(equal(waterClearSkyTag,vec4(64.0,1.0,0.0,0.0)))
+                && texelFetch(depthtex1,pixel,0).r == 1.0 && texelFetch(depthtex2,pixel,0).r == 1.0)
+                waterOpticsDirectionalData = WATER_CLEAR_SKY;
+        }
+    }
+#endif
 #ifdef AURORA_WATER_CLOUD_CAPTURE
     if (surface.a == 0.0 && all(equal(textureSize(colortex7, 0), textureSize(colortex0, 0)))
         && all(equal(textureSize(colortex8, 0), textureSize(colortex0, 0)))) {

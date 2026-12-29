@@ -1,6 +1,7 @@
 // M7 styles only the sky background; stars and textured celestial bodies remain vanilla.
 #include "/lib/water_optics_capture.glsl"
 #include "/lib/sky_palette.glsl"
+#include "/lib/water_window_settings.glsl"
 #include "/lib/aurora.glsl"
 #include "/lib/celestial_glow.glsl"
 
@@ -42,6 +43,13 @@ void main() {
     // A later sky draw is not proof of an opaque background. Known opaque
     // geometry can overwrite this flag only when it also overwrites scene RGB.
     waterOpticsOwnership = vec4(1.0, 0.0, 0.0, 0.0);
+#ifdef AURORA_WATER_WINDOW_ACTIVE
+    // Independent additive bytes distinguish one sky draw from a clear
+    // attachment, a star, the void, or multiple overlapping draws.
+    const vec4 exitSkyTag = vec4(64.0, 1.0, 0.0, 0.0) / 255.0;
+    if (isEyeInWater == 1 && renderStage == MC_RENDER_STAGE_SKY)
+        waterOpticsOwnership = exitSkyTag;
+#endif
 #ifdef AURORA_NATIVE_CLOUD_CELLS
     // Only one actual sky background may start a clear direction.
     if (renderStage == MC_RENDER_STAGE_SKY)

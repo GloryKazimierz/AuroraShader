@@ -4,6 +4,10 @@ AuroraShader pairs azure days, coral sunsets and indigo nights with world-anchor
 
 **Water / Coastal (Medium)** keeps currents, wakes, local foam and sun/moon glints at a lower rendering cost. **Water → Water Body** offers freshwater, glacial turquoise, amber woodland streams, blue open sea and a smooth automatic camera-biome selection. Use **Water / Caustics (Ultra)** for illuminated beds, planar refraction, persistent foam and dual-cascade spectral normals on supported hardware.
 
+Look up from open water on a clear night. [Sky through ripples · 从水下看天空](docs/WATER_WINDOW.md) shows how the same waves bend sunlight, dusk colors and the northern lights. The shader checks the path past the water surface so a gap beside a beam can admit sky while the beam stays visible.
+
+[![Underwater sky, from flat water to ripples · 水下日光、暮色与极光的显卡对照](docs/images/water-window.png)](docs/WATER_WINDOW.md)
+
 [Approaching the surface · 上浮时水色为什么会突然切换？](docs/WATER_EXIT_FADE.md) shows how a small fade near the camera keeps the underwater view from switching abruptly as the water mesh leaves the frame.
 
 Look straight up from underwater, then down at a pool with a step. [How the nearest surface wins · 为什么水下能看到横梁，池底台阶却不会划破水面](docs/WATER_POOL.md) compares the old and new view from each side of the surface.

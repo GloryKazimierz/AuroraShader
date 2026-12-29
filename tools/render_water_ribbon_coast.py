@@ -12,7 +12,8 @@ from validate_gpu import Runner, half, require, shader_digest, write_text
 from validate_gpu_depth import matrix_uniform
 from validate_gpu_water_transport import FORMATS
 from validate_settings_profiles import load_profiles
-from validate_water_aurora_coast import final_display
+from validate_water_aurora_coast import COAST_SAMPLERS, coast_tiles, final_display
+from validate_water_depth import inverse_matrix
 
 WIDTH, HEIGHT, PITCH = 320, 184, 25.
 
@@ -32,7 +33,9 @@ def shadows(eye):
             row.append((.5-top/64.,0.,0.,1.))
         pixels.append(row)
     return ('shadowtex1',pixels,'R32F'), [('shadowModelView','m4',matrix_uniform(model)),
-                                          ('shadowProjection','m4',matrix_uniform(projection))]
+                                          ('shadowProjection','m4',matrix_uniform(projection)),
+                                          ('shadowModelViewInverse','m4',matrix_uniform(inverse_matrix(model))),
+                                          ('shadowProjectionInverse','m4',matrix_uniform(inverse_matrix(projection)))]
 
 
 def capture(runner, scene, options, common, frame, bound, vertex):
@@ -81,6 +84,7 @@ def compare(runner,cxx):
     profile=load_profiles(ROOT)['WATER_AURORA']
     require(all(profile[n]=='1' for n in ('WATER_FFT','WATER_BIOLUMINESCENCE','WATER_FOAM','WATER_SCREEN_REFLECTIONS','WATER_AURORA_REFLECTION')), 'Wrong preset')
     options=dict(profile,IRIS_FEATURE_PER_BUFFER_BLENDING=True,IRIS_FEATURE_COMPUTE_SHADERS=True,IRIS_FEATURE_CUSTOM_IMAGES=True)
+    options.setdefault('SKY_STYLE',1)
     frames,times,driver=native_frames(runner,cxx,(16.,17.,24.))
     bench.SUN=(0.,1.,0.)
     scene=bench.make_scene(PITCH,WIDTH,HEIGHT)
@@ -119,6 +123,10 @@ def compare(runner,cxx):
                 ('colortex9',[[(.25,0.,0.,1.)]*WIDTH for _ in range(HEIGHT)],FORMATS['colortex9']),
                 ('waterFftMomentSampler',frame['moments'],'RGBA32F'),('waterFftPreviousDisplacementSampler',frame['previous'],'RG32F'),
                 ('waterFftDisplacementSampler',frame['displacement'],'RG32F')]
+        # Both normal controls share the same empty air-side intervals.
+        fields.append(coast_tiles(runner,options,[*fields,('colortex7',record,'RGBA32F')],bindings))
+        samplers=sorted([name for name,_,_ in fields]+['colortex7'])
+        require(samplers==sorted(COAST_SAMPLERS),'Unexpected ribbon coast bindings: '+str(samplers))
         def draw(surface,overrides=None):
             cfg=dict(options);cfg.update(overrides or {})
             tex=[*fields,('colortex7',surface,'RGBA32F')]
@@ -150,6 +158,7 @@ def compare(runner,cxx):
     varying=sum(a!=b for a,b in zip(*normals))
     require(moving>200 and varying>200,'Captured water or isolated reflection remained static')
     return sheet,dict(ok=True,cases=results,width=WIDTH,height=HEIGHT,water_pixels=len(water),exact_nonwater_pixels=len(land),
+        samplers=samplers,simultaneous_samplers=len(samplers),
         changed_normals_between_times=varying,changed_isolated_ribbon_between_times=moving,graphics=runner.gl,compute=driver['gl'],
         profile=profile,scope='Real 2-band FFT, a plane-vertex fixture with the production water fragment, real sky, tiled SSR, composite, bloom and final. Authored moonlit geometry and matching overhead opaque shadow map; no contacts or rain. The time-matched flat-normal control isolates the effect of captured wave normals. Two independent snapshots, no in-game observation or timing.')
 

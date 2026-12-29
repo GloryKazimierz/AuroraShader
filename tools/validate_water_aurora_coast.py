@@ -9,9 +9,30 @@ from render_water_bench import display_rows, draw_text, png
 from render_water_fft_gallery import native_frames
 from validate_gpu import Runner, half, require, shader_digest
 from validate_gpu_water_caustics import shadow_scene, shadow_uniforms
+from validate_gpu_water_planar import prepare_tiles
 from validate_gpu_water_surf_glow import surf_scene
-from validate_gpu_water_transport import FORMATS
+from validate_gpu_water_transport import FORMATS, tile_modes
 from validate_settings_profiles import load_profiles
+
+
+COAST_SAMPLERS = {
+    'colortex0','colortex5','colortex6','colortex7','colortex8','colortex9','colortex10','colortex11',
+    'depthtex0','depthtex1','shadowtex0','shadowtex1','shadowcolor0',
+    'waterFftDisplacementSampler','waterFftPreviousDisplacementSampler','waterFftMomentSampler',
+}
+
+
+def coast_tiles(runner, options, fields, uniforms):
+    """Run the real prepass. Both coastal fixtures view the water from air."""
+    require(('isEyeInWater','i1',(0,)) in uniforms and tile_modes(options) == (False,True),
+            'Expected an above-water coast without planar refraction')
+    textures = {name:data for name,data,_ in fields}
+    surface = textures['colortex7']
+    scene = dict(width=len(surface[0]),height=len(surface),textures=textures,uniforms=uniforms)
+    tiles = prepare_tiles(runner,scene,options)['colortex11']
+    require(all(p[0]>p[1] and p[2]>p[3] for row in tiles for p in row),
+            'Air-side coast retained sky or bed intervals')
+    return ('colortex11',tiles,FORMATS['colortex11'])
 
 
 def final_display(runner, options, scene):
@@ -31,9 +52,11 @@ def final_display(runner, options, scene):
 
 def compare_surf(runner, cxx, plate):
     profile = load_profiles(ROOT)['WATER_AURORA']
-    expected = {'WATER_FFT':'1','WATER_BODY':'4','WATER_BIOLUMINESCENCE':'1','WATER_FOAM':'1','WATER_SCREEN_REFLECTIONS':'1'}
+    expected = {'WATER_FFT':'1','WATER_BODY':'4','WATER_BIOLUMINESCENCE':'1','WATER_FOAM':'1',
+                'WATER_SCREEN_REFLECTIONS':'1','WATER_UNDERWATER':'1','WATER_LAKE_GUARD':'1'}
     require(all(str(profile.get(name))==v for name,v in expected.items()), 'Aurora Coast settings differ')
     options = dict(profile,IRIS_FEATURE_PER_BUFFER_BLENDING=True,IRIS_FEATURE_COMPUTE_SHADERS=True,IRIS_FEATURE_CUSTOM_IMAGES=True)
+    options.setdefault('SKY_STYLE',1)  # The planar test helper defaults to a disabled sky.
     frames,times,compute = native_frames(runner,cxx)
     index=3
     frame=frames[index]
@@ -43,6 +66,8 @@ def compare_surf(runner, cxx, plate):
     reports=[]
     sheet=[]
     shadow=next(v for v in shadow_scene(depth=2.,water_y=-4.) if v[0]=='shadowtex1')
+    # The authored shadow view has an opaque bed and no observed lake tops.
+    empty_tops=[[(0.,)*4]*len(row) for row in shadow[1]]
     for night in (False,True):
         scene=surf_scene(times[index],night)
         width,height=scene['width'], scene['height']
@@ -58,9 +83,12 @@ def compare_surf(runner, cxx, plate):
         bounds=runner.render('profile depth bounds',ssr,max(1,width//8),max(1,height//8),bound_inputs,projection,storage='R32F')
         require(any(p[0]>0 for row in bounds for p in row),'No valid reflection depth')
         fields=[(n,image,'RGBA16F' if n=='colortex0' else FORMATS[n]) for n,image in t.items()]
-        fields.extend([('colortex10',bounds,'R32F'),shadow,('waterFftDisplacementSampler',frame['displacement'],'RG32F'),
+        fields.append(coast_tiles(runner,options,fields,scene['uniforms']))
+        fields.extend([('colortex10',bounds,'R32F'),shadow,('shadowtex0',shadow[1],'R32F'),
+                       ('shadowcolor0',empty_tops,'R32F'),('waterFftDisplacementSampler',frame['displacement'],'RG32F'),
                        ('waterFftPreviousDisplacementSampler',frame['previous'],'RG32F'),('waterFftMomentSampler',frame['moments'],'RGBA32F')])
         samplers=sorted(key for key,_,_ in fields)
+        require(samplers==sorted(COAST_SAMPLERS),'Unexpected Aurora Coast bindings: '+str(samplers))
         uniforms=scene['uniforms']+shadow_uniforms()+[
             ('auroraWaterBiomeWeights','f3',(0.,0.,1.)), ('moonPhase','i1',(0,)),
             ('viewWidth','f1',(width,)),('viewHeight','f1',(height,))]
@@ -105,7 +133,7 @@ def compare_surf(runner, cxx, plate):
     png(plate,sheet)
     return dict(ok=True,shader_sha256=shader_digest(),gl=runner.gl,compute_gl=compute['gl'],profile='WATER_AURORA',
                 samplers=samplers,simultaneous_samplers=len(samplers),profile_values=profile,cases=reports,
-                scope='Actual FFT, reflection bound, profile resolve, foam coverage, bloom and final display on an authored shore. '
+                scope='Actual FFT, reflection bound, air-side tile prepass, profile resolve, foam coverage, bloom and final display on an authored shore. '
                       'Changed linear pixels must have observed foam, local sky access and water ownership. No game frame or timing.')
 
 

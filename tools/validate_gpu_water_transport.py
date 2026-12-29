@@ -191,12 +191,25 @@ BASE_OPTIONS=dict(WATER_OPTICS=1,FOG_ENABLED=0,WATER_REFLECTION_STRENGTH=0.0,
                   WATER_SCREEN_REFLECTIONS=0,SKY_STYLE=0)
 
 
+def tile_modes(options):
+    """Mirror the composite pass gates for numeric overrides and Iris profile strings."""
+    diagnostic=int(options.get("WATER_DIAGNOSTIC",0))
+    optics=(options.get("IRIS_FEATURE_PER_BUFFER_BLENDING",False)
+            and int(options.get("SCENE_COLOR_MODE",1))==1 and int(options.get("DEBUG_VIEW",0))==0
+            and (diagnostic in (1,2,3,5) or (int(options.get("WATER_OPTICS",0))==1
+                                           and int(options.get("WATER_STYLE",1))==1)))
+    planar=optics and int(options.get("WATER_REFRACTION",0))>0
+    window=(optics and diagnostic==0 and int(options.get("WATER_UNDERWATER",0))==1
+            and int(options.get("WATER_SCREEN_REFLECTIONS",0))==1 and int(options.get("SKY_STYLE",0))==1)
+    return planar,window
+
+
 def render_resolve(runner, scene, options=None, capability=True, label="M1-resolve"):
     options=dict(BASE_OPTIONS,**(options or {}))
     options["IRIS_FEATURE_PER_BUFFER_BLENDING"]=capability
     pair=runner.pair("composite1",options)
     inputs=scene["textures"]
-    if options.get("WATER_REFRACTION",0)>0:
+    if any(tile_modes(options)):
         from validate_gpu_water_planar import prepare_tiles
         inputs=prepare_tiles(runner,scene,options)
     textures=[(name,image,FORMATS[name]) for name,image in inputs.items()]

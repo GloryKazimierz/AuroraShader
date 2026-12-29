@@ -1,7 +1,7 @@
 """Actual post-water planar proof, independent geometry oracle and negative controls."""
 import copy,math,struct
 from validate_gpu import require
-from validate_gpu_water_transport import FORMATS, slab_scene
+from validate_gpu_water_transport import FORMATS, slab_scene, tile_modes
 from render_water_bench import dot
 
 OPTIONS=dict(IRIS_FEATURE_PER_BUFFER_BLENDING=True,WATER_OPTICS=1,FOG_ENABLED=0,
@@ -11,15 +11,25 @@ def prepare_tiles(runner,scene,settings):
     options=dict(OPTIONS,**settings)
     w,h=scene["width"],scene["height"]
     textures=dict(scene["textures"])
-    if "colortex1" not in textures:
+    planar,window=tile_modes(options)
+    if planar and "colortex1" not in textures:
         require("up" in scene,"Authored geometry must provide actual bed normals")
         normal=tuple(.5+.5*v for v in scene["up"])+(1.,)
         textures["colortex1"]=[[normal]*w for _ in range(h)]
-    uniforms=scene["uniforms"]
-    if options.get("WATER_REFRACTION",0)>0:
-        inputs=[(n,textures[n],FORMATS[n]) for n in ("colortex1","colortex5","colortex6","colortex7","colortex8","colortex9","depthtex0","depthtex1")]
-        bounds=runner.render("actual-post-water-planar-proof",runner.pair("composite",options),max(1,w//8),max(1,h//8),
-            inputs,uniforms,optional=[n for n,_,_ in uniforms]+[n for n,_,_ in inputs])
+    if planar or window:
+        # Select by compiled features, not camera position. A combined shader
+        # still needs the bed sampler even when this frame takes the sky path.
+        samplers=["colortex5","colortex6","colortex7","colortex8","colortex9","depthtex0","depthtex1"]
+        if planar:
+            samplers.insert(0,"colortex1")
+        inputs=[(n,textures[n],FORMATS[n]) for n in samplers]
+        required={"gbufferProjectionInverse","upPosition"}
+        if window:
+            required.add("isEyeInWater")
+        uniforms=[u for u in scene["uniforms"] if u[0] in required]
+        require({u[0] for u in uniforms}==required,"Missing post-water tile uniforms")
+        bounds=runner.render("actual-post-water-tiles",runner.pair("composite",options),
+                             max(1,w//8),max(1,h//8),inputs,uniforms)
     else:
         bounds=[[(1e20,-1e20,1e20,-1e20)]*max(1,w//8) for _ in range(max(1,h//8))]
     textures["colortex11"]=bounds

@@ -258,6 +258,21 @@ def verify(work, iris_jar, slf4j_jar, fastutil_jar):
         (work/filename).write_text(configure(expand(SHADERS/'composite1.fsh'),options),encoding='utf-8')
         active=support and optics and hdr and not debug and mode>0
         lines.append(['shader',filename,'0','-',str(int(bool(active)))])
+    # Check the real Iris properties preprocessor AND the GLSL output.
+    # The opaque trace accelerator is independent of the post-water tiles.
+    for idx,(support,bed,eye,sky,rays,tiles,diagnostic) in enumerate(product((0,1),repeat=7)):
+        options=dict(WATER_REFRACTION=bed,WATER_OPTICS=1,WATER_STYLE=1,SCENE_COLOR_MODE=1,
+                     DEBUG_VIEW=0,WATER_UNDERWATER=eye,SKY_STYLE=sky,WATER_SCREEN_REFLECTIONS=rays,
+                     WATER_TRACE_TILES=tiles,WATER_DIAGNOSTIC=diagnostic)
+        if support:
+            options[FEATURE]=1
+        window=bool(support and eye and sky and rays and not diagnostic)
+        active=bool(support and (bed or window))
+        filename=f'window-{idx}.fsh'
+        (work/filename).write_text(configure(expand(SHADERS/'composite.fsh'),options),encoding='utf-8')
+        lines.append(['shader',filename,'11' if active else '0','RGBA32F' if active else '-',
+                      str(int(window)),'waterSkyInterval'])
+        lines.append(['planar',str(int(active)),*(f'{k}={v}' for k,v in options.items())])
     for mode,support,optics,hdr,style,debug in product(range(4),(0,1),(0,1),(0,1),(0,1),(0,8)):
         options={'WATER_REFRACTION':mode,'WATER_OPTICS':optics,'SCENE_COLOR_MODE':hdr,'WATER_STYLE':style,'DEBUG_VIEW':debug}
         if support:options[FEATURE]=1
