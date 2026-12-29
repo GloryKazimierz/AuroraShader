@@ -95,7 +95,14 @@ HARMONIC_CAPTURES = {
 }
 
 
-@lru_cache(maxsize=7+len(FOAM_STAGES))
+PRE_RAPIDS = 'dd7be5713019713cf9244fe7367acad1ce2edf24'
+RAPID_CAPTURES = {
+    "074958c739e901de12f9ea9e13d2e7445459d69c24afa45cb2d15dda0a1fc382": "165d44cb47eed4b4a203ab4b0df0fed8d0f203dc550268137d5dfac830ca8432",
+    "afe1fa1d16db83dea7e419f0290a0b605475eb896c3749b5093a49acce5fd7ce": "396f93ddb3e9647f4e446a3edfb09fcba48596880fd388a30cb2582d903e8c62"
+}
+
+
+@lru_cache(maxsize=8+len(FOAM_STAGES))
 def archived_fft(revision):
     data=subprocess.check_output(['git','-C',str(ROOT),'archive','--format=zip',revision,'shaders'])
     with ZipFile(BytesIO(data)) as tree:
@@ -128,6 +135,7 @@ def diagnostic_tests():
     currents_checked=set()
     endpoint_checked=set()
     harmonic_checked=set()
+    rapids_checked=set()
     reflection_checked=set()
     slope_checked=set()
     for case in fixture['stages']:
@@ -139,6 +147,11 @@ def diagnostic_tests():
         source=expand(SHADERS/name)
         live=stage_fingerprint(source,options,legacy_program=name)
         if name=='gbuffers_water.fsh' and options.get('WATER_FLOW'):
+            previous=stage_fingerprint(archived_fft(PRE_RAPIDS)[name],options,name)
+            require(RAPID_CAPTURES.get(previous,previous)==live,'Unexpected steep current '+str(options))
+            if previous in RAPID_CAPTURES:
+                rapids_checked.add(previous)
+            live=previous
             previous=stage_fingerprint(archived_fft(PRE_HARMONICS)[name],options,name)
             require(HARMONIC_CAPTURES.get(previous,previous)==live,'Unexpected current harmonic '+str(options))
             if previous in HARMONIC_CAPTURES:
@@ -186,6 +199,7 @@ def diagnostic_tests():
     require(shore_checked=={(rev,sig) for rev,table in FOAM_STAGES for sig in table},
             'Missing historical foam resolve signatures')
     require(slope_checked==set(SLOPE_STAGES),'Missing slope capture or highlight signatures')
+    require(rapids_checked==set(RAPID_CAPTURES),'Missing rapid captures')
     require(harmonic_checked==set(HARMONIC_CAPTURES),'Missing harmonic captures')
     require(endpoint_checked==set(ENDPOINT_STAGES),'Missing endpoint capture or resolve signatures')
     require(reflection_checked==set(REFLECTION_STAGES),'Missing reflection capture or resolve signatures')
@@ -232,7 +246,7 @@ def diagnostic_tests():
         scheduled=bool(support and optics and style and not debug)
         require((props.get('program.composite1.enabled','true')=='true')==scheduled,'Diagnostic4 changed native scheduling')
         evidence_checks+=1
-    print(f'PASS: {len(fixture["stages"])} pinned normal/legacy stage comparisons, plus {len(shore_checked)} historical foam resolves, two diagonal captures, {len(harmonic_checked)} harmonic captures, {len(endpoint_checked)} endpoint stages, {len(reflection_checked)} reflection stages, {len(slope_checked)} slope stages, two centered and two swell FFT stages, {checks} auxiliary scheduling and {evidence_checks} existing-evidence cases')
+    print(f'PASS: {len(fixture["stages"])} pinned normal/legacy stage comparisons, plus {len(shore_checked)} historical foam resolves, two diagonal captures, {len(rapids_checked)} rapid captures, {len(harmonic_checked)} harmonic captures, {len(endpoint_checked)} endpoint stages, {len(reflection_checked)} reflection stages, {len(slope_checked)} slope stages, two centered and two swell FFT stages, {checks} auxiliary scheduling and {evidence_checks} existing-evidence cases')
     return dict(pinned_stages=len(fixture['stages']),routing_cases=checks,evidence_cases=evidence_checks)
 
 if __name__=='__main__':diagnostic_tests()

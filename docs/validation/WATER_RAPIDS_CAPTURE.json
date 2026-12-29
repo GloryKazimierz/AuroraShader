@@ -1,0 +1,125 @@
+{
+  "ok": true,
+  "scope": "Capture rapids with the production gbuffers_water fragment on synthetic planes.\n\nA fixed top-down camera sees either a nominally up-facing water top with a\nvarying depth gradient or a mesh normal following that gradient. Off/on pairs\nisolate the current from the underlying wind. Optional GPU timing is separate.\n",
+  "graphics": {
+    "vendor": "Intel",
+    "renderer": "Intel(R) Iris(R) Xe Graphics",
+    "version": "3.3.0 - Build 31.0.101.3962",
+    "glsl_version": "3.30 - Build 31.0.101.3962",
+    "major": 3,
+    "minor": 3,
+    "profile_mask": 2,
+    "profile": "compatibility",
+    "max_texture_size": 16384,
+    "max_texture_units": 32,
+    "max_draw_buffers": 8,
+    "max_color_attachments": 8
+  },
+  "baseline_sha256": "d57dd93a4b7828bfb7407992c7903148b6cf3d36a57e829d0355bfd41b07e9b6",
+  "shader_sha256": "37e02c8c426efd340a4cef17639416fc6f36131b47d25855606a62015788c49a",
+  "size": [
+    192,
+    192
+  ],
+  "options": {
+    "WATER_OPTICS": 1,
+    "WATER_WAVES": 1,
+    "WATER_WAVE_STRENGTH": 1.0,
+    "WATER_WAVE_SPEED": 1,
+    "WATER_FFT": 0,
+    "WATER_SURFACE_DETAIL": 1,
+    "IRIS_FEATURE_PER_BUFFER_BLENDING": true,
+    "WATER_SCREEN_REFLECTIONS": 0,
+    "WATER_DEPTH_TINT": 0,
+    "FOG_ENABLED": 0
+  },
+  "off_exact": true,
+  "depth_exact": true,
+  "samples": [
+    {
+      "grade": 0.3125,
+      "seconds": 50.0,
+      "vertex_normal": "slope",
+      "off_sha256": "2d61482e3ed4061d583ad2d41e54a52624c8fc6aaf6aa80bc6c03e24c1c420dc",
+      "before": {
+        "normal_sha256": "4f2dcaf1ac036cd0b9f90add51fb8d9170123d9095faf9f5e121ea6a1561e3ee",
+        "rms": 0.026672399072557418
+      },
+      "after": {
+        "normal_sha256": "eb87ac9201d506b565547f149aa3b0bb2d9e5a064342f5399b648da34a059a80",
+        "rms": 0.045638781250713495
+      }
+    },
+    {
+      "grade": 0.875,
+      "seconds": 50.0,
+      "vertex_normal": "up",
+      "off_sha256": "2ac06932e4183b5de8ae339bf6ef6312a56b079480273a5be409f36a1bfec55a",
+      "before": {
+        "normal_sha256": "73aa47c96cad37dc02bba4c6ec4baa4994b728a5cecc35846ee2413ea8ba7ac9",
+        "rms": 0.0027230864065984984
+      },
+      "after": {
+        "normal_sha256": "0ce184f06e9cd1ee4f2b01da9096b1ba74905b7ad71f7eb7a6b1dd909f64bc34",
+        "rms": 0.039121554638683546
+      }
+    },
+    {
+      "grade": 1.0,
+      "seconds": 50.0,
+      "vertex_normal": "up",
+      "off_sha256": "be1b87c71a154cb63bbdda92f34e533e84153b322eab2634b09323a6e733c8ea",
+      "before": {
+        "normal_sha256": "8d73ba838bb46d562840c00cab129afb568680ceda8b9ee694f418df973a7e0c",
+        "rms": 5.482272208856668e-06
+      },
+      "after": {
+        "normal_sha256": "c25f9007a15197b84392440d390a5e08c48e89447a40fd2b45965b7da65e3d99",
+        "rms": 0.03889334345923034
+      }
+    },
+    {
+      "grade": 1.125,
+      "seconds": 50.0,
+      "vertex_normal": "up",
+      "off_sha256": "ddd7e5daa90f434301137f3710e30f47bb310627882827dba77324b2ada60b4c",
+      "before": {
+        "normal_sha256": "07e633f7e68d9978966550416301ede9822b64adbb210275f7a260bbeae27c5a",
+        "rms": 0.0023013875568693195
+      },
+      "after": {
+        "normal_sha256": "95050debbc7fa07f79be1e32dc96f70f034c6d02efdafa4cb43f13928e2c429c",
+        "rms": 0.03894196193217337
+      }
+    },
+    {
+      "grade": 1.0,
+      "seconds": 49.5,
+      "vertex_normal": "up",
+      "off_sha256": "13c7be3b2bf8449134ffc0193210ccfa4615998238b8459dc10e6fe3be68dc2b",
+      "before": {
+        "normal_sha256": "efe4cf9ef4d93d56ccd6d49e37449a56c385b167468573ef8fecbcd33a9ae698",
+        "rms": 0.035987541481164176
+      },
+      "after": {
+        "normal_sha256": "b6ddef5380b4ea71c62deea6bb76423380aad4022033e0257f21795265067b6f",
+        "rms": 0.040641720342761395
+      }
+    },
+    {
+      "grade": 1.0,
+      "seconds": 50.5,
+      "vertex_normal": "up",
+      "off_sha256": "0ce7a034edc19a8919ad58e5a42de775dd84ae573ef5d3efa7952daa7d01803b",
+      "before": {
+        "normal_sha256": "5ed910140df710bc861b122092c1d8f6009aa6ea7d89fd0dfdae6d7e0cfecc32",
+        "rms": 0.036629994363601995
+      },
+      "after": {
+        "normal_sha256": "88925ba3eb179eec2336bba48a22795017d6404af6bdcc9fed8cce4a90673d69",
+        "rms": 0.041273056612366917
+      }
+    }
+  ],
+  "plate_sha256": "bfc18a11ded914280285c1eea9261b2dbe908e4073095e22ac43e2afa24c17ae"
+}

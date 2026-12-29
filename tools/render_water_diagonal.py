@@ -30,25 +30,26 @@ OPTIONS = dict(WATER_OPTICS=1, WATER_WAVES=1, WATER_WAVE_STRENGTH=1.,
                WATER_DEPTH_TINT=0, FOG_ENABLED=0)
 
 
-def capture(runner, vertex, bindings, t, enabled, slope):
+def capture(runner, vertex, bindings, t, enabled, slope, camera_speed=1.28, size=(W,H)):
     # Translation parallel to the plane. View geometry and window depth
-    # remain fixed while every sample follows a point moving downhill.
+    # remain fixed while samples follow the current or a fixed spot at speed zero.
+    width,height = size
     sx, sz = slope
     grade = math.hypot(sx,sz)
-    step = 1.28*t/grade
-    eye = (8.+sx*step, 64.+HEIGHT-grade*1.28*t, 8.+sz*step)
+    step = camera_speed*t/grade
+    eye = (8.+sx*step, 64.+HEIGHT-grade*camera_speed*t, 8.+sz*step)
     # World Y becomes view Z and world Z becomes -view Y at 90 degrees pitch.
     normal = bench.unit((sx,-sz,1.))
     anchor = tuple(map(math.floor, eye))
     values = dict(cameraPositionInt=anchor, cameraPositionFract=bench.sub(eye, anchor),
                   benchNormal=normal, benchEyeHeight=(HEIGHT*normal[2],),
-                  frameTimeCounter=(t,), viewWidth=(W,), viewHeight=(H,))
+                  frameTimeCounter=(t,), viewWidth=(width,), viewHeight=(height,))
     uniforms = [(name,kind,values.get(name,val)) for name,kind,val in bindings]
     textures = [('gtexture',[[(.15,.34,.42,.55)]],'RGBA32F'),
                 ('lightmap',[[(1.,)*4]],'RGBA32F')]
     textures.extend((n,[[(1.,0.,0.,0.)]],'R32F') for n in ('colortex5','colortex6','depthtex1'))
     _, fs = runner.pair('gbuffers_water',dict(OPTIONS,WATER_FLOW=enabled))
-    image = runner.render('Slope normal',(vertex,fs),W,H,textures,uniforms,
+    image = runner.render('Slope normal',(vertex,fs),width,height,textures,uniforms,
                           optional=[name for name,_,_ in textures+uniforms],
                           extra_targets=((1,1,'RGBA32F'),(2,2,'RGBA8')),read_target=1)
     require(bench.finite_image(image) and all(abs(bench.dot(p[:3],p[:3])-1.)<.001

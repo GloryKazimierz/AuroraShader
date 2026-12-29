@@ -108,7 +108,13 @@ def run(library, suite):
     class Timer(Local,ray_cost.CaptureTimer):
         pass
 
-    if suite == "currents":
+    if suite == "chute":
+        import render_water_rapids
+        render_water_rapids.main(timer=Timer)
+    elif suite == "rapids":
+        import validate_gpu_water_rapids
+        validate_gpu_water_rapids.main(sequence=Draw)
+    elif suite == "currents":
         import validate_gpu_water_harmonics
         validate_gpu_water_harmonics.main(sequence=Draw)
     elif suite == "stream":
@@ -131,7 +137,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("headers",type=Path)
     parser.add_argument("suite",choices=("probe","rays","edges","matrix","iris","resolve","cost",
-                                         "currents","stream","capture"))
+                                         "currents","stream","capture","rapids","chute"))
     parser.add_argument("options",nargs=argparse.REMAINDER)
     args = parser.parse_args()
     cl = shutil.which("cl.exe")

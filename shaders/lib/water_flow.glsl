@@ -18,7 +18,7 @@ float waterCurrentBand(vec3 k, vec3 dx, vec3 dy) {
     return waterWaveSinc(3.14159265*cycles.x) * waterWaveSinc(3.14159265*cycles.y)
          * (1.0-smoothstep(0.25,0.5,frequency));
 }
-vec3 waterFlowGradient(vec3 position, vec3 velocity, float seconds, vec3 dx, vec3 dy) {
+vec3 waterCreekGradient(vec3 position, vec3 velocity, float seconds, vec3 dx, vec3 dy) {
     // Fixed headings give adjacent triangles shared phases. Bracket the
     // projected slope with two directions in this octant, so a shallow
     // diagonal no longer mixes waves travelling ninety degrees apart.
@@ -87,6 +87,54 @@ vec3 waterFlowGradient(vec3 position, vec3 velocity, float seconds, vec3 dx, vec
     }
     return gradient;
 }
+// A slope between a creek and a vertical fall needs motion along its
+// actual tangent. Interpolating independent X, Y and Z waves can make
+// opposite phases cancel on a whole plane at once.
+vec3 waterRapidGradient(vec3 position, vec3 direction, float cycle, vec3 dx, vec3 dy) {
+    float descent = clamp(-direction.y,0.0,1.0);
+    // Artistic terminal speed in blocks/s. Approach the falling sheet's
+    // 2.56 blocks/s smoothly as the downslope tangent becomes vertical.
+    float speed = 2.56 * sqrt(descent / (0.6 + 0.4*descent));
+    // Two short windows bound sensitivity to changes of slope. A vertical
+    // carrier keeps the pattern evolving across windows on a 100 s loop.
+    vec2 age = fract(20.0*cycle + vec2(0.0,0.5)) - 0.5;
+    float first = smoothstep(0.0,0.5,abs(age.y));
+    vec2 gain = normalize(vec2(first,1.0-first));
+    vec3 drift = direction*speed - vec3(0.0,-1.28,0.0);
+    vec3 base = position / 128.0 + vec3(0.0,cycle,0.0);
+    vec3 a = base - drift * (age.x * (5.0/128.0));
+    vec3 b = base - drift * (age.y * (5.0/128.0));
+    // Independent integer harmonics preserve the world wrap and cannot
+    // globally cancel one another halfway through a crossfade.
+    const vec3 modes[6] = vec3[6](
+        vec3( 65,-78, 22), vec3(-54,-65, 58), vec3(-17,-70,-68),
+        vec3( 40,-73,-57), vec3(-68,-81, -9), vec3( 25,-68, 64));
+    vec3 gradient = vec3(0.0);
+    for (int i=0;i<6;++i) {
+        vec3 k = modes[i];
+        float band = waterCurrentBand(k,dx,dy);
+        if (band<=0.0) continue;
+        float phase = dot(k,i<3 ? a : b);
+        float weight = i<3 ? gain.x : gain.y;
+        gradient += k * (weight * band * cos(6.2831853 * fract(phase)));
+    }
+    return gradient * (0.0100*6.2831853/128.0);
+}
+
+vec3 waterFlowGradient(vec3 position, vec3 velocity, float seconds, vec3 dx, vec3 dy) {
+    vec3 direction = velocity / max(length(velocity),1e-6);
+    float descent = abs(direction.y);
+    if (descent <= 0.20 || descent >= 0.995)
+        return waterCreekGradient(position,velocity,seconds,dx,dy);
+    vec3 rapid = waterRapidGradient(position,direction,fract(seconds/100.0),dx,dy);
+    float amount = smoothstep(0.20,0.34,descent) * (1.0-smoothstep(0.91,0.995,descent));
+    if (amount >= 1.0) return rapid;
+    vec3 creek = waterCreekGradient(position,velocity,seconds,dx,dy);
+    // Keep the two unrelated ripple fields from fading at equal weights.
+    vec2 weight = sin(1.57079633*vec2(1.0-amount,amount));
+    return creek*weight.x + rapid*weight.y;
+}
+
 vec3 waterFlowPosition(vec3 playerPosition) {
     vec3 anchor = vec3(uvec3(cameraPositionInt) & uvec3(127u));
     return mod(anchor + cameraPositionFract + playerPosition, 128.0);

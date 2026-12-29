@@ -4,6 +4,8 @@ AuroraShader pairs azure days, coral sunsets and indigo nights with world-anchor
 
 **Water / Coastal (Medium)** keeps currents, wakes, local foam and sun/moon glints at a lower rendering cost. **Water → Water Body** offers freshwater, glacial turquoise, amber woodland streams, blue open sea and a smooth automatic camera-biome selection. Use **Water / Caustics (Ultra)** for illuminated beds, planar refraction, persistent foam and dual-cascade spectral normals on supported hardware.
 
+Follow the current down a one-to-one slope in [Why did the rapids go still? · 急流在半周期时去了哪里？](docs/WATER_RAPIDS.md) with matched captures and a search for the speed of the ripples.
+
 Watch a stream carry window reflections through the halfway point of its wave cycle. [Why a stream turned into a mirror · 溪流为什么突然变成镜子](docs/WATER_STREAM_CLOCK.md) includes a half-speed replay and measurements across 32 headings.
 
 [![Before and after at default wave strength · 默认强度的斜流水纹，显卡合成慢放](docs/images/water-stream-replay.png)](docs/WATER_STREAM_CLOCK.md)
