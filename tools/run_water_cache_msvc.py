@@ -108,7 +108,13 @@ def run(library, suite):
     class Timer(Local,ray_cost.CaptureTimer):
         pass
 
-    if suite == "lake-horizon":
+    if suite == "reach":
+        import validate_gpu_water_reach
+        validate_gpu_water_reach.main(sequence=Draw)
+    elif suite == "lake-extent":
+        import validate_gpu_water_lake_extent
+        validate_gpu_water_lake_extent.main(timer=Timer)
+    elif suite == "lake-horizon":
         import validate_gpu_water_lake_horizon
         validate_gpu_water_lake_horizon.main(timer=Timer)
     elif suite == "horizon":
@@ -199,7 +205,7 @@ def main():
     parser.add_argument("suite",choices=("probe","rays","edges","matrix","iris","resolve","cost",
                                          "currents","stream","capture","rapids","chute","foam",
                                          "foam-strip","foam-cost","glow","glow-replay","level",
-                                         "filters","filter-cost","window-cost","subpixel","stencil","wall","inlay","pool","pool-crops","clip-edge","window","internal-edge","horizon","lake-horizon"))
+                                         "filters","filter-cost","window-cost","subpixel","stencil","wall","inlay","pool","pool-crops","clip-edge","window","internal-edge","horizon","lake-horizon","lake-extent","reach"))
     parser.add_argument("options",nargs=argparse.REMAINDER)
     args = parser.parse_args()
     cl = shutil.which("cl.exe")

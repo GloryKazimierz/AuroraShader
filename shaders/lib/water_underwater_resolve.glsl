@@ -49,7 +49,7 @@ bool waterExitFootprint(vec3 start,vec3 finish,vec3 up,ivec2 size) {
     for(int axis=0;axis<2;++axis)if(delta[axis]<0.0&&a[axis]==floor(a[axis]))cell[axis]-=1;
     float enter=0.0;
 #ifdef AURORA_WATER_LAKE_ACTIVE
-    bool level = true;
+    bool level = true, horizon = false;
 #endif
     for(int index=0;index<128;++index){
         vec2 crossing=vec2(1.0);
@@ -62,14 +62,23 @@ bool waterExitFootprint(vec3 start,vec3 finish,vec3 up,ivec2 size) {
         vec3 recorded,normal;vec2 lights;
 #ifdef AURORA_WATER_LAKE_ACTIVE
         if (!waterFootprintSample(cell,size,true,recorded,normal,lights)) {
-            if (level && index > 0 && leave >= 1.0 && all(equal(cell,ivec2(floor(b)))))
-                return waterLakeExitHorizon(cell,size,start,planeEnd,up);
-            return false;
+            // A tilted wave can push the projected ray sideways across
+            // several cells of the last row. Check every missing sample,
+            // then walk the world grid once for the complete segment.
+            ivec2 last = ivec2(floor(b));
+            if (!level || index == 0 || cell.y != last.y || abs(cell.x-last.x) > 3 ||
+                !waterLakeHorizonCell(cell,size,planeEnd,up)) return false;
+            horizon = true;
+            if (leave >= 1.0)
+                return all(equal(cell,last)) && waterLakeExitHorizon(start,planeEnd);
+        } else {
+            float difference = abs(dot(recorded-start,up));
+            if (horizon || dot(normal,up)<.65 || difference>.015) return false;
+            level = level && difference < 0.00025;
+            if (leave >= 1.0 && level &&
+                abs(texelFetch(colortex8,cell,0).a - WATER_GRAZING_EXIT) * 255.0 <= .002)
+                return waterLakeScreenExtent(start,recorded,planeEnd);
         }
-        float difference = abs(dot(recorded-start,up));
-        if (dot(normal,up)<.65 || difference>.015) return false;
-        // Only the light-space fallback requires a strictly level top.
-        level = level && difference < 0.00025;
 #else
         if(!waterFootprintSample(cell,size,true,recorded,normal,lights)||dot(normal,up)<.65
            ||abs(dot(recorded-start,up))>.015)return false;

@@ -12,6 +12,8 @@ A reflection near the waterline could disappear before the water itself. [Why a 
 
 [Half a pixel at the waterline · 半个像素为什么会让灯带消失](docs/WATER_LAKE_HORIZON.md) shows the same submerged lights at five camera angles. Aurora Coast and Ultra use the shadow map to check the last gap in the surface when the camera can’t see it.
 
+[Where should a reflection stop? · 倒影应该停在哪里？](docs/WATER_LAKE_EXTENT.md) follows submerged lights through moving ripples and shows how the shore limits their reflections.
+
 [Approaching the surface · 上浮时水色为什么会突然切换？](docs/WATER_EXIT_FADE.md) shows how a small fade near the camera keeps the underwater view from switching abruptly as the water mesh leaves the frame.
 
 Look straight up from underwater, then down at a pool with a step. [How the nearest surface wins · 为什么水下能看到横梁，池底台阶却不会划破水面](docs/WATER_POOL.md) compares the old and new view from each side of the surface.

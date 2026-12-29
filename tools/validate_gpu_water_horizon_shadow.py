@@ -25,8 +25,8 @@ SUN = (math.sin(ANGLE),math.cos(ANGLE),0.)
 DEFECTS = (None,'missing','seam','raised','occluder')
 
 
-def _pool(pitch,depth):
-    scene = finite_pool_scene(192,128,pitch=pitch,eye_height=-depth)
+def _pool(pitch,depth,width=192,height=128):
+    scene = finite_pool_scene(width,height,pitch=pitch,eye_height=-depth)
     eye = (0.,TOP-depth,4.)
     whole = tuple(math.floor(v) for v in eye)
     frac = tuple(f32(v-i) for v,i in zip(eye,whole))
@@ -54,9 +54,13 @@ def _pool(pitch,depth):
     return scene
 
 
-def _surfaces(eye,defect):
+def _surfaces(eye,defect,bounds=BOUNDS,wide_floor=False):
     require(defect in DEFECTS,'Unknown light-space pool defect')
-    ground,water = floor.planes(SimpleNamespace(eye=eye),BOUNDS,TOP-3.)
+    require(bounds==BOUNDS or defect is None,'Use the reference bounds for single-tile defects')
+    ground,water = floor.planes(SimpleNamespace(eye=eye),bounds,TOP-3.)
+    if wide_floor:
+        # Fix the opaque backdrop independently of all tested water edges.
+        ground,_ = floor.planes(SimpleNamespace(eye=eye),(-12,12,-18,8),TOP-3.)
     # planes() assumes an opaque cell with its upper side at zero. Translate
     # its centre with the floor so the midpoint still points down half a block.
     for i,line in enumerate(ground):
@@ -117,14 +121,16 @@ def _light(eye):
     return model,proj,matrices
 
 
-def make_scene(runner,pitch=-20.,depth=.017,*,defect=None):
+def make_scene(runner,pitch=-20.,depth=.017,*,defect=None,bounds=BOUNDS,wide_floor=False):
     """Return (scene, lights). Pass scene through capture and append lights at resolve.
 
     Use WATER_LAKE_GUARD=1, WATER_CAUSTICS=0 and enabled shadows. The shadow
     pass has one extra readback for gl_FragCoord.z rounded to a D24 sample.
     """
     scene = _pool(pitch,depth)
-    ground,water,cover = _surfaces(scene['eye'],defect)
+    # Optional variation affects only the light fixture, keeping the
+    # camera and its receiver textures fixed for differential tests.
+    ground,water,cover = _surfaces(scene['eye'],defect,bounds,wide_floor)
     model,proj,matrices = _light(scene['eye'])
     uniforms = matrices+[u for u in scene['uniforms'] if u[0]=='cameraPositionFract']
     scene['uniforms'].extend(matrices)

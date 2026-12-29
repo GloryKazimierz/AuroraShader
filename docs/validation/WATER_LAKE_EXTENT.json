@@ -1,0 +1,689 @@
+{
+  "ok": true,
+  "scope": "Finite pool edge and multi-pixel wave reflection regression.\n\nThe comparison uses a 192 x 128 pitch-only pool and 64 screen steps. The\nlight and water fragment captures are shared across both shader trees.\nTiming excludes capture, transfers, readback and the rest of a game frame.\n",
+  "baseline_sha256": "1436c420f9131a254bbf2afcbc971cab0e7087fb2d43718b178a559a9233e847",
+  "shader_sha256": "dcbf22f0b830bbe286d5e0613baa347b51921b3b2d60631c8a48e3999b12f2ad",
+  "graphics": {
+    "vendor": "Intel",
+    "renderer": "Intel(R) Iris(R) Xe Graphics",
+    "version": "3.3.0 - Build 31.0.101.3962",
+    "glsl_version": "3.30 - Build 31.0.101.3962",
+    "major": 3,
+    "minor": 3,
+    "profile_mask": 2,
+    "profile": "compatibility",
+    "max_texture_size": 16384,
+    "max_texture_units": 32,
+    "max_draw_buffers": 8,
+    "max_color_attachments": 8
+  },
+  "flat": {
+    "WATER_OPTICS": 1,
+    "FOG_ENABLED": 0,
+    "WATER_REFLECTION_STRENGTH": 1.0,
+    "WATER_SCREEN_REFLECTIONS": 1,
+    "SKY_STYLE": 0,
+    "WATER_UNDERWATER": 1,
+    "WATER_REFLECTION_STEPS": 64,
+    "WATER_TRACE_TILES": 0,
+    "WATER_FOAM": 0,
+    "WATER_REFRACTION": 0,
+    "WATER_CELESTIAL_GLINT": 0,
+    "WATER_BODY": 0,
+    "WATER_CLARITY": 1.0,
+    "WATER_NEARCLIP": 0,
+    "WATER_WAVES": 0,
+    "WATER_FLOW": 0,
+    "WATER_INTERACTIONS": 0,
+    "WATER_FFT": 0,
+    "IRIS_FEATURE_PER_BUFFER_BLENDING": true,
+    "WATER_LAKE_GUARD": 1,
+    "WATER_CAUSTICS": 0,
+    "SHADOWS_ENABLED": true,
+    "WATER_SURFACE_DETAIL": 1,
+    "WATER_WAVE_STRENGTH": 0.6,
+    "WATER_WAVE_SPEED": 1
+  },
+  "wave": {
+    "WATER_OPTICS": 1,
+    "FOG_ENABLED": 0,
+    "WATER_REFLECTION_STRENGTH": 1.0,
+    "WATER_SCREEN_REFLECTIONS": 1,
+    "SKY_STYLE": 0,
+    "WATER_UNDERWATER": 1,
+    "WATER_REFLECTION_STEPS": 64,
+    "WATER_TRACE_TILES": 0,
+    "WATER_FOAM": 0,
+    "WATER_REFRACTION": 0,
+    "WATER_CELESTIAL_GLINT": 0,
+    "WATER_BODY": 0,
+    "WATER_CLARITY": 1.0,
+    "WATER_NEARCLIP": 0,
+    "WATER_WAVES": 1,
+    "WATER_FLOW": 0,
+    "WATER_INTERACTIONS": 0,
+    "WATER_FFT": 0,
+    "IRIS_FEATURE_PER_BUFFER_BLENDING": true,
+    "WATER_LAKE_GUARD": 1,
+    "WATER_CAUSTICS": 0,
+    "SHADOWS_ENABLED": true,
+    "WATER_SURFACE_DETAIL": 1,
+    "WATER_WAVE_STRENGTH": 0.6,
+    "WATER_WAVE_SPEED": 1
+  },
+  "static": [
+    {
+      "added": 0,
+      "removed": 1034,
+      "summary": {
+        "baseline": {
+          "median_us": 227.578,
+          "p10_us": 218.504,
+          "p90_us": 323.492
+        },
+        "candidate": {
+          "median_us": 291.902,
+          "p10_us": 280.436,
+          "p90_us": 421.252
+        }
+      },
+      "runs": [
+        {
+          "order": [
+            "baseline",
+            "candidate",
+            "candidate",
+            "baseline"
+          ],
+          "gpu_ns": [
+            411164,
+            496080,
+            414492,
+            343356,
+            323492,
+            421824,
+            421252,
+            338364,
+            331032,
+            435448,
+            416260,
+            338884,
+            299988,
+            339612,
+            340028,
+            268372,
+            271128,
+            732108,
+            389168,
+            302068,
+            260052,
+            337376,
+            334204,
+            270088,
+            270088,
+            296816,
+            284960,
+            227656,
+            228332,
+            575328,
+            345020,
+            248664,
+            219284,
+            303056,
+            286936,
+            233740,
+            218192,
+            281476,
+            293072,
+            224900,
+            1443416,
+            340340,
+            292968,
+            257192,
+            222456,
+            294112,
+            282308,
+            224796,
+            228436,
+            284492,
+            293644,
+            229684,
+            220636,
+            303784,
+            1712984,
+            278616,
+            219440,
+            319904,
+            279812,
+            226564,
+            215800,
+            286936,
+            279448,
+            237432
+          ]
+        },
+        {
+          "order": [
+            "candidate",
+            "baseline",
+            "baseline",
+            "candidate"
+          ],
+          "gpu_ns": [
+            345592,
+            259792,
+            1088256,
+            350116,
+            293488,
+            260676,
+            219440,
+            1690104,
+            383240,
+            269672,
+            225680,
+            289120,
+            289328,
+            231712,
+            218868,
+            294424,
+            277576,
+            230152,
+            226720,
+            282776,
+            280228,
+            228124,
+            221520,
+            281320,
+            281788,
+            225628,
+            218504,
+            289328,
+            277680,
+            221364,
+            219596,
+            290368,
+            280904,
+            225992,
+            215384,
+            293176,
+            290004,
+            223340,
+            214292,
+            284232,
+            288028,
+            220220,
+            218868,
+            288860,
+            281112,
+            221156,
+            227500,
+            290836,
+            297284,
+            226876,
+            216840,
+            279240,
+            281268,
+            225316,
+            216944,
+            288496,
+            288912,
+            228644,
+            219596,
+            285116,
+            280436,
+            232596,
+            218712,
+            282672
+          ]
+        }
+      ],
+      "timed_readbacks_match": true,
+      "elevation": 19.5,
+      "reference": {
+        "inside": 14,
+        "outside": 16,
+        "ambiguous": 2,
+        "previous_errors": 16,
+        "current_errors": 0
+      }
+    },
+    {
+      "added": 0,
+      "removed": 1729,
+      "elevation": 19.75,
+      "reference": {
+        "inside": 14,
+        "outside": 14,
+        "ambiguous": 4,
+        "previous_errors": 14,
+        "current_errors": 0
+      }
+    },
+    {
+      "added": 14,
+      "removed": 0,
+      "summary": {
+        "baseline": {
+          "median_us": 313.82,
+          "p10_us": 309.296,
+          "p90_us": 498.524
+        },
+        "candidate": {
+          "median_us": 322.738,
+          "p10_us": 316.368,
+          "p90_us": 503.204
+        }
+      },
+      "runs": [
+        {
+          "order": [
+            "baseline",
+            "candidate",
+            "candidate",
+            "baseline"
+          ],
+          "gpu_ns": [
+            545948,
+            537420,
+            501488,
+            498524,
+            493532,
+            515216,
+            522808,
+            501540,
+            2064400,
+            582556,
+            503204,
+            530712,
+            500604,
+            507988,
+            505284,
+            420212,
+            310856,
+            320788,
+            325832,
+            311740,
+            311844,
+            319436,
+            319280,
+            313040,
+            309608,
+            318344,
+            328848,
+            314652,
+            308412,
+            337168,
+            333060,
+            314132,
+            309088,
+            335348,
+            317616,
+            313612,
+            308516,
+            318500,
+            327756,
+            313144,
+            309088,
+            320736,
+            318084,
+            314548,
+            314236,
+            319124,
+            317772,
+            312728,
+            310440,
+            339300,
+            326196,
+            312364,
+            314756,
+            324220,
+            326924,
+            312780,
+            309296,
+            318968,
+            333476,
+            314236,
+            320840,
+            319020,
+            313976,
+            313872
+          ]
+        },
+        {
+          "order": [
+            "candidate",
+            "baseline",
+            "baseline",
+            "candidate"
+          ],
+          "gpu_ns": [
+            557856,
+            428376,
+            309972,
+            328276,
+            315172,
+            588172,
+            347672,
+            336492,
+            321100,
+            314236,
+            310544,
+            317512,
+            322140,
+            313508,
+            316992,
+            323336,
+            319540,
+            314132,
+            320684,
+            320216,
+            316576,
+            314964,
+            309504,
+            323596,
+            323648,
+            312312,
+            309348,
+            323544,
+            315380,
+            313196,
+            311168,
+            325572,
+            316368,
+            313872,
+            308516,
+            318708,
+            316420,
+            315432,
+            310024,
+            328016,
+            315640,
+            328796,
+            309140,
+            319228,
+            316004,
+            313768,
+            336700,
+            328848,
+            315172,
+            315172,
+            311896,
+            318396,
+            330200,
+            315016,
+            309452,
+            323336,
+            317356,
+            1417728,
+            352040,
+            339716,
+            319800,
+            312728,
+            310388,
+            321672
+          ]
+        }
+      ],
+      "timed_readbacks_match": true,
+      "elevation": 20.0,
+      "reference": {
+        "inside": 16,
+        "outside": 16,
+        "ambiguous": 0,
+        "previous_errors": 0,
+        "current_errors": 0
+      }
+    },
+    {
+      "added": 640,
+      "removed": 0,
+      "elevation": 20.166666666666668,
+      "reference": {
+        "inside": 16,
+        "outside": 16,
+        "ambiguous": 0,
+        "previous_errors": 16,
+        "current_errors": 0
+      }
+    },
+    {
+      "added": 0,
+      "removed": 720,
+      "elevation": 20.25,
+      "reference": {
+        "inside": 16,
+        "outside": 14,
+        "ambiguous": 2,
+        "previous_errors": 14,
+        "current_errors": 0
+      }
+    },
+    {
+      "added": 0,
+      "removed": 1719,
+      "elevation": 20.5,
+      "reference": {
+        "inside": 16,
+        "outside": 16,
+        "ambiguous": 0,
+        "previous_errors": 16,
+        "current_errors": 0
+      }
+    }
+  ],
+  "moving": [
+    {
+      "added": 15,
+      "removed": 0,
+      "seconds": 17.0,
+      "probe": [
+        127,
+        56
+      ],
+      "reference": {
+        "kind": "floor",
+        "physical_xz": [
+          5.91375962494114,
+          -7.495395847033702
+        ],
+        "physical_inside": true,
+        "w1_kind": "floor",
+        "w1_xz": [
+          5.793921237577139,
+          -7.262483767712695
+        ],
+        "w1_inside": true,
+        "w1_pixel": [
+          134,
+          19
+        ],
+        "w1_screen": [
+          134.70465320760334,
+          19.863676833428812
+        ],
+        "plane_screen": [
+          131.01821759249896,
+          40.81524555487539
+        ],
+        "last_row": [
+          [
+            130,
+            40
+          ],
+          [
+            131,
+            40
+          ]
+        ],
+        "missing": [
+          [
+            130,
+            40
+          ],
+          [
+            131,
+            40
+          ]
+        ],
+        "reliable": true,
+        "reason": null
+      },
+      "linear_rgba": [
+        0.0016161687672138214,
+        0.04100821167230606,
+        0.11583375185728073,
+        0.375
+      ]
+    },
+    {
+      "added": 12,
+      "removed": 0,
+      "seconds": 5.0,
+      "probe": [
+        80,
+        62
+      ],
+      "reference": {
+        "kind": "floor",
+        "physical_xz": [
+          -2.3811833990411446,
+          -4.998082069015474
+        ],
+        "physical_inside": true,
+        "w1_kind": "floor",
+        "w1_xz": [
+          -2.3925770628621845,
+          -5.041128450365182
+        ],
+        "w1_inside": true,
+        "w1_pixel": [
+          75,
+          13
+        ],
+        "w1_screen": [
+          75.4949647205112,
+          13.287786689880548
+        ],
+        "plane_screen": [
+          77.98889585036997,
+          40.84209175649373
+        ],
+        "last_row": [
+          [
+            78,
+            40
+          ],
+          [
+            77,
+            40
+          ]
+        ],
+        "missing": [
+          [
+            78,
+            40
+          ],
+          [
+            77,
+            40
+          ]
+        ],
+        "reliable": true,
+        "reason": null
+      },
+      "linear_rgba": [
+        0.09143971651792526,
+        0.20626245439052582,
+        0.18343278765678406,
+        0.5
+      ]
+    }
+  ],
+  "guards": [
+    {
+      "pixel": [
+        130,
+        40
+      ],
+      "layer": "colortex8"
+    },
+    {
+      "pixel": [
+        130,
+        40
+      ],
+      "layer": "colortex9"
+    },
+    {
+      "pixel": [
+        130,
+        40
+      ],
+      "layer": "depthtex0"
+    },
+    {
+      "pixel": [
+        131,
+        40
+      ],
+      "layer": "colortex8"
+    },
+    {
+      "pixel": [
+        131,
+        40
+      ],
+      "layer": "colortex9"
+    },
+    {
+      "pixel": [
+        131,
+        40
+      ],
+      "layer": "depthtex0"
+    },
+    {
+      "pixel": [
+        96,
+        40
+      ],
+      "layer": "colortex8"
+    },
+    {
+      "pixel": [
+        96,
+        40
+      ],
+      "layer": "colortex9"
+    },
+    {
+      "pixel": [
+        96,
+        40
+      ],
+      "layer": "depthtex0"
+    }
+  ],
+  "shifted": [
+    {
+      "far_z": -14,
+      "probe": [
+        96,
+        53
+      ],
+      "reflected": true
+    },
+    {
+      "far_z": -4,
+      "probe": [
+        96,
+        60
+      ],
+      "reflected": false
+    }
+  ],
+  "empty_light_identical": true,
+  "guard_off_identical": true,
+  "caustic_route_identical": true,
+  "queries_per_timed_case_per_version": 64
+}
