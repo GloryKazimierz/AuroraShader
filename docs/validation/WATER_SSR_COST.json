@@ -1,0 +1,958 @@
+{
+  "ok": true,
+  "scope": "Measure production SSR traversal with an identical synthetic wall on both revisions.\n\nEach draw issues one traceWaterSceneClassified query per output pixel. The\nthree equally wide bands project to near, middle and out-of-budget targets.\nNo tile early-out, water compositing, game geometry, driver scheduling by Iris,\nor FPS estimate. These coherent, cache-friendly draws isolate fine traversal.\nGL_TIME_ELAPSED covers the draw with two RGBA32F outputs, excluding uploads,\nlinking and readback. Other GPU work and device clock changes are uncontrolled.\n",
+  "graphics": {
+    "vendor": "Intel",
+    "renderer": "Intel(R) Iris(R) Xe Graphics",
+    "version": "3.3.0 - Build 31.0.101.3962",
+    "glsl_version": "3.30 - Build 31.0.101.3962",
+    "major": 3,
+    "minor": 3,
+    "profile_mask": 2,
+    "profile": "compatibility",
+    "max_texture_size": 16384,
+    "max_texture_units": 32,
+    "max_draw_buffers": 8,
+    "max_color_attachments": 8
+  },
+  "baseline_sha256": "fbfa120e64a03be39b9c19f42fdc4548ca1775759105609bc37b53820aed2429",
+  "equivalent": false,
+  "shader_sha256": "c56a49b2196baf266b82391b3335d7d68cff01c47e3492a9b16faaf8592e07df",
+  "options": {
+    "WATER_OPTICS": 1,
+    "WATER_SCREEN_REFLECTIONS": 1,
+    "IRIS_FEATURE_PER_BUFFER_BLENDING": true,
+    "WATER_TRACE_TILES": 0
+  },
+  "wall_size": [
+    192,
+    192
+  ],
+  "viewport": [
+    192,
+    128
+  ],
+  "rays_per_draw": 24576,
+  "draws_per_case_per_version": 64,
+  "total_timed_rays": 12582912,
+  "timing": "Each case uses both ABBA and BAAB, each with 16 warmup and 64 timed draws.",
+  "counts": "Per draw. Baseline steps count processed cells. Candidate steps count reach. The processed-cell upper bound is not a hardware texture counter.",
+  "cases": {
+    "64_axis": {
+      "summary": {
+        "baseline": {
+          "median_us": 442.13,
+          "p10_us": 428.792,
+          "p90_us": 716.404
+        },
+        "candidate": {
+          "median_us": 505.31,
+          "p10_us": 469.04,
+          "p90_us": 794.716
+        }
+      },
+      "runs": [
+        {
+          "order": [
+            "baseline",
+            "candidate",
+            "candidate",
+            "baseline"
+          ],
+          "gpu_ns": [
+            765856,
+            778076,
+            758472,
+            706368,
+            1354392,
+            815724,
+            762632,
+            716404,
+            684476,
+            751452,
+            759252,
+            694148,
+            696904,
+            1234116,
+            794716,
+            726908,
+            695916,
+            752388,
+            1139008,
+            743860,
+            696956,
+            772564,
+            764192,
+            705536,
+            1487980,
+            796276,
+            759148,
+            726440,
+            698100,
+            686296,
+            632788,
+            588952,
+            580372,
+            625612,
+            1419444,
+            628628,
+            569816,
+            646776,
+            632060,
+            588536,
+            579852,
+            625040,
+            635284,
+            579904,
+            581464,
+            639028,
+            1199068,
+            614068,
+            580580,
+            646672,
+            633204,
+            587028,
+            1343472,
+            677612,
+            632112,
+            605800,
+            598156,
+            625248,
+            524420,
+            434096,
+            436176,
+            468156,
+            478296,
+            441480
+          ],
+          "median_us": {
+            "baseline": 656.552,
+            "candidate": 718.874
+          }
+        },
+        {
+          "order": [
+            "candidate",
+            "baseline",
+            "baseline",
+            "candidate"
+          ],
+          "gpu_ns": [
+            540748,
+            453180,
+            429156,
+            469040,
+            474916,
+            441272,
+            436696,
+            480064,
+            474812,
+            434512,
+            435656,
+            468832,
+            477828,
+            440804,
+            428168,
+            479752,
+            474604,
+            435344,
+            427856,
+            467324,
+            475020,
+            434408,
+            427440,
+            468676,
+            477360,
+            434096,
+            436436,
+            479648,
+            477412,
+            434148,
+            436228,
+            468728,
+            1081652,
+            476060,
+            428272,
+            486200,
+            477620,
+            442676,
+            428792,
+            479544,
+            477204,
+            433836,
+            437216,
+            469456,
+            474656,
+            441324,
+            428688,
+            469404,
+            477516,
+            440440,
+            428220,
+            470288,
+            474708,
+            434252,
+            436644,
+            478920,
+            475020,
+            441584,
+            435604,
+            468728,
+            476112,
+            434148,
+            435500,
+            469768
+          ],
+          "median_us": {
+            "baseline": 435.422,
+            "candidate": 475.02
+          }
+        }
+      ],
+      "timed_readbacks_match": true,
+      "steps": 64,
+      "outputs": {
+        "baseline": {
+          "bands": [
+            {
+              "span_px": 22,
+              "hits": 8192,
+              "exhausted": 0,
+              "charged_steps": 188416
+            },
+            {
+              "span_px": 46,
+              "hits": 8192,
+              "exhausted": 0,
+              "charged_steps": 376832
+            },
+            {
+              "span_px": 74,
+              "hits": 0,
+              "exhausted": 8192,
+              "charged_steps": 524288
+            }
+          ],
+          "processed_cell_upper_bound": 1089536,
+          "fragment_sha256": "7f933038cd84b5876e9cb0f712bf2804d984402c7519667974df9d84d318262c",
+          "status_sha256": "fe4e14256ef17840192d22364702c624fad49c0f9e6e26894924ce0a635a4d86",
+          "radiance_steps_sha256": "8cc9628ee7ad9a0a6232d70f20fb927c224c2b8bf06b314d3c675ccc3f710923"
+        },
+        "candidate": {
+          "bands": [
+            {
+              "span_px": 22,
+              "hits": 8192,
+              "exhausted": 0,
+              "charged_steps": 188416
+            },
+            {
+              "span_px": 46,
+              "hits": 8192,
+              "exhausted": 0,
+              "charged_steps": 376832
+            },
+            {
+              "span_px": 74,
+              "hits": 0,
+              "exhausted": 8192,
+              "charged_steps": 524288
+            }
+          ],
+          "processed_cell_upper_bound": 1089536,
+          "fragment_sha256": "8713b3399b080acbbab671d29e50cd5314c3dccadf8ac21be1a721ae8a8e9fe1",
+          "status_sha256": "fe4e14256ef17840192d22364702c624fad49c0f9e6e26894924ce0a635a4d86",
+          "radiance_steps_sha256": "8cc9628ee7ad9a0a6232d70f20fb927c224c2b8bf06b314d3c675ccc3f710923"
+        }
+      },
+      "median_ratio": 1.1428991473096148
+    },
+    "64_near_diagonal": {
+      "summary": {
+        "baseline": {
+          "median_us": 710.944,
+          "p10_us": 532.272,
+          "p90_us": 861.38
+        },
+        "candidate": {
+          "median_us": 1192.672,
+          "p10_us": 895.128,
+          "p90_us": 1442.168
+        }
+      },
+      "runs": [
+        {
+          "order": [
+            "baseline",
+            "candidate",
+            "candidate",
+            "baseline"
+          ],
+          "gpu_ns": [
+            902824,
+            1463124,
+            1434056,
+            851552,
+            855452,
+            1442168,
+            1433380,
+            866684,
+            851240,
+            1445756,
+            1429376,
+            862628,
+            851916,
+            1444508,
+            1432808,
+            861380,
+            851916,
+            1441284,
+            1238276,
+            719316,
+            712036,
+            1199848,
+            1192776,
+            709384,
+            713856,
+            1198548,
+            1192568,
+            718900,
+            714168,
+            1200940,
+            1190696,
+            720616,
+            709748,
+            1191944,
+            1193764,
+            720564,
+            709852,
+            1202032,
+            1156480,
+            541476,
+            536328,
+            901576,
+            895648,
+            539604,
+            527956,
+            900744,
+            895596,
+            542256,
+            535288,
+            903656,
+            895024,
+            539500,
+            534976,
+            899132,
+            894816,
+            538512,
+            535288,
+            900016,
+            897260,
+            540644,
+            534040,
+            903032,
+            894348,
+            540592
+          ],
+          "median_us": {
+            "baseline": 710.944,
+            "candidate": 1192.672
+          }
+        },
+        {
+          "order": [
+            "candidate",
+            "baseline",
+            "baseline",
+            "candidate"
+          ],
+          "gpu_ns": [
+            1512160,
+            883844,
+            849732,
+            1445132,
+            1433796,
+            863668,
+            855504,
+            1440504,
+            1432704,
+            848796,
+            858416,
+            1442532,
+            1430260,
+            864344,
+            856960,
+            1443468,
+            1429064,
+            887172,
+            784732,
+            1198808,
+            1194076,
+            722280,
+            708708,
+            1202136,
+            1191008,
+            720564,
+            700856,
+            1201668,
+            1191476,
+            720460,
+            698672,
+            1203592,
+            1192204,
+            720304,
+            709488,
+            1205360,
+            1195272,
+            720980,
+            713232,
+            1019044,
+            897000,
+            541112,
+            527384,
+            901264,
+            895128,
+            532168,
+            527332,
+            902876,
+            907816,
+            540904,
+            531492,
+            901940,
+            895076,
+            540124,
+            532272,
+            903188,
+            888160,
+            540748,
+            528424,
+            901264,
+            893984,
+            539500,
+            533312,
+            900380
+          ],
+          "median_us": {
+            "baseline": 711.36,
+            "candidate": 1193.14
+          }
+        }
+      ],
+      "timed_readbacks_match": true,
+      "steps": 64,
+      "outputs": {
+        "baseline": {
+          "bands": [
+            {
+              "span_px": 22,
+              "hits": 8192,
+              "exhausted": 0,
+              "charged_steps": 360184
+            },
+            {
+              "span_px": 46,
+              "hits": 0,
+              "exhausted": 8192,
+              "charged_steps": 524288
+            },
+            {
+              "span_px": 74,
+              "hits": 0,
+              "exhausted": 8192,
+              "charged_steps": 524288
+            }
+          ],
+          "processed_cell_upper_bound": 1408760,
+          "fragment_sha256": "7f933038cd84b5876e9cb0f712bf2804d984402c7519667974df9d84d318262c",
+          "status_sha256": "a90f1288c0ab2f015234b947f1435528b2ccc9f6c5c299d31f685aafe5d65acf",
+          "radiance_steps_sha256": "1e8ee61d30c4bbd4ea0eb296e74d3f81daa80afee8bbee3c701308b2f5c4b97d"
+        },
+        "candidate": {
+          "bands": [
+            {
+              "span_px": 22,
+              "hits": 8192,
+              "exhausted": 0,
+              "charged_steps": 184376
+            },
+            {
+              "span_px": 46,
+              "hits": 8192,
+              "exhausted": 0,
+              "charged_steps": 376832
+            },
+            {
+              "span_px": 74,
+              "hits": 0,
+              "exhausted": 8192,
+              "charged_steps": 524288
+            }
+          ],
+          "processed_cell_upper_bound": 2146416,
+          "fragment_sha256": "8713b3399b080acbbab671d29e50cd5314c3dccadf8ac21be1a721ae8a8e9fe1",
+          "status_sha256": "ee2541b5d6ddfae896ed2003f39b501c62ab2cf955f6c8a4d64f67f7b84c8adb",
+          "radiance_steps_sha256": "dee114d0dae4adbd3c2cacb8036513e15050be670af340b35e3c3dc6b12f2be3"
+        }
+      },
+      "median_ratio": 1.6775892334698657
+    },
+    "128_axis": {
+      "summary": {
+        "baseline": {
+          "median_us": 798.174,
+          "p10_us": 791.752,
+          "p90_us": 1062.204
+        },
+        "candidate": {
+          "median_us": 885.534,
+          "p10_us": 880.1,
+          "p90_us": 1179.1
+        }
+      },
+      "runs": [
+        {
+          "order": [
+            "baseline",
+            "candidate",
+            "candidate",
+            "baseline"
+          ],
+          "gpu_ns": [
+            1147432,
+            1199276,
+            1174524,
+            1062984,
+            1055496,
+            1180348,
+            1174004,
+            1063296,
+            1054352,
+            1181596,
+            1172808,
+            1062100,
+            1056952,
+            1179828,
+            1173796,
+            1062204,
+            806936,
+            884884,
+            880100,
+            797420,
+            791752,
+            886236,
+            881452,
+            797108,
+            792428,
+            885508,
+            880048,
+            798096,
+            792064,
+            885196,
+            879996,
+            797108,
+            792064,
+            885560,
+            880464,
+            797004,
+            791440,
+            885352,
+            880152,
+            798720,
+            791232,
+            885404,
+            880932,
+            797524,
+            792688,
+            885248,
+            881244,
+            796484,
+            792792,
+            885196,
+            880100,
+            798460,
+            791024,
+            885820,
+            879684,
+            797680,
+            791856,
+            884936,
+            880100,
+            797576,
+            792532,
+            885404,
+            879944,
+            797992
+          ],
+          "median_us": {
+            "baseline": 797.472,
+            "candidate": 885.222
+          }
+        },
+        {
+          "order": [
+            "candidate",
+            "baseline",
+            "baseline",
+            "candidate"
+          ],
+          "gpu_ns": [
+            1212120,
+            1083316,
+            1055392,
+            1181752,
+            1172756,
+            1063764,
+            1056380,
+            1179100,
+            1173224,
+            1063036,
+            1055444,
+            1180504,
+            1173016,
+            1063452,
+            1054092,
+            1067872,
+            918840,
+            831792,
+            827060,
+            924976,
+            918944,
+            833924,
+            824772,
+            923104,
+            918476,
+            831636,
+            826540,
+            924092,
+            918476,
+            831792,
+            825760,
+            923832,
+            918320,
+            833196,
+            826436,
+            923728,
+            919100,
+            831688,
+            799968,
+            884728,
+            879944,
+            797836,
+            791752,
+            885924,
+            880828,
+            797784,
+            791856,
+            885352,
+            880620,
+            796848,
+            791752,
+            885508,
+            880412,
+            797680,
+            791960,
+            886340,
+            880360,
+            797836,
+            790920,
+            885144,
+            879892,
+            798252,
+            791908,
+            885404
+          ],
+          "median_us": {
+            "baseline": 826.488,
+            "candidate": 918.658
+          }
+        }
+      ],
+      "timed_readbacks_match": true,
+      "steps": 128,
+      "outputs": {
+        "baseline": {
+          "bands": [
+            {
+              "span_px": 44,
+              "hits": 8192,
+              "exhausted": 0,
+              "charged_steps": 360448
+            },
+            {
+              "span_px": 86,
+              "hits": 8192,
+              "exhausted": 0,
+              "charged_steps": 704512
+            },
+            {
+              "span_px": 138,
+              "hits": 0,
+              "exhausted": 8192,
+              "charged_steps": 1048576
+            }
+          ],
+          "processed_cell_upper_bound": 2113536,
+          "fragment_sha256": "035b2d02b9bb4dc8576e60e9e7984069616f446726cfd49ee49803d67374230e",
+          "status_sha256": "e797c79be6649783e4944583f06d0b480f2ac3a0c445bb4eed14c9ac5924e272",
+          "radiance_steps_sha256": "5098956b99037256cd231f6e54173131c19d23aa2c8000da3b50e96144bf0bab"
+        },
+        "candidate": {
+          "bands": [
+            {
+              "span_px": 44,
+              "hits": 8192,
+              "exhausted": 0,
+              "charged_steps": 360448
+            },
+            {
+              "span_px": 86,
+              "hits": 8192,
+              "exhausted": 0,
+              "charged_steps": 704512
+            },
+            {
+              "span_px": 138,
+              "hits": 0,
+              "exhausted": 8192,
+              "charged_steps": 1048576
+            }
+          ],
+          "processed_cell_upper_bound": 2113536,
+          "fragment_sha256": "23dd7882c3f565490277a21e0ff05f4f2d7849130a76abcf126fcc56313b0a5d",
+          "status_sha256": "e797c79be6649783e4944583f06d0b480f2ac3a0c445bb4eed14c9ac5924e272",
+          "radiance_steps_sha256": "5098956b99037256cd231f6e54173131c19d23aa2c8000da3b50e96144bf0bab"
+        }
+      },
+      "median_ratio": 1.1094498192123523
+    },
+    "128_near_diagonal": {
+      "summary": {
+        "baseline": {
+          "median_us": 1039.324,
+          "p10_us": 1032.148,
+          "p90_us": 1043.744
+        },
+        "candidate": {
+          "median_us": 1683.188,
+          "p10_us": 1680.744,
+          "p90_us": 1686.568
+        }
+      },
+      "runs": [
+        {
+          "order": [
+            "baseline",
+            "candidate",
+            "candidate",
+            "baseline"
+          ],
+          "gpu_ns": [
+            1446328,
+            2275884,
+            2244372,
+            1389024,
+            1377116,
+            1686308,
+            1682148,
+            1041560,
+            1034696,
+            1680796,
+            1683916,
+            1041924,
+            1031836,
+            1683864,
+            1682044,
+            1042184,
+            1035216,
+            1686568,
+            1683760,
+            1039688,
+            1000844,
+            1680952,
+            1685424,
+            1039064,
+            1032980,
+            1685164,
+            1681420,
+            1038596,
+            1032772,
+            1680744,
+            1683344,
+            1042184,
+            1035164,
+            1684956,
+            1681212,
+            1038544,
+            1033448,
+            1683604,
+            1683188,
+            1040988,
+            1015456,
+            1681264,
+            1681888,
+            1042600,
+            1034540,
+            1684644,
+            1680952,
+            1041040,
+            1032148,
+            1681264,
+            1679340,
+            1041768,
+            1032460,
+            1680432,
+            1684176,
+            1038492,
+            1033396,
+            1684384,
+            1678976,
+            1041248,
+            1034644,
+            1678404,
+            1682148,
+            1042028
+          ],
+          "median_us": {
+            "baseline": 1038.57,
+            "candidate": 1682.668
+          }
+        },
+        {
+          "order": [
+            "candidate",
+            "baseline",
+            "baseline",
+            "candidate"
+          ],
+          "gpu_ns": [
+            2360696,
+            1408160,
+            1377324,
+            2248012,
+            2061020,
+            1041976,
+            1032824,
+            1682252,
+            1681836,
+            1042600,
+            1168440,
+            1683864,
+            1682616,
+            1041560,
+            999336,
+            1683084,
+            1683552,
+            1039688,
+            1034956,
+            1684696,
+            1685320,
+            1039792,
+            1034280,
+            1682304,
+            1682720,
+            1042496,
+            1033240,
+            1684540,
+            1684280,
+            1040936,
+            1035008,
+            1681056,
+            1695408,
+            1041248,
+            1032772,
+            1680744,
+            1681784,
+            1039584,
+            1032564,
+            1686100,
+            1681212,
+            1043952,
+            1034020,
+            1685892,
+            1684176,
+            1043744,
+            1019096,
+            1685788,
+            1684332,
+            1042184,
+            1034852,
+            1683188,
+            1678508,
+            1041300,
+            999336,
+            1681628,
+            1706640,
+            1039740,
+            1034436,
+            1682980,
+            1683084,
+            1041144,
+            1033136,
+            1679860
+          ],
+          "median_us": {
+            "baseline": 1039.714,
+            "candidate": 1683.37
+          }
+        }
+      ],
+      "timed_readbacks_match": true,
+      "steps": 128,
+      "outputs": {
+        "baseline": {
+          "bands": [
+            {
+              "span_px": 44,
+              "hits": 8192,
+              "exhausted": 0,
+              "charged_steps": 712704
+            },
+            {
+              "span_px": 86,
+              "hits": 0,
+              "exhausted": 8192,
+              "charged_steps": 1048576
+            },
+            {
+              "span_px": 138,
+              "hits": 0,
+              "exhausted": 8192,
+              "charged_steps": 1048576
+            }
+          ],
+          "processed_cell_upper_bound": 2809856,
+          "fragment_sha256": "035b2d02b9bb4dc8576e60e9e7984069616f446726cfd49ee49803d67374230e",
+          "status_sha256": "615af9eda4de5af905998c6701526d705359906e7066c52ac41a169504524f19",
+          "radiance_steps_sha256": "1eb410acb36d82ecdcc56952cbb326bb0655b2588ed40013c42aa4c1b40dc96d"
+        },
+        "candidate": {
+          "bands": [
+            {
+              "span_px": 44,
+              "hits": 8192,
+              "exhausted": 0,
+              "charged_steps": 360448
+            },
+            {
+              "span_px": 86,
+              "hits": 8192,
+              "exhausted": 0,
+              "charged_steps": 704512
+            },
+            {
+              "span_px": 138,
+              "hits": 0,
+              "exhausted": 8192,
+              "charged_steps": 1048576
+            }
+          ],
+          "processed_cell_upper_bound": 4202496,
+          "fragment_sha256": "23dd7882c3f565490277a21e0ff05f4f2d7849130a76abcf126fcc56313b0a5d",
+          "status_sha256": "7b911a886862d39eb747436ddaa3257d8defe87ed0b2a7d03c04eb490831261a",
+          "radiance_steps_sha256": "5098956b99037256cd231f6e54173131c19d23aa2c8000da3b50e96144bf0bab"
+        }
+      },
+      "median_ratio": 1.619502676739881
+    }
+  }
+}

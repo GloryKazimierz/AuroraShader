@@ -70,7 +70,16 @@ SLOPE_STAGES = {
 }
 
 
-@lru_cache(maxsize=4+len(FOAM_STAGES))
+PRE_REFLECTION = '465a4b10d5df85c6cebb7d164705ee33b9b52035'
+REFLECTION_STAGES = {
+    "318c577cbda1f12e1b3c7b86965c85fc11b2b3cf4cd25c87a20149be5bbdadee": "f82e6a30331e7b325fa5c1eb0ad5c2c7df79d7fd4c5ac829659acb80619d3e8b",
+    "aaf1f5b4acefad69d8060f3c7894ede3e05f1a99c98e7d921c530d2512bbc3f3": "6eba573c3cd9f408fe414b3da18a5216625f3d8d91b10a64466c45e0d4956320",
+    "c0ae1747289c7581092cc3dd7546866c2b36f983afc6bb57e04c2205bf46bad3": "3de4b32ed00e88ee136e0cc91d202a4e09d4811b543ee1ce1c252ad7bee65181",
+    "2624a7707973ae9809fe6e89aa5654cdd3b90f8046e9e0e5075c8552d6793b38": "a3cde443e8541c42cefd60b90b53ea4a10d73c644d895f5a2da1cafdaf7c3a34"
+}
+
+
+@lru_cache(maxsize=5+len(FOAM_STAGES))
 def archived_fft(revision):
     data=subprocess.check_output(['git','-C',str(ROOT),'archive','--format=zip',revision,'shaders'])
     with ZipFile(BytesIO(data)) as tree:
@@ -101,6 +110,7 @@ def diagnostic_tests():
     checked=set()
     shore_checked=set()
     currents_checked=set()
+    reflection_checked=set()
     slope_checked=set()
     for case in fixture['stages']:
         # This frozen resolve predates reflected sky halos. Compare its original light sources.
@@ -110,6 +120,12 @@ def diagnostic_tests():
         name=case['program']
         source=expand(SHADERS/name)
         live=stage_fingerprint(source,options,legacy_program=name)
+        if name in SWELL_STAGES:
+            previous=stage_fingerprint(archived_fft(PRE_REFLECTION)[name],options,name)
+            require(REFLECTION_STAGES.get(previous,previous)==live, 'Unexpected reflection stage '+name+str(options))
+            if previous in REFLECTION_STAGES:
+                reflection_checked.add(previous)
+            live=previous
         if name in SWELL_STAGES:
             previous=stage_fingerprint(archived_fft(PRE_SLOPE)[name],options,name)
             require(SLOPE_STAGES.get(previous,previous)==live, 'Unexpected slope stage '+name+str(options))
@@ -141,6 +157,7 @@ def diagnostic_tests():
     require(shore_checked=={(rev,sig) for rev,table in FOAM_STAGES for sig in table},
             'Missing historical foam resolve signatures')
     require(slope_checked==set(SLOPE_STAGES),'Missing slope capture or highlight signatures')
+    require(reflection_checked==set(REFLECTION_STAGES),'Missing reflection capture or resolve signatures')
     require(currents_checked==set(DIAGONAL_CAPTURES),'Missing diagonal current captures')
     require(checked==set(CENTERED_STAGES),'Missing centered spectral diagnostic cases')
     options=option_definitions(ROOT);defaults={k:v['default'] for k,v in options.items()}
@@ -184,7 +201,7 @@ def diagnostic_tests():
         scheduled=bool(support and optics and style and not debug)
         require((props.get('program.composite1.enabled','true')=='true')==scheduled,'Diagnostic4 changed native scheduling')
         evidence_checks+=1
-    print(f'PASS: {len(fixture["stages"])} pinned normal/legacy stage comparisons, plus {len(shore_checked)} historical foam resolves, two diagonal captures, {len(slope_checked)} slope stages, two centered and two swell FFT stages, {checks} auxiliary scheduling and {evidence_checks} existing-evidence cases')
+    print(f'PASS: {len(fixture["stages"])} pinned normal/legacy stage comparisons, plus {len(shore_checked)} historical foam resolves, two diagonal captures, {len(reflection_checked)} reflection stages, {len(slope_checked)} slope stages, two centered and two swell FFT stages, {checks} auxiliary scheduling and {evidence_checks} existing-evidence cases')
     return dict(pinned_stages=len(fixture['stages']),routing_cases=checks,evidence_cases=evidence_checks)
 
 if __name__=='__main__':diagnostic_tests()

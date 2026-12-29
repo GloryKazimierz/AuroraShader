@@ -11,8 +11,8 @@ bool waterTraceEmptyPrefix(vec2 start, vec2 delta, vec3 q0, vec3 q1, float k0, f
         || any(greaterThan(tiles, (size + 7) / 8))) return false;
     float span = max(abs(delta.x), abs(delta.y));
     if (span < 8.0) return false;
-    // Each charged fine cell spans at most one pixel on the dominant axis.
-    // Even 256 uncharged corner slivers cannot exceed the additional allowance.
+    // The fine walk starts in the first significant cell. Padding
+    // conservatively covers leading slivers and boundary roundoff.
     float end = min(1.0, (float(fineBudget) + 256.0 * minimumPixelSpan + 2.0) / span);
     // Traverse tile boundaries from the same projected endpoints as the fine ray.
     // Ambiguous corner contacts take the fine path. Bound depth separately per

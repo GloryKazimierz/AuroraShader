@@ -1,0 +1,932 @@
+{
+  "ok": true,
+  "scope": "Native one-pixel reflection footprint on the last row or column of a wall.\n\nEach HDR edge is swept inside a single image, including the four physical\nviewport boundaries. The shader under test filters an accepted hit. This\nisolates reconstruction from the separate ray hit/visibility decision.\n",
+  "graphics": {
+    "vendor": "Intel",
+    "renderer": "Intel(R) Iris(R) Xe Graphics",
+    "version": "3.3.0 - Build 31.0.101.3962",
+    "glsl_version": "3.30 - Build 31.0.101.3962",
+    "major": 3,
+    "minor": 3,
+    "profile_mask": 2,
+    "profile": "compatibility",
+    "max_texture_size": 16384,
+    "max_texture_units": 32,
+    "max_draw_buffers": 8,
+    "max_color_attachments": 8
+  },
+  "shader_sha256": "c56a49b2196baf266b82391b3335d7d68cff01c47e3492a9b16faaf8592e07df",
+  "atlas_size": 120,
+  "frames_per_series": 64,
+  "cross_offsets_px": [
+    -0.375,
+    0.0,
+    0.375
+  ],
+  "reference": "Analytic step integral along the complete axis, no cross-axis color",
+  "rejection_controls": [
+    "no-payload",
+    "bad-clear-color",
+    "bad-clear-depth",
+    "opaque-share",
+    "semi-transparent",
+    "depth-mismatch",
+    "two-empty",
+    "corner-empty",
+    "bad-center",
+    "depth-step",
+    "crease",
+    "bad-tangent",
+    "bad-inward"
+  ],
+  "before": {
+    "shader_sha256": "fbfa120e64a03be39b9c19f42fdc4548ca1775759105609bc37b53820aed2429",
+    "summary": {
+      "rms_red": 2.032248216005955,
+      "max_rgb_error": 3.7880859375,
+      "peak_red_step": 8.0,
+      "nearest_cases": 48
+    },
+    "eligible_queries": 3072,
+    "exact_rejections": 9984,
+    "cases": [
+      {
+        "source": "sky",
+        "edge": "left",
+        "offset": -0.375,
+        "nearest_exact": true,
+        "max_rgb_error": 3.7880706787109375,
+        "rms_red": 2.0322456399532505,
+        "peak_red_step": 8.0
+      },
+      {
+        "source": "sky",
+        "edge": "left",
+        "offset": 0.0,
+        "nearest_exact": true,
+        "max_rgb_error": 3.7880706787109375,
+        "rms_red": 2.0322456399532505,
+        "peak_red_step": 8.0
+      },
+      {
+        "source": "sky",
+        "edge": "left",
+        "offset": 0.375,
+        "nearest_exact": true,
+        "max_rgb_error": 3.7880706787109375,
+        "rms_red": 2.0322456399532505,
+        "peak_red_step": 8.0
+      },
+      {
+        "source": "sky",
+        "edge": "right",
+        "offset": -0.375,
+        "nearest_exact": true,
+        "max_rgb_error": 3.7880706787109375,
+        "rms_red": 2.0322456399532505,
+        "peak_red_step": 8.0
+      },
+      {
+        "source": "sky",
+        "edge": "right",
+        "offset": 0.0,
+        "nearest_exact": true,
+        "max_rgb_error": 3.7880706787109375,
+        "rms_red": 2.0322456399532505,
+        "peak_red_step": 8.0
+      },
+      {
+        "source": "sky",
+        "edge": "right",
+        "offset": 0.375,
+        "nearest_exact": true,
+        "max_rgb_error": 3.7880706787109375,
+        "rms_red": 2.0322456399532505,
+        "peak_red_step": 8.0
+      },
+      {
+        "source": "sky",
+        "edge": "bottom",
+        "offset": -0.375,
+        "nearest_exact": true,
+        "max_rgb_error": 3.788055419921875,
+        "rms_red": 2.0322432385423337,
+        "peak_red_step": 8.0
+      },
+      {
+        "source": "sky",
+        "edge": "bottom",
+        "offset": 0.0,
+        "nearest_exact": true,
+        "max_rgb_error": 3.788055419921875,
+        "rms_red": 2.0322432385423337,
+        "peak_red_step": 8.0
+      },
+      {
+        "source": "sky",
+        "edge": "bottom",
+        "offset": 0.375,
+        "nearest_exact": true,
+        "max_rgb_error": 3.788055419921875,
+        "rms_red": 2.0322432385423337,
+        "peak_red_step": 8.0
+      },
+      {
+        "source": "sky",
+        "edge": "top",
+        "offset": -0.375,
+        "nearest_exact": true,
+        "max_rgb_error": 3.788055419921875,
+        "rms_red": 2.0322432385423337,
+        "peak_red_step": 8.0
+      },
+      {
+        "source": "sky",
+        "edge": "top",
+        "offset": 0.0,
+        "nearest_exact": true,
+        "max_rgb_error": 3.788055419921875,
+        "rms_red": 2.0322432385423337,
+        "peak_red_step": 8.0
+      },
+      {
+        "source": "sky",
+        "edge": "top",
+        "offset": 0.375,
+        "nearest_exact": true,
+        "max_rgb_error": 3.788055419921875,
+        "rms_red": 2.0322432385423337,
+        "peak_red_step": 8.0
+      },
+      {
+        "source": "sky-oblique",
+        "edge": "left",
+        "offset": -0.375,
+        "nearest_exact": true,
+        "max_rgb_error": 3.7880706787109375,
+        "rms_red": 2.0322456399532505,
+        "peak_red_step": 8.0
+      },
+      {
+        "source": "sky-oblique",
+        "edge": "left",
+        "offset": 0.0,
+        "nearest_exact": true,
+        "max_rgb_error": 3.7880706787109375,
+        "rms_red": 2.0322456399532505,
+        "peak_red_step": 8.0
+      },
+      {
+        "source": "sky-oblique",
+        "edge": "left",
+        "offset": 0.375,
+        "nearest_exact": true,
+        "max_rgb_error": 3.7880706787109375,
+        "rms_red": 2.0322456399532505,
+        "peak_red_step": 8.0
+      },
+      {
+        "source": "sky-oblique",
+        "edge": "right",
+        "offset": -0.375,
+        "nearest_exact": true,
+        "max_rgb_error": 3.7880706787109375,
+        "rms_red": 2.0322456399532505,
+        "peak_red_step": 8.0
+      },
+      {
+        "source": "sky-oblique",
+        "edge": "right",
+        "offset": 0.0,
+        "nearest_exact": true,
+        "max_rgb_error": 3.7880706787109375,
+        "rms_red": 2.0322456399532505,
+        "peak_red_step": 8.0
+      },
+      {
+        "source": "sky-oblique",
+        "edge": "right",
+        "offset": 0.375,
+        "nearest_exact": true,
+        "max_rgb_error": 3.7880706787109375,
+        "rms_red": 2.0322456399532505,
+        "peak_red_step": 8.0
+      },
+      {
+        "source": "sky-oblique",
+        "edge": "bottom",
+        "offset": -0.375,
+        "nearest_exact": true,
+        "max_rgb_error": 3.7880859375,
+        "rms_red": 2.032253309886842,
+        "peak_red_step": 8.0
+      },
+      {
+        "source": "sky-oblique",
+        "edge": "bottom",
+        "offset": 0.0,
+        "nearest_exact": true,
+        "max_rgb_error": 3.7880859375,
+        "rms_red": 2.032253309886842,
+        "peak_red_step": 8.0
+      },
+      {
+        "source": "sky-oblique",
+        "edge": "bottom",
+        "offset": 0.375,
+        "nearest_exact": true,
+        "max_rgb_error": 3.7880859375,
+        "rms_red": 2.032253309886842,
+        "peak_red_step": 8.0
+      },
+      {
+        "source": "sky-oblique",
+        "edge": "top",
+        "offset": -0.375,
+        "nearest_exact": true,
+        "max_rgb_error": 3.7880859375,
+        "rms_red": 2.032253309886842,
+        "peak_red_step": 8.0
+      },
+      {
+        "source": "sky-oblique",
+        "edge": "top",
+        "offset": 0.0,
+        "nearest_exact": true,
+        "max_rgb_error": 3.7880859375,
+        "rms_red": 2.032253309886842,
+        "peak_red_step": 8.0
+      },
+      {
+        "source": "sky-oblique",
+        "edge": "top",
+        "offset": 0.375,
+        "nearest_exact": true,
+        "max_rgb_error": 3.7880859375,
+        "rms_red": 2.032253309886842,
+        "peak_red_step": 8.0
+      },
+      {
+        "source": "viewport",
+        "edge": "left",
+        "offset": -0.375,
+        "nearest_exact": true,
+        "max_rgb_error": 3.7880706787109375,
+        "rms_red": 2.0322456399532505,
+        "peak_red_step": 8.0
+      },
+      {
+        "source": "viewport",
+        "edge": "left",
+        "offset": 0.0,
+        "nearest_exact": true,
+        "max_rgb_error": 3.7880706787109375,
+        "rms_red": 2.0322456399532505,
+        "peak_red_step": 8.0
+      },
+      {
+        "source": "viewport",
+        "edge": "left",
+        "offset": 0.375,
+        "nearest_exact": true,
+        "max_rgb_error": 3.7880706787109375,
+        "rms_red": 2.0322456399532505,
+        "peak_red_step": 8.0
+      },
+      {
+        "source": "viewport",
+        "edge": "right",
+        "offset": -0.375,
+        "nearest_exact": true,
+        "max_rgb_error": 3.7880706787109375,
+        "rms_red": 2.0322456399532505,
+        "peak_red_step": 8.0
+      },
+      {
+        "source": "viewport",
+        "edge": "right",
+        "offset": 0.0,
+        "nearest_exact": true,
+        "max_rgb_error": 3.7880706787109375,
+        "rms_red": 2.0322456399532505,
+        "peak_red_step": 8.0
+      },
+      {
+        "source": "viewport",
+        "edge": "right",
+        "offset": 0.375,
+        "nearest_exact": true,
+        "max_rgb_error": 3.7880706787109375,
+        "rms_red": 2.0322456399532505,
+        "peak_red_step": 8.0
+      },
+      {
+        "source": "viewport",
+        "edge": "bottom",
+        "offset": -0.375,
+        "nearest_exact": true,
+        "max_rgb_error": 3.7880706787109375,
+        "rms_red": 2.0322456399532505,
+        "peak_red_step": 8.0
+      },
+      {
+        "source": "viewport",
+        "edge": "bottom",
+        "offset": 0.0,
+        "nearest_exact": true,
+        "max_rgb_error": 3.7880706787109375,
+        "rms_red": 2.0322456399532505,
+        "peak_red_step": 8.0
+      },
+      {
+        "source": "viewport",
+        "edge": "bottom",
+        "offset": 0.375,
+        "nearest_exact": true,
+        "max_rgb_error": 3.7880706787109375,
+        "rms_red": 2.0322456399532505,
+        "peak_red_step": 8.0
+      },
+      {
+        "source": "viewport",
+        "edge": "top",
+        "offset": -0.375,
+        "nearest_exact": true,
+        "max_rgb_error": 3.7880706787109375,
+        "rms_red": 2.0322456399532505,
+        "peak_red_step": 8.0
+      },
+      {
+        "source": "viewport",
+        "edge": "top",
+        "offset": 0.0,
+        "nearest_exact": true,
+        "max_rgb_error": 3.7880706787109375,
+        "rms_red": 2.0322456399532505,
+        "peak_red_step": 8.0
+      },
+      {
+        "source": "viewport",
+        "edge": "top",
+        "offset": 0.375,
+        "nearest_exact": true,
+        "max_rgb_error": 3.7880706787109375,
+        "rms_red": 2.0322456399532505,
+        "peak_red_step": 8.0
+      },
+      {
+        "source": "viewport-oblique",
+        "edge": "left",
+        "offset": -0.375,
+        "nearest_exact": true,
+        "max_rgb_error": 3.7880859375,
+        "rms_red": 2.032253309886842,
+        "peak_red_step": 8.0
+      },
+      {
+        "source": "viewport-oblique",
+        "edge": "left",
+        "offset": 0.0,
+        "nearest_exact": true,
+        "max_rgb_error": 3.7880859375,
+        "rms_red": 2.032253309886842,
+        "peak_red_step": 8.0
+      },
+      {
+        "source": "viewport-oblique",
+        "edge": "left",
+        "offset": 0.375,
+        "nearest_exact": true,
+        "max_rgb_error": 3.7880859375,
+        "rms_red": 2.032253309886842,
+        "peak_red_step": 8.0
+      },
+      {
+        "source": "viewport-oblique",
+        "edge": "right",
+        "offset": -0.375,
+        "nearest_exact": true,
+        "max_rgb_error": 3.7880859375,
+        "rms_red": 2.032253309886842,
+        "peak_red_step": 8.0
+      },
+      {
+        "source": "viewport-oblique",
+        "edge": "right",
+        "offset": 0.0,
+        "nearest_exact": true,
+        "max_rgb_error": 3.7880859375,
+        "rms_red": 2.032253309886842,
+        "peak_red_step": 8.0
+      },
+      {
+        "source": "viewport-oblique",
+        "edge": "right",
+        "offset": 0.375,
+        "nearest_exact": true,
+        "max_rgb_error": 3.7880859375,
+        "rms_red": 2.032253309886842,
+        "peak_red_step": 8.0
+      },
+      {
+        "source": "viewport-oblique",
+        "edge": "bottom",
+        "offset": -0.375,
+        "nearest_exact": true,
+        "max_rgb_error": 3.7880859375,
+        "rms_red": 2.032253309886842,
+        "peak_red_step": 8.0
+      },
+      {
+        "source": "viewport-oblique",
+        "edge": "bottom",
+        "offset": 0.0,
+        "nearest_exact": true,
+        "max_rgb_error": 3.7880859375,
+        "rms_red": 2.032253309886842,
+        "peak_red_step": 8.0
+      },
+      {
+        "source": "viewport-oblique",
+        "edge": "bottom",
+        "offset": 0.375,
+        "nearest_exact": true,
+        "max_rgb_error": 3.7880859375,
+        "rms_red": 2.032253309886842,
+        "peak_red_step": 8.0
+      },
+      {
+        "source": "viewport-oblique",
+        "edge": "top",
+        "offset": -0.375,
+        "nearest_exact": true,
+        "max_rgb_error": 3.7880859375,
+        "rms_red": 2.032253309886842,
+        "peak_red_step": 8.0
+      },
+      {
+        "source": "viewport-oblique",
+        "edge": "top",
+        "offset": 0.0,
+        "nearest_exact": true,
+        "max_rgb_error": 3.7880859375,
+        "rms_red": 2.032253309886842,
+        "peak_red_step": 8.0
+      },
+      {
+        "source": "viewport-oblique",
+        "edge": "top",
+        "offset": 0.375,
+        "nearest_exact": true,
+        "max_rgb_error": 3.7880859375,
+        "rms_red": 2.032253309886842,
+        "peak_red_step": 8.0
+      }
+    ]
+  },
+  "after": {
+    "shader_sha256": "c56a49b2196baf266b82391b3335d7d68cff01c47e3492a9b16faaf8592e07df",
+    "summary": {
+      "rms_red": 3.4521073460256795e-05,
+      "max_rgb_error": 7.62939453125e-05,
+      "peak_red_step": 0.7052135467529297,
+      "nearest_cases": 0
+    },
+    "eligible_queries": 3072,
+    "exact_rejections": 9984,
+    "cases": [
+      {
+        "source": "sky",
+        "edge": "left",
+        "offset": -0.375,
+        "nearest_exact": false,
+        "max_rgb_error": 5.435943603515625e-05,
+        "rms_red": 3.1020538618553815e-05,
+        "peak_red_step": 0.7051849365234375
+      },
+      {
+        "source": "sky",
+        "edge": "left",
+        "offset": 0.0,
+        "nearest_exact": false,
+        "max_rgb_error": 5.435943603515625e-05,
+        "rms_red": 3.1020538618553815e-05,
+        "peak_red_step": 0.7051849365234375
+      },
+      {
+        "source": "sky",
+        "edge": "left",
+        "offset": 0.375,
+        "nearest_exact": false,
+        "max_rgb_error": 5.435943603515625e-05,
+        "rms_red": 3.1020538618553815e-05,
+        "peak_red_step": 0.7051849365234375
+      },
+      {
+        "source": "sky",
+        "edge": "right",
+        "offset": -0.375,
+        "nearest_exact": false,
+        "max_rgb_error": 5.435943603515625e-05,
+        "rms_red": 3.1020538618553815e-05,
+        "peak_red_step": 0.7051849365234375
+      },
+      {
+        "source": "sky",
+        "edge": "right",
+        "offset": 0.0,
+        "nearest_exact": false,
+        "max_rgb_error": 5.435943603515625e-05,
+        "rms_red": 3.1020538618553815e-05,
+        "peak_red_step": 0.7051849365234375
+      },
+      {
+        "source": "sky",
+        "edge": "right",
+        "offset": 0.375,
+        "nearest_exact": false,
+        "max_rgb_error": 5.435943603515625e-05,
+        "rms_red": 3.1020538618553815e-05,
+        "peak_red_step": 0.7051849365234375
+      },
+      {
+        "source": "sky",
+        "edge": "bottom",
+        "offset": -0.375,
+        "nearest_exact": false,
+        "max_rgb_error": 6.103515625e-05,
+        "rms_red": 2.96176913323775e-05,
+        "peak_red_step": 0.7052135467529297
+      },
+      {
+        "source": "sky",
+        "edge": "bottom",
+        "offset": 0.0,
+        "nearest_exact": false,
+        "max_rgb_error": 6.103515625e-05,
+        "rms_red": 2.96176913323775e-05,
+        "peak_red_step": 0.7052135467529297
+      },
+      {
+        "source": "sky",
+        "edge": "bottom",
+        "offset": 0.375,
+        "nearest_exact": false,
+        "max_rgb_error": 6.103515625e-05,
+        "rms_red": 2.96176913323775e-05,
+        "peak_red_step": 0.7052135467529297
+      },
+      {
+        "source": "sky",
+        "edge": "top",
+        "offset": -0.375,
+        "nearest_exact": false,
+        "max_rgb_error": 4.00543212890625e-05,
+        "rms_red": 2.6889557227843636e-05,
+        "peak_red_step": 0.7051849365234375
+      },
+      {
+        "source": "sky",
+        "edge": "top",
+        "offset": 0.0,
+        "nearest_exact": false,
+        "max_rgb_error": 4.00543212890625e-05,
+        "rms_red": 2.6889557227843636e-05,
+        "peak_red_step": 0.7051849365234375
+      },
+      {
+        "source": "sky",
+        "edge": "top",
+        "offset": 0.375,
+        "nearest_exact": false,
+        "max_rgb_error": 4.00543212890625e-05,
+        "rms_red": 2.6889557227843636e-05,
+        "peak_red_step": 0.7051849365234375
+      },
+      {
+        "source": "sky-oblique",
+        "edge": "left",
+        "offset": -0.375,
+        "nearest_exact": false,
+        "max_rgb_error": 5.14984130859375e-05,
+        "rms_red": 1.7448591674358355e-05,
+        "peak_red_step": 0.7051420211791992
+      },
+      {
+        "source": "sky-oblique",
+        "edge": "left",
+        "offset": 0.0,
+        "nearest_exact": false,
+        "max_rgb_error": 5.14984130859375e-05,
+        "rms_red": 1.7448591674358355e-05,
+        "peak_red_step": 0.7051420211791992
+      },
+      {
+        "source": "sky-oblique",
+        "edge": "left",
+        "offset": 0.375,
+        "nearest_exact": false,
+        "max_rgb_error": 5.14984130859375e-05,
+        "rms_red": 1.7448591674358355e-05,
+        "peak_red_step": 0.7051420211791992
+      },
+      {
+        "source": "sky-oblique",
+        "edge": "right",
+        "offset": -0.375,
+        "nearest_exact": false,
+        "max_rgb_error": 5.14984130859375e-05,
+        "rms_red": 1.7448591674358355e-05,
+        "peak_red_step": 0.7051420211791992
+      },
+      {
+        "source": "sky-oblique",
+        "edge": "right",
+        "offset": 0.0,
+        "nearest_exact": false,
+        "max_rgb_error": 5.14984130859375e-05,
+        "rms_red": 1.7448591674358355e-05,
+        "peak_red_step": 0.7051420211791992
+      },
+      {
+        "source": "sky-oblique",
+        "edge": "right",
+        "offset": 0.375,
+        "nearest_exact": false,
+        "max_rgb_error": 5.14984130859375e-05,
+        "rms_red": 1.7448591674358355e-05,
+        "peak_red_step": 0.7051420211791992
+      },
+      {
+        "source": "sky-oblique",
+        "edge": "bottom",
+        "offset": -0.375,
+        "nearest_exact": false,
+        "max_rgb_error": 6.866455078125e-05,
+        "rms_red": 4.444060918686774e-05,
+        "peak_red_step": 0.7051277160644531
+      },
+      {
+        "source": "sky-oblique",
+        "edge": "bottom",
+        "offset": 0.0,
+        "nearest_exact": false,
+        "max_rgb_error": 6.866455078125e-05,
+        "rms_red": 4.444060918686774e-05,
+        "peak_red_step": 0.7051277160644531
+      },
+      {
+        "source": "sky-oblique",
+        "edge": "bottom",
+        "offset": 0.375,
+        "nearest_exact": false,
+        "max_rgb_error": 6.866455078125e-05,
+        "rms_red": 4.444060918686774e-05,
+        "peak_red_step": 0.7051277160644531
+      },
+      {
+        "source": "sky-oblique",
+        "edge": "top",
+        "offset": -0.375,
+        "nearest_exact": false,
+        "max_rgb_error": 7.62939453125e-05,
+        "rms_red": 5.3162531784701286e-05,
+        "peak_red_step": 0.7051277160644531
+      },
+      {
+        "source": "sky-oblique",
+        "edge": "top",
+        "offset": 0.0,
+        "nearest_exact": false,
+        "max_rgb_error": 7.62939453125e-05,
+        "rms_red": 5.3162531784701286e-05,
+        "peak_red_step": 0.7051277160644531
+      },
+      {
+        "source": "sky-oblique",
+        "edge": "top",
+        "offset": 0.375,
+        "nearest_exact": false,
+        "max_rgb_error": 7.62939453125e-05,
+        "rms_red": 5.3162531784701286e-05,
+        "peak_red_step": 0.7051277160644531
+      },
+      {
+        "source": "viewport",
+        "edge": "left",
+        "offset": -0.375,
+        "nearest_exact": false,
+        "max_rgb_error": 5.7220458984375e-05,
+        "rms_red": 2.7018726963347607e-05,
+        "peak_red_step": 0.7051706314086914
+      },
+      {
+        "source": "viewport",
+        "edge": "left",
+        "offset": 0.0,
+        "nearest_exact": false,
+        "max_rgb_error": 5.7220458984375e-05,
+        "rms_red": 2.7018726963347607e-05,
+        "peak_red_step": 0.7051706314086914
+      },
+      {
+        "source": "viewport",
+        "edge": "left",
+        "offset": 0.375,
+        "nearest_exact": false,
+        "max_rgb_error": 5.7220458984375e-05,
+        "rms_red": 2.7018726963347607e-05,
+        "peak_red_step": 0.7051706314086914
+      },
+      {
+        "source": "viewport",
+        "edge": "right",
+        "offset": -0.375,
+        "nearest_exact": false,
+        "max_rgb_error": 5.7220458984375e-05,
+        "rms_red": 2.7018726963347607e-05,
+        "peak_red_step": 0.7051706314086914
+      },
+      {
+        "source": "viewport",
+        "edge": "right",
+        "offset": 0.0,
+        "nearest_exact": false,
+        "max_rgb_error": 5.7220458984375e-05,
+        "rms_red": 2.7018726963347607e-05,
+        "peak_red_step": 0.7051706314086914
+      },
+      {
+        "source": "viewport",
+        "edge": "right",
+        "offset": 0.375,
+        "nearest_exact": false,
+        "max_rgb_error": 5.7220458984375e-05,
+        "rms_red": 2.7018726963347607e-05,
+        "peak_red_step": 0.7051706314086914
+      },
+      {
+        "source": "viewport",
+        "edge": "bottom",
+        "offset": -0.375,
+        "nearest_exact": false,
+        "max_rgb_error": 5.7220458984375e-05,
+        "rms_red": 2.7018726963347607e-05,
+        "peak_red_step": 0.7051706314086914
+      },
+      {
+        "source": "viewport",
+        "edge": "bottom",
+        "offset": 0.0,
+        "nearest_exact": false,
+        "max_rgb_error": 5.7220458984375e-05,
+        "rms_red": 2.7018726963347607e-05,
+        "peak_red_step": 0.7051706314086914
+      },
+      {
+        "source": "viewport",
+        "edge": "bottom",
+        "offset": 0.375,
+        "nearest_exact": false,
+        "max_rgb_error": 5.7220458984375e-05,
+        "rms_red": 2.7018726963347607e-05,
+        "peak_red_step": 0.7051706314086914
+      },
+      {
+        "source": "viewport",
+        "edge": "top",
+        "offset": -0.375,
+        "nearest_exact": false,
+        "max_rgb_error": 5.7220458984375e-05,
+        "rms_red": 2.7018726963347607e-05,
+        "peak_red_step": 0.7051706314086914
+      },
+      {
+        "source": "viewport",
+        "edge": "top",
+        "offset": 0.0,
+        "nearest_exact": false,
+        "max_rgb_error": 5.7220458984375e-05,
+        "rms_red": 2.7018726963347607e-05,
+        "peak_red_step": 0.7051706314086914
+      },
+      {
+        "source": "viewport",
+        "edge": "top",
+        "offset": 0.375,
+        "nearest_exact": false,
+        "max_rgb_error": 5.7220458984375e-05,
+        "rms_red": 2.7018726963347607e-05,
+        "peak_red_step": 0.7051706314086914
+      },
+      {
+        "source": "viewport-oblique",
+        "edge": "left",
+        "offset": -0.375,
+        "nearest_exact": false,
+        "max_rgb_error": 6.4849853515625e-05,
+        "rms_red": 4.246260997942578e-05,
+        "peak_red_step": 0.7051277160644531
+      },
+      {
+        "source": "viewport-oblique",
+        "edge": "left",
+        "offset": 0.0,
+        "nearest_exact": false,
+        "max_rgb_error": 6.4849853515625e-05,
+        "rms_red": 4.246260997942578e-05,
+        "peak_red_step": 0.7051277160644531
+      },
+      {
+        "source": "viewport-oblique",
+        "edge": "left",
+        "offset": 0.375,
+        "nearest_exact": false,
+        "max_rgb_error": 6.4849853515625e-05,
+        "rms_red": 4.246260997942578e-05,
+        "peak_red_step": 0.7051277160644531
+      },
+      {
+        "source": "viewport-oblique",
+        "edge": "right",
+        "offset": -0.375,
+        "nearest_exact": false,
+        "max_rgb_error": 6.4849853515625e-05,
+        "rms_red": 4.246260997942578e-05,
+        "peak_red_step": 0.7051277160644531
+      },
+      {
+        "source": "viewport-oblique",
+        "edge": "right",
+        "offset": 0.0,
+        "nearest_exact": false,
+        "max_rgb_error": 6.4849853515625e-05,
+        "rms_red": 4.246260997942578e-05,
+        "peak_red_step": 0.7051277160644531
+      },
+      {
+        "source": "viewport-oblique",
+        "edge": "right",
+        "offset": 0.375,
+        "nearest_exact": false,
+        "max_rgb_error": 6.4849853515625e-05,
+        "rms_red": 4.246260997942578e-05,
+        "peak_red_step": 0.7051277160644531
+      },
+      {
+        "source": "viewport-oblique",
+        "edge": "bottom",
+        "offset": -0.375,
+        "nearest_exact": false,
+        "max_rgb_error": 6.4849853515625e-05,
+        "rms_red": 4.246260997942578e-05,
+        "peak_red_step": 0.7051277160644531
+      },
+      {
+        "source": "viewport-oblique",
+        "edge": "bottom",
+        "offset": 0.0,
+        "nearest_exact": false,
+        "max_rgb_error": 6.4849853515625e-05,
+        "rms_red": 4.246260997942578e-05,
+        "peak_red_step": 0.7051277160644531
+      },
+      {
+        "source": "viewport-oblique",
+        "edge": "bottom",
+        "offset": 0.375,
+        "nearest_exact": false,
+        "max_rgb_error": 6.4849853515625e-05,
+        "rms_red": 4.246260997942578e-05,
+        "peak_red_step": 0.7051277160644531
+      },
+      {
+        "source": "viewport-oblique",
+        "edge": "top",
+        "offset": -0.375,
+        "nearest_exact": false,
+        "max_rgb_error": 6.4849853515625e-05,
+        "rms_red": 4.246260997942578e-05,
+        "peak_red_step": 0.7051277160644531
+      },
+      {
+        "source": "viewport-oblique",
+        "edge": "top",
+        "offset": 0.0,
+        "nearest_exact": false,
+        "max_rgb_error": 6.4849853515625e-05,
+        "rms_red": 4.246260997942578e-05,
+        "peak_red_step": 0.7051277160644531
+      },
+      {
+        "source": "viewport-oblique",
+        "edge": "top",
+        "offset": 0.375,
+        "nearest_exact": false,
+        "max_rgb_error": 6.4849853515625e-05,
+        "rms_red": 4.246260997942578e-05,
+        "peak_red_step": 0.7051277160644531
+      }
+    ]
+  }
+}

@@ -435,6 +435,53 @@ def compare_current(reference, candidate, slope=False):
     return sorted(active)
 
 
+def ssr_cases(tree):
+    yield from footprint_cases(tree)
+    for item in core_cases(tree):
+        label, program, stage, kind, options = item
+        if label in ("ultra-temporal", "ultra-bed-tiles", "aurora-final"):
+            yield item
+        if label == "aurora-water":
+            yield "ssr-legacy-water", program, stage, kind, dict(options, WATER_OPTICS=0)
+        if label == "aurora-resolve":
+            for name, overrides in (
+                    ("untiled", dict(WATER_TRACE_TILES=0)),
+                    ("tiled-long", dict(WATER_TRACE_TILES=1, WATER_REFLECTION_STEPS=128)),
+                    ("off", dict(WATER_SCREEN_REFLECTIONS=0)),
+                    ("surface", dict(WATER_UNDERWATER=0)),
+                    ("diagnostic", dict(WATER_DIAGNOSTIC=3)),
+                    ("unguarded", dict(WATER_LAKE_GUARD=0)),
+                    ("legacy", dict(WATER_OPTICS=0)),
+                    ("no-blend", dict(IRIS_FEATURE_PER_BUFFER_BLENDING=False)),
+                    ("ldr", dict(SCENE_COLOR_MODE=0)),
+                    ("history", dict(WATER_TEMPORAL=1))):
+                yield "ssr-"+name, program, stage, kind, dict(options, **overrides)
+
+
+SSR_CAPTURE = {"ultra-water", "aurora-water", "no-images-aurora-water"}
+SSR_RESOLVE = {"ultra-resolve", "aurora-resolve", "no-images-aurora-resolve",
+               "ssr-untiled", "ssr-tiled-long", "ssr-surface", "ssr-diagnostic",
+               "ssr-unguarded", "ssr-history"}
+# These two variants still include the filter definition without a live SSR ray.
+SSR_FILTER_ONLY = {"coastal-resolve", "ssr-off"}
+
+
+def compare_ssr(reference, candidate):
+    old = {item["case"]: item["output_sha256"] for item in reference["linked"]}
+    new = {item["case"]: item["output_sha256"] for item in candidate["linked"]}
+    active = SSR_CAPTURE | SSR_RESOLVE | SSR_FILTER_ONLY
+    require(len(new) == 27 and new.keys() == old.keys() and active <= new.keys(),
+            "SSR matrix incomplete")
+    for label, hashes in old.items():
+        require(hashes.keys() == new[label].keys(), "Different SSR stages: "+label)
+        changed = {k for k,v in hashes.items() if new[label][k] != v}
+        require(changed == ({"frag"} if label in active else set()),
+                "Unexpected SSR transformation: "+label)
+    require(reference["compute"]["readback_sha256"] == candidate["compute"]["readback_sha256"],
+            "SSR affected FFT readback")
+    return sorted(active)
+
+
 def compare_footprint(reference, candidate):
     expected = {"ultra-water", "ultra-resolve", "aurora-water", "aurora-resolve"}
     swell = reference["compute"]["field_width"] == 128 and candidate["compute"]["field_width"] == 192
@@ -483,7 +530,9 @@ def validate_tree(location,tree,runner,cp,compiler,binary,footprint=False,worker
     matrix = shore_cases if shore else footprint_cases if footprint else cases
     if shore == "clock":
         matrix = clock_cases
-    if current:
+    if current == "ssr":
+        matrix = ssr_cases
+    elif current:
         matrix = slope_cases if current == "slope" else current_cases
     for label,program,stage,kind,options in matrix(tree):
         folder=location/label
@@ -510,7 +559,16 @@ def validate_tree(location,tree,runner,cp,compiler,binary,footprint=False,worker
             native_pairs.append(" ".join(map(quote, (label,*outputs))))
         record = dict(case=label, entry=program, patch=kind,
                       output_sha256={out.suffix[1:]: sha256(out.read_bytes()).hexdigest() for out in outputs})
-        if current and not compute and program == "gbuffers_water":
+        if current == "ssr" and not compute:
+            code = outputs[-1].read_text(encoding="utf8")
+            candidate = location.name == "candidate"
+            reach = candidate and label in SSR_CAPTURE | SSR_RESOLVE
+            fade = candidate and label in SSR_RESOLVE
+            require(("travelCells" in code) == reach and ("sceneFacing" in code) == fade
+                    and ("waterReflectionSample" in code) == (label in SSR_RESOLVE | SSR_FILTER_ONLY),
+                    "Wrong SSR path after Iris patch: "+label)
+            record.update(pixel_reach=reach, scene_edge_fade=fade)
+        elif current and not compute and program == "gbuffers_water":
             code = outputs[-1].read_text(encoding="utf8")
             active = label in CURRENT_ACTIVE
             require((code.count("waterFlowGradient") >= 2) == active,
@@ -635,6 +693,8 @@ def main():
     parser.add_argument("--link-workers", type=int, choices=(1, 2, 3), default=1,
                         help="Maximum parallel native link batches (each uses a separate context)")
     focus = parser.add_mutually_exclusive_group()
+    focus.add_argument("--water-ssr", dest="water_current", action="store_const", const="ssr",
+                       help="Check pixel reach, reconstruction and grazing coverage against the slope revision")
     focus.add_argument("--water-slope", dest="water_current", action="store_const", const="slope",
                        help="Check directional ripples and the glint edge against the diagonal revision")
     focus.add_argument("--water-current", action="store_true",
@@ -647,10 +707,19 @@ def main():
                        help="Check bank search against the pre-shore commit")
     focus.add_argument("--fft-footprint", action="store_true",
                         help="Check FFT profiles against the pre-centering or pre-swell commit")
+    parser.add_argument("--candidate", type=Path, default=ROOT,
+                        help="Candidate pack root with shaders/ (defaults to this working tree)")
     parser.add_argument("--expected-digest", help="Require this normalized shader SHA-256 before running")
     args=parser.parse_args()
     target=(ROOT/args.report).resolve()
     require(ROOT.resolve() in target.parents and not target.exists(),"Use a fresh project report")
+    candidate = args.candidate.resolve(strict=True)
+    if candidate != ROOT.resolve():
+        # Keep the reference archive, build tools and report in the checkout.
+        # The digest and the candidate program expansion must use the same pack.
+        import validate_gpu
+        validate_gpu.SHADERS = (candidate / "shaders").resolve(strict=True)
+        require((validate_gpu.SHADERS / "composite1.fsh").is_file(), "Invalid candidate pack")
     before=shader_digest()
     require(args.expected_digest in (None, before), "Candidate shader digest differs from requested revision")
     with tempfile.TemporaryDirectory(dir=ROOT.parent,prefix="aurora-iris-transform-") as tmp:
@@ -663,7 +732,7 @@ def main():
                  "-lopengl32","-lgdi32","-luser32","-o",binary],work)
         info=dict(ok=True,shader_sha256=before,reference_commit=baseline,iris=iris,
                   reference=validate_tree(work/"previous",tree,runner,cp,args.compiler,binary,args.fft_footprint,args.link_workers,args.shore,args.water_current),
-                  candidate=validate_tree(work/"candidate",ROOT,runner,cp,args.compiler,binary,args.fft_footprint,args.link_workers,args.shore,args.water_current),
+                  candidate=validate_tree(work/"candidate",candidate,runner,cp,args.compiler,binary,args.fft_footprint,args.link_workers,args.shore,args.water_current),
                   scope="Public Iris patchSodium, patchComposite and patchCompute on real pack sources after "
                         "option selection and Iris Jcpp preprocessing. Empty texture-rename overrides, Sodium "
                         "AlphaTest.ALWAYS. Only the Iris application host is replaced with real IrisLogging "
@@ -680,7 +749,9 @@ def main():
     info["candidate_only_cases"] = sorted(new.keys() - old.keys())
     if args.shore:
         info["changed_shore_fragments"] = compare_shore(info["reference"], info["candidate"], args.shore)
-    if args.water_current:
+    if args.water_current == "ssr":
+        info["changed_ssr_fragments"] = compare_ssr(info["reference"], info["candidate"])
+    elif args.water_current:
         info["changed_current_fragments"] = compare_current(info["reference"], info["candidate"], args.water_current=="slope")
     if args.fft_footprint:
         info["changed_fft_fragments"] = compare_footprint(info["reference"], info["candidate"])

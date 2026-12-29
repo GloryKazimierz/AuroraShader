@@ -293,7 +293,15 @@ vec3 resolveWaterOptics(vec3 nativeScene, ivec2 pixel, ivec2 size) {
 #endif
                 vec3 filteredRadiance = waterFilteredReflectionRadiance(hitPixel, hitView, hitRGB);
                 vec3 segmentRadiance = waterReflectedAtmosphere(filteredRadiance, surfaceView, hitView);
+#if WATER_SCREEN_REFLECTIONS != 0
+                // Fade only the final sliver before the downward trace cutoff.
+                // Keep genuine low-bank hits and never reopen sky behind a hit.
+                float sceneFacing = smoothstep(-0.10, -0.08, dot(reflectedDirection, up));
+                float sceneWeight = reflectionWeight * sceneFacing * sceneFacing;
+                resolved = mix(resolved, mix(transmitted, segmentRadiance, sceneWeight), hitConfidence);
+#else
                 resolved = mix(resolved, mix(transmitted, segmentRadiance, reflectionWeight), hitConfidence);
+#endif
             }
         }
     }

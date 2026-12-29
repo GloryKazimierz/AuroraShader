@@ -166,10 +166,24 @@ bool traceWaterScene(vec3 originView, vec3 directionView, out ivec2 hitPixel,
         if (stepDirection[axis] < 0 && p0[axis] == float(cell[axis])) cell[axis] -= 1;
     }
     float enterFraction = 0.0;
-    // At most one corner sliver between ordinary cells; the hard iteration cap
-    // also bounds pathological input while only processed cells consume budget.
+#ifdef AURORA_WATER_OPTICS_ACTIVE
+    // A step is one pixel of reach along the farther screen axis. A ray
+    // grazing a grid corner must still check both cells for occlusion.
+    // Monotone DDA visits at most 2*N-1 cells inside an N by N footprint.
+    ivec2 firstCell = cell;
+    // At most two leading sub-precision intervals (one per axis)
+    // precede the first real sample. Leave room for 255 more cells.
+    for (int iteration = 0; iteration < 257; ++iteration) {
+#else
     for (int iteration = 0; iteration < 256; ++iteration) {
+#endif
+#ifdef AURORA_WATER_OPTICS_ACTIVE
+        ivec2 travelCells = abs(cell - firstCell);
+        int reach = 1 + max(travelCells.x, travelCells.y);
+        if (reach > stepLimit || enterFraction >= 1.0) break;
+#else
         if (stepsTaken >= stepLimit || enterFraction >= 1.0) break;
+#endif
         // Recompute both crossings from integer cell boundaries, avoiding drift
         // from accumulated floating-point increments. A stationary axis ends at1.
         vec2 crossings = vec2(1.0);
@@ -182,14 +196,21 @@ bool traceWaterScene(vec3 originView, vec3 directionView, out ivec2 hitPixel,
         float exitFraction = min(1.0, min(crossings.x, crossings.y));
         if (exitFraction <= enterFraction) return false;
         if (projectedSpan * (exitFraction - enterFraction) <= minimumPixelSpan) {
-            // Skip before texture reads, unknown-occluder tests and step counting.
+            // Skip sub-precision crossings before reading the scene.
             enterFraction = exitFraction;
             for (int axis = 0; axis < 2; ++axis) {
                 if (crossings[axis] <= exitFraction) cell[axis] += stepDirection[axis];
             }
+#ifdef AURORA_WATER_OPTICS_ACTIVE
+            if (stepsTaken == 0) firstCell = cell;
+#endif
             continue;
         }
+#ifdef AURORA_WATER_OPTICS_ACTIVE
+        stepsTaken = reach;
+#else
         stepsTaken += 1;
+#endif
         ivec2 pixel = cell;
 #ifdef AURORA_WATER_OPTICS_ACTIVE
         if (any(lessThan(pixel, ivec2(0))) || any(greaterThanEqual(pixel, size))) {
@@ -289,8 +310,7 @@ bool traceWaterScene(vec3 originView, vec3 directionView, out ivec2 hitPixel,
             }
         }
         enterFraction = exitFraction;
-        // No epsilon tie: a genuine corner advances both coordinates. Every
-        // processed interval above the precision bound consumes one step.
+        // An exact corner advances both axes. A near miss visits the side cell.
         for (int axis = 0; axis < 2; ++axis) {
             if (crossings[axis] <= exitFraction) cell[axis] += stepDirection[axis];
         }

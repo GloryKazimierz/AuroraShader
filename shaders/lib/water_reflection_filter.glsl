@@ -3,29 +3,47 @@
 #include "/lib/water_screen_reflection.glsl"
 uniform sampler2D colortex9;
 
-bool waterReflectionSample(ivec2 pixel, ivec2 size, out vec3 point, out vec3 radiance) {
+// 1 = paired scene, 0 = outside the screen or a fully cleared sky
+// record, -1 = untrusted. A missing color with opaque depth stays unsafe.
+int waterReflectionSample(ivec2 pixel, ivec2 size, out vec3 point, out vec3 radiance) {
     point = vec3(0.0);
     radiance = vec3(0.0);
-    if (any(lessThan(pixel, ivec2(0))) || any(greaterThanEqual(pixel, size))) return false;
+    if (any(lessThan(pixel, ivec2(0))) || any(greaterThanEqual(pixel, size))) return 0;
     vec4 sampleColor = texelFetch(colortex5, pixel, 0);
     float sampleDepth = texelFetch(colortex6, pixel, 0).r;
     float share = texelFetch(colortex9, pixel, 0).r;
+    float rawDepth = texelFetch(depthtex1, pixel, 0).r;
+    if (all(equal(sampleColor, vec4(0.0))) && sampleDepth == 1.0
+        && rawDepth == 1.0 && share == -1.0) return 0;
     if (!waterTraceFinite4(sampleColor) || sampleColor.a != 1.0
         || any(lessThan(sampleColor.rgb, vec3(0.0))) || any(greaterThan(sampleColor.rgb, vec3(65504.0)))
         || isnan(sampleDepth) || isinf(sampleDepth) || sampleDepth < 0.0 || sampleDepth >= 1.0
-        || sampleDepth != texelFetch(depthtex1, pixel, 0).r
-        || isnan(share) || isinf(share) || share < 0.0 || share > 1.0) return false;
-    if (!waterTraceUnproject(pixel, sampleDepth, size, point)) return false;
+        || sampleDepth != rawDepth
+        || isnan(share) || isinf(share) || share < 0.0 || share > 1.0) return -1;
+    if (!waterTraceUnproject(pixel, sampleDepth, size, point)) return -1;
     radiance = sampleColor.rgb;
-    return true;
+    return 1;
 }
 bool waterReflectionGeometricNormal(vec3 point, vec3 left, vec3 right,
-                                    vec3 down, vec3 up, out vec3 normal) {
+                                    vec3 down, vec3 up, ivec4 support, out vec3 normal) {
     normal = vec3(0.0);
-    // Four one-sided tangent pairs must describe the same local plane. The
-    // opposite controls reject a crease even when its nearer depths coincide.
+    // All available tangent pairs must agree. At a single open edge the
+    // intact axis still supplies two tangents for detecting a crease.
     vec3 tangentsX[2] = vec3[2](point - left, right - point);
     vec3 tangentsY[2] = vec3[2](point - down, up - point);
+    // A long depth jump along the lone inward tangent can hide a
+    // second jump from the normal test. On a plane, a pixel row still
+    // lifts to a straight line in view space, even under perspective.
+    if (support.x * support.y == 0) {
+        if (!(dot(normalize(tangentsY[0]), normalize(tangentsY[1])) >= 0.99)) return false;
+    }
+    if (support.z * support.w == 0) {
+        if (!(dot(normalize(tangentsX[0]), normalize(tangentsX[1])) >= 0.99)) return false;
+    }
+    if (support.x == 0) tangentsX[0] = tangentsX[1];
+    if (support.y == 0) tangentsX[1] = tangentsX[0];
+    if (support.z == 0) tangentsY[0] = tangentsY[1];
+    if (support.w == 0) tangentsY[1] = tangentsY[0];
     for (int y = 0; y < 2; ++y) {
         for (int x = 0; x < 2; ++x) {
             vec3 crossNormal = cross(tangentsX[x], tangentsY[y]);
@@ -62,17 +80,21 @@ vec3 waterFilteredReflectionRadiance(ivec2 hitPixel, vec3 hitView, vec3 nearestR
     // the only extra read: at most SIX records /24 explicit texture fetches.
     // No mip chain, temporal history, large arrays or per-tap normal re-fetches.
     vec3 center, centerRGB, left, leftRGB, right, rightRGB, down, downRGB, up, upRGB;
-    if (!waterReflectionSample(hitPixel, size, center, centerRGB)
-        || !waterReflectionSample(hitPixel + ivec2(-1,0), size, left, leftRGB)
-        || !waterReflectionSample(hitPixel + ivec2(1,0), size, right, rightRGB)
-        || !waterReflectionSample(hitPixel + ivec2(0,-1), size, down, downRGB)
-        || !waterReflectionSample(hitPixel + ivec2(0,1), size, up, upRGB)) return nearestRadiance;
+    if (waterReflectionSample(hitPixel, size, center, centerRGB) != 1) return nearestRadiance;
+    ivec4 support;
+    support.x = waterReflectionSample(hitPixel + ivec2(-1,0), size, left, leftRGB);
+    support.y = waterReflectionSample(hitPixel + ivec2(1,0), size, right, rightRGB);
+    support.z = waterReflectionSample(hitPixel + ivec2(0,-1), size, down, downRGB);
+    support.w = waterReflectionSample(hitPixel + ivec2(0,1), size, up, upRGB);
+    if (support.x + support.y + support.z + support.w < 3) return nearestRadiance;
     vec3 normal;
-    if (!waterReflectionGeometricNormal(center, left, right, down, up, normal)) return nearestRadiance;
+    if (!waterReflectionGeometricNormal(center, left, right, down, up, support, normal)) return nearestRadiance;
     // Unit-pixel radiance footprint. This is not a solved roughness/highlight lobe.
     vec2 offset = screen - (vec2(hitPixel) + 0.5);
     ivec2 side = ivec2(offset.x < 0.0 ? -1 : 1, offset.y < 0.0 ? -1 : 1);
-    vec2 fraction = abs(offset);
+    // Filter parallel to a silhouette, never toward or across its gap.
+    // The missing axis contributes no color and disables the diagonal tap.
+    vec2 fraction = abs(offset) * vec2(support.x * support.y, support.z * support.w);
     float tolerance = clamp(-center.z * 0.0005, 0.025, 0.15);
     vec3 sum = vec3(0.0);
     float totalWeight = 0.0;
@@ -84,7 +106,7 @@ vec3 waterFilteredReflectionRadiance(ivec2 hitPixel, vec3 hitView, vec3 nearestR
         center, normal, tolerance, (1.0 - fraction.x) * fraction.y, sum, totalWeight);
     if (fraction.x * fraction.y > 0.0) {
         vec3 diagonal, diagonalRGB;
-        if (waterReflectionSample(hitPixel + side, size, diagonal, diagonalRGB))
+        if (waterReflectionSample(hitPixel + side, size, diagonal, diagonalRGB) == 1)
             waterReflectionAccumulate(diagonal, diagonalRGB, center, normal, tolerance,
                 fraction.x * fraction.y, sum, totalWeight);
     }

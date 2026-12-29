@@ -1,0 +1,603 @@
+{
+  "ok": true,
+  "shader_sha256": "c56a49b2196baf266b82391b3335d7d68cff01c47e3492a9b16faaf8592e07df",
+  "scope": "Test angle stability and corner occlusion in the production water ray query.\n\nA known wall fills the viewport, so moving the projected endpoint inside the\nsame pixel cannot expose the sky. No game frame or off-screen scene is used.\n",
+  "graphics": {
+    "vendor": "Intel",
+    "renderer": "Intel(R) Iris(R) Xe Graphics",
+    "version": "3.3.0 - Build 31.0.101.3962",
+    "glsl_version": "3.30 - Build 31.0.101.3962",
+    "major": 3,
+    "minor": 3,
+    "profile_mask": 2,
+    "profile": "compatibility",
+    "max_texture_size": 16384,
+    "max_texture_units": 32,
+    "max_draw_buffers": 8,
+    "max_color_attachments": 8
+  },
+  "size": [
+    192,
+    192
+  ],
+  "fov": 90.0,
+  "depth": 8.0,
+  "offsets_px": [
+    0.0,
+    0.001,
+    -0.001,
+    0.01,
+    -0.01,
+    0.1,
+    -0.1,
+    0.25,
+    -0.25
+  ],
+  "codes": [
+    "unresolved",
+    "hit",
+    "occluded",
+    "invalid"
+  ],
+  "before": {
+    "shader_sha256": "fbfa120e64a03be39b9c19f42fdc4548ca1775759105609bc37b53820aed2429",
+    "scenes": {
+      "wall64": {
+        "rays": 234,
+        "failures": 194,
+        "counts": {
+          "diagonal-1": 24,
+          "diagonal-0": 192,
+          "fade-1": 7,
+          "beyond-0": 9,
+          "fade-0": 2
+        },
+        "first_failure": [
+          1
+        ],
+        "bound_skips": 6,
+        "fade_weights": [
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.0,
+          0.5,
+          0.0
+        ],
+        "example": [
+          {
+            "offset": 0.0,
+            "status": [
+              1.0,
+              70.0,
+              70.0,
+              1.0
+            ],
+            "steps": 46.0
+          },
+          {
+            "offset": 0.001,
+            "status": [
+              0.0,
+              -1.0,
+              -1.0,
+              0.0
+            ],
+            "steps": 64.0
+          },
+          {
+            "offset": -0.001,
+            "status": [
+              0.0,
+              -1.0,
+              -1.0,
+              0.0
+            ],
+            "steps": 64.0
+          }
+        ],
+        "ties": 24
+      },
+      "wall128": {
+        "rays": 234,
+        "failures": 194,
+        "counts": {
+          "diagonal-1": 24,
+          "diagonal-0": 192,
+          "fade-1": 7,
+          "beyond-0": 9,
+          "fade-0": 2
+        },
+        "first_failure": [
+          1
+        ],
+        "bound_skips": 6,
+        "fade_weights": [
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.0,
+          0.5,
+          0.0
+        ],
+        "example": [
+          {
+            "offset": 0.0,
+            "status": [
+              1.0,
+              110.0,
+              110.0,
+              1.0
+            ],
+            "steps": 86.0
+          },
+          {
+            "offset": 0.001,
+            "status": [
+              0.0,
+              -1.0,
+              -1.0,
+              0.0
+            ],
+            "steps": 128.0
+          },
+          {
+            "offset": -0.001,
+            "status": [
+              0.0,
+              -1.0,
+              -1.0,
+              0.0
+            ],
+            "steps": 128.0
+          }
+        ],
+        "ties": 24
+      },
+      "side64": {
+        "rays": 9,
+        "failures": 4,
+        "counts": {
+          "unknown-2": 1,
+          "unknown-1": 1,
+          "unknown-0": 1,
+          "recorded-1": 2,
+          "recorded-0": 1,
+          "sky-gap-0": 2,
+          "sky-gap-1": 1
+        },
+        "first_failure": [
+          2
+        ],
+        "bound_skips": 0,
+        "fade_weights": [],
+        "contacts": {
+          "unknown/0.25": [
+            2.0,
+            -1.0,
+            -1.0,
+            0.0
+          ],
+          "unknown/0.0": [
+            1.0,
+            62.0,
+            62.0,
+            1.0
+          ],
+          "unknown/-0.25": [
+            0.0,
+            -1.0,
+            -1.0,
+            0.0
+          ],
+          "recorded/0.25": [
+            1.0,
+            106.0,
+            35.0,
+            1.0
+          ],
+          "recorded/0.0": [
+            1.0,
+            130.0,
+            58.0,
+            1.0
+          ],
+          "recorded/-0.25": [
+            0.0,
+            -1.0,
+            -1.0,
+            0.0
+          ],
+          "sky-gap/0.25": [
+            0.0,
+            -1.0,
+            -1.0,
+            0.0
+          ],
+          "sky-gap/0.0": [
+            1.0,
+            60.0,
+            130.0,
+            1.0
+          ],
+          "sky-gap/-0.25": [
+            0.0,
+            -1.0,
+            -1.0,
+            0.0
+          ]
+        }
+      },
+      "side128": {
+        "rays": 9,
+        "failures": 0,
+        "counts": {
+          "unknown-2": 1,
+          "unknown-1": 2,
+          "recorded-1": 3,
+          "sky-gap-1": 3
+        },
+        "first_failure": [],
+        "bound_skips": 0,
+        "fade_weights": [],
+        "contacts": {
+          "unknown/0.25": [
+            2.0,
+            -1.0,
+            -1.0,
+            0.0
+          ],
+          "unknown/0.0": [
+            1.0,
+            62.0,
+            62.0,
+            1.0
+          ],
+          "unknown/-0.25": [
+            1.0,
+            62.0,
+            62.0,
+            1.0
+          ],
+          "recorded/0.25": [
+            1.0,
+            106.0,
+            35.0,
+            1.0
+          ],
+          "recorded/0.0": [
+            1.0,
+            130.0,
+            58.0,
+            1.0
+          ],
+          "recorded/-0.25": [
+            1.0,
+            130.0,
+            58.0,
+            1.0
+          ],
+          "sky-gap/0.25": [
+            1.0,
+            60.0,
+            130.0,
+            1.0
+          ],
+          "sky-gap/0.0": [
+            1.0,
+            60.0,
+            130.0,
+            1.0
+          ],
+          "sky-gap/-0.25": [
+            1.0,
+            60.0,
+            130.0,
+            1.0
+          ]
+        }
+      },
+      "empty64": {
+        "rays": 216,
+        "failures": 0,
+        "counts": {
+          "diagonal-0": 216
+        },
+        "first_failure": [],
+        "bound_skips": 48,
+        "fade_weights": []
+      },
+      "empty128": {
+        "rays": 216,
+        "failures": 0,
+        "counts": {
+          "diagonal-0": 216
+        },
+        "first_failure": [],
+        "bound_skips": 40,
+        "fade_weights": []
+      }
+    },
+    "tiles_matched": true
+  },
+  "after": {
+    "shader_sha256": "c56a49b2196baf266b82391b3335d7d68cff01c47e3492a9b16faaf8592e07df",
+    "scenes": {
+      "wall64": {
+        "rays": 234,
+        "failures": 0,
+        "counts": {
+          "diagonal-1": 216,
+          "fade-1": 9,
+          "beyond-0": 9
+        },
+        "first_failure": [],
+        "bound_skips": 6,
+        "fade_weights": [
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5
+        ],
+        "example": [
+          {
+            "offset": 0.0,
+            "status": [
+              1.0,
+              70.0,
+              70.0,
+              1.0
+            ],
+            "steps": 46.0
+          },
+          {
+            "offset": 0.001,
+            "status": [
+              1.0,
+              70.0,
+              70.0,
+              1.0
+            ],
+            "steps": 46.0
+          },
+          {
+            "offset": -0.001,
+            "status": [
+              1.0,
+              70.0,
+              70.0,
+              1.0
+            ],
+            "steps": 46.0
+          }
+        ],
+        "ties": 24
+      },
+      "wall128": {
+        "rays": 234,
+        "failures": 0,
+        "counts": {
+          "diagonal-1": 216,
+          "fade-1": 9,
+          "beyond-0": 9
+        },
+        "first_failure": [],
+        "bound_skips": 6,
+        "fade_weights": [
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5
+        ],
+        "example": [
+          {
+            "offset": 0.0,
+            "status": [
+              1.0,
+              110.0,
+              110.0,
+              1.0
+            ],
+            "steps": 86.0
+          },
+          {
+            "offset": 0.001,
+            "status": [
+              1.0,
+              110.0,
+              110.0,
+              1.0
+            ],
+            "steps": 86.0
+          },
+          {
+            "offset": -0.001,
+            "status": [
+              1.0,
+              110.0,
+              110.0,
+              1.0
+            ],
+            "steps": 86.0
+          }
+        ],
+        "ties": 24
+      },
+      "side64": {
+        "rays": 9,
+        "failures": 0,
+        "counts": {
+          "unknown-2": 1,
+          "unknown-1": 2,
+          "recorded-1": 3,
+          "sky-gap-1": 3
+        },
+        "first_failure": [],
+        "bound_skips": 0,
+        "fade_weights": [],
+        "contacts": {
+          "unknown/0.25": [
+            2.0,
+            -1.0,
+            -1.0,
+            0.0
+          ],
+          "unknown/0.0": [
+            1.0,
+            62.0,
+            62.0,
+            1.0
+          ],
+          "unknown/-0.25": [
+            1.0,
+            62.0,
+            62.0,
+            1.0
+          ],
+          "recorded/0.25": [
+            1.0,
+            106.0,
+            35.0,
+            1.0
+          ],
+          "recorded/0.0": [
+            1.0,
+            130.0,
+            58.0,
+            1.0
+          ],
+          "recorded/-0.25": [
+            1.0,
+            130.0,
+            58.0,
+            1.0
+          ],
+          "sky-gap/0.25": [
+            1.0,
+            60.0,
+            130.0,
+            1.0
+          ],
+          "sky-gap/0.0": [
+            1.0,
+            60.0,
+            130.0,
+            1.0
+          ],
+          "sky-gap/-0.25": [
+            1.0,
+            60.0,
+            130.0,
+            1.0
+          ]
+        }
+      },
+      "side128": {
+        "rays": 9,
+        "failures": 0,
+        "counts": {
+          "unknown-2": 1,
+          "unknown-1": 2,
+          "recorded-1": 3,
+          "sky-gap-1": 3
+        },
+        "first_failure": [],
+        "bound_skips": 0,
+        "fade_weights": [],
+        "contacts": {
+          "unknown/0.25": [
+            2.0,
+            -1.0,
+            -1.0,
+            0.0
+          ],
+          "unknown/0.0": [
+            1.0,
+            62.0,
+            62.0,
+            1.0
+          ],
+          "unknown/-0.25": [
+            1.0,
+            62.0,
+            62.0,
+            1.0
+          ],
+          "recorded/0.25": [
+            1.0,
+            106.0,
+            35.0,
+            1.0
+          ],
+          "recorded/0.0": [
+            1.0,
+            130.0,
+            58.0,
+            1.0
+          ],
+          "recorded/-0.25": [
+            1.0,
+            130.0,
+            58.0,
+            1.0
+          ],
+          "sky-gap/0.25": [
+            1.0,
+            60.0,
+            130.0,
+            1.0
+          ],
+          "sky-gap/0.0": [
+            1.0,
+            60.0,
+            130.0,
+            1.0
+          ],
+          "sky-gap/-0.25": [
+            1.0,
+            60.0,
+            130.0,
+            1.0
+          ]
+        }
+      },
+      "empty64": {
+        "rays": 216,
+        "failures": 0,
+        "counts": {
+          "diagonal-0": 216
+        },
+        "first_failure": [],
+        "bound_skips": 48,
+        "fade_weights": []
+      },
+      "empty128": {
+        "rays": 216,
+        "failures": 0,
+        "counts": {
+          "diagonal-0": 216
+        },
+        "first_failure": [],
+        "bound_skips": 40,
+        "fade_weights": []
+      }
+    },
+    "tiles_matched": true
+  }
+}

@@ -4,6 +4,10 @@ AuroraShader pairs azure days, coral sunsets and indigo nights with world-anchor
 
 **Water / Coastal (Medium)** keeps currents, wakes, local foam and sun/moon glints at a lower rendering cost. **Water → Water Body** offers freshwater, glacial turquoise, amber woodland streams, blue open sea and a smooth automatic camera-biome selection. Use **Water / Caustics (Ultra)** for illuminated beds, planar refraction, persistent foam and dual-cascade spectral normals on supported hardware.
 
+Keep an eye on the windows reflected across a river as the waves turn. [Three angles, one lit bank · 同一排窗灯，三个水面角度](docs/WATER_SSR_REACH.md) shows what changed and what longer diagonal traces cost.
+
+[![Water reflections at three wave angles · 三个角度的窗灯倒影，合成测试](docs/images/water-ssr-windows.png)](docs/WATER_SSR_REACH.md)
+
 In **Water / Aurora Coast**, oblique streams carry more of their ripple detail downhill, and sunlight fades more gently at the edge of a wave. [Directional tests and glint curves · 溪流方向与低角度阳光](docs/WATER_SLOPE.md)
 
 Follow the ripples down a sloping stream with **Water Currents**. [Moving camera comparison · 跟着溪流看水纹](docs/WATER_DIAGONAL.md)
