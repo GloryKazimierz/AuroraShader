@@ -446,6 +446,51 @@ CURRENT_ACTIVE = {"falling-water-diagnostic", "coastal-water", "ultra-water", "a
 CURRENT_BYPASS = {"falling-water-no-flow", "current-no-waves"}
 
 
+# The ripples path calculates impactCoverage early, while the foam-only
+# path obtains it after crest/shore history. Inspect both at actual profiles.
+GLOW_RESOLVES = {'glow-local', 'glow-calm', 'glow-both', 'glow-fft', 'glow-history'}
+
+
+def glow_cases(tree):
+    for item in core_cases(tree):
+        label,program,stage,kind,options = item
+        if kind == 'compute' or label in ('coastal-water','coastal-resolve','aurora-resolve',
+                                          'aurora-water','ultra-resolve','ultra-temporal','aurora-final'):
+            yield item
+        if label == 'coastal-resolve':
+            live = dict(options, WATER_IMPACT_FOAM=1, WATER_BIOLUMINESCENCE=1,
+                        WATER_IMPACT_RIPPLES=0, WATER_TEMPORAL=1)
+            for name, overrides in (
+                    ('local', {}),
+                    ('calm', dict(WATER_WAVES=0)),
+                    ('both', dict(WATER_IMPACT_RIPPLES=1)),
+                    ('history', dict(WATER_FOAM=2)),
+                    ('off', dict(WATER_BIOLUMINESCENCE=0)),
+                    ('foam-off', dict(WATER_FOAM=0, WATER_IMPACT_RIPPLES=1)),
+                    ('still', dict(WATER_WAVE_SPEED=0)),
+                    ('no-impact', dict(WATER_IMPACT_FOAM=0)),
+                    ('diagnostic', dict(WATER_DIAGNOSTIC=3)),
+                    ('ldr', dict(SCENE_COLOR_MODE=0))):
+                yield 'glow-'+name,program,stage,kind,dict(live,**overrides)
+            yield 'glow-temporal','composite5',stage,kind,live
+        if label == 'aurora-resolve':
+            yield 'glow-fft',program,stage,kind,dict(options,WATER_IMPACT_FOAM=1)
+
+
+def compare_glow(reference, candidate):
+    old,new = ({r['case']: r['output_sha256'] for r in run['linked']} for run in (reference,candidate))
+    require(old.keys() == new.keys() and GLOW_RESOLVES <= old.keys() and len(old) == 23,
+            'Incomplete waterfall light comparison')
+    for name, h in old.items():
+        require(new[name].keys() == h.keys(), 'Changed program stages: '+name)
+        diff = {k for k in h if h[k] != new[name][k]}
+        require(diff == ({'frag'} if name in GLOW_RESOLVES else set()), 'Unexpected light change: '+name)
+    fields = candidate['compute']['readback_sha256']
+    require(fields == reference['compute']['readback_sha256'] and len(fields) == 10,
+            'Changed wave simulation')
+    return sorted(GLOW_RESOLVES)
+
+
 def current_cases(tree):
     yield from footprint_cases(tree)
     for item in core_cases(tree):
@@ -589,7 +634,9 @@ def validate_tree(location,tree,runner,cp,compiler,binary,footprint=False,worker
     matrix = shore_cases if shore else footprint_cases if footprint else cases
     if shore == "clock":
         matrix = clock_cases
-    if foam_history:
+    if current == "glow":
+        matrix = glow_cases
+    elif foam_history:
         matrix = foam_history_cases
     elif current in ("ssr", "cache"):
         matrix = ssr_cases
@@ -620,7 +667,13 @@ def validate_tree(location,tree,runner,cp,compiler,binary,footprint=False,worker
             native_pairs.append(" ".join(map(quote, (label,*outputs))))
         record = dict(case=label, entry=program, patch=kind,
                       output_sha256={out.suffix[1:]: sha256(out.read_bytes()).hexdigest() for out in outputs})
-        if current in ("ssr", "cache") and not compute:
+        if current == "glow" and not compute:
+            body = outputs[-1].read_text(encoding="utf8")
+            active = location.name == "candidate" and label in GLOW_RESOLVES
+            require(bool(re.search(r"\bfloat\s+stirred\s*=", body)) == active,
+                    "Wrong transformed waterfall emission path: "+label)
+            record["waterfall_glow"] = active
+        elif current in ("ssr", "cache") and not compute:
             code = outputs[-1].read_text(encoding="utf8")
             candidate = location.name == "candidate"
             improved = candidate or current == "cache"
@@ -773,6 +826,8 @@ def main(runner_type=Runner, compute_driver=None):
     parser.add_argument("--link-workers", type=int, choices=(1, 2, 3), default=1,
                         help="Maximum parallel native link batches (each uses a separate context)")
     focus = parser.add_mutually_exclusive_group()
+    focus.add_argument("--waterfall-glow", dest="water_current", action="store_const", const="glow",
+                       help="Inspect local and persistent impact lights and the bypass paths")
     focus.add_argument("--foam-history", action="store_true",
                        help="Compare animated foam and ripple history routes with the pre-foam-mask revision")
     focus.add_argument("--water-cache", dest="water_current", action="store_const", const="cache",
@@ -840,7 +895,9 @@ def main(runner_type=Runner, compute_driver=None):
         info["changed_shore_fragments"] = compare_shore(info["reference"], info["candidate"], args.shore)
     if args.foam_history:
         info["changed_foam_history_fragments"] = compare_foam_history(info["reference"], info["candidate"])
-    if args.water_current in ("ssr", "cache"):
+    if args.water_current == "glow":
+        info["changed_glow_fragments"] = compare_glow(info["reference"], info["candidate"])
+    elif args.water_current in ("ssr", "cache"):
         info["changed_ssr_fragments"] = compare_ssr(info["reference"], info["candidate"],
                                                     args.water_current == "cache")
     elif args.water_current:

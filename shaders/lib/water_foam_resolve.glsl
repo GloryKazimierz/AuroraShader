@@ -7,6 +7,9 @@
 #include "/lib/water_interface_lighting.glsl"
 #ifdef AURORA_WATER_IMPACT_ACTIVE
 #include "/lib/water_impact_foam.glsl"
+#if WATER_BIOLUMINESCENCE == 1 && WATER_IMPACT_FOAM == 1 && WATER_WAVE_SPEED != 0 && WATER_DIAGNOSTIC == 0
+#define AURORA_WATER_IMPACT_GLOW
+#endif
 #endif
 
 #ifdef AURORA_WATER_FOAM_ACTIVE
@@ -198,6 +201,13 @@ vec3 resolveWaterFoam(vec3 resolvedScene, ivec2 pixel, ivec2 size, out vec4 hist
 #if WATER_IMPACT_FOAM == 1
     coverage = max(coverage, impactCoverage);
 #endif
+#elif defined(AURORA_WATER_IMPACT_GLOW)
+    // Keep the transient fraction separate from the bank and crest foam.
+    // With optical ripples on the same value is already available above.
+    float impactCoverage = 0.0;
+    if (ordinaryReceiver && max(owner.g, owner.b) > 0.0)
+        impactCoverage = waterImpactCoverage(point, playerPoint, size, dx, dy, position);
+    coverage = max(coverage, impactCoverage);
 #else
     if (ordinaryReceiver && max(owner.g, owner.b) > 0.0)
         coverage = max(coverage, waterImpactCoverage(point, playerPoint, size, dx, dy, position));
@@ -224,7 +234,17 @@ vec3 resolveWaterFoam(vec3 resolvedScene, ivec2 pixel, ivec2 size, out vec4 hist
     float agitation=smoothstep(.003,.030,length(flow.velocity));
     float flecks=smoothstep(.36,.88,grain);
     float openWater=smoothstep(.15,.75,owner.b)*(1.0-.75*smoothstep(.22,.84,owner.g));
+#ifdef AURORA_WATER_IMPACT_GLOW
+    // Falling water stirs a calm pool even with no wind. Follow the moving
+    // air pockets. Divide out the final foam mix so overlapping bank foam
+    // cannot amplify this contribution. Keep the stronger of the two lights.
+    float contact = impactCoverage / max(coverage, 0.0001);
+    float churn = smoothstep(0.065,0.55,impactCoverage);
+    float stirred = contact * churn * mix(0.16,0.54,flecks);
+    radiance+=vec3(.006,.58,1.18)*(darkness*max(agitation*flecks,stirred)*openWater);
+#else
     radiance+=vec3(.006,.58,1.18)*(darkness*agitation*flecks*openWater);
+#endif
 #endif
     radiance=applyAtmosphericFog(radiance,point);
     if(!waterFoamFinite3(radiance))return resolvedScene;

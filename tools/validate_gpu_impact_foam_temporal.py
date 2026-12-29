@@ -35,11 +35,15 @@ def save(path, rows):
     return path
 
 
-def fixture(r, opts):
+def fixture(r, opts, scene=None):
     """Match the existing packed-bank optics regression, plus the calm lip."""
     imp = bank.imp
     eye = (.018, 1.6, .15 + 1.6 / math.tan(math.radians(25.)))
-    scene = imp.Scene('packed-bank', eye=eye, packed=True, bottom=.001, sheet_z=-.001)
+    reference_view = scene is None
+    if reference_view:
+        scene = imp.Scene('packed-bank', eye=eye, packed=True, bottom=.001, sheet_z=-.001)
+    else:
+        eye = scene.eye
     r.face_programs = {}
     r.depth_pair = None
     with patch.object(imp, 'W', W), patch.object(imp, 'H', H), patch.object(bank, 'FLAGS', opts):
@@ -65,7 +69,8 @@ def fixture(r, opts):
                     for row in images['colortex8']))
     groups = {k: sorted(y * W + x for (x, y), reg in regions.items() if reg == k)
               for k in ('lip', 'inner', 'outer', 'distant')}
-    require(min(map(len, groups.values())) > 100, 'Insufficient packed-bank samples')
+    if reference_view:
+        require(min(map(len, groups.values())) > 100, 'Insufficient packed-bank samples')
     return cam, paths, blocked, groups
 
 

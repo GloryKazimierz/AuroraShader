@@ -91,6 +91,13 @@ def water_optics_configurations():
                     {'IRIS_FEATURE_PER_BUFFER_BLENDING':False}, {'WATER_DIAGNOSTIC':3}):
         for program in ('gbuffers_water', 'composite1', 'composite5'):
             yield program, {**ripples, **variant}
+    # The waterfall can disturb a calm pool independently of the wind.
+    # Compile both foam routes with and without ripple and temporal history.
+    for strength,speed,foam,contact,ripples,temporal in product((0.,.6),(0,1,2),(0,1,2),(0,1),(0,1),(0,1)):
+        yield 'composite1', dict(IRIS_FEATURE_PER_BUFFER_BLENDING=True, WATER_OPTICS=1,
+                                 SCENE_COLOR_MODE=1, WATER_STYLE=1, WATER_BIOLUMINESCENCE=1,
+                                 WATER_FOAM=foam, WATER_IMPACT_FOAM=contact, WATER_IMPACT_RIPPLES=ripples,
+                                 WATER_WAVE_STRENGTH=strength, WATER_WAVE_SPEED=speed, WATER_TEMPORAL=temporal)
     base_flow = dict(enabled, WATER_FLOW=1, WATER_FALLING_STREAKS=2)
     for variant in ({'WATER_FALLING_STREAKS':0}, {}, {'WATER_FALLING_STREAKS':1}, {'WATER_FALLING_STREAKS':3},
                     {'WATER_FLOW':0}, {'WATER_WAVES':0}, {'WATER_SURFACE_DETAIL':0}, {'WATER_DIAGNOSTIC':1},

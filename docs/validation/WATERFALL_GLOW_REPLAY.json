@@ -1,0 +1,151 @@
+{
+  "ok": true,
+  "shader_sha256": "1795e590f4b729820ddc80c5cd15e16a0069fe4b2368c0b0571fe58ab8c2c94d",
+  "graphics": {
+    "vendor": "Intel",
+    "renderer": "Intel(R) Iris(R) Xe Graphics",
+    "version": "3.3.0 - Build 31.0.101.3962",
+    "glsl_version": "3.30 - Build 31.0.101.3962",
+    "major": 3,
+    "minor": 3,
+    "profile_mask": 2,
+    "profile": "compatibility",
+    "max_texture_size": 16384,
+    "max_texture_units": 32,
+    "max_draw_buffers": 8,
+    "max_color_attachments": 8
+  },
+  "scope": "Revisit the night pool with real composite1 and final programs.\n\nThis synthetic test holds geometry and lighting fixed. It bypasses bloom\nand the temporal resolve, samples one second at 20 Hz and plays it at half\nspeed. No frame interpolation, game capture or frame-time claim.\n",
+  "plate_sha256": "e20b912e58a9d72f44e8a6d167911aa3abf8fa396827cd06fa067f8a37afcde9",
+  "sample_hz": 20,
+  "playback_hz": 10,
+  "last_frame_seconds": 1.0,
+  "frames": [
+    {
+      "seconds": 17.0,
+      "mean_lip_display": 0.24640536118580086,
+      "scene_sha256": "30a32a44f08e072c7a5866d48f8dbc7e7ae321cb7022e5f02524191972f07db5",
+      "display_sha256": "ac538ff52d7f12acfd0e7af805a58445e568f8824f61cdc2fa1433662b7e6365"
+    },
+    {
+      "seconds": 17.05,
+      "mean_lip_display": 0.24471697571074488,
+      "scene_sha256": "54e8da2e7cb40a2b71af4d358f5c2cda3061cacb9e264241399b07717165b720",
+      "display_sha256": "188e70d6f90716f3fa537213e3fae411f31112209db500ec4bb66c202e07759c"
+    },
+    {
+      "seconds": 17.1,
+      "mean_lip_display": 0.24568238306430423,
+      "scene_sha256": "e20cfeb0bf58791d0e4f57316ba07b5664ffb88360d2cb0a501a75c9104a98c1",
+      "display_sha256": "72375ea03b5dff4908e649052960db3c9e3d0c8ad6e8f606ccb2542e94aca7e5"
+    },
+    {
+      "seconds": 17.15,
+      "mean_lip_display": 0.25375915691563905,
+      "scene_sha256": "bf1173f26ce7773eeef36cd3f37819dce73d65702e147cb7cdb646110a32c097",
+      "display_sha256": "41e5438b7d01ff2b772324dab1ceab02fc808b8b4672986a16cbe59564c42961"
+    },
+    {
+      "seconds": 17.2,
+      "mean_lip_display": 0.264442717985829,
+      "scene_sha256": "f657795f5e7451e1e5691b7b41ac54b551f03723020a55ffdd28f6c87aec301a",
+      "display_sha256": "6a09ed6dd5a700a095ee30635720ccc3c6160e02533c3e8a13f187290002d172"
+    },
+    {
+      "seconds": 17.25,
+      "mean_lip_display": 0.2703692791720676,
+      "scene_sha256": "270fdc0ba89ea0bbe7738f1275047e65e93463c7d12e7fa7cd64d36adce1242d",
+      "display_sha256": "7d91541e1640c7d08792067cc87db66f0750edadfdda8303f375eacad616b64d"
+    },
+    {
+      "seconds": 17.3,
+      "mean_lip_display": 0.2895520479895074,
+      "scene_sha256": "f1d48c44e3ebfdf6e224cbf7557aeb8750d86e54df9da7e6af48f0a2584e42e8",
+      "display_sha256": "e33a34b563b1d1cd65f57237c348cbff68cd841fc9b44abef9ce291e3e320586"
+    },
+    {
+      "seconds": 17.35,
+      "mean_lip_display": 0.3036259176074658,
+      "scene_sha256": "3dc1a75d6268774b8b29017ddab279557e480eaa682a07131d045329909e55f5",
+      "display_sha256": "4ff0e9e036420c4ad0039dac53219418ef2ca7d0e5f39315dcec57bce8a9f8f9"
+    },
+    {
+      "seconds": 17.4,
+      "mean_lip_display": 0.30312134084658776,
+      "scene_sha256": "1544b63157d6d0500e415b9a3211f89ff26dcf7c60069cf238c0c2fff9591531",
+      "display_sha256": "3adf7e02f2fc9d187d8bfb2ff1a60e2dab8115d788052a218bdaadf1766f29a8"
+    },
+    {
+      "seconds": 17.45,
+      "mean_lip_display": 0.2940072179683121,
+      "scene_sha256": "6959eaf17af686c2b0910d7c7dfca67a6acba23b82bd664afe53c6f3f51f4f93",
+      "display_sha256": "ba2cc7354652448dd418ac0070bcecb5fc1d72291ec830108950e890cd0b858e"
+    },
+    {
+      "seconds": 17.5,
+      "mean_lip_display": 0.28448447145196887,
+      "scene_sha256": "a4fe3bf4179c65a14a5a06b150e675bbc26f1f7b0704ad1a1da72d214f5b9a2b",
+      "display_sha256": "95af5d5a22381ae41a025b6e3a7086a09b2c85ce123f16841f979b47a0df4694"
+    },
+    {
+      "seconds": 17.55,
+      "mean_lip_display": 0.28113711079824116,
+      "scene_sha256": "ea2a3e8b5f834fa39c6ac5045cc38efa3488db0e93893a12384897865462e407",
+      "display_sha256": "163e9a9d0667f7b1bce6429599dd582b3118bc33d4e13b8b8817bdfcd3a6bb5c"
+    },
+    {
+      "seconds": 17.6,
+      "mean_lip_display": 0.265557698531215,
+      "scene_sha256": "266c27d1b82a0275670c3887a4b162903656915307d83f1e822b3b4c131791ab",
+      "display_sha256": "a15f8fcda706fc80261a92d9510573cd6950465c36d44ab49900a689603455c7"
+    },
+    {
+      "seconds": 17.65,
+      "mean_lip_display": 0.25622453306736964,
+      "scene_sha256": "d33283b0a9e923a731f6ce59389d347dafcbf3739378d76000fcc52197e13999",
+      "display_sha256": "c011d53a7b11bf518be7211cb31a960074af60efe826c59c990a43eaba79e3c3"
+    },
+    {
+      "seconds": 17.7,
+      "mean_lip_display": 0.2468144127268428,
+      "scene_sha256": "ce26296691bce5b0253ab3e478dc4dc15ddee09bee448f81886b44d99e4dd1f3",
+      "display_sha256": "6ebb4271da0f7d076ca6f2757698336f307dc954850ccaf7a84706fcf00c1e54"
+    },
+    {
+      "seconds": 17.75,
+      "mean_lip_display": 0.24376786381332335,
+      "scene_sha256": "2d7dd3e9e0e9a1913a9045904e7a7401ac8a688c3a7bdc398491d0600b39b345",
+      "display_sha256": "e0b7e08cd666e08ae8a20237b0bd695ad3aa3ad89271c0015930f842792038c5"
+    },
+    {
+      "seconds": 17.8,
+      "mean_lip_display": 0.25098863131262256,
+      "scene_sha256": "36d9e3e03078947e7d0e5082fdfcd5b8bfe82a6b9f9bc0439d1e4df0de3f979e",
+      "display_sha256": "5dc77a7de6161c4ecc8978ca844d7d7c3508c429d53316ee32ed0881a4dce077"
+    },
+    {
+      "seconds": 17.85,
+      "mean_lip_display": 0.254126001523963,
+      "scene_sha256": "77d052a330b85c7bc21a2b51a8c94b08f0ae5c0e6cd561006a3451ea56430940",
+      "display_sha256": "3b6d099f49fda729a9bd2fa1c3c534c4a7005f26f12548032944e48535f26485"
+    },
+    {
+      "seconds": 17.9,
+      "mean_lip_display": 0.26644919964572233,
+      "scene_sha256": "5f803556d9f02a3fab89ee0d5fe9b6614aff217bd98dea4c9f909332ea8f834a",
+      "display_sha256": "983f8da77a50ffe9910707554684263daedfbc2b0dde476eb9e03db0c543a9aa"
+    },
+    {
+      "seconds": 17.95,
+      "mean_lip_display": 0.28619694774952714,
+      "scene_sha256": "29b27a1c124fd9ae62df38ad19042d482e416130ccf45ca23a9f6660612828d9",
+      "display_sha256": "cc539b7293116151ee6c1149e53a7cc9bf71e6d16ef793ccd480dfb83a32fbeb"
+    },
+    {
+      "seconds": 18.0,
+      "mean_lip_display": 0.30026879839020454,
+      "scene_sha256": "4cebbf60d87a04ea464ca8da71d77fe08cfd3abefefd52962842a4f3d45f6204",
+      "display_sha256": "f9d5e23f5b5b60d7b32d643bb79f53e1e86083e5f2ab24db3d0c4bb5abba3e89"
+    }
+  ]
+}

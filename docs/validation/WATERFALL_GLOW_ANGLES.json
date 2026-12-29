@@ -1,0 +1,162 @@
+{
+  "ok": true,
+  "shader_sha256": {
+    "baseline": "8fec6ada024b06fe1eb6b618756285581a9ffb0209c2f601b8ec1575aaa62bea",
+    "candidate": "1795e590f4b729820ddc80c5cd15e16a0069fe4b2368c0b0571fe58ab8c2c94d"
+  },
+  "gl": {
+    "vendor": "Intel",
+    "renderer": "Intel(R) Iris(R) Xe Graphics",
+    "version": "3.3.0 - Build 31.0.101.3962",
+    "glsl_version": "3.30 - Build 31.0.101.3962",
+    "major": 3,
+    "minor": 3,
+    "profile_mask": 2,
+    "profile": "compatibility",
+    "max_texture_size": 16384,
+    "max_texture_units": 32,
+    "max_draw_buffers": 8,
+    "max_color_attachments": 8
+  },
+  "cases": {
+    "low": {
+      "pitch": 14,
+      "yaw": 0,
+      "glass": "",
+      "bottom": 0.001,
+      "marked_pixels": 4451,
+      "changed_pixels": 1642,
+      "peak_added_y": 0.017616954040527343,
+      "outer_samples": 739,
+      "distant_samples": 5121,
+      "baseline_sha256": "c3fe8650cd48ac6d1a4236566a6477191d944bef90ee1a13caa89c18a191d026",
+      "candidate_sha256": "3d83b9b9ff1afda088b22b99608e3cd97298a16df8e719159ce8f113b81ebc81"
+    },
+    "left": {
+      "pitch": 27,
+      "yaw": -32,
+      "glass": "",
+      "bottom": 0.001,
+      "marked_pixels": 8445,
+      "changed_pixels": 3642,
+      "peak_added_y": 0.15545541992187498,
+      "outer_samples": 1377,
+      "distant_samples": 8766,
+      "baseline_sha256": "0013768cc6d14a21e796bbedd124764492e8fdcf187c79773ba3bcb25cb7883e",
+      "candidate_sha256": "12f1a452246ff4053071c607af7b4bcf022aa09defd46f5e10f2f955b8af0483"
+    },
+    "right": {
+      "pitch": 27,
+      "yaw": 32,
+      "glass": "",
+      "bottom": 0.001,
+      "marked_pixels": 8294,
+      "changed_pixels": 3546,
+      "peak_added_y": 0.15760498199462888,
+      "outer_samples": 1355,
+      "distant_samples": 8632,
+      "baseline_sha256": "2f99fc41629396468bd541eb9b6fe64c528689d6bbb468ead90607d798ca94d0",
+      "candidate_sha256": "d0692479c68e5a800023b6a3ec150e616b2c4863484f454be77a7c275711f34d"
+    },
+    "high": {
+      "pitch": 58,
+      "yaw": 0,
+      "glass": "",
+      "bottom": 0.001,
+      "marked_pixels": 14843,
+      "changed_pixels": 6552,
+      "peak_added_y": 0.15792349853515622,
+      "outer_samples": 2156,
+      "distant_samples": 13999,
+      "baseline_sha256": "189e1c36e1486a5af232bb01cefd11f6c2990e5a0e133e499b4a3f6a7f1cf5b2",
+      "candidate_sha256": "ed94d253de121efb28a4c7a66d5e9ea25480e605b2377f2cfe6d664069ffa53d"
+    },
+    "glass_front": {
+      "pitch": 27,
+      "yaw": 0,
+      "glass": "front",
+      "bottom": 0.001,
+      "marked_pixels": 0,
+      "changed_pixels": 0,
+      "peak_added_y": 0.0,
+      "outer_samples": 1475,
+      "distant_samples": 9017,
+      "baseline_sha256": "ccae9a58f8b26dff5651dab040b3e8eeaa49fb85c5d9299cf8bf817379f743f8",
+      "candidate_sha256": "ccae9a58f8b26dff5651dab040b3e8eeaa49fb85c5d9299cf8bf817379f743f8"
+    },
+    "glass_back": {
+      "pitch": 27,
+      "yaw": 0,
+      "glass": "behind",
+      "bottom": 0.001,
+      "marked_pixels": 0,
+      "changed_pixels": 0,
+      "peak_added_y": 0.0,
+      "outer_samples": 1475,
+      "distant_samples": 9017,
+      "baseline_sha256": "6877cf4d2a0d9dd0b5c0d6b9ee97558b3d1d7a24d91a5d1a718b8df189eb9341",
+      "candidate_sha256": "6877cf4d2a0d9dd0b5c0d6b9ee97558b3d1d7a24d91a5d1a718b8df189eb9341"
+    },
+    "gap": {
+      "pitch": 27,
+      "yaw": 0,
+      "glass": "",
+      "bottom": 0.3,
+      "marked_pixels": 0,
+      "changed_pixels": 0,
+      "peak_added_y": 0.0,
+      "outer_samples": 1475,
+      "distant_samples": 9017,
+      "baseline_sha256": "26ce6983c5a058568fb842ada90ed378e65b1ddbf51200deda2f17f476f37cd3",
+      "candidate_sha256": "26ce6983c5a058568fb842ada90ed378e65b1ddbf51200deda2f17f476f37cd3"
+    }
+  },
+  "viewport": [
+    320,
+    192
+  ],
+  "scope": "Rebuild both depth and ownership at each camera. No frame reprojection.",
+  "options": {
+    "IRIS_FEATURE_PER_BUFFER_BLENDING": true,
+    "WATER_OPTICS": 1,
+    "WATER_FOAM": 1,
+    "WATER_WAVES": 1,
+    "WATER_WAVE_STRENGTH": 0.0,
+    "WATER_WAVE_SPEED": 1,
+    "WATER_STYLE": 1,
+    "WATER_SURFACE_DETAIL": 1,
+    "WATER_FLOW": 1,
+    "WATER_FALLING_STREAKS": 0,
+    "WATER_FFT": 0,
+    "WATER_INTERACTIONS": 0,
+    "WATER_UNDERWATER": 0,
+    "WATER_CELESTIAL_GLINT": 0,
+    "WATER_CAUSTICS": 0,
+    "WATER_DEPTH_TINT": 0,
+    "WATER_REFRACTION": 0,
+    "WATER_SCREEN_REFLECTIONS": 1,
+    "WATER_BIOLUMINESCENCE": 1,
+    "SKY_STYLE": 0,
+    "FOG_ENABLED": 0,
+    "SHADOWS_ENABLED": false,
+    "WATER_IMPACT_FOAM": 1,
+    "WATER_DIAGNOSTIC": 0,
+    "WATER_REFLECTION_STRENGTH": 0.35,
+    "WATER_REFLECTION_STEPS": 64,
+    "WATER_TRACE_TILES": 0,
+    "SCENE_COLOR_MODE": 1,
+    "WATER_IMPACT_RIPPLES": 1,
+    "WATER_TEMPORAL": 1,
+    "BLOOM_STRENGTH": 0.0
+  },
+  "night_rgb_scale": [
+    0.06,
+    0.092,
+    0.155
+  ],
+  "night_fog": [
+    0.011,
+    0.024,
+    0.058
+  ]
+}
