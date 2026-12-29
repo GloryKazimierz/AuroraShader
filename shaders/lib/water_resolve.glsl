@@ -60,6 +60,29 @@ bool waterResolveSnapshot(ivec2 pixel, ivec2 size, out vec3 radiance, out vec3 p
     radiance = sampleColor.rgb;
     return true;
 }
+// A terrace is evidence about the bed only. Each witness must independently
+// see the same horizontal, single-layer pool, including the final depth owner.
+// Never substitute a neighbour's colour, normal or direct-light fraction.
+bool waterTerraceWitness(ivec2 pixel, ivec2 size, vec3 surfaceView, vec3 up,
+                         vec3 normal, inout float errorMeters) {
+    vec4 record = texelFetch(colortex7, pixel, 0);
+    vec4 owner = texelFetch(colortex8, pixel, 0);
+    float front = texelFetch(depthtex0, pixel, 0).r;
+    float share = texelFetch(colortex9, pixel, 0).r;
+    if (!waterTraceFinite4(record) || !waterTraceFinite4(owner)
+        || abs(owner.r * 255.0 - 1.0) > 0.002 || owner.a != 0.0
+        || any(lessThan(owner.gb, vec2(0.0))) || any(greaterThan(owner.gb, vec2(1.0)))
+        || abs(dot(record.xyz, record.xyz) - 1.0) > 0.001
+        || dot(record.xyz, up) < 0.90 || dot(record.xyz, normal) < 0.98
+        || record.a < 0.0 || record.a >= 1.0 || !waterResolveScalar(front)
+        || front < 0.0 || front >= 1.0 || abs(record.a - front) > 1.0 / 16777215.0
+        || !waterResolveScalar(share) || share < 0.0 || share > 1.0) return false;
+    vec3 point;
+    if (!waterTraceUnproject(pixel, record.a, size, point)) return false;
+    errorMeters = max(errorMeters, abs(dot(point - surfaceView, up)));
+    return errorMeters < 0.008;
+}
+
 vec3 waterReflectedAtmosphere(vec3 radiance, vec3 startView, vec3 endView) {
 #if FOG_ENABLED == 0
     return radiance;
@@ -149,16 +172,37 @@ vec3 resolveWaterOptics(vec3 nativeScene, ivec2 pixel, ivec2 size) {
     float pathConfidence = confidence;
     float heightSpread = 0.0;
     float maxSpanSquared = 0.0;
+    ivec2 stepAxis = ivec2(0);
+    vec3 stepBed = bottomView;
+    float stepError = 0.0;
+    float stepConfidence = pathConfidence;
     for (int index = 0; index < 4; ++index) {
         ivec2 neighbor = pixel + neighbors[index];
         if (any(lessThan(neighbor, ivec2(0))) || any(greaterThanEqual(neighbor, size))) return nativeScene;
         vec3 neighborSource, neighborView;
         if (!waterResolveSnapshot(neighbor, size, neighborSource, neighborView)) return nativeScene;
         vec3 offset = neighborView - bottomView;
-        heightSpread = max(heightSpread, abs(dot(offset, up)));
+        float height = abs(dot(offset, up));
+        heightSpread = max(heightSpread, height);
         maxSpanSquared = max(maxSpanSquared, dot(offset, offset));
         float difference = abs(neighborView.z - bottomView.z);
-        confidence *= 1.0 - smoothstep(max(0.25, viewMeters * 0.05), max(0.5, viewMeters * 0.15), difference);
+        float lower = max(0.25, viewMeters * 0.05);
+        float upper = max(0.5, viewMeters * 0.15);
+        float weight = 1.0 - smoothstep(lower, upper, difference);
+        confidence *= weight;
+        // Allow exactly one half/full-block jump. The other three bed taps
+        // must support this side. Intersect the crossing ray with our own
+        // horizontal bed plane to retain its ordinary perspective Z penalty.
+        if (height > 0.49 && all(equal(stepAxis, ivec2(0)))) {
+            stepAxis = neighbors[index];
+            stepBed = neighborView;
+            stepError = max(stepError, min(abs(height - 0.5), abs(height - 1.0)));
+            float projectedZ = neighborView.z * dot(bottomView, up) / min(dot(neighborView, up), -0.001);
+            stepConfidence *= 1.0 - smoothstep(lower, upper, abs(projectedZ - bottomView.z));
+        } else {
+            stepError = max(stepError, height);
+            stepConfidence *= weight;
+        }
     }
     // Fade out past the low-angle band, across sparse samples or when the
     // reconstructed heights disagree by millimetres. Never override path,
@@ -167,6 +211,31 @@ vec3 resolveWaterOptics(vec3 nativeScene, ivec2 pixel, ivec2 size) {
                    * (1.0 - smoothstep(0.002, 0.008, heightSpread))
                    * (1.0 - smoothstep(2.25, 9.0, maxSpanSquared));
     confidence = mix(confidence, pathConfidence, levelBed);
+    // Separate, steep-view-only exception for submerged stairs. Both banks
+    // need a second level sample and the whole cross must agree on the water.
+    // Leave silhouette, sparse, grazing and multi-layer paths untouched.
+    if (stepConfidence > confidence && stepError < 0.008 && any(notEqual(stepAxis, ivec2(0)))
+        && min(edge.x, edge.y) >= 2.5 && normalUp >= 0.90 && eyeUp >= 0.50
+        && drop >= 0.125 && viewMeters <= 48.0 && maxSpanSquared <= 3.25
+        && dot(surfaceView - stepBed, up) >= 0.125
+        && texelFetch(colortex8, pixel, 0).a == 0.0) {
+        ivec2 farPixel = pixel + 2 * stepAxis;
+        vec3 farSource, farBed;
+        bool supported = waterResolveSnapshot(farPixel, size, farSource, farBed);
+        vec3 span = farBed - stepBed;
+        stepError = max(stepError, abs(dot(span, up)));
+        if (supported && stepError < 0.008 && dot(span, span) <= 0.5625) {
+            for (int i = 0; i < 5; ++i) {
+                ivec2 tap = farPixel;
+                if (i < 4) tap = pixel + neighbors[i];
+                if (!waterTerraceWitness(tap, size, surfaceView, up, normal, stepError)) {
+                    supported = false;
+                    break;
+                }
+            }
+            if (supported) confidence = mix(confidence, stepConfidence, 1.0 - smoothstep(0.002, 0.008, stepError));
+        }
+    }
     if (confidence <= 0.0) return nativeScene;
 #ifdef AURORA_WATER_DIAGNOSTIC_ACTIVE
     waterDiagnosticPath=viewMeters;waterDiagnosticPathKind=1;

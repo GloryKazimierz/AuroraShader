@@ -1,0 +1,29 @@
+{
+  "ok": true,
+  "scope": "Two synthetic pool crops rendered through composite1 and final on both trees.",
+  "shader_sha256": "e87f36196335a975fed6e9e5aa28e340f4cdcd7a39de7da1a60d8d0c9388d03f",
+  "baseline_sha256": "38fe985c24d62b94c98441d8f6c493177968e8cb5c38b583b59d0ad3603c3299",
+  "graphics": {
+    "vendor": "Intel",
+    "renderer": "Intel(R) Iris(R) Xe Graphics",
+    "version": "3.3.0 - Build 31.0.101.3962",
+    "glsl_version": "3.30 - Build 31.0.101.3962",
+    "major": 3,
+    "minor": 3,
+    "profile_mask": 2,
+    "profile": "compatibility",
+    "max_texture_size": 16384,
+    "max_texture_units": 32,
+    "max_draw_buffers": 8,
+    "max_color_attachments": 8
+  },
+  "changed_display_pixels": {
+    "skylight": 16,
+    "steps": 40
+  },
+  "crop": [
+    40,
+    20
+  ],
+  "png_sha256": "95bda3770ea43c27aa0e87c9b4c3937bbd122817a28b3f2b2c7cd8aa895b7cec"
+}

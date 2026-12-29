@@ -669,7 +669,7 @@ def validate_tree(location,tree,runner,cp,compiler,binary,footprint=False,worker
     matrix = shore_cases if shore else footprint_cases if footprint else cases
     if shore == "clock":
         matrix = clock_cases
-    if current == "filters":
+    if current in ("filters", "pool"):
         matrix = optical_filter_cases
     elif current == "glow":
         matrix = glow_cases
@@ -682,8 +682,7 @@ def validate_tree(location,tree,runner,cp,compiler,binary,footprint=False,worker
     for label,program,stage,kind,options in matrix(tree):
         folder=location/label
         folder.mkdir()
-        compute=kind=="compute"
-        for key,ext in ([("COMPUTE","csh")] if compute else [("VERTEX","vsh"),("FRAGMENT","fsh")]):
+        for key,ext in ([("COMPUTE","csh")] if kind=="compute" else [("VERTEX","vsh"),("FRAGMENT","fsh")]):
             text=expanded(tree/"shaders"/(program+"."+ext),tree/"shaders")
             (folder/(key+".glsl")).write_text(configure(text,options),encoding="utf8")
         items.append((label,program,stage,kind))
@@ -694,17 +693,29 @@ def validate_tree(location,tree,runner,cp,compiler,binary,footprint=False,worker
     native_pairs=[]
     for label,program,stage,kind in items:
         folder=location/label
-        extensions=["comp"] if kind=="compute" else ["vert","frag"]
+        # Classify this item, independent of the order in which it was expanded.
+        compute = kind == "compute"
+        extensions=["comp"] if compute else ["vert","frag"]
         outputs=[folder/("out."+ext) for ext in extensions]
         for out in outputs:
             header=out.read_text(encoding="utf8").splitlines()[:2]
             require("core" in header[0] and "glsl-transformer" in header[1],"Missing Iris transformation")
         checked([compiler,"-l",*outputs],folder)
-        if kind!="compute":
+        if not compute:
             native_pairs.append(" ".join(map(quote, (label,*outputs))))
         record = dict(case=label, entry=program, patch=kind,
                       output_sha256={out.suffix[1:]: sha256(out.read_bytes()).hexdigest() for out in outputs})
-        if current == "filters" and not compute:
+        if current == "pool" and not compute:
+            body = outputs[-1].read_text(encoding="utf8")
+            new = location.name == "candidate"
+            terrace = new and label in FILTER_RESOLVES
+            receivers = new and label in ("aurora-resolve", "ultra-resolve")
+            require(("waterTerraceWitness" in body) == terrace
+                    and ("waterReceiverVisible" in body) == receivers
+                    and ("waterSameCellExit" in body) == receivers,
+                    "Unexpected pool interface path: "+label)
+            record.update(terrace=terrace, receiver_guard=receivers)
+        elif current == "filters" and not compute:
             body = outputs[-1].read_text(encoding="utf8")
             new = location.name == "candidate"
             filtered = new and label in FILTER_RESOLVES
@@ -881,6 +892,8 @@ def main(runner_type=Runner, compute_driver=None):
                        help="Inspect local and persistent impact lights and the bypass paths")
     focus.add_argument("--foam-history", action="store_true",
                        help="Compare animated foam and ripple history routes with the pre-foam-mask revision")
+    focus.add_argument("--water-pool", dest="water_current", action="store_const", const="pool",
+                       help="Check submerged terraces and finite exit receivers with the filter matrix")
     focus.add_argument("--water-filters", dest="water_current", action="store_const", const="filters",
                        help="Check the depth stencil and subpixel refraction with and without SSR")
     focus.add_argument("--level-bed", dest="water_current", action="store_const", const="level",
@@ -950,8 +963,16 @@ def main(runner_type=Runner, compute_driver=None):
         info["changed_shore_fragments"] = compare_shore(info["reference"], info["candidate"], args.shore)
     if args.foam_history:
         info["changed_foam_history_fragments"] = compare_foam_history(info["reference"], info["candidate"])
-    if args.water_current == "filters":
+    if args.water_current in ("filters", "pool"):
         info["changed_filter_fragments"] = compare_filters(info["reference"], info["candidate"])
+        if args.water_current == "pool":
+            for version, labels in (("reference", set()), ("candidate", FILTER_RESOLVES)):
+                rows = [row for row in info[version]["linked"] if row["patch"] != "compute"]
+                active = {row["case"] for row in rows if row["terrace"]}
+                underwater = {row["case"] for row in rows if row["receiver_guard"]}
+                require(active == labels and underwater == labels & {"aurora-resolve", "ultra-resolve"},
+                        "Pool evidence missing from transformed programs")
+                info[version]["pool_paths"] = dict(terrace=sorted(active), underwater=sorted(underwater))
     elif args.water_current == "glow":
         info["changed_glow_fragments"] = compare_glow(info["reference"], info["candidate"])
     elif args.water_current in ("ssr", "cache", "level"):

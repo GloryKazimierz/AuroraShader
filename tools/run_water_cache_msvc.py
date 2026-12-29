@@ -108,7 +108,13 @@ def run(library, suite):
     class Timer(Local,ray_cost.CaptureTimer):
         pass
 
-    if suite == "inlay":
+    if suite == "pool-crops":
+        import render_water_pool
+        render_water_pool.main(sequence=Draw)
+    elif suite == "pool":
+        import validate_gpu_water_pool
+        validate_gpu_water_pool.main(sequence=Draw)
+    elif suite == "inlay":
         import render_water_inlay
         render_water_inlay.main(sequence=Draw)
     elif suite == "wall":
@@ -175,7 +181,7 @@ def main():
     parser.add_argument("suite",choices=("probe","rays","edges","matrix","iris","resolve","cost",
                                          "currents","stream","capture","rapids","chute","foam",
                                          "foam-strip","foam-cost","glow","glow-replay","level",
-                                         "filters","filter-cost","subpixel","stencil","wall","inlay"))
+                                         "filters","filter-cost","subpixel","stencil","wall","inlay","pool","pool-crops"))
     parser.add_argument("options",nargs=argparse.REMAINDER)
     args = parser.parse_args()
     cl = shutil.which("cl.exe")

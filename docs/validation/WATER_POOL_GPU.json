@@ -1,0 +1,1033 @@
+{
+  "ok": true,
+  "scope": "Compare two revisions of composite1 on synthetic pools with native OpenGL.",
+  "shader_sha256": "e87f36196335a975fed6e9e5aa28e340f4cdcd7a39de7da1a60d8d0c9388d03f",
+  "graphics": {
+    "vendor": "Intel",
+    "renderer": "Intel(R) Iris(R) Xe Graphics",
+    "version": "3.3.0 - Build 31.0.101.3962",
+    "glsl_version": "3.30 - Build 31.0.101.3962",
+    "major": 3,
+    "minor": 3,
+    "profile_mask": 2,
+    "profile": "compatibility",
+    "max_texture_size": 16384,
+    "max_texture_units": 32,
+    "max_draw_buffers": 8,
+    "max_color_attachments": 8
+  },
+  "before": {
+    "digest": "38fe985c24d62b94c98441d8f6c493177968e8cb5c38b583b59d0ad3603c3299",
+    "transmission": {
+      "baseline": true,
+      "renders": 6,
+      "source_xy": [
+        59,
+        45
+      ],
+      "first_cell_blocker": true,
+      "ceiling_xy": [
+        64.31928583366225,
+        51.15742250038611
+      ],
+      "tap_xy": [
+        [
+          64,
+          51
+        ],
+        [
+          63,
+          51
+        ],
+        [
+          64,
+          50
+        ],
+        [
+          63,
+          50
+        ]
+      ],
+      "target_native_pixels": 1,
+      "same_cell_transmitted": 0,
+      "same_cell_invalid_controls": 4,
+      "blocked_tap_controls": 6,
+      "alpha_exact": true,
+      "comparisons": [
+        {
+          "label": "Clean Snell interpolation",
+          "channels": 16,
+          "max_absolute_error": 5.465248845037962e-06,
+          "max_tolerance_fraction": 0.018217496150126543,
+          "tolerance": {
+            "half_ulps": 0,
+            "absolute": 0.0003,
+            "relative": 0.0
+          }
+        },
+        {
+          "label": "Four same-cell exits",
+          "channels": 16,
+          "max_absolute_error": 0.0,
+          "max_tolerance_fraction": 0.0,
+          "tolerance": {
+            "half_ulps": 0,
+            "absolute": 0.0,
+            "relative": 0.0
+          }
+        },
+        {
+          "label": "Stale front, missing surface and unowned foreground",
+          "channels": 12,
+          "max_absolute_error": 5.465248845037962e-06,
+          "max_tolerance_fraction": 0.018217496150126543,
+          "tolerance": {
+            "half_ulps": 0,
+            "absolute": 0.0003,
+            "relative": 0.0
+          }
+        },
+        {
+          "label": "Explicit target blocker",
+          "channels": 4,
+          "max_absolute_error": 0.0,
+          "max_tolerance_fraction": 0.0,
+          "tolerance": {
+            "half_ulps": 0,
+            "absolute": 0.0,
+            "relative": 0.0
+          }
+        },
+        {
+          "label": "Same-cell depth, share, color and front mismatches",
+          "channels": 16,
+          "max_absolute_error": 0.0,
+          "max_tolerance_fraction": 0.0,
+          "tolerance": {
+            "half_ulps": 0,
+            "absolute": 0.0,
+            "relative": 0.0
+          }
+        },
+        {
+          "label": "Blocked X/Y/diagonal colortex8",
+          "channels": 12,
+          "max_absolute_error": 5.465248845037962e-06,
+          "max_tolerance_fraction": 0.018217496150126543,
+          "tolerance": {
+            "half_ulps": 0,
+            "absolute": 0.0003,
+            "relative": 0.0
+          }
+        },
+        {
+          "label": "Untouched interpolation colortex8",
+          "channels": 4,
+          "max_absolute_error": 4.257931838225204e-06,
+          "max_tolerance_fraction": 0.014193106127417348,
+          "tolerance": {
+            "half_ulps": 0,
+            "absolute": 0.0003,
+            "relative": 0.0
+          }
+        },
+        {
+          "label": "Blocked X/Y/diagonal depthtex0",
+          "channels": 12,
+          "max_absolute_error": 5.465248845037962e-06,
+          "max_tolerance_fraction": 0.018217496150126543,
+          "tolerance": {
+            "half_ulps": 0,
+            "absolute": 0.0003,
+            "relative": 0.0
+          }
+        },
+        {
+          "label": "Untouched interpolation depthtex0",
+          "channels": 4,
+          "max_absolute_error": 4.257931838225204e-06,
+          "max_tolerance_fraction": 0.014193106127417348,
+          "tolerance": {
+            "half_ulps": 0,
+            "absolute": 0.0003,
+            "relative": 0.0
+          }
+        },
+        {
+          "label": "Nearer cell wins",
+          "channels": 4,
+          "max_absolute_error": 4.552126364743003e-08,
+          "max_tolerance_fraction": 0.0015173754549143343,
+          "tolerance": {
+            "half_ulps": 0,
+            "absolute": 3e-05,
+            "relative": 0.0
+          }
+        },
+        {
+          "label": "Unknown nearer cell blocks",
+          "channels": 4,
+          "max_absolute_error": 0.0,
+          "max_tolerance_fraction": 0.0,
+          "tolerance": {
+            "half_ulps": 0,
+            "absolute": 0.0,
+            "relative": 0.0
+          }
+        }
+      ]
+    },
+    "tir": {
+      "source_xy": [
+        49,
+        34
+      ],
+      "projected": [
+        49.91009105179056,
+        11.14687673810646
+      ],
+      "floor_xy": [
+        49,
+        11
+      ],
+      "clear": [
+        0.02631123550236225,
+        0.13333962857723236,
+        0.07258438318967819,
+        0.625
+      ],
+      "native": [
+        0.03999999910593033,
+        0.12999999523162842,
+        0.17000000178813934,
+        0.625
+      ],
+      "alpha_exact": true,
+      "renders": 10,
+      "controls": [
+        {
+          "channel": "depthtex0",
+          "tap": [
+            50,
+            11
+          ],
+          "center_native": false,
+          "open_red": 0.1937902867794037,
+          "blocked_red": 0.1937902867794037
+        },
+        {
+          "channel": "colortex7",
+          "tap": [
+            49,
+            10
+          ],
+          "center_native": false,
+          "open_red": 0.15782307088375092,
+          "blocked_red": 0.15782307088375092
+        },
+        {
+          "channel": "colortex8",
+          "tap": [
+            50,
+            10
+          ],
+          "center_native": true,
+          "open_red": 0.11773607134819031,
+          "blocked_red": 0.11773607134819031
+        }
+      ]
+    },
+    "step": {
+      "baseline": true,
+      "cases": [
+        {
+          "pitch": 90.0,
+          "depths_m": [
+            1.0,
+            2.0
+          ],
+          "axis": "x",
+          "seam_samples": 10,
+          "mean_seam_error": 0.2284104383433257,
+          "max_oracle_error": 8.117670966534263e-07
+        },
+        {
+          "pitch": 80.0,
+          "depths_m": [
+            2.0,
+            1.0
+          ],
+          "axis": "x",
+          "seam_samples": 10,
+          "mean_seam_error": 0.20136462503168975,
+          "max_oracle_error": 1.4033232819121721e-06
+        },
+        {
+          "pitch": 65.0,
+          "depths_m": [
+            1.0,
+            1.5
+          ],
+          "axis": "x",
+          "seam_samples": 10,
+          "mean_seam_error": 0.24061795894668386,
+          "max_oracle_error": 2.786672078092245e-06
+        },
+        {
+          "pitch": 45.0,
+          "depths_m": [
+            1.0,
+            2.0
+          ],
+          "axis": "x",
+          "seam_samples": 10,
+          "mean_seam_error": 0.18446786726133174,
+          "max_oracle_error": 4.163026811887516e-06
+        },
+        {
+          "pitch": 90.0,
+          "depths_m": [
+            1.5,
+            1.0
+          ],
+          "axis": "y",
+          "seam_samples": 10,
+          "mean_seam_error": 0.2325187935936285,
+          "max_oracle_error": 1.0278633074678467e-06
+        },
+        {
+          "pitch": 90.0,
+          "depths_m": [
+            1.0,
+            2.0
+          ],
+          "axis": "y",
+          "seam_samples": 10,
+          "mean_seam_error": 0.22841043835234834,
+          "max_oracle_error": 8.117401232299315e-07
+        }
+      ],
+      "rejected": [
+        "edge",
+        "glass/+1",
+        "glass/-1",
+        "glass/+2",
+        "glass/+0",
+        "no-water/+1",
+        "second-layer/+1",
+        "falling-water/+1",
+        "nearer-depth/+1",
+        "nearer-depth/+2",
+        "nearer-depth/-1",
+        "water-level/+1",
+        "water-level/+2",
+        "water-level/-1",
+        "slope/+1",
+        "slope/+2",
+        "slope/-1",
+        "negative-share/+1",
+        "negative-share/+2",
+        "negative-share/-1",
+        "missing-source/+2",
+        "depth-pair/+2",
+        "single-spike/+2",
+        "single-spike/-1",
+        "off-grid-step/+1",
+        "uneven-support/-1",
+        "uneven-support/+2",
+        "cross-axis-step/+0",
+        "cross-axis-glass/+0"
+      ],
+      "grazing_rejected": 9,
+      "grazing_confidence": 0.6976680755615234,
+      "scope": "Synthetic composite1 GPU probes"
+    }
+  },
+  "after": {
+    "digest": "e87f36196335a975fed6e9e5aa28e340f4cdcd7a39de7da1a60d8d0c9388d03f",
+    "transmission": {
+      "baseline": false,
+      "renders": 6,
+      "source_xy": [
+        59,
+        45
+      ],
+      "first_cell_blocker": true,
+      "ceiling_xy": [
+        64.31928583366225,
+        51.15742250038611
+      ],
+      "tap_xy": [
+        [
+          64,
+          51
+        ],
+        [
+          63,
+          51
+        ],
+        [
+          64,
+          50
+        ],
+        [
+          63,
+          50
+        ]
+      ],
+      "target_native_pixels": 4,
+      "same_cell_transmitted": 4,
+      "same_cell_invalid_controls": 4,
+      "blocked_tap_controls": 6,
+      "alpha_exact": true,
+      "comparisons": [
+        {
+          "label": "Clean Snell interpolation",
+          "channels": 16,
+          "max_absolute_error": 5.465248845037962e-06,
+          "max_tolerance_fraction": 0.018217496150126543,
+          "tolerance": {
+            "half_ulps": 0,
+            "absolute": 0.0003,
+            "relative": 0.0
+          }
+        },
+        {
+          "label": "Four same-cell exits",
+          "channels": 16,
+          "max_absolute_error": 5.962975246909252e-08,
+          "max_tolerance_fraction": 0.0029814876234546257,
+          "tolerance": {
+            "half_ulps": 0,
+            "absolute": 2e-05,
+            "relative": 0.0
+          }
+        },
+        {
+          "label": "Stale front, missing surface and unowned foreground",
+          "channels": 12,
+          "max_absolute_error": 0.0,
+          "max_tolerance_fraction": 0.0,
+          "tolerance": {
+            "half_ulps": 0,
+            "absolute": 0.0,
+            "relative": 0.0
+          }
+        },
+        {
+          "label": "Explicit target blocker",
+          "channels": 4,
+          "max_absolute_error": 0.0,
+          "max_tolerance_fraction": 0.0,
+          "tolerance": {
+            "half_ulps": 0,
+            "absolute": 0.0,
+            "relative": 0.0
+          }
+        },
+        {
+          "label": "Same-cell depth, share, color and front mismatches",
+          "channels": 16,
+          "max_absolute_error": 0.0,
+          "max_tolerance_fraction": 0.0,
+          "tolerance": {
+            "half_ulps": 0,
+            "absolute": 0.0,
+            "relative": 0.0
+          }
+        },
+        {
+          "label": "Blocked X/Y/diagonal colortex8",
+          "channels": 12,
+          "max_absolute_error": 4.5334094145310644e-08,
+          "max_tolerance_fraction": 0.002266704707265532,
+          "tolerance": {
+            "half_ulps": 0,
+            "absolute": 2e-05,
+            "relative": 0.0
+          }
+        },
+        {
+          "label": "Untouched interpolation colortex8",
+          "channels": 4,
+          "max_absolute_error": 4.257931838225204e-06,
+          "max_tolerance_fraction": 0.014193106127417348,
+          "tolerance": {
+            "half_ulps": 0,
+            "absolute": 0.0003,
+            "relative": 0.0
+          }
+        },
+        {
+          "label": "Blocked X/Y/diagonal depthtex0",
+          "channels": 12,
+          "max_absolute_error": 4.5334094145310644e-08,
+          "max_tolerance_fraction": 0.002266704707265532,
+          "tolerance": {
+            "half_ulps": 0,
+            "absolute": 2e-05,
+            "relative": 0.0
+          }
+        },
+        {
+          "label": "Untouched interpolation depthtex0",
+          "channels": 4,
+          "max_absolute_error": 4.257931838225204e-06,
+          "max_tolerance_fraction": 0.014193106127417348,
+          "tolerance": {
+            "half_ulps": 0,
+            "absolute": 0.0003,
+            "relative": 0.0
+          }
+        },
+        {
+          "label": "Nearer cell wins",
+          "channels": 4,
+          "max_absolute_error": 3.457601005507627e-08,
+          "max_tolerance_fraction": 0.0011525336685025422,
+          "tolerance": {
+            "half_ulps": 0,
+            "absolute": 3e-05,
+            "relative": 0.0
+          }
+        },
+        {
+          "label": "Unknown nearer cell blocks",
+          "channels": 4,
+          "max_absolute_error": 0.0,
+          "max_tolerance_fraction": 0.0,
+          "tolerance": {
+            "half_ulps": 0,
+            "absolute": 0.0,
+            "relative": 0.0
+          }
+        }
+      ]
+    },
+    "tir": {
+      "source_xy": [
+        49,
+        34
+      ],
+      "projected": [
+        49.91009105179056,
+        11.14687673810646
+      ],
+      "floor_xy": [
+        49,
+        11
+      ],
+      "clear": [
+        0.02631123550236225,
+        0.13333962857723236,
+        0.07258438318967819,
+        0.625
+      ],
+      "native": [
+        0.03999999910593033,
+        0.12999999523162842,
+        0.17000000178813934,
+        0.625
+      ],
+      "alpha_exact": true,
+      "renders": 10,
+      "controls": [
+        {
+          "channel": "depthtex0",
+          "tap": [
+            50,
+            11
+          ],
+          "center_native": true,
+          "open_red": 0.1937902867794037,
+          "blocked_red": 0.02631123550236225
+        },
+        {
+          "channel": "colortex7",
+          "tap": [
+            49,
+            10
+          ],
+          "center_native": true,
+          "open_red": 0.15782307088375092,
+          "blocked_red": 0.02631123550236225
+        },
+        {
+          "channel": "colortex8",
+          "tap": [
+            50,
+            10
+          ],
+          "center_native": true,
+          "open_red": 0.11773607134819031,
+          "blocked_red": 0.02631123550236225
+        }
+      ]
+    },
+    "step": {
+      "baseline": false,
+      "cases": [
+        {
+          "pitch": 90.0,
+          "depths_m": [
+            1.0,
+            2.0
+          ],
+          "axis": "x",
+          "seam_samples": 10,
+          "mean_seam_error": 4.70784060274676e-07,
+          "max_oracle_error": 8.117670966534263e-07
+        },
+        {
+          "pitch": 80.0,
+          "depths_m": [
+            2.0,
+            1.0
+          ],
+          "axis": "x",
+          "seam_samples": 10,
+          "mean_seam_error": 7.396864945774517e-07,
+          "max_oracle_error": 1.4402215100517424e-06
+        },
+        {
+          "pitch": 65.0,
+          "depths_m": [
+            1.0,
+            1.5
+          ],
+          "axis": "x",
+          "seam_samples": 10,
+          "mean_seam_error": 7.697665839856427e-07,
+          "max_oracle_error": 2.786672078092245e-06
+        },
+        {
+          "pitch": 45.0,
+          "depths_m": [
+            1.0,
+            2.0
+          ],
+          "axis": "x",
+          "seam_samples": 10,
+          "mean_seam_error": 1.7462817290980758e-06,
+          "max_oracle_error": 4.163026811887516e-06
+        },
+        {
+          "pitch": 90.0,
+          "depths_m": [
+            1.5,
+            1.0
+          ],
+          "axis": "y",
+          "seam_samples": 10,
+          "mean_seam_error": 6.571901009999603e-07,
+          "max_oracle_error": 1.0278633074678467e-06
+        },
+        {
+          "pitch": 90.0,
+          "depths_m": [
+            1.0,
+            2.0
+          ],
+          "axis": "y",
+          "seam_samples": 10,
+          "mean_seam_error": 4.707803826387025e-07,
+          "max_oracle_error": 8.117401232299315e-07
+        }
+      ],
+      "rejected": [
+        "edge",
+        "glass/+1",
+        "glass/-1",
+        "glass/+2",
+        "glass/+0",
+        "no-water/+1",
+        "second-layer/+1",
+        "falling-water/+1",
+        "nearer-depth/+1",
+        "nearer-depth/+2",
+        "nearer-depth/-1",
+        "water-level/+1",
+        "water-level/+2",
+        "water-level/-1",
+        "slope/+1",
+        "slope/+2",
+        "slope/-1",
+        "negative-share/+1",
+        "negative-share/+2",
+        "negative-share/-1",
+        "missing-source/+2",
+        "depth-pair/+2",
+        "single-spike/+2",
+        "single-spike/-1",
+        "off-grid-step/+1",
+        "uneven-support/-1",
+        "uneven-support/+2",
+        "cross-axis-step/+0",
+        "cross-axis-glass/+0"
+      ],
+      "grazing_rejected": 9,
+      "grazing_confidence": 0.6976680755615234,
+      "scope": "Synthetic composite1 GPU probes"
+    }
+  },
+  "underwater": {
+    "scattering": {
+      "valid_cases": 72,
+      "invalid_cases": 6,
+      "critical_degrees": 48.60662639169028,
+      "comparisons": [
+        {
+          "label": "Independent angle-space interface 0",
+          "channels": 312,
+          "max_absolute_error": 4.280932347177496e-06,
+          "max_tolerance_fraction": 0.42734355195157525,
+          "tolerance": {
+            "half_ulps": 0,
+            "absolute": 1e-05,
+            "relative": 1e-06
+          }
+        },
+        {
+          "label": "Independent angle-space interface 1",
+          "channels": 312,
+          "max_absolute_error": 7.170626181718376e-08,
+          "max_tolerance_fraction": 0.006697071700375567,
+          "tolerance": {
+            "half_ulps": 0,
+            "absolute": 1e-05,
+            "relative": 1e-06
+          }
+        },
+        {
+          "label": "Critical-angle conditioned Fresnel",
+          "max_absolute_error": 2.3845931388488673e-05,
+          "maximum_bound": 0.00018097181803772088,
+          "normalized_cosine_uncertainty": 4.76837158203125e-07
+        }
+      ],
+      "reference": "Angle-space Snell invariant, independent exact polarization Fresnel and radiance index ratio"
+    },
+    "producer": {
+      "cases": [
+        {
+          "case": "exit-reversed",
+          "covered": 2112,
+          "color": {
+            "label": "Exit metadata color0 exit-reversed",
+            "channels": 12288,
+            "max_absolute_error": 0.0,
+            "max_tolerance_fraction": 0.0,
+            "tolerance": {
+              "half_ulps": 0,
+              "absolute": 0.0,
+              "relative": 0.0
+            }
+          }
+        },
+        {
+          "case": "exit-up",
+          "covered": 2112,
+          "color": {
+            "label": "Exit metadata color0 exit-up",
+            "channels": 12288,
+            "max_absolute_error": 0.0,
+            "max_tolerance_fraction": 0.0,
+            "tolerance": {
+              "half_ulps": 0,
+              "absolute": 0.0,
+              "relative": 0.0
+            }
+          }
+        },
+        {
+          "case": "real-bottom",
+          "covered": 2112,
+          "color": {
+            "label": "Exit metadata color0 real-bottom",
+            "channels": 12288,
+            "max_absolute_error": 0.0,
+            "max_tolerance_fraction": 0.0,
+            "tolerance": {
+              "half_ulps": 0,
+              "absolute": 0.0,
+              "relative": 0.0
+            }
+          }
+        },
+        {
+          "case": "glass",
+          "covered": 2112,
+          "color": {
+            "label": "Exit metadata color0 glass",
+            "channels": 12288,
+            "max_absolute_error": 0.0,
+            "max_tolerance_fraction": 0.0,
+            "tolerance": {
+              "half_ulps": 0,
+              "absolute": 0.0,
+              "relative": 0.0
+            }
+          }
+        },
+        {
+          "case": "side",
+          "covered": 2112,
+          "color": {
+            "label": "Exit metadata color0 side",
+            "channels": 12288,
+            "max_absolute_error": 0.0,
+            "max_tolerance_fraction": 0.0,
+            "tolerance": {
+              "half_ulps": 0,
+              "absolute": 0.0,
+              "relative": 0.0
+            }
+          }
+        },
+        {
+          "case": "above",
+          "covered": 2112,
+          "color": {
+            "label": "Exit metadata color0 above",
+            "channels": 12288,
+            "max_absolute_error": 0.0,
+            "max_tolerance_fraction": 0.0,
+            "tolerance": {
+              "half_ulps": 0,
+              "absolute": 0.0,
+              "relative": 0.0
+            }
+          }
+        },
+        {
+          "case": "lava",
+          "covered": 2112,
+          "color": {
+            "label": "Exit metadata color0 lava",
+            "channels": 12288,
+            "max_absolute_error": 0.0,
+            "max_tolerance_fraction": 0.0,
+            "tolerance": {
+              "half_ulps": 0,
+              "absolute": 0.0,
+              "relative": 0.0
+            }
+          }
+        },
+        {
+          "case": "blind",
+          "covered": 2112,
+          "color": {
+            "label": "Exit metadata color0 blind",
+            "channels": 12288,
+            "max_absolute_error": 0.0,
+            "max_tolerance_fraction": 0.0,
+            "tolerance": {
+              "half_ulps": 0,
+              "absolute": 0.0,
+              "relative": 0.0
+            }
+          }
+        },
+        {
+          "case": "unknown-blend",
+          "covered": 2112,
+          "color": {
+            "label": "Exit metadata color0 unknown-blend",
+            "channels": 12288,
+            "max_absolute_error": 0.0,
+            "max_tolerance_fraction": 0.0,
+            "tolerance": {
+              "half_ulps": 0,
+              "absolute": 0.0,
+              "relative": 0.0
+            }
+          }
+        }
+      ],
+      "spectral_exit_normals": 0
+    },
+    "composite": {
+      "changed_pixels": 1700,
+      "tir_pixels": 694,
+      "transmission_pixels": 1006,
+      "controls": [
+        {
+          "label": "M3B fallback missing-exit",
+          "channels": 24576,
+          "max_absolute_error": 0.0,
+          "max_tolerance_fraction": 0.0,
+          "tolerance": {
+            "half_ulps": 0,
+            "absolute": 0.0,
+            "relative": 0.0
+          }
+        },
+        {
+          "label": "M3B fallback double-water",
+          "channels": 24576,
+          "max_absolute_error": 0.0,
+          "max_tolerance_fraction": 0.0,
+          "tolerance": {
+            "half_ulps": 0,
+            "absolute": 0.0,
+            "relative": 0.0
+          }
+        },
+        {
+          "label": "M3B fallback overlay",
+          "channels": 24576,
+          "max_absolute_error": 0.0,
+          "max_tolerance_fraction": 0.0,
+          "tolerance": {
+            "half_ulps": 0,
+            "absolute": 0.0,
+            "relative": 0.0
+          }
+        },
+        {
+          "label": "M3B fallback wrong-front",
+          "channels": 24576,
+          "max_absolute_error": 0.0,
+          "max_tolerance_fraction": 0.0,
+          "tolerance": {
+            "half_ulps": 0,
+            "absolute": 0.0,
+            "relative": 0.0
+          }
+        },
+        {
+          "label": "M3B fallback invalid-normal",
+          "channels": 24576,
+          "max_absolute_error": 0.0,
+          "max_tolerance_fraction": 0.0,
+          "tolerance": {
+            "half_ulps": 0,
+            "absolute": 0.0,
+            "relative": 0.0
+          }
+        },
+        {
+          "label": "M3B fallback above-water",
+          "channels": 24576,
+          "max_absolute_error": 0.0,
+          "max_tolerance_fraction": 0.0,
+          "tolerance": {
+            "half_ulps": 0,
+            "absolute": 0.0,
+            "relative": 0.0
+          }
+        },
+        {
+          "label": "M3B fallback lava",
+          "channels": 24576,
+          "max_absolute_error": 0.0,
+          "max_tolerance_fraction": 0.0,
+          "tolerance": {
+            "half_ulps": 0,
+            "absolute": 0.0,
+            "relative": 0.0
+          }
+        },
+        {
+          "label": "M3B fallback blindness",
+          "channels": 24576,
+          "max_absolute_error": 0.0,
+          "max_tolerance_fraction": 0.0,
+          "tolerance": {
+            "half_ulps": 0,
+            "absolute": 0.0,
+            "relative": 0.0
+          }
+        },
+        {
+          "label": "M3B fallback ceiling",
+          "channels": 24576,
+          "max_absolute_error": 0.0,
+          "max_tolerance_fraction": 0.0,
+          "tolerance": {
+            "half_ulps": 0,
+            "absolute": 0.0,
+            "relative": 0.0
+          }
+        },
+        {
+          "label": "M3B fallback no-screen-rays",
+          "channels": 24576,
+          "max_absolute_error": 0.0,
+          "max_tolerance_fraction": 0.0,
+          "tolerance": {
+            "half_ulps": 0,
+            "absolute": 0.0,
+            "relative": 0.0
+          }
+        }
+      ],
+      "alpha_exact": true,
+      "no_exit_exact": true,
+      "tir_strength_checks": [
+        {
+          "strength": 0.35,
+          "exact_tir_pixels": 2694
+        },
+        {
+          "strength": 0.2,
+          "exact_tir_pixels": 2694
+        },
+        {
+          "strength": 0.75,
+          "exact_tir_pixels": 2694
+        },
+        {
+          "strength": 0.0,
+          "exact_tir_pixels": 2694
+        }
+      ]
+    },
+    "boundary": {
+      "samples": [
+        {
+          "eye_y": -0.2,
+          "visible_exit_pixels": 1636,
+          "changed_pixels": 914
+        },
+        {
+          "eye_y": -0.05,
+          "visible_exit_pixels": 1536,
+          "changed_pixels": 880
+        },
+        {
+          "eye_y": -0.01,
+          "visible_exit_pixels": 320,
+          "changed_pixels": 0
+        },
+        {
+          "eye_y": -0.001,
+          "visible_exit_pixels": 0,
+          "changed_pixels": 0
+        },
+        {
+          "eye_y": 0.0,
+          "visible_exit_pixels": 0,
+          "changed_pixels": 0
+        },
+        {
+          "eye_y": 0.001,
+          "visible_exit_pixels": 0,
+          "changed_pixels": 0
+        },
+        {
+          "eye_y": 0.05,
+          "visible_exit_pixels": 0,
+          "changed_pixels": 0
+        },
+        {
+          "eye_y": 0.2,
+          "visible_exit_pixels": 0,
+          "changed_pixels": 0
+        }
+      ],
+      "scope": "Actual finite raster exits only. Near-clipped pixels deliberately retain native rendering; no inferred closure."
+    }
+  }
+}

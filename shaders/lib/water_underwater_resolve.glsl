@@ -46,6 +46,79 @@ bool waterExitFootprint(vec3 start,vec3 finish,vec3 up,ivec2 size) {
     }
     return false;
 }
+// W1 predates transparent draws. Recheck who owns the final depth at
+// the receiver, independently of the exit under the original camera ray.
+bool waterReceiverVisible(ivec2 pixel, ivec2 size, vec3 surface, vec3 up, bool inWater) {
+    if (any(lessThan(pixel, ivec2(0))) || any(greaterThanEqual(pixel, size))) return false;
+    float opaque = texelFetch(depthtex1, pixel, 0).r;
+    if (!(opaque >= 0.0 && opaque < 1.0)) return false;
+    if (inWater) {
+        // A submerged floor is viewed directly, with neither a second
+        // interface nor a transparent fragment in the camera's depth record.
+        return all(equal(texelFetch(colortex8, pixel, 0), vec4(0.0)))
+            && all(equal(texelFetch(colortex7, pixel, 0), vec4(0.0)))
+            && texelFetch(depthtex0, pixel, 0).r == opaque;
+    }
+    vec3 exitView, normal;
+    vec2 lights;
+    return waterExitRecord(pixel, size, exitView, normal, lights)
+        && texelFetch(depthtex0, pixel, 0).r < opaque
+        && dot(normal, up) >= 0.65 && abs(dot(exitView - surface, up)) <= 0.015;
+}
+
+// The reflection filter protects opaque silhouettes. Guard its three
+// potential color taps against later transparent draws as well. An uncertain
+// tap costs interpolation only, never the already verified central ray.
+vec3 waterReceiverColor(ivec2 pixel, ivec2 size, vec3 hit, vec3 rgb,
+                        vec3 surface, vec3 up, bool inWater) {
+    vec2 screen;
+    vec3 q;
+    float k;
+    if (!waterTraceProject(hit, size, screen, q, k)
+        || any(notEqual(ivec2(floor(screen)), pixel))) return rgb;
+    ivec2 side = ivec2(sign(screen - (vec2(pixel) + 0.5)));
+    for (int i = 1; i <= 3; ++i) {
+        if ((i != 2 && side.x == 0) || (i != 1 && side.y == 0)) continue;
+        ivec2 tap = pixel + side * ivec2(i == 2 ? 0 : 1, i == 1 ? 0 : 1);
+        if (!waterReceiverVisible(tap, size, surface, up, inWater)) return rgb;
+    }
+    return waterFilteredReflectionRadiance(pixel, hit, rgb);
+}
+
+// The grid walk skips its origin cell. A nearly vertical transmitted ray
+// can reach the opaque depth without ever leaving it. Positive clip W at
+// both endpoints makes the projected segment stay inside the same cell.
+// Resolve this cell BEFORE walking to distant geometry. Even if its color
+// is unavailable, a measured near obstruction still blocks the farther ray.
+int waterSameCellExit(vec3 origin, vec3 direction, ivec2 pixel, ivec2 size,
+                      out vec3 hit, out vec3 rgb, out float confidence) {
+    vec3 receiver, q;
+    vec2 start, finish;
+    float k;
+    if (direction.z >= -1e-6) return WATER_TRACE_UNRESOLVED;
+    float opaque = texelFetch(depthtex1, pixel, 0).r;
+    if (opaque == 1.0) return WATER_TRACE_UNRESOLVED;
+    if (!(opaque >= 0.0 && opaque < 1.0) || !waterTraceUnproject(pixel, opaque, size, receiver))
+        return WATER_TRACE_INVALID;
+    float t = (receiver.z - origin.z) / direction.z;
+    if (t >= 64.0) return WATER_TRACE_UNRESOLVED;
+    if (!waterTraceProject(origin, size, start, q, k)) return WATER_TRACE_INVALID;
+    if (any(notEqual(ivec2(floor(start)), pixel))) return WATER_TRACE_UNRESOLVED;
+    if (!(t > 0.05)) return WATER_TRACE_OCCLUDED;
+    hit = origin + t * direction;
+    if (!waterTraceProject(hit, size, finish, q, k)) return WATER_TRACE_INVALID;
+    if (any(notEqual(ivec2(floor(finish)), pixel))) return WATER_TRACE_UNRESOLVED;
+    vec4 nearH = gbufferProjectionInverse * vec4(0.0, 0.0, -1.0, 1.0);
+    if (!waterTraceFinite4(nearH) || nearH.w <= 1e-6) return WATER_TRACE_INVALID;
+    float nearZ = nearH.z / nearH.w;
+    if (!(nearZ < 0.0 && origin.z < nearZ - max(0.0001, abs(nearZ) * 0.0001)))
+        return WATER_TRACE_INVALID;
+    if (!waterResolveSnapshot(pixel, size, rgb, receiver)) return WATER_TRACE_OCCLUDED;
+    vec2 edge = min(finish, vec2(size) - finish);
+    confidence = smoothstep(0.0, 8.0, min(edge.x, edge.y)) * (1.0 - smoothstep(48.0, 64.0, t));
+    return confidence > 0.0 ? WATER_TRACE_HIT : WATER_TRACE_OCCLUDED;
+}
+
 bool waterUnderwaterTrace(vec3 origin,vec3 direction,vec3 surface,vec3 up,bool inWater,
                           ivec2 sourcePixel,ivec2 size,out vec3 radiance,out float path,
                           out float share,out float confidence) {
@@ -53,27 +126,17 @@ bool waterUnderwaterTrace(vec3 origin,vec3 direction,vec3 surface,vec3 up,bool i
 #if WATER_SCREEN_REFLECTIONS == 0
     return false;
 #endif
-    ivec2 hitPixel;vec3 hitView,hitRGB;float hitDistance,hitConfidence;int steps,outcome;
-    bool hit=traceWaterSceneClassified(origin,direction,hitPixel,hitView,hitRGB,
-                                      hitDistance,hitConfidence,steps,outcome);
-    // A ray collinear with the camera has no screen-space traversal. Accept only
-    // its exact paired source pixel with a tightly bounded line-distance test.
-    if(!hit&&outcome==WATER_TRACE_UNRESOLVED){
-        vec3 candidateRGB,candidate;
-        if(waterResolveSnapshot(sourcePixel,size,candidateRGB,candidate)){
-            vec3 offset=candidate-origin;float along=dot(offset,direction);
-            if(along>.05&&along<64.0&&length(offset-direction*along)<.0001){
-                hit=true;hitPixel=sourcePixel;hitView=candidate;hitRGB=candidateRGB;hitConfidence=1.0;
-            }
-        }
-    }
-    if(!hit)return false;
-    vec4 owner=texelFetch(colortex8,hitPixel,0);
-    if(!waterTraceFinite4(owner))return false;
-    bool empty=all(equal(owner,vec4(0)));
-    bool exit=abs(owner.r*255.0-1.0)<=.002&&abs(owner.a*255.0-1.0)<=.002
-              &&all(greaterThanEqual(owner.gb,vec2(0)))&&all(lessThanEqual(owner.gb,vec2(1)));
-    if(!empty&&!exit)return false;
+    ivec2 hitPixel = sourcePixel;
+    vec3 hitView, hitRGB;
+    float hitDistance, hitConfidence;
+    int steps, outcome = WATER_TRACE_UNRESOLVED;
+    if (!inWater)
+        outcome = waterSameCellExit(origin, direction, sourcePixel, size, hitView, hitRGB, hitConfidence);
+    if (outcome == WATER_TRACE_UNRESOLVED)
+        traceWaterSceneClassified(origin, direction, hitPixel, hitView, hitRGB,
+                                  hitDistance, hitConfidence, steps, outcome);
+    bool hit = outcome == WATER_TRACE_HIT;
+    if (!hit || !waterReceiverVisible(hitPixel, size, surface, up, inWater)) return false;
     share=texelFetch(colortex9,hitPixel,0).r;
     if(!waterMediumFinite(share)||share<0.0||share>1.0)return false;
     float height=dot(hitView-surface,up);
@@ -81,7 +144,7 @@ bool waterUnderwaterTrace(vec3 origin,vec3 direction,vec3 surface,vec3 up,bool i
     if(inWater&&!waterExitFootprint(surface,hitView,up,size))return false;
     path=length(hitView-surface)*waterParams().worldBlockMeters;
     if(!waterMediumFinite(path)||path<=.01||path>=64.0)return false;
-    radiance=waterFilteredReflectionRadiance(hitPixel,hitView,hitRGB);
+    radiance=waterReceiverColor(hitPixel,size,hitView,hitRGB,surface,up,inWater);
     confidence=hitConfidence;return true;
 }
 vec3 resolveWaterUnderwater(vec3 nativeScene,ivec2 pixel,ivec2 size) {

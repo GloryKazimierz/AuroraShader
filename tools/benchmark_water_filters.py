@@ -17,16 +17,35 @@ from validate_gpu_water_level_bed import fixture, windows
 from validate_gpu_water_transport import render_resolve, slab_scene
 
 
-def test(timer, roots):
-    hashes = {k:bind(path) for k,path in roots.items()}
-    require(len(set(hashes.values()))==2,'Compare distinct shader trees')
+def pool_cases():
+    from validate_gpu_water_underwater import finite_pool_scene
+    # One seam in the middle of the screen and a level pool cost control.
+    slab = slab_scene(192,108,1.,70.)
+    yield 'level', slab, {}
+    deep = slab_scene(192,108,2.,70.)
+    for key, grid in slab['textures'].items():
+        for row, other in zip(grid, deep['textures'][key]):
+            row[96:] = other[96:]
+    yield 'terrace', slab, {}
+    for name,pitch in (('tilted',-20.),('vertical',-90.)):
+        yield name, finite_pool_scene(192,128,pitch=pitch), dict(
+            WATER_UNDERWATER=1, WATER_REFLECTION_STRENGTH=1., WATER_TRACE_TILES=0,
+            WATER_SCREEN_REFLECTIONS=1, WATER_REFLECTION_STEPS=128, WATER_FOAM=0)
+
+
+def filter_cases():
     pool = slab_scene(192,108,2.,55.,block=.5,sun_cosine=.4)
     pool['textures']['colortex9'] = [[(((x+3*y)%16)/16.,0.,0.,1.) for x in range(192)] for y in range(108)]
+    yield 'bank',fixture(720,2.,.1,0.,wall=True),windows.OPTIONS
+    yield 'planar',pool,dict(WATER_REFRACTION=1)
+    yield 'dispersion',pool,dict(WATER_REFRACTION=3)
+
+
+def test(timer, roots, pools=False):
+    hashes = {k:bind(path) for k,path in roots.items()}
+    require(len(set(hashes.values()))==2,'Compare distinct shader trees')
     results = {}
-    for index,(name,scene,settings) in enumerate((
-            ('bank',fixture(720,2.,.1,0.,wall=True),windows.OPTIONS),
-            ('planar',pool,dict(WATER_REFRACTION=1)),
-            ('dispersion',pool,dict(WATER_REFRACTION=3)))):
+    for index,(name,scene,settings) in enumerate(pool_cases() if pools else filter_cases()):
         draws,images = {},{}
         timer.draws = []
         for label,path in roots.items():
@@ -37,20 +56,30 @@ def test(timer, roots):
         require(windows.bench.finite_image(a) and windows.bench.finite_image(b),'Non-finite image')
         require(all(p[3]==q[3] for r,s in zip(a,b) for p,q in zip(r,s)),'Alpha changed')
         changed = sum(p!=q for r,s in zip(a,b) for p,q in zip(r,s))
-        if name!='bank':
+        peak = max(abs(i-j) for r,s in zip(a,b) for p,q in zip(r,s) for i,j in zip(p,q))
+        if name=='level':
+            # This timer captures diagnostic FP32. The refraction suite checks
+            # actual RGBA16F writes on the independent six-view flat controls.
+            require(peak<=2.**-23,'Level pool radiance changed')
+        elif name in ('vertical','terrace'):
+            require(changed>0,'Pool correction missing')
+        elif not pools and name!='bank':
             require(changed>100,'Refraction missing')
         result = measure(timer,draws,'cost'+str(index))
-        result.update(size=[scene['width'],scene['height']],overrides=settings,changed=changed)
+        result.update(size=[scene['width'],scene['height']],overrides=settings,changed=changed,max_fp32_difference=peak)
         results[name] = result
         print(name,changed,result['summary'],flush=True)
     require(hashes=={k:bind(path) for k,path in roots.items()},'Tree changed')
-    return dict(ok=True,scope=__doc__,baseline_sha256=hashes['baseline'],
+    scope = ('Synthetic level, stepped and underwater pools. Only composite1 GPU time. '
+             'Excludes uploads, readbacks and the rest of the game.') if pools else __doc__
+    return dict(ok=True,scope=scope,baseline_sha256=hashes['baseline'],
                 shader_sha256=hashes['candidate'],graphics=timer.gl,
                 queries_per_version_per_case=64,cases=results)
 
 
 def main(timer=CaptureTimer):
     p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument('--pool',action='store_true',help='Time above-water and submerged pool views')
     p.add_argument('--baseline',type=Path,required=True)
     p.add_argument('--shaders',type=Path,default=gpu.SHADERS)
     p.add_argument('--report',type=Path,required=True)
@@ -61,7 +90,7 @@ def main(timer=CaptureTimer):
     require(args.cxx and not path.exists() and all(t not in path.parents for t in roots.values()),
             'Use a fresh report outside the shader trees')
     with tempfile.TemporaryDirectory(dir=gpu.ROOT.parent,prefix='aurora-water-edges-') as tmp:
-        data = test(timer(Path(tmp),args.cxx),roots)
+        data = test(timer(Path(tmp),args.cxx),roots,args.pool)
     with path.open('x',encoding='utf8',newline='\n') as out:
         out.write(json.dumps(data,indent=2,allow_nan=False)+'\n')
 

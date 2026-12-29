@@ -206,11 +206,9 @@ def comparison(runner,path):
     png(path,sheet)
     return cases
 
-@lru_cache(maxsize=1)
-def reference_source():
-    # The original a19116f predates the grazing-angle coverage correction.
-    # Pin the complete optical resolve immediately before subpixel filtering.
-    baseline='e90be88ca1f3a8d026bbe523195ec351df08e1b0'
+@lru_cache(maxsize=2)
+def reference_source(baseline):
+    # Read both immutable sides of the earlier filtering change from Git.
     with ZipFile(BytesIO(subprocess.check_output(
             ['git','-C',str(ROOT),'archive','--format=zip',baseline,'shaders']))) as tree:
         @lru_cache(maxsize=None)
@@ -258,20 +256,37 @@ def analytic_hit(scene,x,y,depth,ior):
                 result[c]+=wx*wy*tap[c]
     return tuple(result),(tx,ty),distance
 
-def render_baseline(runner,scene):
-    pair=runner.pair("composite1",OPTIONS,reference_source())
-    return runner.render("baseline-before-refraction",pair,scene["width"],scene["height"],
+def render_baseline(runner,scene,revision='e90be88ca1f3a8d026bbe523195ec351df08e1b0',storage='RGBA32F'):
+    pair=runner.pair("composite1",OPTIONS,reference_source(revision))
+    return runner.render("pinned-optical-resolve",pair,scene["width"],scene["height"],
         [(n,d,FORMATS[n]) for n,d in scene["textures"].items()],scene["uniforms"],
-        optional=list(scene["textures"])+[u[0] for u in scene["uniforms"]])
+        storage=storage,optional=list(scene["textures"])+[u[0] for u in scene["uniforms"]])
 
 def checks(runner):
     results=[];maximum=0;distinguished=0;positive=0;offpixels=0
+    flat_checks=[]
+    filtered_revision='33c98ff1cfcb4eb4755ed29824d8636bee9b1043'
+
     for pitch in (35.,55.,80.):
         for depth in (2.,8.):
             scene=slab_scene(48,32,depth,pitch,block=.5,sun_cosine=.4)
             scene["textures"]["colortex9"]=[[(float((x+2*y)%16)/16,0,0,1) for x in range(48)] for y in range(32)]
-            original=render_baseline(runner,scene);off=resolve(runner,scene,dict(WATER_REFRACTION=0))
-            compare(off,original,"exact off versus baseline");offpixels+=48*32
+            # Preserve the exact historical A/B for the filtering change.
+            # The terrace resolve is a new program even with refraction off.
+            # Check actual HDR writes bit for bit and separately bound the
+            # diagnostic FP32 output to one binary32 spacing at unit scale.
+            original=render_baseline(runner,scene)
+            before=render_baseline(runner,scene,filtered_revision)
+            compare(before,original,"unrefracted filter vs pre-filter FP32")
+            off=resolve(runner,scene,dict(WATER_REFRACTION=0))
+            delta=compare(off,before,"unrefracted terrace FP32",absolute=2.**-23)
+            stored=resolve(runner,scene,dict(WATER_REFRACTION=0),storage="RGBA16F")
+            reference=render_baseline(runner,scene,filtered_revision,storage="RGBA16F")
+            compare(stored,reference,"unrefracted flat bed HDR")
+            require(all(p[3]==q[3] for r,s in zip(off,before) for p,q in zip(r,s)),"Changed FP32 alpha")
+            flat_checks.append(dict(pitch=pitch,depth=depth,exact_hdr=True,exact_legacy_fp32=True,
+                                    max_fp32_difference=delta["max_absolute_error"]))
+            offpixels+=48*32
             for mode in (1,2,3):
                 actual=resolve(runner,scene,dict(WATER_REFRACTION=mode))
                 for x,y in ((24,16),(20,14),(28,18)):
@@ -336,6 +351,7 @@ def checks(runner):
         shallow.append(depth)
     return dict(analytic_cases=results,analytic_samples=positive,max_rgb_error=maximum,
                 source_target_q_differences=distinguished,exact_off_pixels=offpixels,
+                off_storage="RGBA16F",flat_checks=flat_checks,filtered_revision=filtered_revision,
                 target_only_vetoes=vetoes,exact_shallow_fallback_depths=shallow,
                 cross_program_fp32=shallow_diagnostic)
 
