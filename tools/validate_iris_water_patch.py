@@ -350,11 +350,28 @@ def shore_cases(tree):
                 yield "shore-"+mode, program, stage, kind, dict(options, **overrides)
 
 
-def compare_shore(reference, candidate, breakup=False):
-    expected = SHORE_RESOLVES - {"shore-frozen"} if breakup else SHORE_RESOLVES
+CLOCK_RESOLVES = {"ultra-resolve", "shore-history", "clock-analytic", "clock-flat"}
+
+
+def clock_cases(tree):
+    for item in shore_cases(tree):
+        yield item
+        label, program, stage, kind, options = item
+        if label == "shore-history":
+            yield "clock-analytic", program, stage, kind, dict(options, WATER_FFT=0)
+            yield "clock-flat", program, stage, kind, dict(options, WATER_WAVES=0)
+
+
+def compare_shore(reference, candidate, focus):
+    expected = SHORE_RESOLVES
+    if focus == "breakup":
+        expected = SHORE_RESOLVES - {"shore-frozen"}
+    if focus == "clock":
+        expected = CLOCK_RESOLVES
     old = {item["case"]: item["output_sha256"] for item in reference["linked"]}
     new = {item["case"]: item["output_sha256"] for item in candidate["linked"]}
-    require(len(old) == 18 and old.keys() == new.keys() and SHORE_RESOLVES <= new.keys(),
+    require(len(old) == (20 if focus == "clock" else 18) and old.keys() == new.keys()
+            and expected <= new.keys() and SHORE_RESOLVES <= new.keys(),
             "Incomplete shoreline matrix")
     for label, hashes in old.items():
         require(hashes.keys() == new[label].keys(), "Iris stages changed: "+label)
@@ -412,6 +429,8 @@ def validate_tree(location,tree,runner,cp,compiler,binary,footprint=False,worker
     location.mkdir()
     items=[]
     matrix = shore_cases if shore else footprint_cases if footprint else cases
+    if shore == "clock":
+        matrix = clock_cases
     for label,program,stage,kind,options in matrix(tree):
         folder=location/label
         folder.mkdir()
@@ -450,13 +469,19 @@ def validate_tree(location,tree,runner,cp,compiler,binary,footprint=False,worker
                 record["swell_filter"] = use_swell
         if shore and location.name == "candidate" and not compute:
             calls = outputs[-1].read_text(encoding="utf8").count("waterFoamBankDistance")
-            require(calls >= 2 if label in SHORE_RESOLVES else calls == 0,
+            bank_active = label in SHORE_RESOLVES or label in CLOCK_RESOLVES
+            require(calls >= 2 if bank_active else calls == 0,
                     "Wrong bank search path after Iris patch: "+label)
             record["bank_search"] = calls >= 2
             hits = outputs[-1].read_text(encoding="utf8").count("waterBankFoamFraction")
             record["shore_breakup"] = hits >= 2
-            if shore == "breakup":
-                active = label in SHORE_RESOLVES and label != "shore-frozen"
+            if shore == "clock":
+                spectral_history = label in ("ultra-resolve","shore-history")
+                stored_time = "clockState" in outputs[-1].read_text(encoding="utf8")
+                require(stored_time == spectral_history, "Wrong FFT reset path: "+label)
+                record["fft_clock_recovery"] = stored_time
+            if shore in ("breakup", "clock"):
+                active = bank_active and label not in ("shore-frozen","clock-flat")
                 require(hits >= 2 if active else hits == 0,
                         "Wrong bank breakup path after Iris patch: "+label)
         if label.startswith("impact-history-route-"):
@@ -542,6 +567,8 @@ def main():
     parser.add_argument("--link-workers", type=int, choices=(1, 2, 3), default=1,
                         help="Maximum parallel native link batches (each uses a separate context)")
     focus = parser.add_mutually_exclusive_group()
+    focus.add_argument("--shore-clock", dest="shore", action="store_const", const="clock",
+                       help="Compare the foam time fix against the pre-clock revision")
     focus.add_argument("--shore-breakup", dest="shore", action="store_const", const="breakup",
                        help="Check foam breakup against the bank-distance commit")
     focus.add_argument("--shore", action="store_true",
@@ -580,7 +607,7 @@ def main():
                             for name in sorted(old)}
     info["candidate_only_cases"] = sorted(new.keys() - old.keys())
     if args.shore:
-        info["changed_shore_fragments"] = compare_shore(info["reference"], info["candidate"], args.shore=="breakup")
+        info["changed_shore_fragments"] = compare_shore(info["reference"], info["candidate"], args.shore)
     if args.fft_footprint:
         info["changed_fft_fragments"] = compare_footprint(info["reference"], info["candidate"])
     if "manual-ripple-off-aurora-water" in new and baseline.startswith("4274e4a"):

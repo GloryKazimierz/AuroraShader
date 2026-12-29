@@ -44,7 +44,7 @@ With bank coverage B, crest coverage C and a fraction f in [0, 1], **max(C, f ×
 
 **局限 / Limits.** 双岸图用固定平面、局部泡沫和日光隔离效果，未开启反射追踪和泡沫历史。真实世界的岩岸、流动河道、雨夜、视角穿过水面时的排序和帧率还没有实机确认。岸线判定仍然只看屏幕内可见的陆地。The fixed-plane comparison isolates local foam with screen-space reflections and history off. Real Minecraft scheduling, sorting, motion at stepped or occluded shores, and game FPS remain unverified. Check the same bank at low and high angles and compare still water to a waterfall outlet.
 
-**持续泡沫的另一个问题。** 本页的运动对照只测局部泡沫。另一次测试在频谱波和持久泡沫同时启用时发现，旧的时钟计算会让历史提前失效。此页的 11 个重置检查并不覆盖该情况。The motion panels use local foam. A separate spectral history sequence exposed premature resets in the persistent setting. The local results here do not verify that path.
+本页展示的是局部泡沫。另见[持久泡沫如何在浪头过后消散](WATER_FOAM_CLOCK.md)，其中包含频谱波的跨帧修复和提前归零测试。These panels use local foam. The [persistent foam test](WATER_FOAM_CLOCK.md) follows an old patch after its source disappears.
 
 ## 复现 · Reproduce
 

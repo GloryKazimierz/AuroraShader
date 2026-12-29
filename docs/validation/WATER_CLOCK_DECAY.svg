@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 334" width="960" height="334" role="img">
+  <title>Shore foam history and median remaining coverage</title>
+  <rect width="960" height="334" rx="16" fill="#0c1c2e" />
+  <text x="82" y="42" fill="#eaf7ff" style="font:20px Segoe UI,Arial,sans-serif" text-anchor="start">Samples retaining their original age</text>
+  <polyline fill="none" stroke="#324960" points="82.00,250.00 436.00,250.00" stroke-width="1" />
+  <text x="72" y="255.0" fill="#a6c4d5" style="font:13px Segoe UI,Arial,sans-serif" text-anchor="end">0%</text>
+  <polyline fill="none" stroke="#324960" points="82.00,175.00 436.00,175.00" stroke-width="1" />
+  <text x="72" y="180.0" fill="#a6c4d5" style="font:13px Segoe UI,Arial,sans-serif" text-anchor="end">50%</text>
+  <polyline fill="none" stroke="#324960" points="82.00,100.00 436.00,100.00" stroke-width="1" />
+  <text x="72" y="105.0" fill="#a6c4d5" style="font:13px Segoe UI,Arial,sans-serif" text-anchor="end">100%</text>
+  <text x="82.0" y="275" fill="#a6c4d5" style="font:13px Segoe UI,Arial,sans-serif" text-anchor="middle">0.00</text>
+  <text x="136.4617781781582" y="275" fill="#a6c4d5" style="font:13px Segoe UI,Arial,sans-serif" text-anchor="middle">0.10</text>
+  <text x="245.38429576245574" y="275" fill="#a6c4d5" style="font:13px Segoe UI,Arial,sans-serif" text-anchor="middle">0.30</text>
+  <text x="354.30785211877213" y="275" fill="#a6c4d5" style="font:13px Segoe UI,Arial,sans-serif" text-anchor="middle">0.50</text>
+  <text x="436.0" y="275" fill="#a6c4d5" style="font:13px Segoe UI,Arial,sans-serif" text-anchor="middle">0.65</text>
+  <text x="552" y="42" fill="#eaf7ff" style="font:20px Segoe UI,Arial,sans-serif" text-anchor="start">Median coverage remaining</text>
+  <polyline fill="none" stroke="#324960" points="552.00,250.00 906.00,250.00" stroke-width="1" />
+  <text x="542" y="255.0" fill="#a6c4d5" style="font:13px Segoe UI,Arial,sans-serif" text-anchor="end">0%</text>
+  <polyline fill="none" stroke="#324960" points="552.00,175.00 906.00,175.00" stroke-width="1" />
+  <text x="542" y="180.0" fill="#a6c4d5" style="font:13px Segoe UI,Arial,sans-serif" text-anchor="end">50%</text>
+  <polyline fill="none" stroke="#324960" points="552.00,100.00 906.00,100.00" stroke-width="1" />
+  <text x="542" y="105.0" fill="#a6c4d5" style="font:13px Segoe UI,Arial,sans-serif" text-anchor="end">100%</text>
+  <text x="552.0" y="275" fill="#a6c4d5" style="font:13px Segoe UI,Arial,sans-serif" text-anchor="middle">0.00</text>
+  <text x="606.4617781781582" y="275" fill="#a6c4d5" style="font:13px Segoe UI,Arial,sans-serif" text-anchor="middle">0.10</text>
+  <text x="715.3842957624557" y="275" fill="#a6c4d5" style="font:13px Segoe UI,Arial,sans-serif" text-anchor="middle">0.30</text>
+  <text x="824.3078521187722" y="275" fill="#a6c4d5" style="font:13px Segoe UI,Arial,sans-serif" text-anchor="middle">0.50</text>
+  <text x="906.0" y="275" fill="#a6c4d5" style="font:13px Segoe UI,Arial,sans-serif" text-anchor="middle">0.65</text>
+  <polyline fill="none" stroke="#ff977c" points="82.00,71.00 105.00,71.00" stroke-width="3" />
+  <text x="113" y="76" fill="#ff977c" style="font:15px Segoe UI,Arial,sans-serif" text-anchor="start">Before</text>
+  <polyline fill="none" stroke="#4cdec8" points="210.00,71.00 233.00,71.00" stroke-width="3" />
+  <text x="241" y="76" fill="#4cdec8" style="font:15px Segoe UI,Arial,sans-serif" text-anchor="start">After</text>
+  <polyline fill="none" stroke="#a6c4d5" points="552.00,71.00 575.00,71.00" stroke-width="3" />
+  <text x="583" y="76" fill="#a6c4d5" style="font:15px Segoe UI,Arial,sans-serif" text-anchor="start">Target</text>
+  <polyline fill="none" stroke="#4cdec8" points="681.00,71.00 704.00,71.00" stroke-width="3" />
+  <text x="712" y="76" fill="#4cdec8" style="font:15px Segoe UI,Arial,sans-serif" text-anchor="start">Measured</text>
+  <polyline fill="none" stroke="#ff977c" points="82.00,100.00 109.23,100.00 136.46,250.00 163.69,250.00 190.92,250.00 218.15,250.00 245.38,250.00 272.62,250.00 299.85,250.00 327.08,250.00 354.31,250.00 381.54,250.00 408.77,250.00 436.00,250.00" stroke-width="2" />
+  <circle cx="82.0" cy="100.0" r="3.5" fill="#ff977c" />
+  <circle cx="109.23036970306966" cy="100.0" r="3.5" fill="#ff977c" />
+  <circle cx="136.4617781781582" cy="250.0" r="3.5" fill="#ff977c" />
+  <circle cx="163.69214788122787" cy="250.0" r="3.5" fill="#ff977c" />
+  <circle cx="190.9235563563164" cy="250.0" r="3.5" fill="#ff977c" />
+  <circle cx="218.15392605938607" cy="250.0" r="3.5" fill="#ff977c" />
+  <circle cx="245.38429576245574" cy="250.0" r="3.5" fill="#ff977c" />
+  <circle cx="272.61570423754426" cy="250.0" r="3.5" fill="#ff977c" />
+  <circle cx="299.8460739406139" cy="250.0" r="3.5" fill="#ff977c" />
+  <circle cx="327.0774824157025" cy="250.0" r="3.5" fill="#ff977c" />
+  <circle cx="354.30785211877213" cy="250.0" r="3.5" fill="#ff977c" />
+  <circle cx="381.5382218218418" cy="250.0" r="3.5" fill="#ff977c" />
+  <circle cx="408.76963029693036" cy="250.0" r="3.5" fill="#ff977c" />
+  <circle cx="436.0" cy="250.0" r="3.5" fill="#ff977c" />
+  <polyline fill="none" stroke="#4cdec8" points="82.00,100.00 109.23,100.00 136.46,100.00 163.69,100.00 190.92,100.00 218.15,100.00 245.38,100.00 272.62,100.00 299.85,100.00 327.08,100.00 354.31,100.00 381.54,100.00 408.77,100.00 436.00,100.00" stroke-width="2" />
+  <circle cx="82.0" cy="100.0" r="3.5" fill="#4cdec8" />
+  <circle cx="109.23036970306966" cy="100.0" r="3.5" fill="#4cdec8" />
+  <circle cx="136.4617781781582" cy="100.0" r="3.5" fill="#4cdec8" />
+  <circle cx="163.69214788122787" cy="100.0" r="3.5" fill="#4cdec8" />
+  <circle cx="190.9235563563164" cy="100.0" r="3.5" fill="#4cdec8" />
+  <circle cx="218.15392605938607" cy="100.0" r="3.5" fill="#4cdec8" />
+  <circle cx="245.38429576245574" cy="100.0" r="3.5" fill="#4cdec8" />
+  <circle cx="272.61570423754426" cy="100.0" r="3.5" fill="#4cdec8" />
+  <circle cx="299.8460739406139" cy="100.0" r="3.5" fill="#4cdec8" />
+  <circle cx="327.0774824157025" cy="100.0" r="3.5" fill="#4cdec8" />
+  <circle cx="354.30785211877213" cy="100.0" r="3.5" fill="#4cdec8" />
+  <circle cx="381.5382218218418" cy="100.0" r="3.5" fill="#4cdec8" />
+  <circle cx="408.76963029693036" cy="100.0" r="3.5" fill="#4cdec8" />
+  <circle cx="436.0" cy="100.0" r="3.5" fill="#4cdec8" />
+  <polyline fill="none" stroke="#a6c4d5" points="552.00,100.00 579.23,107.79 606.46,115.17 633.69,122.17 660.92,128.81 688.15,135.10 715.38,141.07 742.62,146.72 769.85,152.09 797.08,157.17 824.31,161.99 851.54,166.56 878.77,170.89 906.00,175.00" stroke-width="2" />
+  <circle cx="552.0" cy="100.0" r="4" fill="#4cdec8" />
+  <circle cx="579.2303697030696" cy="107.84061696658097" r="4" fill="#4cdec8" />
+  <circle cx="606.4617781781582" cy="115.26946107784431" r="4" fill="#4cdec8" />
+  <circle cx="633.6921478812278" cy="122.30176211453744" r="4" fill="#4cdec8" />
+  <circle cx="660.9235563563165" cy="128.97456279809222" r="4" fill="#4cdec8" />
+  <circle cx="688.1539260593861" cy="135.28497409326425" r="4" fill="#4cdec8" />
+  <circle cx="715.3842957624557" cy="141.2729294052251" r="4" fill="#4cdec8" />
+  <circle cx="742.6157042375443" cy="146.96" r="4" fill="#4cdec8" />
+  <circle cx="769.8460739406139" cy="152.34077299945562" r="4" fill="#4cdec8" />
+  <circle cx="797.0774824157024" cy="157.44912790697674" r="4" fill="#4cdec8" />
+  <circle cx="824.3078521187722" cy="162.28646517739816" r="4" fill="#4cdec8" />
+  <circle cx="851.5382218218417" cy="166.86925098554534" r="4" fill="#4cdec8" />
+  <circle cx="878.7696302969304" cy="171.21559633027522" r="4" fill="#4cdec8" />
+  <circle cx="906.0" cy="175.33805537669028" r="4" fill="#4cdec8" />
+  <text x="436" y="128" fill="#4cdec8" style="font:15px Segoe UI,Arial,sans-serif" text-anchor="end">77 / 77 retained</text>
+  <text x="906" y="208" fill="#4cdec8" style="font:15px Segoe UI,Arial,sans-serif" text-anchor="end">49.77% at 0.65 s</text>
+  <text x="480" y="311" fill="#a6c4d5" style="font:14px Segoe UI,Arial,sans-serif" text-anchor="middle">Seconds since the bank disappeared   /   50 ms per update   /   synthetic OpenGL</text>
+</svg>

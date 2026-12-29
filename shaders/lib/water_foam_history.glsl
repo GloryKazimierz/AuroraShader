@@ -57,7 +57,23 @@ bool waterFoamPrevious(vec3 playerPoint, vec3 worldNormal, vec2 material,
         if(any(greaterThan(abs(gbufferPreviousProjection[col]-gbufferProjection[col]),vec4(1e-4))))return false;
     // frameTime is Iris's previous-frame duration: variable-cadence advection is
     // an approximation, constrained by the geometry checks below, not exact flow.
-    float previousTime=mod(frameTimeCounter-frameTime+3600.0,3600.0);
+    // Adding a full hour to short timestamps rounds away fractions of a
+    // millisecond. The spectral field checks its actual previous timestamp.
+    // Only an interval crossing the clock reset needs the period added back.
+    float previousTime=frameTimeCounter-frameTime;
+    if (previousTime<0.0) {
+        previousTime+=3600.0;
+#ifdef AURORA_WATER_FFT_ACTIVE
+        // Iris resets to exactly zero, dropping any time past the hour.
+        // Only accept a saved timestamp that actually crosses that reset.
+        vec4 clockState;
+        if (frameTimeCounter==0.0) {
+            if (!waterFftState(clockState) || clockState.w!=1.0 || clockState.y<0.0
+                || clockState.y>=3600.0 || clockState.y+frameTime<3600.0) return false;
+            previousTime=clockState.y;
+        }
+#endif
+    }
     WaterFoamFlow oldFlow=waterFoamFlowAt(material,previousTime,strength,float(WATER_WAVE_SPEED),dx,dy);
     if(!oldFlow.valid)return false;
     vec2 displacement=oldFlow.displacement-currentFlow.displacement;
