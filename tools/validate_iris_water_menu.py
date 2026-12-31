@@ -41,7 +41,11 @@ class WaterProfileMenu {
         var profiles = ProfileSet.fromTree(properties.getProfiles(), options);
         var entries = new LinkedHashMap<String, Profile>();
         profiles.forEach(entries::put);
-        check(entries.size() == 8 && profiles.size() == 8, "Expected eight Iris profiles");
+        boolean inlet = entries.containsKey("WATER_INLET");
+        var names = new HashSet<>(List.of("BALANCED", "LIGHT", "SOFT_SHADOWS", "WATER_LOW",
+                                         "WATER_MEDIUM", "WATER_HIGH", "WATER_ULTRA", "WATER_AURORA"));
+        if (inlet) names.add("WATER_INLET");
+        check(names.equals(entries.keySet()) && profiles.size() == names.size(), "Unexpected Iris profiles");
         var start = profiles.scan(options, defaults).current.orElseThrow();
         check(start.name.equals("BALANCED"), "Unexpected default " + start.name);
         var high = entries.get("WATER_HIGH");
@@ -64,6 +68,7 @@ class WaterProfileMenu {
         check(options.getStringOptions().containsKey(ripples) &&
               defaults.getStringValueOrDefault(ripples).equals("0"), "Expected standard ripple default off");
         expected.put(ripples, "1");
+        expected.put("WATER_LAKE_GUARD", "1");
         int rippleChecks = 0;
         var pages = properties.getSubScreenOptions();
         check(properties.getMainScreenOptions().orElseThrow().contains("[WATER]") &&
@@ -74,6 +79,21 @@ class WaterProfileMenu {
         check(Collections.frequency(pages.getOrDefault("WATER_MOTION", List.of()), ripples) == 1,
               "Ripple option is unreachable through Water > Water Motion");
         check(expected.equals(entries.get("WATER_AURORA").optionValues), "Coast inheritance differs");
+        var inletOverrides = Map.of("WATER_REFLECTION_STEPS", "128", "WATER_REFRACTION", "1",
+                                    "WATER_REFLECTION_STRENGTH", "0.75", "WATER_WAVE_STRENGTH", "1.0",
+                                    "WATER_CLARITY", "0.5", filter, "1");
+        var expectedInlet = new HashMap<>(expected);
+        expectedInlet.putAll(inletOverrides);
+        if (inlet) check(expectedInlet.equals(entries.get("WATER_INLET").optionValues), "Inlet inheritance differs");
+        // The other eight profiles control step count and refraction. They leave
+        // these four artistic settings at their last applied or user-edited values.
+        var artistic = List.of(filter, "WATER_REFLECTION_STRENGTH", "WATER_WAVE_STRENGTH", "WATER_CLARITY");
+        var probes = List.of(
+            Map.of(filter, "0", "WATER_REFLECTION_STRENGTH", "0.2", "WATER_WAVE_STRENGTH", "0.3", "WATER_CLARITY", "1.0"),
+            Map.of(filter, "1", "WATER_REFLECTION_STRENGTH", "0.5", "WATER_WAVE_STRENGTH", "0.6", "WATER_CLARITY", "2.0"));
+        int inletSelections = 0, inletExits = 0;
+        var profileValues = new TreeMap<String, Map<String,String>>();
+        for (var entry : entries.values()) profileValues.put(entry.name, new TreeMap<>(entry.optionValues));
 
         var transitions = new LinkedHashMap<String, List<String>>();
         for (var source : entries.values()) {
@@ -87,7 +107,17 @@ class WaterProfileMenu {
                 pending.addAll(target.optionValues);
                 var result = profiles.scan(options, pending).current.orElseThrow();
                 check(result == target && target.matches(options, pending), source.name + " -> " + target.name);
-                String rippleValue = target.name.equals("WATER_AURORA") ? "1" : "0";
+                boolean selectInlet = target.name.equals("WATER_INLET");
+                if (source.name.equals("WATER_INLET") && !selectInlet) {
+                    for (var key : artistic)
+                        check(inletOverrides.get(key).equals(pending.getStringValueOrDefault(key)),
+                              "Expected retained " + key + " after leaving Inlet for " + target.name);
+                    for (var key : List.of("WATER_REFLECTION_STEPS", "WATER_REFRACTION"))
+                        check(target.optionValues.get(key).equals(pending.getStringValueOrDefault(key)),
+                              "Target failed to restore " + key + " after leaving Inlet for " + target.name);
+                    ++inletExits;
+                }
+                String rippleValue = (target.name.equals("WATER_AURORA") || selectInlet) ? "1" : "0";
                 check(rippleValue.equals(target.optionValues.get(ripples)) &&
                       rippleValue.equals(pending.getStringValueOrDefault(ripples)),
                       "Preset did not apply its ripple level: " + target.name);
@@ -99,14 +129,21 @@ class WaterProfileMenu {
                 check(profiles.scan(options, custom).current.orElseThrow() == target &&
                       rippleValue.equals(custom.getStringValueOrDefault(ripples)), "Preset did not restore ripples");
                 ++rippleChecks;
-                for (String value : List.of("0", "1")) {
+                for (var edits : probes) {
                     var manual = base.mutableCopy();
-                    manual.addAll(Map.of(filter, value));
+                    manual.addAll(edits);
                     manual.addAll(target.optionValues);
-                    check(value.equals(manual.getStringValueOrDefault(filter)) &&
-                          profiles.scan(options, manual).current.orElseThrow() == target,
-                          "Manual filter lost in " + source.name + " -> " + target.name);
-                    ++filterChecks;
+                    for (var key : artistic) {
+                        String wanted = (selectInlet ? inletOverrides : edits).get(key);
+                        check(wanted.equals(manual.getStringValueOrDefault(key)),
+                              "Wrong " + key + " in " + source.name + " -> " + target.name);
+                    }
+                    check(profiles.scan(options, manual).current.orElseThrow() == target,
+                          "Manual edit changed profile recognition: " + target.name);
+                    if (selectInlet) ++inletSelections;
+                    else ++filterChecks;
+                }
+                for (String value : List.of("0", "1")) {
                     var contact = base.mutableCopy();
                     contact.addAll(Map.of(impact, value));
                     contact.addAll(target.optionValues);
@@ -146,6 +183,10 @@ class WaterProfileMenu {
         }
         var report = new LinkedHashMap<String, Object>();
         report.put("default", start.name);
+        report.put("resolved_profiles", profileValues);
+        report.put("inlet_override_cases", inletSelections);
+        report.put("inlet_to_other_presets", inletExits);
+        report.put("retained_after_inlet", artistic);
         report.put("manual_filter_transitions", filterChecks);
         report.put("manual_falling_intensity_transitions", streakChecks);
         report.put("manual_impact_foam_transitions", impactChecks);
@@ -176,9 +217,16 @@ def compare_menu_access(previous, current, prior_results, results):
     require(previous["main"] == current["main"] and previous["pages"] == current["pages"],
             "Iris root/subscreen contents or ordering changed")
     require(previous["string_names"] == current["string_names"], "Registered string option names changed")
-    stable = set(prior_results) - {"boolean_options"}
-    require(prior_results.keys() == results.keys() and all(prior_results[k] == results[k] for k in stable),
-            "Iris profile selection, option defaults or menu transitions changed")
+    # Compare prior profiles directly, including their opt-in keys. Only the
+    # new profile may add a menu stop or a transition to an eight-profile tree.
+    before, after = prior_results["resolved_profiles"], results["resolved_profiles"]
+    require(set(after) == set(before) | {"WATER_INLET"} and all(after[k] == v for k, v in before.items()),
+            "Existing Iris profile values changed")
+    for key in ("recognized_transitions", "menu_cycles"):
+        common = {k: [name for name in results[key][k] if name in before] for k in prior_results[key]}
+        require(common == prior_results[key], "Existing Iris profile order or transitions changed")
+    stable = ("default", "string_options", "impact_option_path", "ripple_option_path", "aurora_options")
+    require(all(prior_results[k] == results[k] for k in stable), "Default or water menu controls changed")
     added = sorted(set(current["boolean_names"]) - set(previous["boolean_names"]))
     removed = sorted(set(previous["boolean_names"]) - set(current["boolean_names"]))
     pending, visited, reachable = ["@root"], set(), set()
@@ -194,7 +242,8 @@ def compare_menu_access(previous, current, prior_results, results):
             else:
                 reachable.add(item)
     require(not reachable.intersection(added + removed), "A reachable Iris boolean changed")
-    return dict(main_and_all_subscreen_contents_exact=True, registered_boolean_added=added,
+    return dict(unchanged_reference_profiles=sorted(before), unchanged_reference_transitions=len(before)**2,
+                main_and_all_subscreen_contents_exact=True, registered_boolean_added=added,
                 registered_boolean_removed=removed, reachable_changed_booleans=sorted(reachable.intersection(added+removed)),
                 reached_menu_pages=sorted(visited-{"@root"}), registered_boolean_counts=[len(previous["boolean_names"]),
                                                                                        len(current["boolean_names"])])
@@ -204,7 +253,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--iris-jar', type=Path, required=True)
     parser.add_argument('--report', type=Path, required=True)
-    parser.add_argument('--reference-shaders', type=Path, help='Compare with a prior water-ripple shader tree and verify every player-facing menu')
+    parser.add_argument('--reference-shaders', type=Path, help='Compare all existing profiles and menu pages with an eight- or nine-preset tree')
     args = parser.parse_args()
     target = (ROOT / args.report).resolve()
     require(ROOT.resolve() in target.parents and not target.exists(), 'Use a fresh project report')
@@ -221,6 +270,11 @@ def main():
         inventory = work/'current-options.json'
         checked([*launch, SHADERS, output, *([inventory] if args.reference_shaders else [])], work)
         data = json.loads(output.read_text(encoding='utf8'))
+        require(len(data["resolved_profiles"]) == 9 and data["inlet_to_other_presets"] == 8 and
+                data["inlet_override_cases"] == 18 and data["manual_filter_transitions"] == 144 and
+                data["manual_falling_intensity_transitions"] == 324 and
+                data["manual_impact_foam_transitions"] == 162 and data["preset_ripple_custom_and_restore"] == 81,
+                "Incomplete Iris profile coverage")
         if args.reference_shaders:
             old_menu, old_inventory = work/'reference-menu.json', work/'reference-options.json'
             checked([*launch, args.reference_shaders.resolve(), old_menu, old_inventory], work)
@@ -234,7 +288,7 @@ def main():
                       'no Minecraft window or settings file writes.')
     with target.open('x', encoding='utf8') as stream:
         json.dump(data, stream, indent=2)
-    print('PASS 64 installed Iris profile transitions and two full menu cycles')
+    print('PASS 81 installed Iris profile transitions and two full menu cycles')
 
 
 if __name__ == '__main__':

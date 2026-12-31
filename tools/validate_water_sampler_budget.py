@@ -38,6 +38,7 @@ def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--report',type=Path,required=True)
     parser.add_argument('--cxx',default=r'C:\msys64\ucrt64\bin\g++.exe')
+    parser.add_argument('--artistic-pair',action='store_true',help='Inspect the two artistic presets including the post-water tile pass')
     args=parser.parse_args()
     target=(ROOT/args.report).resolve()
     require(ROOT.resolve() in target.parents and not target.exists(),'Choose a new report inside the project')
@@ -46,8 +47,12 @@ def main():
     selected={name:profiles[name] for name in ('BALANCED','WATER_LOW','WATER_MEDIUM','WATER_HIGH','WATER_ULTRA')}
     if 'WATER_AURORA' in profiles:
         selected['WATER_AURORA']=profiles['WATER_AURORA']
+    if 'WATER_INLET' in profiles:
+        selected['WATER_INLET']=profiles['WATER_INLET']
     selected['ALL_WATER']=dict(profiles['WATER_ULTRA'],WATER_BIOLUMINESCENCE=1,WATER_NEARCLIP=1,
                                WATER_BODY=4,WATER_REFRACTION=3,WATER_TEMPORAL=1)
+    if args.artistic_pair:
+        selected={key:profiles[key] for key in ('WATER_INLET','WATER_AURORA')}
     with tempfile.TemporaryDirectory(dir=ROOT.parent,prefix='aurora-sampler-check-') as tmp:
         folder=Path(tmp)
         runner=Runner(folder,args.cxx)
@@ -58,12 +63,19 @@ def main():
             options=dict(selection,IRIS_FEATURE_PER_BUFFER_BLENDING=True,IRIS_FEATURE_CUSTOM_IMAGES=True,
                          IRIS_FEATURE_COMPUTE_SHADERS=True)
             programs=('gbuffers_water','composite1','composite5','final')
+            if args.artistic_pair:
+                programs=('gbuffers_water','composite','composite1','composite5','final')
             budgets[name]={program:active_bindings(runner,program,options,dummy) for program in programs}
             print(name,{key:len(value) for key,value in budgets[name].items()},flush=True)
     require(digest==shader_digest(),'Shaders changed during measurement')
-    require('waterFftMomentSampler' in budgets['WATER_ULTRA']['composite1'],'Spectral branch inactive')
-    require('colortex12' in budgets['ALL_WATER']['composite5'],'Temporal history inactive')
-    require('colortex11' not in budgets['WATER_MEDIUM']['composite1'],'Unexpected refraction on medium')
+    if args.artistic_pair:
+        from validate_water_aurora_coast import COAST_SAMPLERS
+        for name in selected:
+            require(set(budgets[name]['composite1'])==COAST_SAMPLERS, 'Unexpected sampler set for '+name)
+    else:
+        require('waterFftMomentSampler' in budgets['WATER_ULTRA']['composite1'],'Spectral branch inactive')
+        require('colortex12' in budgets['ALL_WATER']['composite5'],'Temporal history inactive')
+        require('colortex11' not in budgets['WATER_MEDIUM']['composite1'],'Unexpected refraction on medium')
     data=dict(ok=True,shader_sha256=digest,gl=runner.gl,profiles=budgets,
               scope='Driver-active named sampler2D uniforms per linked pack program. Synthetic 1x1 probe; '
                     'Iris may reserve additional units. Program scheduling, visual correctness and FPS are measured separately.')

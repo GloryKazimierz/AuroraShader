@@ -260,7 +260,7 @@ def test_lake_guard():
     options = option_definitions(ROOT)
     require(options['WATER_LAKE_GUARD']['default'] == '0', 'Lake guard must be off by default')
     for name, profile in load_profiles(ROOT).items():
-        expected = '1' if name in ('WATER_AURORA', 'WATER_ULTRA') else '0'
+        expected = '1' if name in ('WATER_AURORA', 'WATER_ULTRA', 'WATER_INLET') else '0'
         require(profile['WATER_LAKE_GUARD'] == expected, f'Unexpected lake guard profile {name}')
     defaults = {key: spec['default'] for key, spec in options.items()}
     props = (SHADERS / 'shaders.properties').read_text(encoding='utf-8')
@@ -305,19 +305,23 @@ def test_pack():
     geometry = {p for p in entries if p.startswith('gbuffers_')}
     profiles = load_profiles(ROOT)
     from validate_settings_profiles import matching_profiles
-    expected=('BALANCED','LIGHT','SOFT_SHADOWS','WATER_LOW','WATER_MEDIUM','WATER_HIGH','WATER_ULTRA','WATER_AURORA')
+    expected=('BALANCED','LIGHT','SOFT_SHADOWS','WATER_LOW','WATER_MEDIUM','WATER_HIGH','WATER_ULTRA','WATER_AURORA','WATER_INLET')
     require(set(profiles)==set(expected),'Unexpected selectable quality profiles')
     require(matching_profiles(profiles,defaults)==('BALANCED',),'Default shaderpack profile')
     for before,after in product(profiles,repeat=2):
         selected=dict(defaults,**profiles[before]);selected.update(profiles[after])
         require(matching_profiles(profiles,selected)==(after,),f'Ambiguous profile: {before} -> {after}')
-    for name in expected[:-1]:
+    for name in expected[:-2]:
         require(profiles[name]['WATER_IMPACT_RIPPLES']=='0', f'Unexpected waterfall ripple preset: {name}')
         require({'WATER_BODY','WATER_CLARITY','WATER_BIOLUMINESCENCE','WATER_AURORA_REFLECTION','WATER_AURORA_FILTER'}.isdisjoint(profiles[name]),
                 f'Quality profile {name} overwrites an artistic choice')
     require(profiles['WATER_AURORA']==dict(profiles['WATER_HIGH'],WATER_FFT='1',WATER_BODY='4',
                                            WATER_BIOLUMINESCENCE='1',WATER_AURORA_REFLECTION='1',
                                            WATER_IMPACT_RIPPLES='1',WATER_LAKE_GUARD='1'),'Aurora Coast artistic preset')
+    require(profiles['WATER_INLET']==dict(profiles['WATER_AURORA'],WATER_REFLECTION_STEPS='128',
+                                          WATER_REFRACTION='1',WATER_WAVE_STRENGTH='1.0',
+                                          WATER_REFLECTION_STRENGTH='0.75',WATER_CLARITY='0.5',
+                                          WATER_AURORA_FILTER='1'),'Moonlit Inlet artistic preset')
     require(profiles['WATER_MEDIUM']['WATER_SCREEN_REFLECTIONS']=='0' and
             profiles['WATER_MEDIUM']['WATER_REFRACTION']=='0','Unexpected ray cost in Coastal')
     checks = 0

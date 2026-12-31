@@ -39,29 +39,30 @@ def shadows(eye):
 
 
 def capture(runner, scene, options, common, frame, bound, vertex):
+    height,width = len(scene['mask']),len(scene['mask'][0])
     mask=scene['mask']
     atlas=[[ (.13,.23,.28,.55 if cell[0] else 0.) for cell in row] for row in mask]
     textures=[('gtexture',atlas,'RGBA32F'),('lightmap',[[(.63,.69,.82,1.)]],'RGBA32F'),
               ('depthtex2',scene['depth'],'R32F'),('colortex15',[[(0.,)*4]*16 for _ in range(2)],'RGBA32F'),
               ('waterFftOutputSampler',frame['field'],'RGBA32F'),*bound]
     _,fragment=runner.pair('gbuffers_water',options)
-    native=runner.render('Aurora Coast water capture',(vertex,fragment),WIDTH,HEIGHT,textures,common,
+    native=runner.render('Aurora Coast water capture',(vertex,fragment),width,height,textures,common,
                          optional=[k for k,_,_ in common],storage='RGBA16F',
                          extra_targets=((1,1,'RGBA32F'),(2,2,'RGBA8')),capture_all=True)
-    record,owner=[read_field(Path(str(runner.last_output)+'.slot'+str(i)),WIDTH,HEIGHT) for i in (1,2)]
+    record,owner=[read_field(Path(str(runner.last_output)+'.slot'+str(i)),width,height) for i in (1,2)]
     # A valid zero-gradient FFT field, with all other capture inputs unchanged.
     # This catches silent fallback to the independent six-wave approximation.
     zero_spectral=[[(0.,0.,0.,1.)]*len(row) for row in frame['field']]
     calm_textures=[(k,zero_spectral if k=='waterFftOutputSampler' else v,fmt) for k,v,fmt in textures]
-    calm=runner.render('zero FFT slope control',(vertex,fragment),WIDTH,HEIGHT,calm_textures,common,
+    calm=runner.render('zero FFT slope control',(vertex,fragment),width,height,calm_textures,common,
                        optional=[k for k,_,_ in common],extra_targets=((1,1,'RGBA32F'),(2,2,'RGBA8')),read_target=1)
-    sky=runner.render('Aurora Coast sky',runner.pair('gbuffers_skybasic',options),WIDTH,HEIGHT,[],common,
+    sky=runner.render('Aurora Coast sky',runner.pair('gbuffers_skybasic',options),width,height,[],common,
                       optional=[k for k,_,_ in common],extra_targets=((1,1,'RGBA8'),),storage='RGBA16F')
     base=[]; front=[]; flat=[]
     up=dict((k,v) for k,_,v in common)['upPosition']
-    for y in range(HEIGHT):
+    for y in range(height):
         colors=[];depth=[];flat_row=[]
-        for x in range(WIDTH):
+        for x in range(width):
             opaque=scene['color'][y][x]
             if mask[y][x][0]:
                 require(owner[y][x][0]>0 and record[y][x][3]>=0,'Missing captured wave')
@@ -80,6 +81,31 @@ def capture(runner, scene, options, common, frame, bound, vertex):
     return base,front,record,owner,flat
 
 
+def prepare_coast(runner,scene,options,shadow,shadow_u,pitch_degrees):
+    height,width = len(scene['mask']),len(scene['mask'][0])
+    common={k:(typ,v) for k,typ,v in scene['uniforms']}
+    moon=common['sunPosition'][1]
+    pitch=math.radians(pitch_degrees);s,c=math.sin(pitch),math.cos(pitch)
+    rotation=((1,0,0,0),(0,c,-s,0),(0,s,c,0),(0,0,0,1))
+    common.update(gbufferModelView=('m4',matrix_uniform(rotation)),sunPosition=('f3',tuple(-q for q in moon)),
+                  moonPosition=('f3',moon),shadowLightPosition=('f3',moon),moonPhase=('i1',(0,)),
+                  fogColor=('f3',(.055,.065,.11)),skyColor=('f3',(.022,.028,.065)),renderStage=('i1',(4,)),
+                  auroraWaterBiomeWeights=('f3',(0.,0.,1.)),biome_precipitation=('i1',(1,)))
+    common.update({k:(typ,v) for k,typ,v in shadow_u})
+    bound=[('colortex5',scene['color'],'RGBA16F'),('colortex6',scene['depth'],'R32F'),('depthtex1',scene['depth'],'R32F')]
+    bounds=runner.render('Reflection bounds',runner.pair('deferred1',options),width//8,height//8,bound,
+                         [('gbufferProjectionInverse',*common['gbufferProjectionInverse'])],storage='R32F')
+    bound.append(('colortex10',bounds,'R32F'))
+    # The overhead fixture has opaque geometry only, no marked waterfall contacts.
+    blank=[[(0.,)*4]*len(row) for row in shadow[1]]
+    bound.extend([shadow,('shadowtex0',shadow[1],'R32F'),('shadowcolor0',blank,'R32F')])
+    vertex=runner.scratch/f'water-plane-{runner.sequence}.vert'
+    declarations='out vec2 lmcoord,texcoord;out vec4 glcolor;out vec3 normalView;flat out int waterSurface;out float waterInterfaceHeight;out vec2 waterImpactEvidence;'
+    assignments='texcoord=gl_MultiTexCoord0.xy;lmcoord=vec2(.5/16.,15.5/16.);glcolor=vec4(1);normalView=benchNormal;waterSurface=1;waterInterfaceHeight=.875;waterImpactEvidence=vec2(0.0);'
+    write_text(vertex,bench.WATER_VERTEX.replace('void main() {',declarations+'\nvoid main() {'+assignments))
+    return common,bound,vertex
+
+
 def compare(runner,cxx):
     profile=load_profiles(ROOT)['WATER_AURORA']
     require(all(profile[n]=='1' for n in ('WATER_FFT','WATER_BIOLUMINESCENCE','WATER_FOAM','WATER_SCREEN_REFLECTIONS','WATER_AURORA_REFLECTION')), 'Wrong preset')
@@ -91,26 +117,7 @@ def compare(runner,cxx):
     # Authored opaque moonlit surfaces. Empty depth stays empty in the pre-translucent snapshot.
     scene['color']=[[tuple(half(c*scale) for c,scale in zip(p[:3],(.12,.15,.22)))+(p[3],) for p in row] for row in scene['color']]
     shadow,shadow_u=shadows(scene['eye'])
-    common={k:(typ,v) for k,typ,v in scene['uniforms']}
-    moon=common['sunPosition'][1]
-    pitch=math.radians(PITCH);s,c=math.sin(pitch),math.cos(pitch)
-    rotation=((1,0,0,0),(0,c,-s,0),(0,s,c,0),(0,0,0,1))
-    common.update(gbufferModelView=('m4',matrix_uniform(rotation)),sunPosition=('f3',tuple(-q for q in moon)),
-                  moonPosition=('f3',moon),shadowLightPosition=('f3',moon),moonPhase=('i1',(0,)),
-                  fogColor=('f3',(.055,.065,.11)),skyColor=('f3',(.022,.028,.065)),renderStage=('i1',(4,)),
-                  auroraWaterBiomeWeights=('f3',(0.,0.,1.)),biome_precipitation=('i1',(1,)))
-    common.update({k:(typ,v) for k,typ,v in shadow_u})
-    bound=[('colortex5',scene['color'],'RGBA16F'),('colortex6',scene['depth'],'R32F'),('depthtex1',scene['depth'],'R32F')]
-    bounds=runner.render('Reflection bounds',runner.pair('deferred1',options),WIDTH//8,HEIGHT//8,bound,
-                         [('gbufferProjectionInverse',*common['gbufferProjectionInverse'])],storage='R32F')
-    bound.append(('colortex10',bounds,'R32F'))
-    # The overhead fixture has opaque geometry only, no marked waterfall contacts.
-    blank=[[(0.,)*4]*len(row) for row in shadow[1]]
-    bound.extend([shadow,('shadowtex0',shadow[1],'R32F'),('shadowcolor0',blank,'R32F')])
-    vertex=runner.scratch/'water-plane.vert'
-    declarations='out vec2 lmcoord,texcoord;out vec4 glcolor;out vec3 normalView;flat out int waterSurface;out float waterInterfaceHeight;out vec2 waterImpactEvidence;'
-    assignments='texcoord=gl_MultiTexCoord0.xy;lmcoord=vec2(.5/16.,15.5/16.);glcolor=vec4(1);normalView=benchNormal;waterSurface=1;waterInterfaceHeight=.875;waterImpactEvidence=vec2(0.0);'
-    write_text(vertex,bench.WATER_VERTEX.replace('void main() {',declarations+'\nvoid main() {'+assignments))
+    common,bound,vertex = prepare_coast(runner,scene,options,shadow,shadow_u,PITCH)
     results=[]; effects=[]; normals=[]; sheet=[]
     water=[(x,y) for y,row in enumerate(scene['mask']) for x,p in enumerate(row) if p[0]]
     land=[(x,y) for y,row in enumerate(scene['mask']) for x,p in enumerate(row) if not p[0]]

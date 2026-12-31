@@ -639,6 +639,33 @@ def window_cases(tree, *, include_water=False):
     yield "high-sky-color", "gbuffers_skybasic", "GBUFFERS_AND_SHADOW", "sky-basic-color", high
 
 
+def inlet_cases(tree,*,candidate):
+    # The reference uses the same six menu overrides by hand. All original
+    # camera and underwater cases remain paired across the profile change.
+    yield from window_cases(tree,include_water=True)
+    profiles = load_profiles(tree)
+    expected = dict(profiles["WATER_AURORA"], WATER_REFLECTION_STEPS="128", WATER_REFRACTION="1",
+                    WATER_REFLECTION_STRENGTH="0.75", WATER_WAVE_STRENGTH="1.0",
+                    WATER_CLARITY="0.5", WATER_AURORA_FILTER="1")
+    if candidate:
+        require(profiles.get("WATER_INLET")==expected, "Incorrect Moonlit Inlet controls")
+    settings = dict(profiles["WATER_INLET"] if candidate else expected,
+                    IRIS_FEATURE_PER_BUFFER_BLENDING=True, IRIS_FEATURE_COMPUTE_SHADERS=True,
+                    IRIS_FEATURE_CUSTOM_IMAGES=True)
+    for entry,stage,kind in (("shadow","GBUFFERS_AND_SHADOW","sodium"),
+                              ("gbuffers_water","GBUFFERS_AND_SHADOW","sodium"),
+                              ("gbuffers_skybasic","GBUFFERS_AND_SHADOW","sky-basic"),
+                              ("deferred","DEFERRED","graphics"), ("deferred1","DEFERRED","graphics")):
+        yield "inlet-"+entry,entry,stage,kind,settings
+    for entry in ("composite","composite1","composite2","composite3","composite4","composite5","final"):
+        yield "inlet-"+entry,entry,"COMPOSITE_AND_FINAL","graphics",settings
+    for label,flags in (("no-images",dict(IRIS_FEATURE_CUSTOM_IMAGES=False,IRIS_FEATURE_COMPUTE_SHADERS=False)),
+                        ("no-blend",dict(IRIS_FEATURE_PER_BUFFER_BLENDING=False))):
+        for entry,stage,kind in (("gbuffers_water","GBUFFERS_AND_SHADOW","sodium"),
+                                 ("composite1","COMPOSITE_AND_FINAL","graphics")):
+            yield "inlet-"+label+"-"+entry,entry,stage,kind,dict(settings,**flags)
+
+
 def ssr_cases(tree):
     yield from footprint_cases(tree)
     for item in core_cases(tree):
@@ -738,7 +765,9 @@ def validate_tree(location,tree,runner,cp,compiler,binary,footprint=False,worker
     matrix = shore_cases if shore else footprint_cases if footprint else cases
     if shore == "clock":
         matrix = clock_cases
-    if current in WINDOW_CHECKS:
+    if current == "inlet":
+        matrix = partial(inlet_cases,candidate=location.name == "candidate")
+    elif current in WINDOW_CHECKS:
         matrix = partial(window_cases, include_water=current in HORIZON_CHECKS)
     elif current in ("filters", "pool", "clip"):
         matrix = optical_filter_cases
@@ -776,7 +805,12 @@ def validate_tree(location,tree,runner,cp,compiler,binary,footprint=False,worker
             native_pairs.append(" ".join(map(quote, (label,*outputs))))
         record = dict(case=label, entry=program, patch=kind,
                       output_sha256={out.suffix[1:]: sha256(out.read_bytes()).hexdigest() for out in outputs})
-        if current in WINDOW_CHECKS and not compute:
+        if current == "inlet":
+            if label == "inlet-composite1":
+                code = outputs[-1].read_text(encoding="utf8")
+                for symbol in ("waterFilteredRibbon","traceWaterRefractionPlanar","clearRow"):
+                    require(symbol in code,"Missing inlet optical path: "+symbol)
+        elif current in WINDOW_CHECKS and not compute:
             body = outputs[-1].read_text(encoding="utf8")
             candidate = location.name == "candidate"
             active = (current != "window" or candidate) and label in WINDOW_CHANGED
@@ -1016,6 +1050,8 @@ def main(runner_type=Runner, compute_driver=None):
                        help="Inspect local and persistent impact lights and the bypass paths")
     focus.add_argument("--foam-history", action="store_true",
                        help="Compare animated foam and ripple history routes with the pre-foam-mask revision")
+    focus.add_argument("--water-inlet", dest="water_current", action="store_const", const="inlet",
+                       help="Compare the moonlit preset to the same settings applied by hand")
     focus.add_argument("--water-clear-tiles", dest="water_current", action="store_const", const="clear_tiles",
                        help="Check reuse of the empty reflection prefix under the lake guard")
     focus.add_argument("--water-focal-reach", dest="water_current", action="store_const", const="focal_reach",
@@ -1103,7 +1139,10 @@ def main(runner_type=Runner, compute_driver=None):
         info["changed_shore_fragments"] = compare_shore(info["reference"], info["candidate"], args.shore)
     if args.foam_history:
         info["changed_foam_history_fragments"] = compare_foam_history(info["reference"], info["candidate"])
-    if args.water_current in WINDOW_CHECKS:
+    if args.water_current == "inlet":
+        info["changed_inlet_fragments"] = compare_filters(info["reference"], info["candidate"], set(), count=56)
+        info["scope"] += " Includes 16 Inlet cases compared to the same settings applied by hand."
+    elif args.water_current in WINDOW_CHECKS:
         info["scope"] += " Sky checks use patchVanilla on both SKY_BASIC vertex layouts."
         changed, count = WINDOW_CHECKS[args.water_current]
         info[f"changed_{args.water_current}_fragments"] = compare_filters(

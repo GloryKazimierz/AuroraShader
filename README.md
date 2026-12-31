@@ -2,6 +2,12 @@
 
 AuroraShader pairs azure days, coral sunsets and indigo nights with world-anchored water motion. Select **Shader Pack Settings → Water / Aurora Coast** for the signature look. Two wave scales break up reflections of visible banks, the camera biome sets the water color, and moving foam glows blue-green on open water at night. On clear nights, the same teal and violet ribbons visible in the northern sky break into reflections across the waves. Enable **Filter Aurora Reflections** in the water lighting settings to soften thin bands on steeply changing wave slopes. Vertical waterfalls carry thin, locally lit strands downward while the bank stays visible through the sheet. Where the waterfall meets a pool, short ripples bend as they travel out into the pool, warping bank reflections and breaking up the sun or moon glint.
 
+**Water / Moonlit Inlet** brings out warm cabin lights against dark northern water. It uses stronger waves, a longer reflection search, filtered aurora reflections and refraction over verified flat beds. [See the same cove under both presets](docs/WATER_INLET.md). The image below uses the shader on a synthetic scene. Balanced remains the default.
+
+[![Moonlit Inlet at the rocky shore, rendered on the GPU](docs/images/water-inlet.png)](docs/WATER_INLET.md)
+
+Switching back to Aurora Coast keeps four artistic choices from Moonlit Inlet. To reproduce the original Coast from factory settings, use reflection strength **0.35**, wave strength **0.6**, clarity **1.0** and aurora reflection filtering **off**.
+
 **Water / Coastal (Medium)** keeps currents, wakes, local foam and sun/moon glints at a lower rendering cost. **Water → Water Body** offers freshwater, glacial turquoise, amber woodland streams, blue open sea and a smooth automatic camera-biome selection. Use **Water / Caustics (Ultra)** for illuminated beds, planar refraction, persistent foam and dual-cascade spectral normals on supported hardware.
 
 Look up from open water on a clear night. [Sky through ripples · 从水下看天空](docs/WATER_WINDOW.md) shows how the same waves bend sunlight, dusk colors and the northern lights. The shader checks the path past the water surface so a gap beside a beam can admit sky while the beam stays visible.
@@ -102,7 +108,7 @@ waterfall and translucent edges at different depths, times and weather condition
 | Reflections and lighting | Sky fallback, bounded screen-space ray traversal, roughness-aware sun/moon glints and optional shadow-space focusing on directly lit beds |
 | Foam and temporal stability | Shore and wave evidence, optional foam history, blue-green night surf and optional water-only history rejection before bloom |
 | Foliage | Eleven vanilla leaf types, short grass and joined tall grass; shared terrain/shadow wind with fixed grass roots |
-| Settings | English/Simplified Chinese, grouped pages, seven quality presets, the Aurora Coast look and eight water diagnostics |
+| Settings | English/Simplified Chinese, grouped pages, seven quality presets, Aurora Coast and Moonlit Inlet, and eight water diagnostics |
 
 Use the Coastal preset for everyday water and the High preset for reflected visible banks. Confirmed screen hits can contribute in caves. A known roof blocks the sky fallback. Occluded and off-screen geometry limit what a screen ray can recover. The optical surface uses the Minecraft mesh as its geometric boundary, so the water depth and shoreline keep their block geometry.
 
@@ -198,7 +204,9 @@ Selecting the old `MyShader` entry does not test this branch.
 The graphics programs use GLSL 3.30 compatibility. Optional spectral compute uses GLSL 4.30 with Iris custom images. Recent contracts were
 inspected at Iris commit `99d855970316329f2e0e42ac2b79ef763cb77cc3`
 (Iris 1.10.5 / Minecraft 1.21.11 source). Local vanilla 1.21.11 assets were read
-to check leaf IDs and grass model roots. The installed Iris 1.10.5 patchers transformed 28 graphics program pairs and four compute programs for tests on Intel Iris Xe. Two frames of the spectral fields matched the untransformed compute output component by component. In-world appearance, FPS and translucent draw order still need observation in the game. [Iris transformation and driver results](docs/validation/WATER_IRIS_PATCH.json) · [Eight selectable presets on Intel Iris Xe](docs/validation/WATER_AURORA_PROFILES_GPU.json) · [Menu selection in Iris](docs/validation/WATER_IRIS_PROFILE_MENU.json)
+to check leaf IDs and grass model roots. The earlier Iris 1.10.5 check transformed 28 graphics program pairs and four compute programs for tests on Intel Iris Xe. Two frames of the spectral fields matched the untransformed compute output component by component. In-world appearance, FPS and translucent draw order still need observation in the game. [Iris transformation and driver results](docs/validation/WATER_IRIS_PATCH.json) · [Eight selectable presets on Intel Iris Xe](docs/validation/WATER_AURORA_PROFILES_GPU.json) · [Menu selection in Iris](docs/validation/WATER_IRIS_PROFILE_MENU.json)
+
+The [Moonlit Inlet checks](docs/WATER_INLET.md) cover [81 menu transitions](docs/validation/WATER_INLET_MENU.json), [Iris program comparisons](docs/validation/WATER_INLET_IRIS.json), [active texture samplers](docs/validation/WATER_INLET_SAMPLERS.json) and [nine cove renders](docs/validation/WATER_INLET.json).
 
 ## Validation and limits
 

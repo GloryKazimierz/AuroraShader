@@ -1,0 +1,116 @@
+{
+  "scope": "Compare Aurora Coast and Moonlit Inlet over a synthetic moonlit cove.\n\nThe houses, terrain, transparent coverage and opaque light depth are authored.\nGPU passes supply the sky, two FFT bands, water optics, bloom and final pixels.\nThis is a controlled view, not a Minecraft screenshot or FPS test.\n",
+  "scene": {
+    "inlet": {
+      "scene": {
+        "water": 64216,
+        "bank": 7911,
+        "skerry": 536,
+        "pier": 1078,
+        "pine": 23492,
+        "cabin": 4269,
+        "ridge": 7699,
+        "window": 594,
+        "sky": 35868,
+        "lamp": 48,
+        "roof": 1045,
+        "snow": 700
+      },
+      "inlet-straight": {
+        "linear": 4448,
+        "display": 4448
+      },
+      "inlet-march": {
+        "linear": 2376,
+        "display": 2363
+      },
+      "inlet-no-ribbons": {
+        "linear": 46088,
+        "display": 45299
+      },
+      "coast": {
+        "linear": 64216,
+        "display": 62933
+      },
+      "later": {
+        "linear": 98372,
+        "display": 92628
+      }
+    },
+    "rocks": {
+      "scene": {
+        "water": 64216,
+        "bank": 7911,
+        "skerry": 536,
+        "pier": 1078,
+        "pine": 23492,
+        "cabin": 4269,
+        "ridge": 7699,
+        "window": 594,
+        "sky": 35868,
+        "lamp": 48,
+        "roof": 1045,
+        "snow": 700
+      },
+      "rocks-straight": {
+        "linear": 0,
+        "display": 0
+      },
+      "rocks-march": {
+        "linear": 193,
+        "display": 180
+      }
+    }
+  },
+  "graphics": {
+    "vendor": "Intel",
+    "renderer": "Intel(R) Iris(R) Xe Graphics",
+    "version": "3.3.0 - Build 31.0.101.3962",
+    "glsl_version": "3.30 - Build 31.0.101.3962",
+    "major": 3,
+    "minor": 3,
+    "profile_mask": 2,
+    "profile": "compatibility",
+    "max_texture_size": 16384,
+    "max_texture_units": 32,
+    "max_draw_buffers": 8,
+    "max_color_attachments": 8
+  },
+  "compute": {
+    "vendor": "Intel",
+    "renderer": "Intel(R) Iris(R) Xe Graphics",
+    "version": "4.3.0 - Build 31.0.101.3962",
+    "glsl_version": "4.30 - Build 31.0.101.3962",
+    "major": 4,
+    "minor": 3,
+    "profile_mask": 2,
+    "profile": "compatibility",
+    "max_texture_size": 16384,
+    "max_texture_units": 32,
+    "max_draw_buffers": 8,
+    "max_color_attachments": 8
+  },
+  "seconds": [
+    16.0,
+    17.0,
+    20.0,
+    24.0
+  ],
+  "dimensions": [
+    512,
+    288
+  ],
+  "sha256": {
+    "inlet": "2de71126000898a068862f124fdc97c04717cbc064026a52de2245f4f3929c99",
+    "inlet-straight": "071fc77eae94c7b128504fcf616ad301e0e24d221bc9bb79ef9bb2fedcbe8377",
+    "inlet-march": "291baf1743ee6cdacf2fc611591612209258fb339a6b99fc49efd9fc7250acfe",
+    "inlet-no-ribbons": "d5cc27ba04d54b241499dca6bb0e3e7e0206bed1ed7562bc77465f037e269e6c",
+    "coast": "fbddac94447b5edc0a3f8747e88b0caa39ec126d5ca276141487017fa4b95d82",
+    "later": "bd92dd930a2511791077c8e907cc0b251f90bc4dfe7ad87dc2464b7816f2e5d0",
+    "rocks": "393bb77f08de7a7bcf61be3f0f43a724d53996769c146c60c6640b739003a1ce",
+    "rocks-straight": "393bb77f08de7a7bcf61be3f0f43a724d53996769c146c60c6640b739003a1ce",
+    "rocks-march": "1a7a30a318e7d38db304ad372a99655eddefa98a3b74232373936dff079f6df8"
+  },
+  "ok": true,
+  "shader_sha256": "607f538469101d2318fe4e0afe0c572f502f4fe892b9c678e267cc315af4ab03"
+}
