@@ -57,6 +57,8 @@ The two 160 × 96 sweeps cover 506,880 source rays inside the fixed crop. Pair s
 
 ## 代价与边界 · Cost and limits
 
+[四种场景的分项计时 · Four-scene cost comparison](WATER_BED_EDGE_COST.md)
+
 Intel Iris Xe · `composite1` GPU **0.728 ms → 1.156 ms** (median, +58.8%). Independent repeat **0.862 ms → 1.364 ms** (median, +58.2%).
 
 在 320 × 192 固定场景，两轮分别给每版计时 64 次，只测水体合成。两轮都慢了约 58%，仅代表这个水体合成步骤。若更看重性能，可选「可信水平水池」。接下来要分别测量相邻深度读取和重复平面检查的开销。Iris 离线转换与链接覆盖新旧各 60 个图形和 4 个计算程序，只有两条启用台阶折射的水体合成路径发生变化。四组 GLSL 编译链接共 1,596 次。

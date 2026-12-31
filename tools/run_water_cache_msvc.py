@@ -111,6 +111,9 @@ def run(library, suite):
     if suite == "bed-motion":
         import validate_gpu_water_bed_motion
         validate_gpu_water_bed_motion.main(timer=Timer)
+    elif suite == "bed-cost":
+        import benchmark_water_bed_edges
+        benchmark_water_bed_edges.main(timer=Timer)
     elif suite == "stepped":
         import validate_gpu_water_stepped
         validate_gpu_water_stepped.main(timer=Timer)
@@ -217,7 +220,7 @@ def main():
     parser.add_argument("suite",choices=("probe","rays","edges","matrix","iris","resolve","cost",
                                          "currents","stream","capture","rapids","chute","foam",
                                          "foam-strip","foam-cost","glow","glow-replay","level",
-                                         "filters","filter-cost","window-cost","subpixel","stencil","wall","inlay","pool","pool-crops","clip-edge","window","internal-edge","horizon","lake-horizon","lake-extent","reach","focal","clear-tiles","stepped","bed-motion"))
+                                         "filters","filter-cost","window-cost","subpixel","stencil","wall","inlay","pool","pool-crops","clip-edge","window","internal-edge","horizon","lake-horizon","lake-extent","reach","focal","clear-tiles","stepped","bed-motion","bed-cost"))
     parser.add_argument("options",nargs=argparse.REMAINDER)
     args = parser.parse_args()
     cl = shutil.which("cl.exe")
