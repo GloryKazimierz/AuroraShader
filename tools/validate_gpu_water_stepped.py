@@ -90,7 +90,7 @@ def compare(runner,pitch,waves,near):
                 counts=dict(counts),max_path_error_m=error,matched_first_pixels=True,existing_hits_exact=True)
 
 
-def barriers(runner):
+def barriers(runner,y=26):
     # Place unrelated corruptions on disjoint paths across the same stair.
     scene=bed.terrace_scene(pitch=42.)
     tex=prepare_tiles(runner,scene,dict(WATER_REFRACTION=4))
@@ -106,32 +106,33 @@ def barriers(runner):
         ('missing-normal','colortex1',(.5,.5,.5,0.)),
         ('invalid-wave','colortex7',(0.,0.,0.,.5)),
     ]
+    # These rays all head down-screen. At y=24 the first fine cell
+    # starts on row 23, whose tile already validates row 24 in its halo.
+    # Pin the original row 26 as well as the interior and boundary cases.
+    tile_y = (y-1)//8
     modified=copy.deepcopy(scene)
     forged=copy.deepcopy(tex)
     tests=[]
     for index,(label,key,fail) in enumerate(changes):
-        # Center of an 8x8 tile. Require a new, confidently lit hit to prove
-        # that both negative controls really invalidate an active path.
         x=28+16*index
-        ys=[y for y in range(16,72) if reference[y][x][3]>.95 and flat[y][x][3]<0
-            and bounds[y//8][x//8][3]==-2.]
-        require(ys,'No mixed test tile')
-        y=ys[len(ys)//2]
+        hit=reference[y][x]
+        require(hit[3]>0. and (y==26 or hit[3]>.95) and hit[1]<y and flat[y][x][3]<0
+                and bounds[tile_y][x//8][3]==-2.,'Missing active mixed path')
         modified['textures'][key][y][x]=fail
         rejected=[(1e20,-1e20,1e20,-1e20), (1.,1.,1.,-1.), (-4.,-4.,.9,-3.),
                   (-4.,-4.,float('nan'),-2.), (-3.,-3.,.9,-2.), (-4.,-3.,.9,-2.), (-4.,-4.,-1.,-2.)]
-        forged['colortex11'][y//8][x//8]=rejected[index]
+        forged['colortex11'][tile_y][x//8]=rejected[index]
         tests.append((label,x,y))
     after=prepare_tiles(runner,modified,dict(WATER_REFRACTION=4))
     bad=trace(runner,modified,4,after)
     wrong_tag=trace(runner,scene,4,forged)
     for label,x,y in tests:
-        tile=after['colortex11'][y//8][x//8]
+        tile=after['colortex11'][tile_y][x//8]
         require(tile[0]>tile[1] and bad[y][x][3]<0,'Corrupt tile accepted '+label)
         require(wrong_tag[y][x][3]<0,'Malformed or wrong-medium record accepted '+label)
     require(sum(a==b and a[3]>0 for row,col in zip(bad,reference) for a,b in zip(row,col))>1000,
             'Missing unaffected positives')
-    return dict(producer_rejections=tests,invalid_record_rejections=len(tests))
+    return dict(tile_y=tile_y,producer_rejections=tests,invalid_record_rejections=len(tests))
 
 def ledge(runner):
     sc=bed.terrace_scene(pitch=42.)
@@ -245,6 +246,7 @@ def main(timer=CaptureTimer):
         results={}
         results['rays']=[compare(runner,*args) for args in [(42.,0.,False),(62.,.08,False),(42.,0.,True)]]
         results['barriers']=barriers(runner)
+        results['adjacent_rows']=[barriers(runner,y) for y in (24,25)]
         results['lip']=ledge(runner)
         results['board']=thin_board(runner)
         results.update(graphics=runner.gl,shader_sha256=original)

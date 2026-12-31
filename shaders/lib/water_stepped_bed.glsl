@@ -54,6 +54,63 @@ ivec2 waterBedResume(vec2 speed, vec2 stride, float leave) {
     return n;
 }
 
+// The four colour taps define two possible validation centres per axis.
+// A kink in window depth opposite those taps can motivate a second fit.
+// No depth-only test here can turn a failed inspection into a hit.
+bool waterBedBreak(ivec2 pixel, ivec2 stepPixel, float z, float nextZ) {
+    float other = texelFetch(colortex6,pixel-stepPixel,0).r;
+    return abs((other-z)-(z-nextZ)) > 8.0/16777215.0;
+}
+
+// Distance beyond the outer colour tap for which the plane continues,
+// capped at two texels. Two samples of the next plane locate its joint
+// with the first one. If they cannot show a joint, use the half-texel
+// convention for a silhouette. These reads can only lower confidence.
+float waterBedReach(ivec2 outer, ivec2 axis, ivec2 size, float z, float slope, inout bool joined) {
+    float predicted = z;
+    for (int i=0; i<2; ++i) {
+        outer += axis;
+        if (any(lessThan(outer,ivec2(0))) || any(greaterThanEqual(outer,size))) {
+            joined = false;
+            return float(i)+.5;
+        }
+        predicted += slope;
+        float a = texelFetch(colortex6,outer,0).r;
+        float residual = predicted-a;
+        if (abs(residual) <= 12.0/16777215.0) continue;
+        ivec2 last = outer+axis;
+        if (a>0.0 && a<1.0 && all(greaterThanEqual(last,ivec2(0))) && all(lessThan(last,size))) {
+            float b = texelFetch(colortex6,last,0).r;
+            float rate = slope-(b-a);
+            if (b>0.0 && b<1.0 && abs(rate)>12.0/16777215.0) {
+                float t = 1.0-residual/rate;
+                if (t>=0.0 && t<=1.0) return float(i)+clamp(t,.01,.99);
+            }
+        }
+        joined = false;
+        return float(i)+.5;
+    }
+    return 2.0;
+}
+
+float waterBedSupport(ivec2 pixel, ivec2 axis, ivec2 size, float z, float nextZ, float f) {
+    bool joined = true;
+    float forward = waterBedReach(pixel+axis,axis,size,nextZ,nextZ-z,joined);
+    float back = waterBedReach(pixel,-axis,size,z,z-nextZ,joined);
+    // A three-wide witness needs one texel to either side of its centre.
+    float first = clamp(min(forward,back-1.0),0.0,1.0);
+    float second = clamp(min(forward-1.0,back),0.0,1.0);
+    float coverage = mix(first,second,f);
+    // At an occluding silhouette the two planes do not meet in the cell.
+    // The half-texel estimate advances in discrete jumps. Use a fixed
+    // response there to avoid amplifying those jumps as the centre moves.
+    if (!joined) return sqrt(coverage);
+    // Normalise by the nearer tap. A completely supported centre remains
+    // at full strength as its tile changes from planar to mixed. Swapping
+    // the two centres at f=.5 gives the same weight on either side.
+    return min(1.0, coverage/(1.0-f));
+}
+
 bool traceWaterSteppedBed(vec3 surface,vec3 geometricNormal,vec3 shadingNormal,
                           float incidentIOR,float transmittedIOR,out WaterRefractionHit hit) {
     hit = WaterRefractionHit(ivec2(0),vec3(0),vec3(0),vec3(0),0.0,0.0,0.0,vec3(0),0,8);
@@ -131,8 +188,35 @@ bool traceWaterSteppedBed(vec3 surface,vec3 geometricNormal,vec3 shadingNormal,
     vec3 rgb,receiverNormal;
     float gap;
     WaterRefractionFootprint fit = WaterRefractionFootprint(ivec2(-1),vec3(0),vec3(0),0.0,false,false);
-    if (waterRefractInspect(surface+dir*distance,surface,up,size,pixel,rgb,receiverNormal,gap,fit)!=0
-        || !fit.filterable) return false;
+    vec3 provisional = surface+dir*distance;
+    int reason = waterRefractInspect(provisional,surface,up,size,pixel,rgb,receiverNormal,gap,fit);
+    // Do not retry missing water, broken pairs, foreground or screen bounds.
+    if (reason!=0 && reason!=5) return false;
+    vec2 projected;
+    if (!waterRefractProject(provisional,size,projected)) return false;
+    vec2 delta = projected-(vec2(pixel)+.5);
+    ivec2 dx = ivec2(delta.x<0.0?-1:1,0), dy = ivec2(0,delta.y<0.0?-1:1);
+    float z = texelFetch(colortex6,pixel,0).r;
+    float zx = texelFetch(colortex6,pixel+dx,0).r, zy = texelFetch(colortex6,pixel+dy,0).r;
+    ivec2 move = ivec2(0);
+    if (reason==5 || !fit.filterable) {
+        // Retry only across an observed depth break opposite the actual
+        // filter taps. Shift by at most one centre per axis, never the ray.
+        if (waterBedBreak(pixel,dx,z,zx)) move += dx;
+        if (waterBedBreak(pixel,dy,z,zy)) move += dy;
+        if (all(equal(move,ivec2(0)))) return false;
+        ivec2 witness = pixel+move, verified;
+        vec2 ndc = 2.0*(vec2(witness)+.5)/vec2(size)-1.0;
+        vec4 centreView = gbufferProjectionInverse*vec4(ndc,0.,1.);
+        if (!(centreView.w>1e-6)) return false;
+        fit.valid = false;
+        if (waterRefractInspect(centreView.xyz/centreView.w,surface,up,size,verified,rgb,receiverNormal,gap,fit)!=0
+            || !fit.filterable || any(notEqual(verified,witness))) return false;
+        // Restoring the actual centre is safe only if all four taps stay
+        // in the new footprint, checked again after plane refinement.
+        fit.pixel = pixel;
+        fit.radiance = texelFetch(colortex5,pixel,0).rgb;
+    }
     vec3 normal = dot(fit.normal,surface+dir*distance)<0.0 ? fit.normal : -fit.normal;
     if (dot(normal,dir)>=-1e-5) return false;
     float corrected = (fit.offset-dot(fit.normal,surface))/dot(fit.normal,dir);
@@ -148,6 +232,17 @@ bool traceWaterSteppedBed(vec3 surface,vec3 geometricNormal,vec3 shadingNormal,
     float confidence = smoothstep(0.0,8.0,min(edgeDistance.x,edgeDistance.y))
         * (1.0-smoothstep(48.0,64.0,corrected)) * (1.0-smoothstep(48.0,64.0,float(cost)));
     confidence *= 1.0-smoothstep(18.0,24.0,float(fine));
+    vec2 offset = finalScreen-(vec2(pixel)+.5);
+    ivec2 sideX = ivec2(offset.x<0.0?-1:1,0), sideY = ivec2(0,offset.y<0.0?-1:1);
+    if (any(notEqual(sideX,dx)) || any(notEqual(sideY,dy))) {
+        // Only a shifted axis would lose one of its proven taps.
+        if ((move.x!=0 && sideX.x!=dx.x) || (move.y!=0 && sideY.y!=dy.y)) return false;
+        zx = texelFetch(colortex6,pixel+sideX,0).r;
+        zy = texelFetch(colortex6,pixel+sideY,0).r;
+    }
+    float supportX = waterBedSupport(pixel,sideX,size,z,zx,abs(offset.x));
+    float supportY = waterBedSupport(pixel,sideY,size,z,zy,abs(offset.y));
+    confidence *= min(supportX,supportY);
     if (confidence<=0.0) return false;
     hit.pixel=pixel; hit.position=point; hit.pathLength=corrected; hit.confidence=confidence;
     waterFilterRefraction(finalScreen,rgb,hit,true);

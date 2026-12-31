@@ -1,5 +1,7 @@
 # 水下石阶的折射 · A step beneath the water
 
+以下对照记录了 `97eb49b` 的首次实现。新版的移动镜头测试见[水底折射的稳定性](WATER_BED_MOTION.md)。These first-release measurements are from `97eb49b`. See [Refraction in motion](WATER_BED_MOTION.md) for the current edge treatment.
+
 ![Moonlit Inlet with stepped-bed refraction](images/water-stepped-rocks.png)
 
 [拖动分界线对比四组画面 · Interactive comparison](water-stepped-compare.html) · 在本地打开此 HTML，保留同目录下的 `images` 文件夹。Open the HTML locally with its sibling `images` folder.

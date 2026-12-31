@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' file:; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>水下台阶的折射 · AuroraShader</title>
+<style>
+:root{color-scheme:dark;--ink:#edf8fa;--sub:#afc5d4;--green:#88f0d5;--gold:#ffca93;--line:#304352;--deep:#0a1620}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 30% -20%,#123641,transparent 58%),#08121c;color:var(--ink);font:16px/1.55 "Segoe UI","Microsoft YaHei",sans-serif}
+main{width:min(980px,94%);margin:auto;padding:clamp(12px,3vh,36px) 0}
+.row,.controls,button,header small{display:flex;align-items:center;gap:10px}
+.row{justify-content:space-between}
+header small{color:var(--green);font-weight:700;letter-spacing:.18em;font-size:.8rem}
+svg{display:block;flex:none}
+h1{font-size:clamp(26px,4vw,42px);letter-spacing:-.02em;line-height:1.2;margin:16px 0 8px}
+p{margin:0;color:var(--sub)}
+button{border:1px solid var(--line);border-radius:9px;background:#142532;color:var(--ink);font:inherit;font-size:.94rem;font-weight:600;justify-content:center;min-height:42px;padding:6px 14px;cursor:pointer;touch-action:manipulation}
+button:hover:enabled{border-color:var(--green)}
+button:disabled,input:disabled{cursor:wait;opacity:.5}
+:focus-visible{outline:3px solid var(--gold);outline-offset:4px}
+#language{font-size:.88rem;background:transparent}
+#play{background:var(--green);color:#0b2e2e;border-color:transparent;min-width:108px}
+#play:hover:enabled{background:#b8f9e9}
+#zoom[aria-pressed=true]{color:var(--green);border-color:var(--green);background:#113d3c}
+#prev,#next{width:44px;padding:0}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin:22px 0 14px}
+figure{margin:0;min-width:0;color:var(--green)}
+figure:first-child{color:var(--gold)}
+figcaption{display:flex;align-items:baseline;justify-content:space-between;gap:3px 8px;flex-wrap:wrap;margin-bottom:8px;font-weight:650}
+code,output,.measure{font:500 .9rem/1.5 ui-monospace,Consolas,monospace;letter-spacing:.01em}
+figcaption code{font-size:.8rem;color:var(--sub)}
+canvas{display:block;width:100%;height:auto;background:#102130;outline:1px solid var(--line);image-rendering:pixelated}
+#status{padding:.6rem;color:var(--gold);text-align:center}
+.controls{flex-wrap:wrap;gap:8px}
+.readout{margin-left:auto;display:flex;gap:18px;align-items:baseline}
+#distance{font-size:1.35rem;color:var(--green);font-weight:700}
+#index{color:var(--sub)}
+.track{margin-top:6px}
+input{display:block;width:100%;height:38px;margin:0;cursor:ew-resize;accent-color:var(--green);touch-action:pan-y}
+.measure{display:flex;justify-content:space-between;color:var(--sub);font-size:.76rem}
+aside{margin-top:20px;padding:16px 18px;border-left:2px solid var(--green);background:#10212de0}
+aside p{margin-top:.25em;font-size:.95rem}
+footer{border-top:1px solid var(--line);margin-top:20px;padding-top:14px;font-size:.85rem;color:var(--sub)}
+a{color:var(--green);text-underline-offset:.3em;white-space:nowrap}
+@media(max-width:620px){
+  body{font-size:15px}
+  .pair{gap:8px;margin-top:16px}
+  figcaption{display:grid;line-height:1.2;font-size:.92rem}
+  figcaption code{font-size:.75rem}
+  .controls{gap:6px}
+  button{padding:5px 10px;min-height:44px;gap:6px;font-size:.88rem}
+  #play{min-width:84px}
+  #zoom{margin-left:auto}
+  .readout{width:100%;justify-content:space-between;margin-top:4px}
+  .track{margin-top:0}
+  aside{margin-top:16px;padding:12px}
+  footer.row{align-items:start;flex-direction:column}
+}
+@media(max-width:380px){
+  #play{min-width:72px}
+  #zoom{padding:5px 7px}
+  #zoom svg{display:none}
+  #prev,#next{width:41px}
+}
+section{padding:10px 0 4px}
+h2{font-size:clamp(20px,3vw,26px);margin-bottom:4px}
+section img{width:100%;height:auto;border:1px solid var(--line);display:block}
+@media(max-width:600px){section .pair{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<main>
+  <header class="row">
+    <small><svg aria-hidden="true" width="32" height="22" viewBox="0 0 32 22" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 8 10 2l10 6 11-6M1 14l9-6 10 6 11-6M1 20l9-6 10 6 11-6"/></svg>AURORASHADER</small>
+    <button id="language" lang="en">English</button>
+  </header>
+  <h1 data-en="Refraction over a submerged step">水下台阶的折射</h1>
+  <p data-en="Camera pitched down 42° · Still water · Fixed lighting · 33 views, 2 cm apart">俯角 42° · 静水 · 固定光照 · 33 帧，每帧 2 cm</p>
+  <div class="pair">
+    <figure>
+      <figcaption id="left"><span data-en="Before">旧版</span><code>97eb49b</code></figcaption>
+      <canvas id="before" width="160" height="96" role="img" aria-labelledby="left"></canvas>
+    </figure>
+    <figure>
+      <figcaption id="right"><span data-en="After">新版</span><code data-en="Same camera">同一机位</code></figcaption>
+      <canvas id="after" width="160" height="96" role="img" aria-labelledby="right"></canvas>
+    </figure>
+  </div>
+  <noscript>请启用 JavaScript 查看对照。 Enable JavaScript to compare the frames.</noscript>
+  <p id="status" role="status">载入图像…</p>
+  <div class="controls">
+    <button id="play" disabled>
+      <svg aria-hidden="true" width="14" height="16" viewBox="0 0 14 16" fill="currentColor"><path id="playIcon" d="M1 1 13 8 1 15Z"/></svg>
+      <span>播放</span>
+    </button>
+    <button id="prev" disabled aria-label="上一帧"><svg aria-hidden="true" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 2 5 8l6 6"/></svg></button>
+    <button id="next" disabled aria-label="下一帧"><svg aria-hidden="true" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="m5 2 6 6-6 6"/></svg></button>
+    <button id="zoom" disabled aria-pressed="false">
+      <svg aria-hidden="true" width="17" height="17" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="7" cy="7" r="5.5"/><path d="m11 11 6 6"/></svg>
+      <span data-en="Step detail ×2">局部放大 ×2</span>
+    </button>
+    <div class="readout"><output id="index" for="frame" aria-live="off"></output><output id="distance" for="frame" aria-live="off"></output></div>
+  </div>
+  <div class="track">
+    <input id="frame" type="range" min="0" max="32" step="1" value="0" disabled aria-label="镜头平移距离" aria-describedby="hint">
+    <div class="measure" aria-hidden="true"><span>0 cm</span><span>16</span><span>32</span><span>48</span><span>64 cm</span></div>
+  </div>
+  <aside>
+    <strong data-en="Follow the edge between the orange face and the blue bed.">观察橙色立面与蓝色水底的交界。</strong>
+    <p data-en="Light bends at the water surface, shifting the apparent edge. Pause to compare where the same step appears on each side. Advance one frame at a time to see whether the edge moves smoothly or jumps.">光线穿过水面时会弯折，台阶的轮廓也会随之偏移。暂停后，对比两侧同一段台阶的位置。逐帧前进，看看边缘是连续移动，还是突然跳到另一行。</p>
+    <p id="hint" data-en="Drag or use ← → to step through the sequence. Playback travels both ways at about 8 frames per second.">拖动滑杆或按 ← → 逐帧查看。慢放时以每秒约 8 帧往返播放。</p>
+  </aside>
+  <section aria-labelledby="night">
+    <h2 id="night" data-en="The same effect at Moonlit Inlet">月映湾里的水下石阶</h2>
+    <p data-en="Compare the submerged stones in the foreground. Both renders use the same camera, waves and light. Open either image at full size.">看画面下方浸在水里的石块。两边的机位、波面和光照完全相同。点图可看原尺寸。</p>
+    <div class="pair">
+      <figure>
+        <figcaption data-en="Before">旧版</figcaption>
+        <a href="images/water-stepped-rocks.png"><img width="512" height="288" alt="月映湾旧版 · Before" src="images/water-stepped-rocks.png"></a>
+      </figure>
+      <figure>
+        <figcaption data-en="After">新版</figcaption>
+        <a href="images/water-bed-motion-cove.png"><img width="512" height="288" alt="月映湾新版 · After" src="images/water-bed-motion-cove.png"></a>
+      </figure>
+    </div>
+  </section>
+  <footer class="row">
+    <span data-en="Synthetic GPU comparison · Minecraft performance was not measured.">合成场景 GPU 对照 · 未测量 Minecraft 实机帧率</span>
+    <a href="WATER_BED_MOTION.md" data-en="Method and results ↗">原理与测试记录 ↗</a>
+  </footer>
+</main>
+<script>
+'use strict'
+const $ = selector => document.querySelector(selector)
+const frame = $('#frame')
+const last = Number(frame.max)
+const sheet = new Image()
+const views = ['#before','#after'].map(id => $(id).getContext('2d'))
+const labels = [...document.querySelectorAll('[data-en]')]
+for (const node of labels) node.dataset.zh = node.textContent
+let en = false, zoom = false, ready = false, failed = false, direction = 1, timer = null
+
+function render() {
+  const i = Number(frame.value)
+  const position = i * 2 + ' cm'
+  const label = (en ? 'Frame ' : '帧 ') + i + ' / ' + last
+  $('#index').textContent = label
+  $('#distance').textContent = position
+  frame.setAttribute('aria-valuetext', label + ', ' + position)
+  if (!ready) return
+  // The atlas is already top-down. Each source rectangle is wholly inside one frame.
+  const [x,y,w,h] = zoom ? [40,40,80,48] : [0,0,160,96]
+  views.forEach((ctx, side) => {
+    ctx.imageSmoothingEnabled = false
+    ctx.clearRect(0,0,160,96)
+    ctx.drawImage(sheet, side * 160 + x, i * 96 + y, w,h, 0,0,160,96)
+  })
+}
+
+function playLabel() {
+  $('#play span').textContent = timer === null ? (en ? 'Play' : '播放') : (en ? 'Pause' : '暂停')
+  $('#playIcon').setAttribute('d', timer === null ? 'M1 1 13 8 1 15Z' : 'M1 1H5V15H1ZM9 1H13V15H9Z')
+}
+
+function translate() {
+  document.documentElement.lang = en ? 'en' : 'zh-CN'
+  for (const node of labels) node.textContent = en ? node.dataset.en : node.dataset.zh
+  document.title = $('h1').textContent + ' · AuroraShader'
+  $('#language').lang = en ? 'zh-CN' : 'en'
+  $('#language').textContent = en ? '中文' : 'English'
+  $('#prev').setAttribute('aria-label',en ? 'Previous frame' : '上一帧')
+  $('#next').setAttribute('aria-label',en ? 'Next frame' : '下一帧')
+  frame.setAttribute('aria-label',en ? 'Camera travel' : '镜头平移距离')
+  $('#status').textContent = failed
+    ? (en ? 'Check images/water-bed-motion.png. The atlas must be 320 × 3168.' : '请检查 images/water-bed-motion.png，图像尺寸应为 320 × 3168。')
+    : (en ? 'Loading images…' : '载入图像…')
+  playLabel()
+  render()
+}
+
+function pause() {
+  clearInterval(timer)
+  timer = null
+  playLabel()
+}
+
+function step(delta) {
+  pause()
+  direction = delta
+  frame.value = Math.min(last, Math.max(0, Number(frame.value) + delta))
+  render()
+}
+
+$('#play').onclick = () => {
+  if (timer !== null) return pause()
+  timer = setInterval(() => {
+    const i = Number(frame.value)
+    if (i === last) direction = -1
+    if (i === 0) direction = 1
+    frame.value = i + direction
+    render()
+  }, 125)
+  playLabel()
+}
+$('#prev').onclick = () => step(-1)
+$('#next').onclick = () => step(1)
+frame.onpointerdown = pause
+frame.oninput = () => { pause(); render() }
+$('#zoom').onclick = () => {
+  zoom = !zoom
+  $('#zoom').setAttribute('aria-pressed', String(zoom))
+  render()
+}
+$('#language').onclick = () => { en = !en; translate() }
+document.addEventListener('keydown', event => {
+  if (!ready || event.altKey || event.ctrlKey || event.metaKey) return
+  if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+    event.preventDefault()
+    step(event.key === 'ArrowLeft' ? -1 : 1)
+  }
+})
+document.addEventListener('visibilitychange', () => { if (document.hidden) pause() })
+
+sheet.onerror = () => { failed = true; translate() }
+sheet.onload = () => {
+  if (sheet.naturalWidth !== 320 || sheet.naturalHeight !== 96 * (last + 1) || !views.every(Boolean)) {
+    sheet.onerror()
+    return
+  }
+  ready = true
+  $('#status').hidden = true
+  for (const control of document.querySelectorAll('.controls button, #frame')) control.disabled = false
+  render()
+}
+translate()
+sheet.src = 'images/water-bed-motion.png'
+</script>
+</body>
+</html>

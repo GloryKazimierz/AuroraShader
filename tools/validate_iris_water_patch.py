@@ -642,7 +642,7 @@ def window_cases(tree, *, include_water=False):
 STEPPED_FRAGMENTS = {"inlet-composite", "inlet-composite1", "inlet-no-images-composite1"}
 
 
-def inlet_cases(tree, *, candidate, stepped=False):
+def inlet_cases(tree, *, candidate, stepped=False, bed_motion=False):
     # Keep the historical planar comparison usable after Inlet adopts
     # stepped refraction. The stepped comparison uses real presets on both sides.
     yield from window_cases(tree,include_water=True)
@@ -651,7 +651,8 @@ def inlet_cases(tree, *, candidate, stepped=False):
                     WATER_REFLECTION_STRENGTH="0.75", WATER_WAVE_STRENGTH="1.0",
                     WATER_CLARITY="0.5", WATER_AURORA_FILTER="1")
     if stepped:
-        if candidate:
+        # A motion comparison starts from the first stepped release.
+        if candidate or bed_motion:
             expected["WATER_REFRACTION"] = "4"
         require(profiles.get("WATER_INLET") == expected, "Incorrect stepped comparison preset")
     elif candidate:
@@ -778,8 +779,9 @@ def validate_tree(location,tree,runner,cp,compiler,binary,footprint=False,worker
     matrix = shore_cases if shore else footprint_cases if footprint else cases
     if shore == "clock":
         matrix = clock_cases
-    if current in ("inlet", "stepped"):
-        matrix = partial(inlet_cases, candidate=location.name == "candidate", stepped=current == "stepped")
+    if current in ("inlet", "stepped", "bed_motion"):
+        matrix = partial(inlet_cases, candidate=location.name == "candidate",
+                         stepped=current != "inlet", bed_motion=current == "bed_motion")
     elif current in WINDOW_CHECKS:
         matrix = partial(window_cases, include_water=current in HORIZON_CHECKS)
     elif current in ("filters", "pool", "clip"):
@@ -818,14 +820,14 @@ def validate_tree(location,tree,runner,cp,compiler,binary,footprint=False,worker
             native_pairs.append(" ".join(map(quote, (label,*outputs))))
         record = dict(case=label, entry=program, patch=kind,
                       output_sha256={out.suffix[1:]: sha256(out.read_bytes()).hexdigest() for out in outputs})
-        if current in ("inlet", "stepped") and not compute:
+        if current in ("inlet", "stepped", "bed_motion") and not compute:
             code = outputs[-1].read_text(encoding="utf8")
             if label == "inlet-composite1":
                 for symbol in ("waterFilteredRibbon","traceWaterRefractionPlanar","clearRow"):
                     require(symbol in code,"Missing inlet optical path: "+symbol)
-            if current == "stepped" and program in ("composite", "composite1"):
+            if current in ("stepped", "bed_motion") and program in ("composite", "composite1"):
                 symbol = "minimumBedDepth" if program == "composite" else "traceWaterSteppedBed"
-                expected = location.name == "candidate" and label in STEPPED_FRAGMENTS
+                expected = (current == "bed_motion" or location.name == "candidate") and label in STEPPED_FRAGMENTS
                 require((symbol in code) == expected, "Unexpected stepped path: "+label)
                 record["stepped_bed"] = symbol in code
         elif current in WINDOW_CHECKS and not compute:
@@ -1058,7 +1060,7 @@ def main(runner_type=Runner, compute_driver=None):
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--iris-jar",required=True,type=Path)
     parser.add_argument("--report",required=True,type=Path)
-    parser.add_argument("--reference",default="cab4f4b15637dbc6cbaab2c482c3098025f03e59")
+    parser.add_argument("--reference")
     parser.add_argument("--compiler",default=shutil.which("glslangValidator"))
     parser.add_argument("--cxx",default=shutil.which("g++"))
     parser.add_argument("--link-workers", type=int, choices=(1, 2, 3), default=1,
@@ -1070,6 +1072,8 @@ def main(runner_type=Runner, compute_driver=None):
                        help="Compare animated foam and ripple history routes with the pre-foam-mask revision")
     focus.add_argument("--water-inlet", dest="water_current", action="store_const", const="inlet",
                        help="Compare the original planar Inlet controls to the same settings applied by hand")
+    focus.add_argument("--water-bed-motion", dest="water_current", action="store_const", const="bed_motion",
+                       help="Check stepped-bed resolve changes against 97eb49b with identical mode 4 presets")
     focus.add_argument("--water-stepped", dest="water_current", action="store_const", const="stepped",
                        help="Compare stepped and planar Inlet presets and preserve refraction modes 0 through 3")
     focus.add_argument("--water-clear-tiles", dest="water_current", action="store_const", const="clear_tiles",
@@ -1114,6 +1118,9 @@ def main(runner_type=Runner, compute_driver=None):
                         help="Candidate pack root with shaders/ (defaults to this working tree)")
     parser.add_argument("--expected-digest", help="Require this normalized shader SHA-256 before running")
     args=parser.parse_args()
+    if args.reference is None:
+        args.reference = ("97eb49ba2d7e06a5d28f178165c101df80ff13b7" if args.water_current == "bed_motion"
+                          else "cab4f4b15637dbc6cbaab2c482c3098025f03e59")
     target=(ROOT/args.report).resolve()
     require(ROOT.resolve() in target.parents and not target.exists(),"Use a fresh project report")
     candidate = args.candidate.resolve(strict=True)
@@ -1127,7 +1134,8 @@ def main(runner_type=Runner, compute_driver=None):
     require(args.expected_digest in (None, before), "Candidate shader digest differs from requested revision")
     with tempfile.TemporaryDirectory(dir=ROOT.parent,prefix="aurora-iris-transform-") as tmp:
         work=Path(tmp)
-        cp,iris=prepare_java(work,args.iris_jar,water_window=args.water_current in WINDOW_CHECKS or args.water_current == "stepped")
+        vanilla_sky = args.water_current in WINDOW_CHECKS or args.water_current in ("stepped", "bed_motion")
+        cp,iris=prepare_java(work,args.iris_jar,water_window=vanilla_sky)
         baseline,tree=archived_tree(work,args.reference)
         runner=runner_type(work,args.cxx)
         binary=compute_driver
@@ -1162,6 +1170,12 @@ def main(runner_type=Runner, compute_driver=None):
     if args.water_current == "inlet":
         info["changed_inlet_fragments"] = compare_filters(info["reference"], info["candidate"], set(), count=56)
         info["scope"] += " Includes 16 planar Inlet cases compared to the same settings applied by hand."
+    elif args.water_current == "bed_motion":
+        info["changed_bed_motion_fragments"] = compare_filters(
+            info["reference"], info["candidate"], {"inlet-composite1", "inlet-no-images-composite1"}, count=64)
+        info["scope"] += (" Both trees use stepped Inlet. Only its two active resolves may change."
+                          " The shared tile pass, modes 0 through 3 and blend bypass must match."
+                          " SKY_BASIC uses patchVanilla on both layouts.")
     elif args.water_current == "stepped":
         info["changed_stepped_fragments"] = compare_filters(
             info["reference"], info["candidate"], STEPPED_FRAGMENTS, count=64)

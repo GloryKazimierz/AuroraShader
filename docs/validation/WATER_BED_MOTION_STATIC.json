@@ -1,0 +1,221 @@
+{
+  "barriers": {
+    "tile_y": 3,
+    "producer_rejections": [
+      [
+        "layer",
+        28,
+        26
+      ],
+      [
+        "mismatched-depth",
+        44,
+        26
+      ],
+      [
+        "alpha",
+        60,
+        26
+      ],
+      [
+        "foreground",
+        76,
+        26
+      ],
+      [
+        "unpaired-sun",
+        92,
+        26
+      ],
+      [
+        "missing-normal",
+        108,
+        26
+      ],
+      [
+        "invalid-wave",
+        124,
+        26
+      ]
+    ],
+    "invalid_record_rejections": 7
+  },
+  "adjacent_rows": [
+    {
+      "tile_y": 2,
+      "producer_rejections": [
+        [
+          "layer",
+          28,
+          24
+        ],
+        [
+          "mismatched-depth",
+          44,
+          24
+        ],
+        [
+          "alpha",
+          60,
+          24
+        ],
+        [
+          "foreground",
+          76,
+          24
+        ],
+        [
+          "unpaired-sun",
+          92,
+          24
+        ],
+        [
+          "missing-normal",
+          108,
+          24
+        ],
+        [
+          "invalid-wave",
+          124,
+          24
+        ]
+      ],
+      "invalid_record_rejections": 7
+    },
+    {
+      "tile_y": 3,
+      "producer_rejections": [
+        [
+          "layer",
+          28,
+          25
+        ],
+        [
+          "mismatched-depth",
+          44,
+          25
+        ],
+        [
+          "alpha",
+          60,
+          25
+        ],
+        [
+          "foreground",
+          76,
+          25
+        ],
+        [
+          "unpaired-sun",
+          92,
+          25
+        ],
+        [
+          "missing-normal",
+          108,
+          25
+        ],
+        [
+          "invalid-wave",
+          124,
+          25
+        ]
+      ],
+      "invalid_record_rejections": 7
+    }
+  ],
+  "rays": [
+    {
+      "pitch": 42.0,
+      "wave_slope": 0.0,
+      "near_shelf": false,
+      "rays": 15360,
+      "counts": {
+        "planar": 6518,
+        "stepped": 10527,
+        "deep": 1965,
+        "crossed_faces": 1560,
+        "wall": 1419,
+        "shelf": 7143
+      },
+      "max_path_error_m": 0.00013261391315322335,
+      "matched_first_pixels": true,
+      "existing_hits_exact": true
+    },
+    {
+      "pitch": 62.0,
+      "wave_slope": 0.08,
+      "near_shelf": false,
+      "rays": 15360,
+      "counts": {
+        "planar": 8310,
+        "stepped": 11191,
+        "deep": 7941,
+        "crossed_faces": 1519,
+        "wall": 1352,
+        "shelf": 1898
+      },
+      "max_path_error_m": 9.712920657634072e-05,
+      "matched_first_pixels": true,
+      "existing_hits_exact": true
+    },
+    {
+      "pitch": 42.0,
+      "wave_slope": 0.0,
+      "near_shelf": true,
+      "rays": 15360,
+      "counts": {
+        "planar": 8574,
+        "stepped": 10454,
+        "shelf": 3993,
+        "crossed_faces": 526,
+        "hidden": 734,
+        "deep": 6461
+      },
+      "max_path_error_m": 0.000182871876198476,
+      "matched_first_pixels": true,
+      "existing_hits_exact": true
+    }
+  ],
+  "lip": {
+    "width": 160,
+    "invalid_hits": 0
+  },
+  "board": {
+    "source": [
+      80,
+      68
+    ],
+    "strip_centre": 0.9942497777662169,
+    "strip_edge": 0.9943437039506301,
+    "blocked": [
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0
+    ],
+    "clear": [
+      80.0,
+      63.0,
+      1.3082845211029053,
+      1.0
+    ]
+  },
+  "shader_sha256": "f420017840cf90fce87907deaf8586b658ead99e8a3096829d1c13a7a521282a",
+  "graphics": {
+    "vendor": "Intel",
+    "renderer": "Intel(R) Iris(R) Xe Graphics",
+    "version": "3.3.0 - Build 31.0.101.3962",
+    "glsl_version": "3.30 - Build 31.0.101.3962",
+    "major": 3,
+    "minor": 3,
+    "profile_mask": 2,
+    "profile": "compatibility",
+    "max_texture_size": 16384,
+    "max_texture_units": 32,
+    "max_draw_buffers": 8,
+    "max_color_attachments": 8
+  },
+  "ok": true,
+  "scope": "Fixed-pose stepped bed geometry, paired depth, coverage and thin obstacle regressions."
+}

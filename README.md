@@ -4,7 +4,9 @@ AuroraShader pairs azure days, coral sunsets and indigo nights with world-anchor
 
 **Water / Moonlit Inlet** brings out warm cabin lights against dark northern water. It uses stronger waves, a longer reflection search, filtered aurora reflections and [refraction over submerged steps](docs/WATER_STEPPED.md). Follow a stone edge as a ripple passes over it. The light bends toward the first visible face, including the vertical side of a step. The image below uses the shader on a synthetic scene. Balanced remains the default.
 
-[![Moonlit Inlet at the rocky shore, rendered on the GPU](docs/images/water-stepped-rocks.png)](docs/WATER_STEPPED.md)
+[![Moonlit Inlet at the rocky shore, rendered on the GPU](docs/images/water-bed-motion-cove.png)](docs/WATER_BED_MOTION.md)
+
+[镜头移动时的折射 · Refraction in motion](docs/WATER_BED_MOTION.md) · [33 帧对照 · Frame viewer](docs/water-bed-motion.html). Open the viewer locally to step through a 64 cm camera move. Watch how the upper and lower edges of a submerged step change as the camera approaches.
 
 Switching back to Aurora Coast keeps four artistic choices from Moonlit Inlet. To reproduce the original Coast from factory settings, use reflection strength **0.35**, wave strength **0.6**, clarity **1.0** and aurora reflection filtering **off**.
 
