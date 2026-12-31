@@ -162,7 +162,12 @@ bool traceWaterScene(vec3 originView, vec3 directionView, out ivec2 hitPixel,
     float minimumPixelSpan = max(0.0001, 4.76837158203125e-7 * float(max(size.x, size.y)));
 #ifdef AURORA_WATER_OPTICS_ACTIVE
 #if WATER_TRACE_TILES == 1
+#ifdef AURORA_WATER_TIR_REACH
+    int clearRow;
+    if (waterTraceEmptyPrefix(p0,delta,q0,q1,k0,k1,size,stepLimit,minimumPixelSpan,clearRow)) {
+#else
     if (waterTraceEmptyPrefix(p0,delta,q0,q1,k0,k1,size,stepLimit,minimumPixelSpan)) {
+#endif
         outcome = WATER_TRACE_UNRESOLVED;
         return false;
     }
@@ -193,6 +198,29 @@ bool traceWaterScene(vec3 originView, vec3 directionView, out ivec2 hitPixel,
     for (int iteration = 0; iteration < 256; ++iteration) {
 #endif
 #ifdef AURORA_WATER_OPTICS_ACTIVE
+#ifdef AURORA_WATER_TIR_REACH
+#if WATER_TRACE_TILES == 1
+        // The first real pixel fixes the budget origin. Resume inside
+        // the same grid, beyond complete empty tiles and away from ties.
+        if (clearRow > 0 && -delta.y > abs(delta.x) && stepsTaken > 0) {
+            float edge = (float(clearRow) - p0.y) / delta.y;
+            float across = p0.x + edge * delta.x;
+            int skipped = firstCell.y - clearRow + 1;
+            float guard = max(0.02, 8.0 * minimumPixelSpan);
+            if (cell.y >= clearRow + 7 && skipped < stepLimit &&
+                edge > enterFraction && edge < 1.0 && across >= 0.0 &&
+                across < float(size.x) && abs(fract(across) - 0.5) < 0.5 - guard) {
+                cell = ivec2(int(floor(across)), clearRow - 1);
+                enterFraction = edge;
+                stepsTaken = skipped;
+                haveSegmentEnd = false;
+                clearRow = 0;
+                continue;
+            }
+            clearRow = 0;
+        }
+#endif
+#endif
         ivec2 travelCells = abs(cell - firstCell);
         int reach = 1 + max(travelCells.x, travelCells.y);
         if (reach > stepLimit || enterFraction >= 1.0) break;

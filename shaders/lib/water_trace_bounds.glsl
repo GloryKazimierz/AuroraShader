@@ -4,8 +4,15 @@
 // Each texel bounds the nearest positive view depth across an 8x8 opaque tile.
 // A negative record disables early exit for that tile.
 uniform sampler2D colortex10;
+#ifdef AURORA_WATER_TIR_REACH
+bool waterTraceEmptyPrefix(vec2 start, vec2 delta, vec3 q0, vec3 q1, float k0, float k1,
+                           ivec2 size, int fineBudget, float minimumPixelSpan, out int clearRow) {
+    clearRow = 0;
+    bool extended = fineBudget > int(WATER_REFLECTION_STEPS);
+#else
 bool waterTraceEmptyPrefix(vec2 start, vec2 delta, vec3 q0, vec3 q1, float k0, float k1,
                            ivec2 size, int fineBudget, float minimumPixelSpan) {
+#endif
     ivec2 tiles = textureSize(colortex10, 0);
     if (any(lessThan(tiles, max(size / 8, ivec2(1))))
         || any(greaterThan(tiles, (size + 7) / 8))) return false;
@@ -44,7 +51,19 @@ bool waterTraceEmptyPrefix(vec2 start, vec2 delta, vec3 q0, vec3 q1, float k0, f
         if (abs(crossings.x-crossings.y)*span < 0.02) return false;
         int axis=crossings.x<crossings.y ? 0 : 1;
         cell[axis]+=stepDir[axis];
+#ifdef AURORA_WATER_TIR_REACH
+        if (extended) {
+            // Rebuild every grid crossing from the integer edge, matching
+            // the pixel walk. Only a complete tile can advance clearRow.
+            if (axis == 1 && stepDir.y < 0) clearRow = (cell.y + 1) * 8;
+            float edge = 8.0 * float(cell[axis] + (stepDir[axis] > 0 ? 1 : 0));
+            crossings[axis] = (edge - start[axis]) / delta[axis];
+        } else {
+            crossings[axis] += stride[axis];
+        }
+#else
         crossings[axis]+=stride[axis];
+#endif
         nearZ=farZ;
         enter=leave;
     }

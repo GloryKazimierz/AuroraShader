@@ -1,0 +1,510 @@
+{
+  "ok": true,
+  "scope": "Equivalence and GPU cost of reusing the empty portion of a reflected ray.\n\nRender the 64-column synthetic pool at the stated heights. Real deferred1\nbounds, water fragment capture, shadow geometry and composite1. No game or\nframe-rate measurement. Coordinates start at the lower left.\n",
+  "shader_sha256": "848d9bf25a329534223226c22c4027536473419ac24d6ac8a01654833be2c7e5",
+  "baseline_sha256": "7778cbd15e9df92e6c30641573f48527d3d6264d5ddf1f651ed74ca9f4b07ebe",
+  "graphics": {
+    "vendor": "Intel",
+    "renderer": "Intel(R) Iris(R) Xe Graphics",
+    "version": "3.3.0 - Build 31.0.101.3962",
+    "glsl_version": "3.30 - Build 31.0.101.3962",
+    "major": 3,
+    "minor": 3,
+    "profile_mask": 2,
+    "profile": "compatibility",
+    "max_texture_size": 16384,
+    "max_texture_units": 32,
+    "max_draw_buffers": 8,
+    "max_color_attachments": 8
+  },
+  "base": {
+    "WATER_OPTICS": 1,
+    "FOG_ENABLED": 0,
+    "WATER_REFLECTION_STRENGTH": 1.0,
+    "WATER_SCREEN_REFLECTIONS": 1,
+    "SKY_STYLE": 0,
+    "WATER_UNDERWATER": 1,
+    "WATER_REFLECTION_STEPS": 64,
+    "WATER_TRACE_TILES": 0,
+    "WATER_FOAM": 0,
+    "WATER_REFRACTION": 0,
+    "WATER_CELESTIAL_GLINT": 0,
+    "WATER_BODY": 0,
+    "WATER_CLARITY": 1.0,
+    "WATER_NEARCLIP": 0,
+    "WATER_WAVES": 0,
+    "WATER_FLOW": 0,
+    "WATER_INTERACTIONS": 0,
+    "WATER_FFT": 0,
+    "IRIS_FEATURE_PER_BUFFER_BLENDING": true,
+    "WATER_LAKE_GUARD": 1,
+    "WATER_CAUSTICS": 0,
+    "SHADOWS_ENABLED": true,
+    "WATER_SURFACE_DETAIL": 1,
+    "WATER_WAVE_STRENGTH": 0.6,
+    "WATER_WAVE_SPEED": 1
+  },
+  "width": 64,
+  "cases": [
+    {
+      "height": 256,
+      "steps": 64,
+      "storage": "RGBA32F",
+      "matched_pixels": 16384,
+      "raw_sha256": "3e6ecb6576722c8ad64bc95a74bee2626ddeb184ee495c5f678f5958efd75b45"
+    },
+    {
+      "height": 256,
+      "steps": 128,
+      "storage": "RGBA32F",
+      "matched_pixels": 16384,
+      "raw_sha256": "5ff1d463926b55f7c6a72f5099f4c0b8dddfad02580d2a2dd8f35103d27cc90e"
+    },
+    {
+      "height": 720,
+      "steps": 64,
+      "storage": "RGBA32F",
+      "matched_pixels": 46080,
+      "raw_sha256": "2ae14b29d62399cdd6b098e1c131774dacbae952d6ca66dfcf67a49c9b9df582"
+    },
+    {
+      "height": 720,
+      "steps": 128,
+      "storage": "RGBA32F",
+      "matched_pixels": 46080,
+      "raw_sha256": "fd35df95629b4906b5b5b1fc5dcd0d670b2809ee74d09d2d6f6f228bf1c6087d"
+    },
+    {
+      "height": 1080,
+      "steps": 64,
+      "storage": "RGBA32F",
+      "matched_pixels": 69120,
+      "raw_sha256": "27b83a7afb1d37674646ca0587489099f57d6185c5530cc421ce80705ffd8b6c",
+      "untiled_identical": true
+    },
+    {
+      "height": 1080,
+      "steps": 64,
+      "storage": "RGBA16F",
+      "matched_pixels": 69120,
+      "raw_sha256": "6188d225c7d101000914da177478ed93caae705e72db12c269d6c7c91f87dd61",
+      "summary": {
+        "baseline": {
+          "median_us": 1784.328,
+          "p10_us": 1669.668,
+          "p90_us": 3321.188
+        },
+        "candidate": {
+          "median_us": 1960.478,
+          "p10_us": 1541.488,
+          "p90_us": 3618.316
+        }
+      },
+      "runs": [
+        {
+          "order": [
+            "baseline",
+            "candidate",
+            "candidate",
+            "baseline"
+          ],
+          "gpu_ns": [
+            2729896,
+            2935608,
+            2508168,
+            3290196,
+            2706912,
+            2496780,
+            2981680,
+            2734628,
+            2639260,
+            3013452,
+            2501200,
+            3321188,
+            2772640,
+            2914080,
+            2487524,
+            2695108,
+            2675816,
+            4445636,
+            2512640,
+            3963232,
+            2563964,
+            2319044,
+            2293408,
+            2917980,
+            2549924,
+            3086564,
+            2369692,
+            2536664,
+            2493868,
+            2840552,
+            2203500,
+            2374216,
+            2337764,
+            2159976,
+            2126852,
+            1765296,
+            1669668,
+            2104024,
+            1583816,
+            1722240,
+            1685788,
+            1766700,
+            1755468,
+            1947400,
+            1790360,
+            1946984,
+            1562340,
+            1726036,
+            1668472,
+            2207036,
+            1577628,
+            1714544,
+            1686308,
+            1973972,
+            1571596,
+            1678872,
+            2220296,
+            1600768,
+            1524380,
+            1718080,
+            2127944,
+            1589848,
+            1520168,
+            1698528
+          ]
+        },
+        {
+          "order": [
+            "candidate",
+            "baseline",
+            "baseline",
+            "candidate"
+          ],
+          "gpu_ns": [
+            1810796,
+            1750320,
+            1660932,
+            3025256,
+            1566188,
+            1688284,
+            1692340,
+            1571284,
+            1541488,
+            1725100,
+            1652352,
+            4914572,
+            1630928,
+            1690884,
+            3797300,
+            1660776,
+            1529424,
+            3711188,
+            1995812,
+            1806636,
+            3757156,
+            1765868,
+            1677104,
+            1558440,
+            4620616,
+            1778296,
+            1669668,
+            3513276,
+            1606020,
+            1703520,
+            1658592,
+            3402048,
+            1819272,
+            1821820,
+            1666964,
+            3970616,
+            1821768,
+            1967056,
+            4214756,
+            1609036,
+            1526772,
+            1728012,
+            4133168,
+            1609712,
+            1530100,
+            4062136,
+            1750892,
+            1559220,
+            1539200,
+            4021264,
+            1767272,
+            1573624,
+            3772028,
+            1980940,
+            1924884,
+            1778244,
+            3618316,
+            1720992,
+            1672840,
+            1571856,
+            3963440,
+            1744236,
+            1661556,
+            3354780
+          ]
+        }
+      ],
+      "timed_readbacks_match": true
+    },
+    {
+      "height": 1080,
+      "steps": 128,
+      "storage": "RGBA32F",
+      "matched_pixels": 69120,
+      "raw_sha256": "5bb653f84fd8b6b27837854574fd84150a9d9c1b4f45718e9388fe3cf06540e2",
+      "untiled_identical": true
+    },
+    {
+      "height": 1080,
+      "steps": 128,
+      "storage": "RGBA16F",
+      "matched_pixels": 69120,
+      "raw_sha256": "e6b91f095baf3863e3a2f5dd314ebffea68eaf9152d897b70b9d78b7de2208e1",
+      "summary": {
+        "baseline": {
+          "median_us": 1821.248,
+          "p10_us": 1797.172,
+          "p90_us": 2434.692
+        },
+        "candidate": {
+          "median_us": 1604.07,
+          "p10_us": 1568.008,
+          "p90_us": 2131.532
+        }
+      },
+      "runs": [
+        {
+          "order": [
+            "baseline",
+            "candidate",
+            "candidate",
+            "baseline"
+          ],
+          "gpu_ns": [
+            2453828,
+            2117544,
+            2132520,
+            2434692,
+            2420028,
+            2129556,
+            2131532,
+            2439684,
+            2416284,
+            2048228,
+            1818544,
+            2097888,
+            2057120,
+            1836328,
+            1816412,
+            2112344,
+            2073448,
+            1819792,
+            1822236,
+            2047240,
+            1840956,
+            1627704,
+            1606436,
+            1801436,
+            1794208,
+            1624272,
+            1568684,
+            1807104,
+            1836172,
+            1602276,
+            1585532,
+            1806376,
+            1802424,
+            1609088,
+            1599832,
+            1851148,
+            1799876,
+            1596088,
+            1586364,
+            1816412,
+            1808040,
+            1582048,
+            1572220,
+            1810588,
+            1791140,
+            1606748,
+            1568008,
+            1820676,
+            1805752,
+            1608776,
+            1570348,
+            1805388,
+            1785420,
+            1584232,
+            1587092,
+            1813656,
+            1825928,
+            1608464,
+            1597388,
+            1817868,
+            1788644,
+            1607164,
+            1577420,
+            1834716
+          ]
+        },
+        {
+          "order": [
+            "candidate",
+            "baseline",
+            "baseline",
+            "candidate"
+          ],
+          "gpu_ns": [
+            2547168,
+            2930356,
+            2884492,
+            2565940,
+            2539992,
+            2952976,
+            2945020,
+            2253680,
+            2099240,
+            2442960,
+            2418312,
+            2132000,
+            2118220,
+            2384824,
+            2405260,
+            2152748,
+            1646996,
+            1798940,
+            1794988,
+            1592604,
+            1564576,
+            1810432,
+            1806896,
+            1605864,
+            1567696,
+            1825096,
+            1837784,
+            1586416,
+            1559688,
+            1836016,
+            1821820,
+            1595724,
+            1555736,
+            1806012,
+            1786876,
+            1624376,
+            1580436,
+            1805284,
+            1804348,
+            1583608,
+            1577992,
+            1822860,
+            1855672,
+            1606644,
+            1586364,
+            1815320,
+            1815840,
+            1599728,
+            1562704,
+            1819740,
+            1801800,
+            1612156,
+            1574560,
+            1801072,
+            1797172,
+            1586624,
+            1578512,
+            1841632,
+            1799616,
+            1594892,
+            1554488,
+            1834716,
+            1847352,
+            1607060
+          ]
+        }
+      ],
+      "timed_readbacks_match": true
+    }
+  ],
+  "remote_blockers": [
+    {
+      "pixel": [
+        32,
+        155
+      ],
+      "changes": {
+        "colortex5": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "colortex6": [
+          1.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "depthtex1": [
+          0.5,
+          0.0,
+          0.0,
+          1.0
+        ]
+      },
+      "output": [
+        0.03999999910593033,
+        0.12999999523162842,
+        0.17000000178813934,
+        0.625
+      ]
+    },
+    {
+      "pixel": [
+        32,
+        360
+      ],
+      "changes": {
+        "colortex8": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "output": [
+        0.03999999910593033,
+        0.12999999523162842,
+        0.17000000178813934,
+        0.625
+      ]
+    },
+    {
+      "pixel": [
+        32,
+        360
+      ],
+      "changes": {
+        "depthtex0": [
+          0.5,
+          0.0,
+          0.0,
+          1.0
+        ]
+      },
+      "output": [
+        0.03999999910593033,
+        0.12999999523162842,
+        0.17000000178813934,
+        0.625
+      ]
+    }
+  ],
+  "invalid_bounds_identical": true,
+  "queries_per_timed_case_per_version": 64
+}
