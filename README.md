@@ -2,9 +2,9 @@
 
 AuroraShader pairs azure days, coral sunsets and indigo nights with world-anchored water motion. Select **Shader Pack Settings → Water / Aurora Coast** for the signature look. Two wave scales break up reflections of visible banks, the camera biome sets the water color, and moving foam glows blue-green on open water at night. On clear nights, the same teal and violet ribbons visible in the northern sky break into reflections across the waves. Enable **Filter Aurora Reflections** in the water lighting settings to soften thin bands on steeply changing wave slopes. Vertical waterfalls carry thin, locally lit strands downward while the bank stays visible through the sheet. Where the waterfall meets a pool, short ripples bend as they travel out into the pool, warping bank reflections and breaking up the sun or moon glint.
 
-**Water / Moonlit Inlet** brings out warm cabin lights against dark northern water. It uses stronger waves, a longer reflection search, filtered aurora reflections and refraction over verified flat beds. [See the same cove under both presets](docs/WATER_INLET.md). The image below uses the shader on a synthetic scene. Balanced remains the default.
+**Water / Moonlit Inlet** brings out warm cabin lights against dark northern water. It uses stronger waves, a longer reflection search, filtered aurora reflections and [refraction over submerged steps](docs/WATER_STEPPED.md). Follow a stone edge as a ripple passes over it. The light bends toward the first visible face, including the vertical side of a step. The image below uses the shader on a synthetic scene. Balanced remains the default.
 
-[![Moonlit Inlet at the rocky shore, rendered on the GPU](docs/images/water-inlet.png)](docs/WATER_INLET.md)
+[![Moonlit Inlet at the rocky shore, rendered on the GPU](docs/images/water-stepped-rocks.png)](docs/WATER_STEPPED.md)
 
 Switching back to Aurora Coast keeps four artistic choices from Moonlit Inlet. To reproduce the original Coast from factory settings, use reflection strength **0.35**, wave strength **0.6**, clarity **1.0** and aurora reflection filtering **off**.
 
@@ -104,7 +104,7 @@ waterfall and translucent edges at different depths, times and weather condition
 | Bloom | Four-pass half-resolution bright-pixel extraction, separable blur and recombination |
 | Aurora | Bounded procedural teal/violet sky ribbons at night, with weather/vision fallbacks |
 | Surface motion | World-anchored filtered waves, slope-driven flow and waterfall normals. Rain and recent player/vehicle contacts disturb the water. Optional compute simulates two spectral bands. Horizontal compression seeds crest foam, and unresolved slope energy widens distant glints. [Spectral foam details](docs/WATER_SPECTRAL_FOAM.zh-CN.md) |
-| Optical transport | Per-metre absorption and scattering, optional camera-biome blending, verified planar refraction and visible underwater exit surfaces with Snell transmission or total internal reflection |
+| Optical transport | Per-metre absorption and scattering, optional camera-biome blending, planar and stepped-bed refraction and visible underwater exit surfaces with Snell transmission or total internal reflection |
 | Reflections and lighting | Sky fallback, bounded screen-space ray traversal, roughness-aware sun/moon glints and optional shadow-space focusing on directly lit beds |
 | Foam and temporal stability | Shore and wave evidence, optional foam history, blue-green night surf and optional water-only history rejection before bloom |
 | Foliage | Eleven vanilla leaf types, short grass and joined tall grass; shared terrain/shadow wind with fixed grass roots |
@@ -129,8 +129,10 @@ In Shader Pack Settings, choose **Water / Coastal (Medium)** for moving water, r
 | Water / Coastal (Medium) | Absorption, scattering, currents, rain and wake normals, local foam and glints |
 | Water / Reflections (High) | Coastal plus screen-space scene reflections and underwater Snell windows at observed exit surfaces |
 | Water / Caustics (Ultra) | High plus shadow-space caustics, persistent foam, planar refraction and spectral waves on supported hardware |
+| Water / Aurora Coast | Spectral ripples, biome color, luminous night foam and reflected aurora |
+| Water / Moonlit Inlet | Aurora Coast with larger waves, brighter reflected lights, filtered aurora and stepped-bed refraction |
 
-Profiles leave water color, clarity, wave strength and grading available for art direction. Refraction can be selected separately under Water → Reflection and Refraction. Presets set the main optical features. The temporal filter and night surf remain independent choices. Optical profiles select the HDR beauty view. The default shader settings match Balanced.
+The quality presets preserve manual color, clarity and wave strength. Moonlit Inlet sets clarity, wave strength, reflection strength and aurora filtering. Its four artistic choices persist when switching away. Refraction can be selected separately under Water → Reflection and Refraction. Presets set the main optical features. The temporal filter is optional. Both artistic presets enable night surf. Optical profiles select the HDR beauty view. The default shader settings match Balanced.
 
 The filters use 1/9/25 logical shadow comparisons respectively. The existing
 2048 shadow map and 64-block shadow distance remain fixed. Bloom-off retains four
@@ -153,7 +155,7 @@ flowchart LR
     G["Opaque geometry"] --> D["Deferred lighting and opaque snapshot"]
     S --> D
     D --> T
-    T --> P["Optional flat-bed verification"]
+    T --> P["Optional bed and sky checks"]
     P --> O["Water optics, glints and foam"]
     O --> B["Bloom extraction and blur"]
     O --> K["Optional temporal filtering of water"]
@@ -176,7 +178,7 @@ Original baked face shading and lightmap influence remain in the source.
 | `colortex6` | Full-resolution R32F: matching `depthtex1` value; invalid samples use 1 |
 | `colortex7`, `colortex8` | Full-resolution water surface normal and raw depth, layer ownership, lighting and observed exit marker |
 | `colortex9` | R16F direct-light share through the water optics pass. With moving impact ripples and temporal filtering, the alternate side then flags the landing band for the temporal pass. |
-| `colortex10`, `colortex11` | Optional conservative reflection depths and flat-bed refraction bounds, each at one eighth width and height |
+| `colortex10`, `colortex11` | Optional conservative reflection depths and water/bed intervals or underwater sky bounds, each at one eighth width and height |
 | `colortex12` | Optional full-resolution temporal RGB and signed raw depth, RGBA32F |
 | `colortex13`, `colortex14` | Optional persistent foam and reprojection metadata |
 | `colortex15` | Optional 16 × 2 contact history |
@@ -206,7 +208,7 @@ inspected at Iris commit `99d855970316329f2e0e42ac2b79ef763cb77cc3`
 (Iris 1.10.5 / Minecraft 1.21.11 source). Local vanilla 1.21.11 assets were read
 to check leaf IDs and grass model roots. The earlier Iris 1.10.5 check transformed 28 graphics program pairs and four compute programs for tests on Intel Iris Xe. Two frames of the spectral fields matched the untransformed compute output component by component. In-world appearance, FPS and translucent draw order still need observation in the game. [Iris transformation and driver results](docs/validation/WATER_IRIS_PATCH.json) · [Eight selectable presets on Intel Iris Xe](docs/validation/WATER_AURORA_PROFILES_GPU.json) · [Menu selection in Iris](docs/validation/WATER_IRIS_PROFILE_MENU.json)
 
-The [Moonlit Inlet checks](docs/WATER_INLET.md) cover [81 menu transitions](docs/validation/WATER_INLET_MENU.json), [Iris program comparisons](docs/validation/WATER_INLET_IRIS.json), [active texture samplers](docs/validation/WATER_INLET_SAMPLERS.json) and [nine cove renders](docs/validation/WATER_INLET.json).
+The [stepped-bed checks](docs/WATER_STEPPED.md) compare first hits with independent solid geometry, test thin occluders and include paired driver timings. The original [Moonlit Inlet checks](docs/WATER_INLET.md) cover [81 menu transitions](docs/validation/WATER_INLET_MENU.json), [Iris program comparisons](docs/validation/WATER_INLET_IRIS.json), [active texture samplers](docs/validation/WATER_INLET_SAMPLERS.json) and [nine cove renders](docs/validation/WATER_INLET.json).
 
 ## Validation and limits
 

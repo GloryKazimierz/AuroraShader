@@ -79,7 +79,21 @@ class WaterProfileMenu {
         check(Collections.frequency(pages.getOrDefault("WATER_MOTION", List.of()), ripples) == 1,
               "Ripple option is unreachable through Water > Water Motion");
         check(expected.equals(entries.get("WATER_AURORA").optionValues), "Coast inheritance differs");
-        var inletOverrides = Map.of("WATER_REFLECTION_STEPS", "128", "WATER_REFRACTION", "1",
+        String refraction = "WATER_REFRACTION";
+        check(pages.getOrDefault("WATER", List.of()).contains("[WATER_TRACE]") &&
+              Collections.frequency(pages.getOrDefault("WATER_TRACE", List.of()), refraction) == 1,
+              "Water refraction is unreachable through Water > Reflections and Refraction");
+        var modes = options.getStringOptions().get(refraction).getOption().getAllowedValues();
+        boolean stepped = modes.contains("4");
+        check(modes.equals(stepped ? List.of("0", "1", "2", "3", "4") : List.of("0", "1", "2", "3")) &&
+              defaults.getStringValueOrDefault(refraction).equals("0"), "Unexpected refraction menu or default");
+        for (var mode : modes) {
+            var manual = defaults.mutableCopy();
+            manual.addAll(Map.of(refraction, mode));
+            check(mode.equals(manual.getStringValueOrDefault(refraction)), "Refraction mode unavailable: " + mode);
+        }
+        check(entries.get("WATER_ULTRA").optionValues.get(refraction).equals("1"), "Ultra requires planar mode");
+        var inletOverrides = Map.of("WATER_REFLECTION_STEPS", "128", refraction, stepped ? "4" : "1",
                                     "WATER_REFLECTION_STRENGTH", "0.75", "WATER_WAVE_STRENGTH", "1.0",
                                     "WATER_CLARITY", "0.5", filter, "1");
         var expectedInlet = new HashMap<>(expected);
@@ -184,6 +198,7 @@ class WaterProfileMenu {
         var report = new LinkedHashMap<String, Object>();
         report.put("default", start.name);
         report.put("resolved_profiles", profileValues);
+        report.put("refraction_modes", modes);
         report.put("inlet_override_cases", inletSelections);
         report.put("inlet_to_other_presets", inletExits);
         report.put("retained_after_inlet", artistic);
@@ -217,11 +232,16 @@ def compare_menu_access(previous, current, prior_results, results):
     require(previous["main"] == current["main"] and previous["pages"] == current["pages"],
             "Iris root/subscreen contents or ordering changed")
     require(previous["string_names"] == current["string_names"], "Registered string option names changed")
-    # Compare prior profiles directly, including their opt-in keys. Only the
-    # new profile may add a menu stop or a transition to an eight-profile tree.
+    # Compare the entire profile dictionaries. The old selectors either
+    # predate Inlet or use its planar mode. A same-version reference is exact.
     before, after = prior_results["resolved_profiles"], results["resolved_profiles"]
-    require(set(after) == set(before) | {"WATER_INLET"} and all(after[k] == v for k, v in before.items()),
-            "Existing Iris profile values changed")
+    expected = before.copy()
+    changed = {}
+    if "WATER_INLET" in before and "4" not in prior_results["refraction_modes"]:
+        expected["WATER_INLET"] = dict(before["WATER_INLET"], WATER_REFRACTION="4")
+        changed["WATER_INLET"] = {"WATER_REFRACTION": ["1", "4"]}
+    require(set(after) == set(before) | {"WATER_INLET"} and all(after[k] == v for k, v in expected.items()),
+            "Unexpected Iris profile differences")
     for key in ("recognized_transitions", "menu_cycles"):
         common = {k: [name for name in results[key][k] if name in before] for k in prior_results[key]}
         require(common == prior_results[key], "Existing Iris profile order or transitions changed")
@@ -242,7 +262,8 @@ def compare_menu_access(previous, current, prior_results, results):
             else:
                 reachable.add(item)
     require(not reachable.intersection(added + removed), "A reachable Iris boolean changed")
-    return dict(unchanged_reference_profiles=sorted(before), unchanged_reference_transitions=len(before)**2,
+    return dict(unchanged_reference_profiles=sorted(before.keys() - changed.keys()),
+                changed_reference_options=changed, unchanged_reference_transitions=len(before)**2,
                 main_and_all_subscreen_contents_exact=True, registered_boolean_added=added,
                 registered_boolean_removed=removed, reachable_changed_booleans=sorted(reachable.intersection(added+removed)),
                 reached_menu_pages=sorted(visited-{"@root"}), registered_boolean_counts=[len(previous["boolean_names"]),
@@ -270,6 +291,9 @@ def main():
         inventory = work/'current-options.json'
         checked([*launch, SHADERS, output, *([inventory] if args.reference_shaders else [])], work)
         data = json.loads(output.read_text(encoding='utf8'))
+        require(data["refraction_modes"] == ["0", "1", "2", "3", "4"] and
+                data["resolved_profiles"]["WATER_INLET"]["WATER_REFRACTION"] == "4",
+                "Missing Stepped Bed mode or Inlet override")
         require(len(data["resolved_profiles"]) == 9 and data["inlet_to_other_presets"] == 8 and
                 data["inlet_override_cases"] == 18 and data["manual_filter_transitions"] == 144 and
                 data["manual_falling_intensity_transitions"] == 324 and

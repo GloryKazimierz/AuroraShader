@@ -251,7 +251,7 @@ def verify(work, iris_jar, slf4j_jar, fastutil_jar):
             filename=f'{index}-{path.name}'
             (work/filename).write_text(configure(expand(path),opts),encoding='utf-8')
             lines.append(['shader',filename,target,formats])
-    for mode, support, optics, hdr, debug in product(range(4),(0,1),(0,1),(0,1),(0,8)):
+    for mode, support, optics, hdr, debug in product(range(5),(0,1),(0,1),(0,1),(0,8)):
         options={'WATER_REFRACTION':mode,FEATURE:bool(support),'WATER_OPTICS':optics,
                  'SCENE_COLOR_MODE':hdr,'DEBUG_VIEW':debug}
         filename=f'refract-{mode}-{support}-{optics}-{hdr}-{debug}.fsh'
@@ -273,7 +273,7 @@ def verify(work, iris_jar, slf4j_jar, fastutil_jar):
         lines.append(['shader',filename,'11' if active else '0','RGBA32F' if active else '-',
                       str(int(window)),'waterSkyInterval'])
         lines.append(['planar',str(int(active)),*(f'{k}={v}' for k,v in options.items())])
-    for mode,support,optics,hdr,style,debug in product(range(4),(0,1),(0,1),(0,1),(0,1),(0,8)):
+    for mode,support,optics,hdr,style,debug in product(range(5),(0,1),(0,1),(0,1),(0,1),(0,8)):
         options={'WATER_REFRACTION':mode,'WATER_OPTICS':optics,'SCENE_COLOR_MODE':hdr,'WATER_STYLE':style,'DEBUG_VIEW':debug}
         if support:options[FEATURE]=1
         active=bool(mode and support and optics and hdr and style and not debug)

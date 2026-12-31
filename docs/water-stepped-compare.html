@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' file:; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>月映湾 · AuroraShader</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#0a101b;color:#effbf7;font:16px/1.6 "Segoe UI","Microsoft YaHei",sans-serif}
+main{width:min(95%,1000px);margin:clamp(14px,4vh,55px) auto}
+header,nav,.legend{display:flex;align-items:center;justify-content:space-between;gap:.5rem}
+h1{font-size:clamp(25px,3.5vw,38px);margin:.2rem 0 .65rem;line-height:1.25}
+small{color:#73e5c4;letter-spacing:.16em;font-weight:650}
+button{font:inherit;cursor:pointer;color:#d8e3ee;border:1px solid #344859;border-radius:7px;padding:.35rem .85rem;background:#131f2f}
+button:hover{border-color:#88e8cb}
+button[aria-pressed=true]{color:#062321;background:#7ce3ca;border-color:transparent;font-weight:650}
+#language{font-size:.86rem}
+nav{justify-content:flex-start;flex-wrap:wrap;margin:.3rem 0 1rem}
+figure{--split:50%;background:#131f2f;position:relative;margin:0;overflow:hidden;border-radius:9px;isolation:isolate}
+img{display:block;width:100%;height:auto;image-rendering:pixelated}
+#before{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--split)) 0 0)}
+input{position:absolute;inset:0;margin:0;width:100%;height:100%;opacity:0;cursor:ew-resize;touch-action:pan-y}
+figure:focus-within,button:focus-visible{outline:3px solid #ffca8b;outline-offset:3px}
+.divider{position:absolute;top:0;bottom:0;left:var(--split);width:2px;pointer-events:none;background:#edfefa;transform:translateX(-50%);box-shadow:0 0 4px #091425}
+.divider:after{content:"↔";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);background:#ecfff8;color:#12322f;border-radius:50%;font:bold 23px/36px "Segoe UI Symbol",sans-serif;width:36px;text-align:center}
+.legend{margin:.6rem 0 1rem;color:#ffcb93;font-size:.95rem}
+.legend span:last-child{color:#7ce3ca}
+p{margin:.25rem 0}
+footer{color:#9aacc4;font-size:.88rem;margin-top:1rem}
+@media(max-width:570px){button{padding:.35rem .55rem;font-size:.9rem}nav{gap:.35rem}p{font-size:.92rem}}
+</style>
+<main>
+<header><small>AURORASHADER</small><button id="language" type="button">English</button></header>
+<h1 id="title">月映湾 · 水下折射</h1>
+<nav></nav>
+<figure>
+  <img id="after" src="images/water-stepped-down.png" alt="">
+  <img id="before" src="images/water-inlet-down.png" alt="">
+  <div class="divider"></div>
+  <input type="range" min="0" max="100" value="50" aria-describedby="hint">
+</figure>
+<div class="legend"><span></span><span></span></div>
+<p id="hint"></p>
+<footer></footer>
+</main>
+<script>
+const $ = s => document.querySelector(s)
+const frames = [
+  ['water-inlet-level','water-stepped-level','平视 0°','Level 0°'],
+  ['water-inlet','water-stepped-rocks','俯视 2°','Down 2°'],
+  ['water-inlet-down','water-stepped-down','俯视 12°','Down 12°'],
+  ['water-stepped-planar','water-stepped-checker','石阶 42°','Step 42°']
+]
+let scene = 2, en = false
+const slider = $('input')
+function split(){
+  $('figure').style.setProperty('--split',slider.value+'%')
+  slider.setAttribute('aria-valuetext',en ? slider.value+'% planar' : '平面折射占 '+slider.value+'%')
+}
+function show(index){
+  scene=index
+  const [a,b]=frames[index]
+  $('#before').src='images/'+a+'.png'
+  $('#after').src='images/'+b+'.png'
+  $('#language').textContent=en?'中文':'English'
+  document.documentElement.lang=en?'en':'zh-CN'
+  document.title=$('#title').textContent=en?'Moonlit Inlet · Water refraction':'月映湾 · 水下折射'
+  $('nav').setAttribute('aria-label',en?'Camera view':'相机角度')
+  frames.forEach((row,i)=>{
+    const button=$('nav').children[i]
+    button.textContent=row[en?3:2]
+    button.setAttribute('aria-pressed',i===index)
+  })
+  $('.legend span').textContent=en?'Left · Planar':'左侧 · 平面折射'
+  $('.legend span:last-child').textContent=en?'Stepped bed · Right':'台阶折射 · 右侧'
+  slider.setAttribute('aria-label',en?'Share of planar view':'平面折射占比')
+  const text=index===3
+    ? ['看橙色立面的宽度和蓝色水底的边界。这里关闭了水面倒影。','Follow the orange face and the edge of the blue bed. Surface reflections are off.']
+    : ['注意右岸的石阶和近处的水底。左右两侧的波浪、倒影设置和光照一致。','Watch the right bank and near bed. Both sides use identical waves, reflection settings and lighting.']
+  $('#hint').textContent=(en?'Drag or use the arrow keys. ':'拖动分界线或用方向键对比。')+text[en?1:0]
+  $('footer').textContent=en?'Synthetic GPU scenes · No in-game captures or FPS measurements':'本机 GPU 渲染的合成场景 · 未在 Minecraft 存档中截图或测量帧率'
+  split()
+}
+frames.forEach((_,i)=>{
+  const button=document.createElement('button')
+  button.addEventListener('click',()=>show(i))
+  $('nav').append(button)
+})
+slider.addEventListener('input',split)
+$('#language').addEventListener('click',()=>{en=!en;show(scene)})
+show(scene)
+</script>
+</html>

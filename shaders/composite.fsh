@@ -66,6 +66,10 @@ void main(){
     if(any(isnan(upPosition))||any(isinf(upPosition))||dot(upPosition,upPosition)<=1e-12)return;
     vec3 up=normalize(upPosition);
     vec4 interval=vec4(1e20,-1e20,1e20,-1e20);
+#if WATER_REFRACTION == 4
+    float minimumBedDepth=1.0;
+    bool horizontal=true;
+#endif
     // One-pixel halo includes every final 3x3 footprint centered in this tile.
     for(int y=-1;y<=8;++y)for(int x=-1;x<=8;++x){
         ivec2 pixel=origin+ivec2(x,y);
@@ -89,7 +93,13 @@ void main(){
            ||isnan(finalDepth)||isinf(finalDepth)||abs(record.a-finalDepth)>1.0/16777215.0
            ||!finite4(bedNormal)||bedNormal.a<.5)return;
         vec3 n=bedNormal.xyz*2.0-1.0;
+#if WATER_REFRACTION == 4
+        if(abs(dot(n,n)-1.0)>.003)return;
+        horizontal = horizontal && dot(normalize(n),up)>=.99999;
+        minimumBedDepth=min(minimumBedDepth,bedDepth);
+#else
         if(abs(dot(n,n)-1.0)>.003||dot(normalize(n),up)<.99999)return;
+#endif
         vec3 waterPoint,bedPoint;
         if(!pointAt(pixel,record.a,size,waterPoint)||!pointAt(pixel,bedDepth,size,bedPoint))return;
         float waterHeight=dot(up,waterPoint),bedHeight=dot(up,bedPoint);
@@ -98,8 +108,18 @@ void main(){
         interval.z=min(interval.z,bedHeight);interval.w=max(interval.w,bedHeight);
         // Restrict the fast route to nearly constant *geometric* heights.
         // Filtered shading waves do not affect these reconstructed positions.
+#if WATER_REFRACTION == 4
+        if(interval.y-interval.x>.004)return;
+#else
         if(interval.y-interval.x>.004||interval.w-interval.z>.004)return;
+#endif
     }
+#if WATER_REFRACTION == 4
+    // Never represent a mixed bed as a horizontal plane. The marker also
+    // differs from the underwater sky token (1,-1) and unknown intervals.
+    if(!horizontal || interval.w-interval.z>.004)
+        interval.zw=vec2(minimumBedDepth,-2.0);
+#endif
     planarBounds=interval;
 #endif
 }

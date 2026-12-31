@@ -104,10 +104,13 @@ bool traceWaterRefractionPlanar(vec3 surface,vec3 geometricNormal,vec3 shadingNo
     hit.receiverNormal=dot(receiverNormal,-point)>=0.0?receiverNormal:-receiverNormal;
     hit.steps=visited;hit.reason=0;return true;
 }
+#include "/lib/water_stepped_bed.glsl"
 bool selectWaterRefraction(vec3 surface,vec3 up,vec3 normal,float incidentIOR,float transmittedIOR,
                            int budget,out WaterRefractionHit hit){
     if(traceWaterRefractionPlanar(surface,up,normal,incidentIOR,transmittedIOR,hit))return true;
-#if WATER_REFRACTION == 2
+#if WATER_REFRACTION == 4
+    return traceWaterSteppedBed(surface,up,normal,incidentIOR,transmittedIOR,hit);
+#elif WATER_REFRACTION == 2
     // Explicit experimental quality only. Normal/RGB planar modes never hide
     // hundreds of per-pixel texture reads behind an unproven tile.
     return traceWaterRefraction(surface,up,normal,incidentIOR,transmittedIOR,budget,hit);

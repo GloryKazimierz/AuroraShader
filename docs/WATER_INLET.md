@@ -1,5 +1,9 @@
 # 月映湾 · Moonlit Inlet
 
+> 本页记录初版月映湾（`40657f2`）。当前版本的折射默认选「台阶水底」。要重现本页对照，可将折射改回「可信水平水池」。见[新版折射与三种视角](WATER_STEPPED.md)。
+>
+> These results document the original planar preset at `40657f2`. The current version uses [Stepped Bed](WATER_STEPPED.md). Use that earlier revision to rerun the exact historical commands below.
+
 ![月下木屋、林岸与水面的极光。A GPU render of the synthetic inlet.](images/water-inlet.png)
 
 在 Iris 的光影包设置首页选择 **水面 / 月映湾**。建议先在晴朗的夜晚站到离水面一两格高的岸边，向北看，让一盏灯或一扇亮窗出现在对岸。沿岸移动时，观察灯光在水里是否会被波纹分开，远处的绿色极光是否和天空来自同一方向。

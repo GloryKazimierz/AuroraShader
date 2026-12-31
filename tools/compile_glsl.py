@@ -105,14 +105,14 @@ def water_optics_configurations():
         yield 'gbuffers_water', {**base_flow, **variant}
     # Foam is an independent overlay after optical transport; local/history paths
     # are exercised with and without refraction and actual receiver shadows.
-    for foam, refraction, shadows in product((1,2),(0,1,3),(False,True)):
+    for foam, refraction, shadows in product((1,2),(0,1,3,4),(False,True)):
         yield 'composite1', dict(enabled,WATER_FOAM=foam,WATER_REFRACTION=refraction,
                                 SHADOWS_ENABLED=shadows)
     for foam in (1,2):
         for variant in ({'IRIS_FEATURE_PER_BUFFER_BLENDING':False},{'WATER_OPTICS':0},
                         {'WATER_STYLE':0},{'SCENE_COLOR_MODE':0},{'DEBUG_VIEW':7}):
             yield 'composite1', dict(enabled,WATER_FOAM=foam,**variant)
-    for mode, hdr, debug, support in product((0,1,2,3),(0,1),(0,8),(False,True)):
+    for mode, hdr, debug, support in product((0,1,2,3,4),(0,1),(0,8),(False,True)):
         yield 'composite1', dict(WATER_OPTICS=1,WATER_REFRACTION=mode,SCENE_COLOR_MODE=hdr,
                                 DEBUG_VIEW=debug,IRIS_FEATURE_PER_BUFFER_BLENDING=support)
     for current, contacts, detail, capability in product((0,1),repeat=4):
@@ -121,7 +121,7 @@ def water_optics_configurations():
                              WATER_SURFACE_DETAIL=detail,IRIS_FEATURE_PER_BUFFER_BLENDING=bool(capability))
     for caustics,shadows in product((0,1),(False,True)):
         yield 'shadow',dict(enabled,WATER_CAUSTICS=caustics,SHADOWS_ENABLED=shadows)
-        for refraction,foam in product((0,1,3),(0,2)):
+        for refraction,foam in product((0,1,3,4),(0,2)):
             yield 'composite1',dict(enabled,WATER_CAUSTICS=caustics,SHADOWS_ENABLED=shadows,
                                    WATER_CELESTIAL_GLINT=1,WATER_FOAM=foam,WATER_REFRACTION=refraction)
     for exits,reflection,foam,feature in product((0,1),(0,1),(0,2),(False,True)):
@@ -144,7 +144,7 @@ def water_optics_configurations():
                                SHADOW_BIAS_MODE=mode)
 
 
-    for mode,support,optics,hdr,debug,style in product(range(4),(0,1),(0,1),(0,1),(0,8),(0,1)):
+    for mode,support,optics,hdr,debug,style in product(range(5),(0,1),(0,1),(0,1),(0,8),(0,1)):
         yield 'composite', dict(WATER_REFRACTION=mode,WATER_OPTICS=optics,SCENE_COLOR_MODE=hdr,
             DEBUG_VIEW=debug,WATER_STYLE=style,IRIS_FEATURE_PER_BUFFER_BLENDING=bool(support))
 
@@ -170,7 +170,7 @@ def water_diagnostic_configurations():
         enabled=dict(WATER_DIAGNOSTIC=mode,WATER_OPTICS=0,WATER_STYLE=0,IRIS_FEATURE_PER_BUFFER_BLENDING=True)
         for name in ('gbuffers_water','deferred','composite','composite1','composite2','composite5','final'):
             yield name,enabled
-        for variant in ({'WATER_FOAM':1},{'WATER_FOAM':2},{'WATER_REFRACTION':1},{'WATER_REFRACTION':3},
+        for variant in ({'WATER_FOAM':1},{'WATER_FOAM':2},{'WATER_REFRACTION':1},{'WATER_REFRACTION':3},{'WATER_REFRACTION':4},
                         {'DEBUG_VIEW':7},{'IRIS_FEATURE_PER_BUFFER_BLENDING':False},
                         {'WATER_FFT':1,'IRIS_FEATURE_COMPUTE_SHADERS':True,'IRIS_FEATURE_CUSTOM_IMAGES':True}):
             yield 'composite1',dict(enabled,**variant)

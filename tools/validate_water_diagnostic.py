@@ -320,7 +320,7 @@ def diagnostic_tests():
     # The underwater and planar views share colortex11 but have independent
     # eligibility. The opaque-depth acceleration switch controls colortex10 only.
     window_checks=0
-    for refraction,underwater,sky,rays,tiles,diagnostic in product((0,1),repeat=6):
+    for refraction,underwater,sky,rays,tiles,diagnostic in product(range(5),*((0,1),)*5):
         case={FEATURE:True,'WATER_OPTICS':1,'WATER_STYLE':1,'SCENE_COLOR_MODE':1,
               'DEBUG_VIEW':0,'WATER_DIAGNOSTIC':diagnostic,'WATER_SCREEN_REFLECTIONS':rays,
               'WATER_UNDERWATER':underwater,'SKY_STYLE':sky,'WATER_TRACE_TILES':tiles,

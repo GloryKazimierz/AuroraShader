@@ -235,7 +235,8 @@ value.WATER_REFRACTION.0=关
 value.WATER_REFRACTION.1=可信水平水池
 value.WATER_REFRACTION.2=水平池＋严格128（实验）
 value.WATER_REFRACTION.3=RGB 水平水池
-option.WATER_REFRACTION.comment=先确认水平水面与水底区块，再解析折射。普通／RGB无法确认时保留同射线透光；严格128可能非常耗时。
+value.WATER_REFRACTION.4=台阶水底
+option.WATER_REFRACTION.comment=水平池和 RGB 需要平整水底。台阶水底沿折射方向寻找第一个可见表面，无法确认时保留原视线。严格 128 计算量很大。
 
 option.WATER_IMPACT_RIPPLES=瀑布落点波纹
 value.WATER_IMPACT_RIPPLES.0=关闭

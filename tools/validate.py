@@ -319,7 +319,7 @@ def test_pack():
                                            WATER_BIOLUMINESCENCE='1',WATER_AURORA_REFLECTION='1',
                                            WATER_IMPACT_RIPPLES='1',WATER_LAKE_GUARD='1'),'Aurora Coast artistic preset')
     require(profiles['WATER_INLET']==dict(profiles['WATER_AURORA'],WATER_REFLECTION_STEPS='128',
-                                          WATER_REFRACTION='1',WATER_WAVE_STRENGTH='1.0',
+                                          WATER_REFRACTION='4',WATER_WAVE_STRENGTH='1.0',
                                           WATER_REFLECTION_STRENGTH='0.75',WATER_CLARITY='0.5',
                                           WATER_AURORA_FILTER='1'),'Moonlit Inlet artistic preset')
     require(profiles['WATER_MEDIUM']['WATER_SCREEN_REFLECTIONS']=='0' and
@@ -387,7 +387,7 @@ def test_pack():
                 require(route == (0,), 'Full resolution optical output')
         require(('blend.gbuffers_water.colortex7' in properties) == (supported and (active or debug in (7,8,9))),
                 'Surface record blend mode')
-    for mode,support,optics,style,hdr,debug in product(range(4),(0,1),(0,1),(0,1),(0,1),(0,8)):
+    for mode,support,optics,style,hdr,debug in product(range(5),(0,1),(0,1),(0,1),(0,1),(0,8)):
         case={FEATURE:bool(support),'WATER_REFRACTION':mode,'WATER_OPTICS':optics,
               'WATER_STYLE':style,'SCENE_COLOR_MODE':hdr,'DEBUG_VIEW':debug}
         active=bool(mode and support and optics and style and hdr and not debug)
@@ -398,7 +398,7 @@ def test_pack():
         source,_=select(expand(SHADERS/'composite.fsh'),case)
         require(routing(source)==((11,) if active else (0,)),'Planar target')
         require(('const int colortex11Format = RGBA32F;' in source)==active,'Planar storage')
-    print('PASS: 128 planar proof scheduling, resolution and target checks')
+    print('PASS: 160 water bed proof scheduling, resolution and target checks')
     for supported, optics, tiles, ssr, debug, hdr, style in product((0,1), repeat=7):
         case={FEATURE:bool(supported),'WATER_OPTICS':optics,'WATER_TRACE_TILES':tiles,
               'WATER_SCREEN_REFLECTIONS':ssr,'DEBUG_VIEW':8*debug,'SCENE_COLOR_MODE':hdr,'WATER_STYLE':style}

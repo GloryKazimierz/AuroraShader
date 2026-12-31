@@ -125,6 +125,33 @@ def angles(runner,tree,frames,times,driver,dest):
                 dimensions=[WIDTH,HEIGHT],sha256=images)
 
 
+def bed_views(runner,tree,frames,times,driver,dest):
+    """Isolate the bed solver at three pitches without changing reflection or waves."""
+    views = {}
+    images = {}
+    for pitch,name in ((2.,'rocks'),(12.,'down'),(0.,'level')):
+        scene = make_scene(pitch,shelf=False)
+        shadow = shadows(scene['eye'],shelf=False)
+        variants = {name:{},name+'-planar':dict(WATER_REFRACTION=1)}
+        for label,hdr,display in snapshots(runner,tree,scene,shadow,frames[1],times[1],
+                                           'WATER_INLET',variants):
+            if label==name:
+                reference = hdr
+                picture = display
+            else:
+                views[name] = dict(pitch=pitch,scene=scene['visible'],linear=count(reference,hdr),
+                                   display=count(picture,display))
+                print(name,views[name],flush=True)
+            target = dest/(label+'.png')
+            bench.png(target,display)
+            images[label] = sha256(target.read_bytes()).hexdigest()
+    require(all(v['linear']>0 and v['display']>0 for v in views.values()),'Missing bed refraction')
+    return dict(scope='Same Inlet camera, FFT field, SSR, tile pass and post-processing per pair. '
+                      'Only the water resolve changes between modes 1 and 4. Mixed tags are invalid for mode 1.',
+                views=views,graphics=runner.gl,compute=driver['gl'],seconds=times[1],
+                dimensions=[WIDTH,HEIGHT],sha256=images)
+
+
 def count(a,b):
     return sum(p!=q for row,col in zip(a,b) for p,q in zip(row,col))
 
@@ -133,13 +160,14 @@ def run(runner,tree,frames,times,driver,dest):
     require(times[1]==17. and times[-1]==24.,'Unexpected wave times')
     result = {}
     cases = {}
-    for shelf in (True,False):
+    for shelf in (False,True):
         scene = make_scene(shelf=shelf)
         shadow = shadows(scene['eye'],shelf=shelf)
         prefix = 'inlet' if shelf else 'rocks'
         cases[prefix] = dict(scene=scene['visible'])
         profile = 'WATER_INLET'
         variants = {prefix:{},prefix+'-straight':dict(WATER_REFRACTION=0)}
+        variants[prefix+'-planar'] = dict(WATER_REFRACTION=1)
         variants[prefix+'-march'] = dict(WATER_REFRACTION=2)
         if shelf:
             variants[prefix+'-no-ribbons'] = dict(WATER_AURORA_REFLECTION=0)
@@ -166,7 +194,8 @@ def run(runner,tree,frames,times,driver,dest):
     require(inlet['inlet-straight']['display']>0,'No refraction on the flat shelf')
     require(inlet['inlet-no-ribbons']['display']>0,'No reflected aurora')
     require(inlet['coast']['linear']>0 and inlet['later']['linear']>0,'Missing preset or motion difference')
-    require(cases['rocks']['rocks-straight']['linear']==0,'Unexpected planar contribution on broken bed')
+    require(result['rocks-straight']==result['rocks-planar'],'Flat proof unexpectedly accepted the broken bed')
+    require(cases['rocks']['rocks-planar']['display']>0,'Missing stepped-bed contribution')
     require(cases['rocks']['rocks-march']['linear']>0,'Missing stepped-bed refraction control')
     return dict(scope=__doc__,scene=cases,graphics=runner.gl,compute=driver['gl'],seconds=times,
                 dimensions=[WIDTH,HEIGHT],sha256=result)
@@ -177,6 +206,7 @@ def main():
     parser.add_argument('--output',type=Path,required=True)
     parser.add_argument('--cxx',default=shutil.which('g++'))
     mode=parser.add_mutually_exclusive_group()
+    mode.add_argument('--beds',action='store_true',help='Compare stepped and planar refraction at three pitches')
     mode.add_argument('--angles',action='store_true',help='Compare level and downward views of the rocky inlet')
     mode.add_argument('--lights',action='store_true',help='Isolate window reflections, lamp and step count')
     args=parser.parse_args()
@@ -188,6 +218,8 @@ def main():
         with Sequence(Path(tmp),args.cxx) as runner:
             frames,times,driver=native_frames(runner,args.cxx,(16.,17.,20.,24.))
             test = angles if args.angles else lighting if args.lights else run
+            if args.beds:
+                test = bed_views
             result=test(runner,gpu.SHADERS.parent,frames,times,driver,dest)
     require(original==gpu.shader_digest(),'Shader change')
     result.update(ok=True,shader_sha256=original)
