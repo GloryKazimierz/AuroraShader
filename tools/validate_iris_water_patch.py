@@ -600,13 +600,14 @@ HORIZON_MARKERS = {"WATER_GRAZING_EXIT", "waterFootprintSample"}
 # Aurora enable both the shadow-backed lake test and underwater optics.
 LAKE_HORIZON_RESOLVES = {"ultra-resolve", "aurora-resolve"}
 LAKE_EXTENT_MARKERS = {"waterLakeScreenExtent", "waterLakeHorizonCell"}
-HORIZON_CHECKS = {"horizon", "lake_horizon", "lake_extent"}
+HORIZON_CHECKS = {"horizon", "lake_horizon", "lake_extent", "focal_reach"}
 WINDOW_CHECKS = {
     "window": (WINDOW_CHANGED, 35),
     "tir": (TIR_RESOLVES, 35),
     "horizon": (HORIZON_CAPTURES | TIR_RESOLVES, 40),
     "lake_horizon": (LAKE_HORIZON_RESOLVES, 40),
     "lake_extent": (LAKE_HORIZON_RESOLVES, 40),
+    "focal_reach": (LAKE_HORIZON_RESOLVES, 40),
 }
 
 
@@ -797,17 +798,23 @@ def validate_tree(location,tree,runner,cp,compiler,binary,footprint=False,worker
                 markers = {tag for tag in HORIZON_MARKERS if tag in body}
                 require(markers == expected, f"Unexpected grazing exit markers in {label}: {markers} vs {expected}")
                 record["horizon_symbols"] = sorted(markers)
-            if current in ("lake_horizon", "lake_extent"):
+            if current in ("lake_horizon", "lake_extent", "focal_reach"):
                 lake = "waterLakeExitHorizon" in body
                 active = label in LAKE_HORIZON_RESOLVES
-                require(lake == (active and (candidate or current == "lake_extent")),
+                require(lake == (active and (candidate or current != "lake_horizon")),
                         "Unexpected shadow-backed exit horizon: "+label)
                 record["lake_exit_horizon"] = lake
-                if current == "lake_extent":
-                    expected = LAKE_EXTENT_MARKERS if active and candidate else set()
+                if current in ("lake_extent", "focal_reach"):
+                    expected = LAKE_EXTENT_MARKERS if active and (candidate or current == "focal_reach") else set()
                     markers = {tag for tag in LAKE_EXTENT_MARKERS if tag in body}
                     require(markers == expected, f"Unexpected lake extent markers in {label}: {markers} vs {expected}")
                     record["lake_extent_symbols"] = sorted(markers)
+                if current == "focal_reach":
+                    symbols = {"waterInternalReach", "traceWaterSceneBudget"}
+                    markers = {tag for tag in symbols if tag in body}
+                    require(markers == (symbols if active and candidate else set()),
+                            "Unexpected near-surface budget in "+label)
+                    record["focal_reach_symbols"] = sorted(markers)
         elif current == "clip" and not compute:
             body = outputs[-1].read_text(encoding="utf8")
             underwater = label in ("ultra-resolve", "aurora-resolve")
@@ -1004,6 +1011,8 @@ def main(runner_type=Runner, compute_driver=None):
                        help="Inspect local and persistent impact lights and the bypass paths")
     focus.add_argument("--foam-history", action="store_true",
                        help="Compare animated foam and ripple history routes with the pre-foam-mask revision")
+    focus.add_argument("--water-focal-reach", dest="water_current", action="store_const", const="focal_reach",
+                       help="Check near-surface reflection reach with the lake guard enabled")
     focus.add_argument("--water-lake-extent", dest="water_current", action="store_const", const="lake_extent",
                        help="Check consecutive lake horizon cells while preserving the shadow-backed exit")
     focus.add_argument("--water-lake-horizon", dest="water_current", action="store_const", const="lake_horizon",

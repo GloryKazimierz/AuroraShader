@@ -54,9 +54,15 @@ const int WATER_TRACE_HIT = 1;
 const int WATER_TRACE_OCCLUDED = 2;
 const int WATER_TRACE_INVALID = 3;
 // A miss never proves open sky. Only the owned optics path needs this diagnosis.
+#ifdef AURORA_WATER_TIR_REACH
+bool traceWaterSceneBudget(int stepLimit, vec3 originView, vec3 directionView, out ivec2 hitPixel,
+                     out vec3 hitView, out vec3 hitRGB, out float hitDistance,
+                     out float hitConfidence, out int stepsTaken, out int outcome) {
+#else
 bool traceWaterSceneClassified(vec3 originView, vec3 directionView, out ivec2 hitPixel,
                      out vec3 hitView, out vec3 hitRGB, out float hitDistance,
                      out float hitConfidence, out int stepsTaken, out int outcome) {
+#endif
     outcome = WATER_TRACE_INVALID;
 #else
 bool traceWaterScene(vec3 originView, vec3 directionView, out ivec2 hitPixel,
@@ -77,7 +83,9 @@ bool traceWaterScene(vec3 originView, vec3 directionView, out ivec2 hitPixel,
 #else
     const float minimumTravel = 0.05;
     const float maximumTravel = 64.0;
+#ifndef AURORA_WATER_TIR_REACH
     int stepLimit = clamp(int(WATER_REFLECTION_STEPS), 1, 128);
+#endif
     ivec2 size = textureSize(colortex6, 0);
     if (any(lessThanEqual(size, ivec2(0))) || any(notEqual(size, textureSize(colortex5, 0)))
         || any(notEqual(size, textureSize(depthtex1, 0)))) return false;
@@ -175,8 +183,12 @@ bool traceWaterScene(vec3 originView, vec3 directionView, out ivec2 hitPixel,
     vec3 segmentEnd = vec3(0.0);
     bool haveSegmentEnd = false;
     // At most two leading sub-precision intervals (one per axis)
-    // precede the first real sample. Leave room for 255 more cells.
+    // precede the first real sample. Leave room for 2*N-1 more cells.
+#ifdef AURORA_WATER_TIR_REACH
+    for (int iteration = 0; iteration < 2 * stepLimit + 1; ++iteration) {
+#else
     for (int iteration = 0; iteration < 257; ++iteration) {
+#endif
 #else
     for (int iteration = 0; iteration < 256; ++iteration) {
 #endif
@@ -348,6 +360,15 @@ bool traceWaterScene(vec3 originView, vec3 directionView, out ivec2 hitPixel,
     return false;
 #endif
 }
+#ifdef AURORA_WATER_TIR_REACH
+// Keep the selected pixel budget for ordinary reflections and transmission.
+bool traceWaterSceneClassified(vec3 originView, vec3 directionView, out ivec2 hitPixel,
+                     out vec3 hitView, out vec3 hitRGB, out float hitDistance,
+                     out float hitConfidence, out int stepsTaken, out int outcome) {
+    return traceWaterSceneBudget(clamp(int(WATER_REFLECTION_STEPS), 1, 128), originView,
+        directionView, hitPixel, hitView, hitRGB, hitDistance, hitConfidence, stepsTaken, outcome);
+}
+#endif
 #ifdef AURORA_WATER_OPTICS_ACTIVE
 bool traceWaterScene(vec3 originView, vec3 directionView, out ivec2 hitPixel,
                      out vec3 hitView, out vec3 hitRGB, out float hitDistance,

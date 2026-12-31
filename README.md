@@ -14,6 +14,8 @@ A reflection near the waterline could disappear before the water itself. [Why a 
 
 [Where should a reflection stop? · 倒影应该停在哪里？](docs/WATER_LAKE_EXTENT.md) follows submerged lights through moving ripples and shows how the shore limits their reflections.
 
+A higher resolution can put the same pool floor beyond a fixed pixel budget. [Why reflections vanish · 水下倒影与分辨率](docs/WATER_FOCAL_REACH.md) shows how Aurora Coast and Ultra adapt both ray length in pixels and surface coverage when the camera is just below the water.
+
 [Approaching the surface · 上浮时水色为什么会突然切换？](docs/WATER_EXIT_FADE.md) shows how a small fade near the camera keeps the underwater view from switching abruptly as the water mesh leaves the frame.
 
 Look straight up from underwater, then down at a pool with a step. [How the nearest surface wins · 为什么水下能看到横梁，池底台阶却不会划破水面](docs/WATER_POOL.md) compares the old and new view from each side of the surface.

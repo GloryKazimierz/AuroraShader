@@ -40,7 +40,11 @@ bool waterExitRecord(ivec2 pixel,ivec2 size,out vec3 position,out vec3 normal,ou
 // Screen-sample certificate: the vertical projection of a reflected segment must
 // stay within the captured finite exit footprint. Check every crossed pixel, not
 // just endpoints. This cannot infer off-screen pool walls or unseen water volumes.
+#ifdef AURORA_WATER_TIR_REACH
+bool waterExitFootprint(vec3 start,vec3 finish,vec3 up,ivec2 size,int cellLimit) {
+#else
 bool waterExitFootprint(vec3 start,vec3 finish,vec3 up,ivec2 size) {
+#endif
     vec3 planeEnd=finish+up*dot(start-finish,up),q;vec2 a,b;float k;
     if(!waterTraceProject(start,size,a,q,k)||!waterTraceProject(planeEnd,size,b,q,k)
        ||any(lessThan(a,vec2(0)))||any(greaterThanEqual(a,vec2(size)))
@@ -51,7 +55,11 @@ bool waterExitFootprint(vec3 start,vec3 finish,vec3 up,ivec2 size) {
 #ifdef AURORA_WATER_LAKE_ACTIVE
     bool level = true, horizon = false;
 #endif
+#ifdef AURORA_WATER_TIR_REACH
+    for(int index=0;index<cellLimit;++index){
+#else
     for(int index=0;index<128;++index){
+#endif
         vec2 crossing=vec2(1.0);
         for(int axis=0;axis<2;++axis)if(stepDirection[axis]!=0){
             float boundary=float(cell[axis]+(stepDirection[axis]>0?1:0));
@@ -162,9 +170,29 @@ int waterSameCellExit(vec3 origin, vec3 direction, ivec2 pixel, ivec2 size,
     return confidence > 0.0 ? WATER_TRACE_HIT : WATER_TRACE_OCCLUDED;
 }
 
+#ifdef AURORA_WATER_TIR_REACH
+// Focal length in pixels scales with both display height and zoom. Only
+// total internal reflection close to the surface gets extra reach. Keep
+// the physical ray length, edge fade, depth tests and grid spacing fixed.
+int waterInternalReach(vec3 surface, vec3 up, ivec2 size, bool internal) {
+    int base = clamp(int(WATER_REFLECTION_STEPS), 1, 128);
+    if (!internal) return base;
+    float depth = abs(dot(surface, up));
+    float focal = 0.5 * float(size.y) * abs(gbufferProjection[1][1]);
+    if (!(depth < 0.12) || !waterMediumFinite(focal)) return base;
+    float target = base > 64 ? min(320.0, 0.48 * focal) : min(256.0, 0.42 * focal);
+    float nearWeight = 1.0 - smoothstep(0.03, 0.12, depth);
+    return base + int(ceil(max(0.0, target - float(base)) * nearWeight));
+}
+
+bool waterUnderwaterTrace(vec3 origin,vec3 direction,vec3 surface,vec3 up,bool inWater,bool internal,
+                          ivec2 sourcePixel,ivec2 size,out vec3 radiance,out float path,
+                          out float share,out float confidence) {
+#else
 bool waterUnderwaterTrace(vec3 origin,vec3 direction,vec3 surface,vec3 up,bool inWater,
                           ivec2 sourcePixel,ivec2 size,out vec3 radiance,out float path,
                           out float share,out float confidence) {
+#endif
     radiance=vec3(0);path=0.0;share=0.0;confidence=0.0;
 #if WATER_SCREEN_REFLECTIONS == 0
     return false;
@@ -175,9 +203,16 @@ bool waterUnderwaterTrace(vec3 origin,vec3 direction,vec3 surface,vec3 up,bool i
     int steps, outcome = WATER_TRACE_UNRESOLVED;
     if (!inWater)
         outcome = waterSameCellExit(origin, direction, sourcePixel, size, hitView, hitRGB, hitConfidence);
+#ifdef AURORA_WATER_TIR_REACH
+    int reach = waterInternalReach(surface, up, size, internal);
+    if (outcome == WATER_TRACE_UNRESOLVED)
+        traceWaterSceneBudget(reach, origin, direction, hitPixel, hitView, hitRGB,
+                              hitDistance, hitConfidence, steps, outcome);
+#else
     if (outcome == WATER_TRACE_UNRESOLVED)
         traceWaterSceneClassified(origin, direction, hitPixel, hitView, hitRGB,
                                   hitDistance, hitConfidence, steps, outcome);
+#endif
 #ifdef AURORA_WATER_WINDOW_ACTIVE
     if (outcome == WATER_TRACE_UNRESOLVED && !inWater)
         return waterSkyTransmission(direction,surface,up,sourcePixel,size,radiance,confidence);
@@ -188,7 +223,13 @@ bool waterUnderwaterTrace(vec3 origin,vec3 direction,vec3 surface,vec3 up,bool i
     if(!waterMediumFinite(share)||share<0.0||share>1.0)return false;
     float height=dot(hitView-surface,up);
     if(inWater ? height>=-.01 : height<=.01)return false;
+#ifdef AURORA_WATER_TIR_REACH
+    // A diagonal may cross two more surface cells per added trace step.
+    int cells = 128 + 2 * (reach - clamp(int(WATER_REFLECTION_STEPS), 1, 128));
+    if (inWater && !waterExitFootprint(surface,hitView,up,size,cells)) return false;
+#else
     if(inWater&&!waterExitFootprint(surface,hitView,up,size))return false;
+#endif
     path=length(hitView-surface)*waterParams().worldBlockMeters;
     if(!waterMediumFinite(path)||path<=.01||path>=64.0)return false;
     radiance=waterReceiverColor(hitPixel,size,hitView,hitRGB,surface,up,inWater);
@@ -237,7 +278,11 @@ vec3 resolveWaterUnderwater(vec3 nativeScene,ivec2 pixel,ivec2 size) {
     vec3 transmitted=nativeScene,reflected=nativeScene,source;float path,share,confidence;
     bool transmittedHit=false,reflectedHit=false;float transmissionConfidence=0.0,reflectionConfidence=0.0;
     if(!scatter.totalInternalReflection){
+#ifdef AURORA_WATER_TIR_REACH
+        transmittedHit=waterUnderwaterTrace(surface+up*.01,scatter.transmitted,surface,up,false,false,pixel,size,
+#else
         transmittedHit=waterUnderwaterTrace(surface+up*.01,scatter.transmitted,surface,up,false,pixel,size,
+#endif
                                             source,path,share,confidence);
         if(transmittedHit){
             // Air is not tinted with the underwater camera's fogColor. Unmodeled
@@ -249,7 +294,11 @@ vec3 resolveWaterUnderwater(vec3 nativeScene,ivec2 pixel,ivec2 size) {
     }
     if(strength>0.0){
         vec3 origin = waterReflectionOrigin(surface,up,nearDepth,scatter.totalInternalReflection);
+#ifdef AURORA_WATER_TIR_REACH
+        reflectedHit=waterUnderwaterTrace(origin,scatter.reflected,surface,up,true,scatter.totalInternalReflection,pixel,size,
+#else
         reflectedHit=waterUnderwaterTrace(origin,scatter.reflected,surface,up,true,pixel,size,
+#endif
                                           source,path,share,confidence);
         if(reflectedHit){
             // No unknown light-entry leg is invented for a below-water receiver.

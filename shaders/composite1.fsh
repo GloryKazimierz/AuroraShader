@@ -1,5 +1,10 @@
 #version 330 compatibility
 #include "/lib/water_optics_settings.glsl"
+#include "/lib/water_underwater_settings.glsl"
+#include "/lib/water_lake_settings.glsl"
+#if defined(AURORA_WATER_LAKE_ACTIVE) && defined(AURORA_WATER_UNDERWATER_ACTIVE)
+#define AURORA_WATER_TIR_REACH
+#endif
 #include "/lib/water_resolve.glsl"
 #include "/lib/water_underwater_resolve.glsl"
 #include "/lib/water_nearclip_color.glsl"
