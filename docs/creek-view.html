@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AuroraShader · 溪流里的窗光</title>
+<style>
+:root{color-scheme:dark;--mint:#8bf3d6;--amber:#ffc186;--muted:#adc6d5;--line:#2a4759}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:radial-gradient(92% 660px at 15% 0,#133441,transparent),#08131e;color:#eef8fa;font:16px/1.55 system-ui,"Microsoft YaHei",sans-serif}
+main{width:min(1100px,93vw);margin:auto;padding:24px 0}
+header,figcaption,.toolbar,footer{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header strong{display:flex;align-items:center;gap:10px;font-size:.84rem;letter-spacing:.17em;color:var(--mint)}
+h1{font-size:clamp(28px,4vw,44px);margin:22px 0 6px;line-height:1.18}
+p{margin:0;color:var(--muted)}
+.toolbar{margin:25px 0 20px;flex-wrap:wrap}
+.group{display:flex;align-items:center;gap:6px}
+button{cursor:pointer;color:inherit;background:#102533;border:1px solid #375463;border-radius:8px;padding:8px 14px;min-height:42px;font:inherit;font-size:.9rem;font-variant-numeric:tabular-nums}
+button:hover{border-color:var(--mint)}
+button:focus-visible{outline:3px solid white;outline-offset:3px}
+button[aria-pressed=true]{background:var(--mint);color:#092931;border-color:var(--mint);font-weight:650}
+#pairs button[aria-pressed=true]{background:#224951;color:#d5fff5;border-color:#7cc9bc}
+#clock button{min-width:85px}
+.pair{display:grid;gap:20px;grid-template-columns:repeat(2,minmax(0,1fr))}
+figure{margin:0;min-width:0}
+figcaption{font-weight:650;margin-bottom:8px;color:var(--mint)}
+[data-kind=baseline] figcaption{color:var(--amber)}
+[data-kind=flat] figcaption{color:#b9cfea}
+small{font-size:.86rem;font-weight:400;color:var(--muted);font-variant-numeric:tabular-nums}
+img{width:100%;height:auto;display:block;image-rendering:pixelated;outline:1px solid #36515c}
+aside{margin:20px 0 18px;display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:baseline}
+aside strong{font-variant-numeric:tabular-nums;color:var(--mint);white-space:nowrap}
+.motion{border-top:1px solid var(--line);padding:17px 0 14px}
+.headline,.readouts{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap}
+h2{font-size:1.15rem;margin:0}
+.readouts{font-variant-numeric:tabular-nums;font-size:.95rem;gap:18px;color:var(--amber)}
+.readouts>span:last-child{color:var(--mint)}
+.motion p{font-size:.9rem;margin:5px 0 3px}
+canvas{display:block;width:100%;height:147px}
+footer{padding-top:16px;border-top:1px solid var(--line);font-size:.86rem;color:var(--muted)}
+.keys{display:flex;align-items:center;gap:6px;white-space:nowrap}
+kbd{font:inherit;font-size:.78rem;color:#e1edf2;padding:1px 7px;border:1px solid #415768;border-radius:5px;background:#102330}
+@media(max-width:820px){
+ .toolbar{margin:18px 0}
+ footer{align-items:flex-start;flex-direction:column}
+}
+@media(max-width:720px){
+ main{padding:12px 0}
+ h1{margin:12px 0 5px}
+ p,aside{font-size:.9rem}
+ .pair{grid-template-columns:1fr;gap:14px}
+ figcaption{margin-bottom:5px}
+ .toolbar{flex-direction:column;align-items:stretch;gap:8px;margin:14px 0}
+ .group{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+ button{padding:5px 8px;min-height:42px;font-size:.85rem}
+ .group button{padding:4px 0;font-size:clamp(.74rem,3.3vw,.9rem)}
+ #clock button{min-width:0}
+ aside{margin:14px 0;gap:8px}
+ .keys{flex-wrap:wrap}
+}
+</style>
+<main>
+<header>
+ <strong><svg aria-hidden="true" width="30" height="24" viewBox="0 0 30 24" stroke="currentColor" stroke-width="2" fill="none"><path d="M1 9 10 3 19 9 28 3M1 15 10 9 19 15 28 9M1 21 10 15 19 21 28 15"/></svg>AURORASHADER</strong>
+ <button id="lang" lang="en">English</button>
+</header>
+<h1 data-en="Window light in a shallow stream">溪流里的窗光</h1>
+<p data-en="Follow the warm windows in the middle. Step through the three frames, then compare each reflection with still water.">留意正中的暖色窗户。切换三个时刻，再分别和静水对照，看窗框的倒影弯曲了多少。</p>
+<div class="toolbar">
+ <div class="group" id="clock" role="group" aria-label="时刻 / Time">
+  <button aria-pressed="false">49.5 s</button>
+  <button aria-pressed="true">50.0 s</button>
+  <button aria-pressed="false">50.5 s</button>
+ </div>
+ <div class="group" id="pairs" role="group" aria-label="对照 / Comparison">
+  <button aria-pressed="true" data-en="Before / After">旧版 / 新版</button>
+  <button aria-pressed="false" data-en="Before / Still">旧版 / 静水</button>
+  <button aria-pressed="false" data-en="After / Still">新版 / 静水</button>
+ </div>
+</div>
+<div class="pair" aria-live="polite" aria-atomic="true">
+ <figure data-kind="baseline">
+  <figcaption><span>旧版</span><small>50.0 s</small></figcaption>
+  <img src="images/creek-baseline-500.png" width="170" height="76" alt="旧版溪流倒影">
+ </figure>
+ <figure data-kind="candidate">
+  <figcaption><span>新版</span><small>50.0 s</small></figcaption>
+  <img src="images/creek-candidate-500.png" width="170" height="76" alt="新版溪流倒影">
+ </figure>
+</div>
+<aside>
+ <strong data-en="Still water">静水参照</strong>
+ <p data-en="The same camera and depth, with a level normal at every water pixel. The closer the moving image looks to this reference, the less the current bends the light.">相机和水深保持不变，所有水面像素的法线都竖直向上。倒影越接近这张参照图，说明顺流水纹对窗光的扰动越弱。</p>
+</aside>
+<section class="motion">
+ <div class="headline">
+  <h2 data-en="Ripple strength along the current">顺流追踪水纹强度</h2>
+  <div class="readouts" aria-live="polite">
+   <span><span data-en="Before">旧版</span> <b id="a"></b></span>
+   <span><span data-en="After">新版</span> <b id="b"></b></span>
+  </div>
+ </div>
+ <p data-en="A separate test follows the same direction on a moving patch. Each curve starts at 100% at 0 s.">另一项测试沿同一流向移动采样区。每条曲线都以自己第 0 秒的起伏为 100%。</p>
+ <canvas aria-label="49–51 s · 水纹起伏 / Relative ripple strength"></canvas>
+</section>
+<footer>
+ <span data-en="Synthetic OpenGL scene isolating the effect of current on water normals. No Minecraft footage.">OpenGL 合成场景，单独测试水流对水面法线的影响。非 Minecraft 实机画面。</span>
+ <span class="keys"><kbd>←</kbd><kbd>→</kbd><span data-en="Time">时刻</span>　<kbd>1–3</kbd><span data-en="Pair">对照</span></span>
+</footer>
+</main>
+<script>
+'use strict'
+const times = [...document.querySelectorAll('#clock button')]
+const modes = [...document.querySelectorAll('#pairs button')]
+const figures = document.querySelectorAll('figure')
+const lang = document.querySelector('#lang')
+const labels = [...document.querySelectorAll('[data-en]')]
+for (const label of labels) label.dataset.zh = label.textContent
+const pairs = [['baseline','candidate'], ['baseline','flat'], ['candidate','flat']]
+const names = {baseline:['旧版','Before'], candidate:['新版','After'], flat:['静水','Still water']}
+const stamps = ['495','500','505']
+let time = 1, mode = 0, english = false
+
+const curves = [[0.5172517, 0.5051427, 0.4934945, 0.4822859, 0.4713755, 0.4605444, 0.4495135, 0.4380024, 0.4257495, 0.4125402, 0.3982377, 0.3827871, 0.3662427, 0.3486998, 0.3303711, 0.3114878, 0.2923173, 0.2731543, 0.2542457, 0.2358216, 0.2180587, 0.2009969, 0.1846754, 0.1690054, 0.1538523, 0.1390925, 0.1245776, 0.1102948, 0.096391, 0.0833562, 0.0722663, 0.0650169, 0.0639628, 0.0703312, 0.0831381, 0.1003997, 0.1204395, 0.1420905, 0.164572, 0.1872743, 0.2097462, 0.2316246, 0.2525852, 0.2724126, 0.2909482, 0.3081329, 0.3239877, 0.3386224, 0.3522586, 0.3651965, 0.3777882, 0.3904482, 0.4035978, 0.4175994, 0.432757, 0.4492392, 0.4670835, 0.4861617, 0.5062119, 0.5268485, 0.547593, 0.567938, 0.5873462, 0.6053245, 0.6214236], [0.9690423, 0.9688289, 0.9688579, 0.9691165, 0.9695953, 0.9702596, 0.9710791, 0.9720038, 0.9729822, 0.9739723, 0.9749108, 0.9757573, 0.9764584, 0.9769818, 0.9772904, 0.9773742, 0.9772166, 0.9768336, 0.9762405, 0.9754823, 0.9746042, 0.973687, 0.9728009, 0.9720439, 0.9715005, 0.9712663, 0.971418, 0.9720281, 0.9731371, 0.9747731, 0.9769242, 0.979567, 0.9826329, 0.9860478, 0.9897094, 0.9935061, 0.9973318, 1.0010622, 1.0046002, 1.0078488, 1.0107456, 1.0132305, 1.0152854, 1.0168977, 1.0180998, 1.0189225, 1.0194331, 1.0196945, 1.019803, 1.0198331, 1.0198806, 1.0200177, 1.0203286, 1.0208555, 1.0216522, 1.0227306, 1.0240992, 1.0257283, 1.0275846, 1.0296172, 1.0317509, 1.0339189, 1.0360336, 1.0380253, 1.039814]]
+function plot(){
+  const canvas = document.querySelector('canvas')
+  const w = canvas.clientWidth, h = canvas.clientHeight, dpi = window.devicePixelRatio || 1
+  canvas.width = Math.round(w*dpi)
+  canvas.height = Math.round(h*dpi)
+  const ctx = canvas.getContext('2d')
+  ctx.scale(dpi,dpi)
+  const x = i => 47 + i*(w-70)/64
+  const y = val => h-26 - val*(h-34)/1.25
+  const i = 16*(time+1)
+  ctx.font = '12px system-ui'
+  ctx.fillStyle = '#adc6d5'
+  ctx.textAlign = 'right'
+  for (const f of [0,.5,1]){
+    ctx.fillText(100*f+'%',40,y(f)+4)
+    ctx.fillRect(x(0),y(f),x(64)-x(0),.25)
+  }
+  ctx.textAlign = 'center'
+  for(let k=0;k<=64;k+=16){
+    ctx.fillStyle = i===k?'#fff':'#adc6d5'
+    ctx.fillText((49+k/32)+' s',x(k),h-5)
+  }
+  ctx.fillStyle = '#547d8e'
+  ctx.fillRect(x(i),y(1.25),1,y(0)-y(1.25))
+  curves.forEach((data,n)=>{
+    ctx.strokeStyle = ctx.fillStyle = n?'#8bf3d6':'#ffc186'
+    ctx.lineWidth = 2.5
+    ctx.beginPath()
+    data.forEach((v,k)=>ctx.lineTo(x(k),y(v)))
+    ctx.stroke()
+    ctx.beginPath()
+    ctx.arc(x(i),y(data[i]),4.5,0,Math.PI*2)
+    ctx.fill()
+    document.getElementById(n?'b':'a').textContent = (100*data[i]).toFixed(1)+'%'
+  })
+}
+window.addEventListener('resize', plot)
+function update() {
+  plot()
+  times.forEach((button,i) => button.setAttribute('aria-pressed', String(i === time)))
+  modes.forEach((button,i) => button.setAttribute('aria-pressed', String(i === mode)))
+  figures.forEach((figure,i) => {
+    const kind = pairs[mode][i]
+    const title = names[kind][Number(english)]
+    const stamp = kind === 'flat' ? (english ? 'Fixed reference' : '固定参照') : times[time].textContent
+    const file = kind === 'flat' ? 'flat' : kind + '-' + stamps[time]
+    figure.dataset.kind = kind
+    figure.querySelector('span').textContent = title
+    figure.querySelector('small').textContent = stamp
+    const img = figure.querySelector('img')
+    img.alt = title + ' · ' + stamp + (english ? ' · Window reflection' : ' · 窗光倒影')
+    const src = 'images/creek-' + file + '.png'
+    if (img.getAttribute('src') !== src) img.src = src
+  })
+}
+lang.onclick = () => {
+  english = !english
+  document.documentElement.lang = english ? 'en' : 'zh-CN'
+  lang.lang = english ? 'zh-CN' : 'en'
+  lang.textContent = english ? '中文' : 'English'
+  for (const label of labels) label.textContent = english ? label.dataset.en : label.dataset.zh
+  document.title = 'AuroraShader · ' + document.querySelector('h1').textContent
+  update()
+}
+times.forEach((button,i) => button.onclick = () => { time = i; update() })
+modes.forEach((button,i) => button.onclick = () => { mode = i; update() })
+document.addEventListener('keydown', event => {
+  if (event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return
+  if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+    time = (time + (event.key === 'ArrowLeft' ? 2 : 1)) % 3
+    if (times.includes(document.activeElement)) times[time].focus()
+  } else if (/^[123]$/.test(event.key)) {
+    mode = Number(event.key) - 1
+    if (modes.includes(document.activeElement)) modes[mode].focus()
+  } else return
+  event.preventDefault()
+  update()
+})
+update()
+</script>
+</html>

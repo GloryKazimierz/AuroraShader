@@ -28,14 +28,14 @@ TIMES = sorted({i*.5 for i in range(201)} | {50.+i/32 for i in range(-32,33)})
 TILE = 18
 
 
-def tracks(runner,tree):
+def tracks(runner,tree,directions=DIRECTIONS):
     digest = bind(tree)
     pair = runner.pair('composite1',dict(WATER_WAVE_STRENGTH=1.,WATER_WAVE_SPEED=1),
                        wrapper=diag.instrument())
     records = {}
-    for offset in range(0,len(DIRECTIONS),4):
+    for offset in range(0,len(directions),4):
         cases = {}
-        for dx,dz in DIRECTIONS[offset:offset+4]:
+        for dx,dz in directions[offset:offset+4]:
             horizontal = math.hypot(dx,dz)
             x,z = dx/horizontal,dz/horizontal
             for t in TIMES:
@@ -48,7 +48,7 @@ def tracks(runner,tree):
                 cases[(dx,dz),'fixed',t] = ((x*angles.SLOPE,1.,z*angles.SLOPE,max(t,0.)),
                                              (0.,0.,0.,8. if t<0 else diag.PITCH))
         samples = diag.draw(runner,pair,cases,TILE,32)
-        for key in DIRECTIONS[offset:offset+4]:
+        for key in directions[offset:offset+4]:
             first = samples[key,0.]
             wrap = max(diag.peak(samples[key,'fixed',t],first) for t in (100.,3600.))
             far = max(map(abs,samples[key,'fixed',-1.]))
@@ -116,12 +116,12 @@ def validate(runner,trees):
                 speed_m_s=diag.SPEED,times_s=TIMES,**data)
 
 
-def clock_controls(runner):
+def clock_controls(runner,directions=DIRECTIONS):
     """Hold the surface patch fixed while changing speed, grade and clock."""
     grades = (1./16,1./8,angles.SLOPE,.5,1.,2.)
     times = (0.,12.5,25.,50.,100.,3600.)
     cases = {}
-    for direction in DIRECTIONS:
+    for direction in directions:
         x,z = direction
         for grade in grades:
             k = grade/math.hypot(x,z)
@@ -134,7 +134,7 @@ def clock_controls(runner):
         fields[speed] = diag.draw(runner,pair,cases,12,36)
     errors = {'static':0.,'double':0.,'wrap':0.}
     moving = 0
-    for key in DIRECTIONS:
+    for key in directions:
         for grade in grades:
             start = fields[1][key,grade,0.]
             moving += diag.peak(start,fields[1][key,grade,12.5])>1e-5
@@ -145,7 +145,7 @@ def clock_controls(runner):
                                                                       fields[1][key,grade,2*t]))
             for speed in (1,2):
                 errors['wrap'] = max(errors['wrap'],diag.peak(fields[speed][key,grade,3600.],start))
-    require(max(errors.values())<1e-6 and moving==len(DIRECTIONS)*len(grades),
+    require(max(errors.values())<1e-6 and moving==len(directions)*len(grades),
             'Invalid speed or wrap '+str((errors,moving)))
     return dict(grades=grades,times_s=times,speeds=[0,1,2],strength=.6,active_patches=moving,
                 max_errors=errors,observations=len(cases)*len(fields))

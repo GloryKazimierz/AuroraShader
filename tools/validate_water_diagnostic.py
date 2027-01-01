@@ -177,7 +177,14 @@ RAPID_CAPTURES = {
 }
 
 
-@lru_cache(maxsize=16+len(FOAM_STAGES))
+PRE_CREEK = '10bc486a965ea1b30073b0e31d03105e1d6e059a'
+CREEK_CAPTURES = {
+    "4a8abd6e749a97b0af6f2244d3fb1ede9e31a7ffa4957139fae0c14526ce1a1b": "48fd28049d1878dd7794c78fe29b344afb3415413bdc3a51786203da848847c1",
+    "03c2ffc1e9d7fb7809285823682c06c8f87e908d5c37185d29f8cdbb7d1de7ed": "2261866de7d1e217419334947690bc4d9d9c6030b1384a8ec39f74d3c424311e"
+}
+
+
+@lru_cache(maxsize=17+len(FOAM_STAGES))
 def archived_fft(revision):
     data=subprocess.check_output(['git','-C',str(ROOT),'archive','--format=zip',revision,'shaders'])
     with ZipFile(BytesIO(data)) as tree:
@@ -209,6 +216,7 @@ def diagnostic_tests():
     checked=set()
     optical_history=((PRE_EXIT_FADE,EXIT_FADE_STAGES),(PRE_POOL,POOL_STAGES),
                      (PRE_FILTER,FILTER_STAGES),(PRE_LEVEL,LEVEL_STAGES))
+    creek_checked=set()
     edge_checked=set()
     grazing_checked=set()
     internal_checked=set()
@@ -235,6 +243,12 @@ def diagnostic_tests():
                     'Unexpected reflection edge change '+str(options))
             if previous in REFLECTION_EDGE_STAGES:
                 edge_checked.add(previous)
+            live=previous
+        if name=='gbuffers_water.fsh':
+            previous=stage_fingerprint(archived_fft(PRE_CREEK)[name],options,name)
+            require(CREEK_CAPTURES.get(previous,previous)==live,'Unexpected creek capture '+str(options))
+            if previous in CREEK_CAPTURES:
+                creek_checked.add(previous)
             live=previous
         if name in GRAZING_STAGES:
             previous=stage_fingerprint(archived_fft(PRE_GRAZING)[name],options,name)
@@ -314,6 +328,7 @@ def diagnostic_tests():
             checked.add(name)
             live=stage_fingerprint(archived_fft(PRE_CENTER)[name],options,name)
         require(live==case['sha256'],'Diagnostic changed normal/legacy stage '+name+str(case['options']))
+    require(creek_checked==set(CREEK_CAPTURES),'Missing near-axis captures')
     require(edge_checked==set(REFLECTION_EDGE_STAGES),'Missing reflection edge signatures')
     require(grazing_checked=={(name,sig) for name,table in GRAZING_STAGES.items() for sig in table},
             'Incomplete grazing capture or footprint coverage')
@@ -395,7 +410,7 @@ def diagnostic_tests():
         scheduled=bool(support and optics and style and not debug)
         require((props.get('program.composite1.enabled','true')=='true')==scheduled,'Diagnostic4 changed native scheduling')
         evidence_checks+=1
-    print(f'PASS: {len(fixture["stages"])} pinned normal/legacy stage comparisons, plus {len(edge_checked)} reflection edge stages, {len(window_checked)} sky window stages, {len(internal_checked)} internal reflection stages, {len(grazing_checked)} grazing stages, {len(optical_checked)} optical and {len(shore_checked)} historical foam resolves, two diagonal captures, {len(rapids_checked)} rapid captures, {len(harmonic_checked)} harmonic captures, {len(endpoint_checked)} endpoint stages, {len(reflection_checked)} reflection stages, {len(slope_checked)} slope stages, two centered and two swell FFT stages, {checks} auxiliary scheduling and {evidence_checks} existing-evidence cases')
+    print(f'PASS: {len(fixture["stages"])} pinned normal/legacy stage comparisons, plus {len(creek_checked)} creek captures, {len(edge_checked)} reflection edge stages, {len(window_checked)} sky window stages, {len(internal_checked)} internal reflection stages, {len(grazing_checked)} grazing stages, {len(optical_checked)} optical and {len(shore_checked)} historical foam resolves, two diagonal captures, {len(rapids_checked)} rapid captures, {len(harmonic_checked)} harmonic captures, {len(endpoint_checked)} endpoint stages, {len(reflection_checked)} reflection stages, {len(slope_checked)} slope stages, two centered and two swell FFT stages, {checks} auxiliary scheduling and {evidence_checks} existing-evidence cases')
     return dict(pinned_stages=len(fixture['stages']),routing_cases=checks,evidence_cases=evidence_checks)
 
 if __name__=='__main__':diagnostic_tests()

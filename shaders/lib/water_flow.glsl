@@ -19,15 +19,14 @@ float waterCurrentBand(vec3 k, vec3 dx, vec3 dy) {
          * (1.0-smoothstep(0.25,0.5,frequency));
 }
 vec3 waterCreekGradient(vec3 position, vec3 velocity, float seconds, vec3 dx, vec3 dy) {
-    // Fixed headings give adjacent triangles shared phases. Bracket the
-    // projected slope with two directions in this octant, so a shallow
-    // diagonal no longer mixes waves travelling ninety degrees apart.
+    // Fixed headings give adjacent triangles shared phases. Interpolate
+    // weights rather than rounding a new travel speed on each triangle.
     vec3 weight = abs(velocity);
     weight /= max(dot(weight,vec3(1.0)),1e-6);
     float ratio = min(weight.x,weight.z) / max(max(weight.x,weight.z),1e-6);
     float top = length(velocity.xz) / max(length(velocity),1e-6);
-    float blend = smoothstep(0.0,1.0/3.0,ratio) * smoothstep(0.5,0.95,top);
-    float sector = clamp(floor(3.0*ratio),1.0,2.0);
+    float blend = smoothstep(0.5,0.95,top);
+    float sector = clamp(floor(3.0*ratio),0.0,2.0);
     // Use a nearly linear ramp with short quadratic endcaps so the value
     // and first derivative meet at every heading, including the diagonal.
     float u = clamp(3.0*ratio-sector,0.0,1.0);
@@ -36,7 +35,11 @@ vec3 waterCreekGradient(vec3 position, vec3 velocity, float seconds, vec3 dx, ve
     float lo = sector/3.0;
     u = clamp(u * (1.0+lo*(lo+1.0/3.0)) / (1.0+lo*ratio),0.0,1.0);
     float edge = min(u,1.0-u);
-    float ramp = (edge < 0.1 ? 5.0*edge*edge : edge-0.05) / 0.9;
+    // The extra near-axis mode needs a longer linear stretch to limit
+    // normal changes per degree. Both ramps have a flat endpoint.
+    float ramp = sector == 0.0
+        ? (edge < 0.04 ? 12.5*edge*edge : edge-0.02) / 0.96
+        : (edge < 0.1 ? 5.0*edge*edge : edge-0.05) / 0.9;
     float fraction = u < 0.5 ? ramp : 1.0-ramp;
     vec2 major = weight.x >= weight.z ? vec2(1,0) : vec2(0,1);
     vec2 minor = major.yx;
@@ -55,7 +58,23 @@ vec3 waterCreekGradient(vec3 position, vec3 velocity, float seconds, vec3 dx, ve
     float crossWeight = sector < 1.5 ? fraction : 1.0-fraction;
     vec2 outer = sector < 1.5 ? first : next;
     vec2 inner = sector < 1.5 ? next : first;
-    vec2 weights = vec2(1.0-crossWeight,crossWeight);
+    float axialWeight = 1.0-blend;
+    vec2 weights = blend*vec2(1.0-crossWeight,crossWeight);
+    if (sector == 0.0) {
+        // Axis and 1:3 share k. Opposite phases can cancel every ripple
+        // at once. Reuse the independent crossing modes at a fixed 1:6
+        // heading, fading them out completely at both boundaries.
+        float center = 0.5-ramp;
+        float pulse = 1.4 * (center < 0.075 ? 0.4625-center*center/0.15 : ramp);
+        // A rounded peak keeps the transition smooth. Subtracting 65%
+        // from each original weight limits coincident crests. The debit
+        // is at most 0.91 * min(fraction,1-fraction).
+        float debit = 0.65*pulse;
+        axialWeight = 1.0-blend*(fraction+debit);
+        weights = blend*vec2(fraction-debit,pulse);
+        outer = next;
+        inner = sign(velocity.xz)*normalize(major+minor*(1.0/6.0));
+    }
     const float a[3] = float[3](0.012,0.009,0.006);
     vec3 gradient = vec3(0.0);
     for (int i=0;i<3;++i) {
@@ -64,25 +83,27 @@ vec3 waterCreekGradient(vec3 position, vec3 velocity, float seconds, vec3 dx, ve
         if (band>0.0) {
             float phase = dot(position,k[i])/128.0;
             float axial = 0.0, current = 0.0;
-            if (blend < 1.0) {
+            if (axialWeight > 0.0) {
                 vec3 travel = k[i] * sign(velocity) * vec3(1.0,2.0,1.0);
                 vec3 angles = 6.2831853 * fract(vec3(phase)-cycle*travel);
                 axial = dot(weight,cos(angles));
             }
-            if (blend > 0.0) {
+            if (weights.x > 0.0) {
                 float travel = round(dot(k[i].xz,outer)-0.17677670*k[i].y);
                 current = cos(6.2831853 * fract(phase-cycle*travel)) * weights.x;
             }
-            gradient += scale*k[i]*mix(axial,current,blend)*band;
+            gradient += scale*k[i]*(axialWeight*axial + current)*band;
         }
-        if (blend * crossWeight > 0.0) {
+        if (weights.y > 0.0) {
             vec3 q = crossing[i];
             float innerBand = waterCurrentBand(q,dx,dy);
             if (innerBand<=0.0) continue;
             float travel = round(dot(q.xz,inner)-0.17677670*q.y);
-            float phase = dot(position,q)/128.0;
+            // A quarter-cycle offset keeps the crossing away from a
+            // shared crest at the world origin on the first frame.
+            float phase = dot(position,q)/128.0 + (sector == 0.0 ? 0.25 : 0.0);
             float wave = cos(6.2831853 * fract(phase-cycle*travel));
-            gradient += scale*q*wave*(blend*weights.y)*innerBand;
+            gradient += scale*q*wave*weights.y*innerBand;
         }
     }
     return gradient;

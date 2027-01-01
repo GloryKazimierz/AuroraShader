@@ -640,7 +640,11 @@ def window_cases(tree, *, include_water=False):
 
 
 # Both trees use the stepped Inlet preset for these comparisons.
-STEPPED_PAIRS = {"bed_motion", "reflection_edge"}
+CREEK_CAPTURES = {
+    "high-water", "ultra-water", "coastal-water", "aurora-water", "untiled-water",
+    "disabled-water", "inlet-gbuffers_water", "inlet-no-images-gbuffers_water",
+}
+STEPPED_PAIRS = {"bed_motion", "reflection_edge", "creek"}
 STEPPED_CASES = STEPPED_PAIRS | {"stepped"}
 INLET_CASES = STEPPED_CASES | {"inlet"}
 # Include the three filter-only variants that compile the shared definition
@@ -1083,6 +1087,8 @@ def main(runner_type=Runner, compute_driver=None):
                        help="Compare animated foam and ripple history routes with the pre-foam-mask revision")
     focus.add_argument("--water-inlet", dest="water_current", action="store_const", const="inlet",
                        help="Compare the original planar Inlet controls to the same settings applied by hand")
+    focus.add_argument("--water-creek", dest="water_current", action="store_const", const="creek",
+                       help="Verify near-axis current captures and unchanged bypass paths")
     focus.add_argument("--water-reflection-edge", dest="water_current", action="store_const", const="reflection_edge",
                        help="Compare the reflected footprint with 3dbc280 using identical stepped Inlet presets")
     focus.add_argument("--water-bed-motion", dest="water_current", action="store_const", const="bed_motion",
@@ -1135,6 +1141,7 @@ def main(runner_type=Runner, compute_driver=None):
         args.reference = {
             "bed_motion": "97eb49ba2d7e06a5d28f178165c101df80ff13b7",
             "reflection_edge": "3dbc280f64181789884db92c2a9e4b7f03641fdd",
+            "creek": "10bc486a965ea1b30073b0e31d03105e1d6e059a",
         }.get(args.water_current, "cab4f4b15637dbc6cbaab2c482c3098025f03e59")
     target=(ROOT/args.report).resolve()
     require(ROOT.resolve() in target.parents and not target.exists(),"Use a fresh project report")
@@ -1185,6 +1192,11 @@ def main(runner_type=Runner, compute_driver=None):
     if args.water_current == "inlet":
         info["changed_inlet_fragments"] = compare_filters(info["reference"], info["candidate"], set(), count=56)
         info["scope"] += " Includes 16 planar Inlet cases compared to the same settings applied by hand."
+    elif args.water_current == "creek":
+        info["changed_creek_captures"] = compare_filters(
+            info["reference"], info["candidate"], CREEK_CAPTURES, count=64)
+        info["scope"] += (" Only eight captures with active flow can change. All resolves,"
+                          " disabled flow paths and ten compute readbacks must match.")
     elif args.water_current == "reflection_edge":
         info["changed_reflection_edge_fragments"] = compare_filters(
             info["reference"], info["candidate"], REFLECTION_EDGE_FRAGMENTS, count=64)

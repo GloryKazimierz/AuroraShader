@@ -111,6 +111,9 @@ def run(library, suite):
     if suite == "bed-motion":
         import validate_gpu_water_bed_motion
         validate_gpu_water_bed_motion.main(timer=Timer)
+    elif suite == "creek":
+        import validate_gpu_water_creek
+        validate_gpu_water_creek.main(sequence=Draw)
     elif suite == "reflection-edge":
         import validate_gpu_reflection_edge
         validate_gpu_reflection_edge.main(timer=Timer)
@@ -229,7 +232,7 @@ def main():
     parser.add_argument("suite",choices=("probe","rays","edges","matrix","iris","resolve","cost",
                                          "currents","stream","capture","rapids","chute","foam",
                                          "foam-strip","foam-cost","glow","glow-replay","level",
-                                         "filters","filter-cost","window-cost","subpixel","stencil","wall","inlay","pool","pool-crops","clip-edge","window","internal-edge","horizon","lake-horizon","lake-extent","reach","focal","clear-tiles","stepped","bed-motion","bed-rim","bed-cost","bed-fast","reflection-edge"))
+                                         "filters","filter-cost","window-cost","subpixel","stencil","wall","inlay","pool","pool-crops","clip-edge","window","internal-edge","horizon","lake-horizon","lake-extent","reach","focal","clear-tiles","stepped","bed-motion","bed-rim","bed-cost","bed-fast","reflection-edge","creek"))
     parser.add_argument("options",nargs=argparse.REMAINDER)
     args = parser.parse_args()
     cl = shutil.which("cl.exe")

@@ -1,0 +1,81 @@
+"""Bundle the two bilingual GPU comparisons into a portable offline HTML file."""
+import argparse
+import base64
+from html import escape
+import json
+from pathlib import Path
+import re
+
+
+DOCS = Path(__file__).resolve().parents[1]/'docs'
+EDGE = ('reflection-edge-before', 'reflection-edge-after', 'water-bed-motion-cove',
+        'water-reflection-edge-cove', 'water-reflection-edge-muted')
+CREEK = ('creek-flat', *(f'creek-{build}-{time}' for build in ('baseline','candidate')
+                         for time in (495,500,505)))
+
+
+def embed(viewer, names):
+    html = (DOCS/(viewer+'.html')).read_text('utf8')
+    images = {}
+    for stem in names:
+        path = 'images/'+stem+'.png'
+        images[path] = 'data:image/png;base64,'+base64.b64encode((DOCS/path).read_bytes()).decode()
+    # Both viewers set their initial sources on load. Keep the same controls
+    # and replace only the local image lookup. Omit the repository-only link.
+    html = re.sub(r'<a href="WATER_REFLECTION_EDGE.md".*?</a>', '', html)
+    html, count = re.subn(r' src="images/[^"]+\.png"', '', html)
+    html, dynamic = re.subn(r"const src\s*=\s*('images/[^\n]+?\.png')", r"const src = assets[\1]", html)
+    if count!=2 or dynamic!=1 or html.count('<script>')!=1 or 'href=' in html:
+        raise ValueError('Viewer asset contract changed in '+viewer)
+    script = '<script>const assets = '+json.dumps(images)+'</script><script>'
+    return escape(html.replace('<script>',script), quote=True)
+
+
+def bundle():
+    shell = """<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AuroraShader · 水面实验 / Water studies</title>
+<style>
+body{margin:0;background:#08131e;color:#edf8ff;display:grid;grid-template-rows:auto 1fr;height:100vh;height:100dvh}
+nav{display:flex;justify-content:center;gap:10px;padding:8px;border-bottom:1px solid #2a4759}
+button{color:inherit;background:transparent;border:1px solid #355162;border-radius:8px;padding:8px 16px;
+       font:600 14px system-ui,"Microsoft YaHei",sans-serif;cursor:pointer}
+button[aria-pressed=true]{background:#8bf3d6;color:#08131e}
+main{position:relative}
+iframe{position:absolute;inset:0;border:none;width:100%;height:100%}
+iframe[inert]{visibility:hidden}
+</style>
+<nav><button aria-pressed="true">水流 · Currents</button><button aria-pressed="false">倒影 · Reflections</button></nav>
+<main>
+"""
+    frames = []
+    for name,images,inactive in [('creek-view',CREEK,''),('water-reflection-edge',EDGE,' inert')]:
+        frames.append(f'<iframe title="{name}" sandbox="allow-scripts"{inactive} srcdoc="{embed(name,images)}"></iframe>')
+    return shell+'\n'.join(frames)+"""
+</main>
+<script>
+const tabs = [...document.querySelectorAll('button')]
+const panes = [...document.querySelectorAll('iframe')]
+tabs.forEach((tab,i)=>tab.onclick=()=>{
+  tabs.forEach((button,j)=>{
+    button.setAttribute('aria-pressed',String(i===j))
+    panes[j].inert=i!==j
+  })
+  panes[i].focus()
+})
+</script>
+</html>
+"""
+
+
+if __name__=='__main__':
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('output',type=Path,help='New .html file outside the shader directory')
+    dest=parser.parse_args().output.resolve()
+    if dest.suffix.lower()!='.html' or DOCS.parent/'shaders' in dest.parents:
+        parser.error('Choose a new HTML file outside shaders')
+    document = bundle()
+    with dest.open('x',encoding='utf8',newline='\n') as f:
+        f.write(document)
