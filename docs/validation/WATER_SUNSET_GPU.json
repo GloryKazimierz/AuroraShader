@@ -1,0 +1,240 @@
+{
+  "scope": "Measure the isolated solar source in composite1 using frozen water records.\n\nFollow the mirror direction at each elevation. Only light direction and\ncamera pitch vary between solar cases. Both builds and both states use\nthe same water at each pitch, including invalid, cave and stale-depth rows.\n",
+  "size": [
+    317,
+    7
+  ],
+  "draws": 32,
+  "shader_sha256": {
+    "baseline": "e292770b1a9c9cd590222543d789fd3db652dd23a0f6190c53a676e15e6a6d25",
+    "candidate": "ad5e138182ef19df146099fb38696ea92ab9592c29694c5300d054bee788db2e"
+  },
+  "exact_alpha": true,
+  "disabled_identical": true,
+  "rows": [
+    {
+      "elevation_deg": 3,
+      "source": "sun",
+      "expected": 0.025,
+      "ratios": {
+        "peak": 0.02500000005075213,
+        "rgb_sum": 0.02500000081992462
+      },
+      "max_channel_error": 5.826354021465363e-07,
+      "baseline": {
+        "peak": 205.52463728189468,
+        "rgb_sum": 263327.2707424313
+      },
+      "candidate": {
+        "peak": 5.13811594247818,
+        "rgb_sum": 6583.181984469295
+      }
+    },
+    {
+      "elevation_deg": 5,
+      "source": "sun",
+      "expected": 0.025509089424378247,
+      "ratios": {
+        "peak": 0.025509090295660505,
+        "rgb_sum": 0.025509089699914823
+      },
+      "max_channel_error": 5.305931187749025e-07,
+      "baseline": {
+        "peak": 200.0725239366293,
+        "rgb_sum": 318647.36826996505
+      },
+      "candidate": {
+        "peak": 5.103668078780174,
+        "rgb_sum": 8128.404299840331
+      }
+    },
+    {
+      "elevation_deg": 8,
+      "source": "sun",
+      "expected": 0.05755680761272649,
+      "ratios": {
+        "peak": 0.0575567793234741,
+        "rgb_sum": 0.057556776629007995
+      },
+      "max_channel_error": 3.3128283938310688e-06,
+      "baseline": {
+        "peak": 98.43648931384087,
+        "rgb_sum": 159995.36758469045
+      },
+      "candidate": {
+        "peak": 5.665687292814255,
+        "rgb_sum": 9208.817633748055
+      }
+    },
+    {
+      "elevation_deg": 15,
+      "source": "sun",
+      "expected": 0.2749394218026901,
+      "ratios": {
+        "peak": 0.2749393959586387,
+        "rgb_sum": 0.2749393906026095
+      },
+      "max_channel_error": 9.97928102819401e-07,
+      "baseline": {
+        "peak": 23.844066828489304,
+        "rgb_sum": 45472.942113399506
+      },
+      "candidate": {
+        "peak": 6.555673331022263,
+        "rgb_sum": 12502.302993565798
+      }
+    },
+    {
+      "elevation_deg": 25,
+      "source": "sun",
+      "expected": 0.7044321386276983,
+      "ratios": {
+        "peak": 0.7044321158515948,
+        "rgb_sum": 0.7044320737882878
+      },
+      "max_channel_error": 6.037034299133381e-07,
+      "baseline": {
+        "peak": 5.149914473295212,
+        "rgb_sum": 13002.530476123095
+      },
+      "candidate": {
+        "peak": 3.6277651488780975,
+        "rgb_sum": 9159.399507790804
+      }
+    },
+    {
+      "elevation_deg": 40,
+      "source": "sun",
+      "expected": 1.0,
+      "ratios": {
+        "peak": 1.0,
+        "rgb_sum": 1.0
+      },
+      "max_channel_error": 0.0,
+      "baseline": {
+        "peak": 1.2735980451107025,
+        "rgb_sum": 3369.303509786725
+      },
+      "candidate": {
+        "peak": 1.2735980451107025,
+        "rgb_sum": 3369.303509786725
+      }
+    },
+    {
+      "elevation_deg": 65,
+      "source": "sun",
+      "expected": 1.0,
+      "ratios": {
+        "peak": 1.0,
+        "rgb_sum": 1.0
+      },
+      "max_channel_error": 0.0,
+      "baseline": {
+        "peak": 0.5593096911907196,
+        "rgb_sum": 1479.6562326848507
+      },
+      "candidate": {
+        "peak": 0.5593096911907196,
+        "rgb_sum": 1479.6562326848507
+      }
+    },
+    {
+      "elevation_deg": 5,
+      "source": "moon",
+      "expected": 1.0,
+      "ratios": {
+        "peak": 1.0,
+        "rgb_sum": 1.0
+      },
+      "max_channel_error": 0.0,
+      "baseline": {
+        "peak": 14.115637749433517,
+        "rgb_sum": 29735.92624168098
+      },
+      "candidate": {
+        "peak": 14.115637749433517,
+        "rgb_sum": 29735.92624168098
+      }
+    }
+  ],
+  "reference_commit": "1b500b16ed67b4d94fb1d6e9d809d4e30c226ef0",
+  "gl": {
+    "vendor": "Intel",
+    "renderer": "Intel(R) Iris(R) Xe Graphics",
+    "version": "3.3.0 - Build 31.0.101.3962",
+    "glsl_version": "3.30 - Build 31.0.101.3962",
+    "major": 3,
+    "minor": 3,
+    "profile_mask": 2,
+    "profile": "compatibility",
+    "max_texture_size": 16384,
+    "max_texture_units": 32,
+    "max_draw_buffers": 8,
+    "max_color_attachments": 8
+  },
+  "scene": "Water highlights with the sky, reflected shore and exposure held to one setup.\n\nRender exactly the same lake for the two revisions at each angle. These are\nsynthetic frames with native water, bloom and display. The sun angle changes,\nbut fog color and the authored opaque lighting are fixed. Shadows are off.\n",
+  "size_px": [
+    512,
+    288
+  ],
+  "pitch_deg": 4.0,
+  "bearing_deg": 16.0,
+  "frames": {
+    "3": {
+      "files": {
+        "solar-baseline-3.png": "c16937b742e24b96b1b15895f91e5a53a5de769b4633a560b53145b1593015ee",
+        "solar-candidate-3.png": "1a444c92a956e2b65be5be39e4e148f40b2b60b7578487531b4f3f09e5878c5d"
+      },
+      "water_pixels": 67361,
+      "changed_hdr": 1793,
+      "changed_display": 1674,
+      "peak_display": 212,
+      "above_eight": 971
+    },
+    "5": {
+      "files": {
+        "solar-baseline-5.png": "0982f1f6c2f2749ce58a2691d18840ee77b91a70bceb5bafa1529961599943fe",
+        "solar-candidate-5.png": "c3e25433b920c99837d25ec5e1fdb5ffdd276bb35dcbb9c6354f6370ee64acd3"
+      },
+      "water_pixels": 67361,
+      "changed_hdr": 2371,
+      "changed_display": 2211,
+      "peak_display": 201,
+      "above_eight": 1462
+    },
+    "8": {
+      "files": {
+        "solar-baseline-8.png": "5ee579f2f2c3009a198943c2b157441833c2dacb4a8928ddd60c8cf41c13e3f2",
+        "solar-candidate-8.png": "6d52483ff01fc7fc9a36b782f1c553e5d529f9978d5258656e47da3413a95834"
+      },
+      "water_pixels": 67361,
+      "changed_hdr": 3211,
+      "changed_display": 2808,
+      "peak_display": 175,
+      "above_eight": 1807
+    },
+    "15": {
+      "files": {
+        "solar-baseline-15.png": "691b6c5ce7b95e47bd84ecb6d4433127269839145d4b2bf1348e2ec7fcd1bc0c",
+        "solar-candidate-15.png": "8bca21e083d27d430c01c52275777287a5a8beeb2da6dd9aeabb9da8be188c20"
+      },
+      "water_pixels": 67361,
+      "changed_hdr": 5762,
+      "changed_display": 4365,
+      "peak_display": 103,
+      "above_eight": 2055
+    },
+    "25": {
+      "files": {
+        "solar-baseline-25.png": "63e759a1b8f490bb121089a526060b9f8e07f3ccf0c807997a679469989ff247",
+        "solar-candidate-25.png": "34d0d4ff44dfb82e04f5bce685c52537e0fc460a63a9f0dc7c59648dd0e1802e"
+      },
+      "water_pixels": 67361,
+      "changed_hdr": 8915,
+      "changed_display": 6766,
+      "peak_display": 30,
+      "above_eight": 2600
+    }
+  },
+  "ok": true
+}

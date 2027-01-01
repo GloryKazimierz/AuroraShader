@@ -65,7 +65,12 @@ def observe(r,data,options):
         require(source.count(mark)==1,'Glint observation site changed: '+mark)
         source=source.replace(mark,code+'\n'+mark)
     add('#define AURORA_WATER_GLINT_ACTIVE','vec4 beforeCloud=vec4(0.); vec4 directPart=vec4(0.);')
-    add('    float exposure=nl*brdf','    beforeCloud = vec4(scene, 1.);')
+    # The older cloud fixtures predate the grazing-angle weight. Observe
+    # the same site on both revisions and fail on an ambiguous match.
+    sites = [line for line in source.splitlines()
+             if line.startswith('    float exposure=') and 'nl*brdf*visible' in line]
+    require(len(sites)==1,'Expected one direct water highlight')
+    add(sites[0],'    beforeCloud = vec4(scene, 1.);')
     mark='    exposure*=fogTransmission(point);\n#endif'
     require(source.count(mark)==1,'Glint fog site changed')
     source=source.replace(mark,mark+'\n    directPart = vec4(exposure*light,exposure);')

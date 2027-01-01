@@ -14,6 +14,9 @@ CREEK = ('creek-flat', *(f'creek-{build}-{time}' for build in ('baseline','candi
                          for time in (495,500,505)))
 GLINT = tuple('water-'+part for key in ('baseline','candidate')
               for part in ('sunset-'+key,'glint-'+key+'-0','glint-'+key+'-1'))
+SOLAR = ('water-sunset-candidate', *(f'solar-{version}-{angle}'
+         for version in ('baseline','candidate') for angle in (3,5,8,15,25)
+         if (version,angle)!=('baseline',5)))
 
 
 def embed(viewer, names):
@@ -42,19 +45,21 @@ def bundle():
 <title>AuroraShader · 水面实验 / Water studies</title>
 <style>
 body{margin:0;background:#08131e;color:#edf8ff;display:grid;grid-template-rows:auto 1fr;height:100vh;height:100dvh}
-nav{display:flex;justify-content:center;flex-wrap:wrap;gap:6px;padding:6px;border-bottom:1px solid #2a4759}
+nav{display:grid;justify-content:center;grid-template-columns:repeat(4,auto);gap:6px;padding:6px;border-bottom:1px solid #2a4759}
 button{color:inherit;background:transparent;border:1px solid #355162;border-radius:8px;padding:7px 10px;
        font:600 13px system-ui,"Microsoft YaHei",sans-serif;cursor:pointer}
 button[aria-pressed=true]{background:#8bf3d6;color:#08131e}
+@media(max-width:580px){nav{grid-template-columns:repeat(2,1fr)}button{padding:4px 6px}}
 main{position:relative}
 iframe{position:absolute;inset:0;border:none;width:100%;height:100%}
 iframe[inert]{visibility:hidden}
 </style>
-<nav><button aria-pressed="true">余晖 · Glints</button><button aria-pressed="false">水流 · Currents</button><button aria-pressed="false">倒影 · Reflections</button></nav>
+<nav><button aria-pressed="true">碎金 · Sunset</button><button aria-pressed="false">稳定性 · Stability</button><button aria-pressed="false">水流 · Currents</button><button aria-pressed="false">倒影 · Reflections</button></nav>
 <main>
 """
     frames = []
-    for name,images,inactive in [('water-glint',GLINT,''),('creek-view',CREEK,' inert'),
+    for name,images,inactive in [('water-sunset',SOLAR,''),('water-glint',GLINT,' inert'),
+                                 ('creek-view',CREEK,' inert'),
                                  ('water-reflection-edge',EDGE,' inert')]:
         frames.append(f'<iframe title="{name}" sandbox="allow-scripts"{inactive} srcdoc="{embed(name,images)}"></iframe>')
     return shell+'\n'.join(frames)+"""

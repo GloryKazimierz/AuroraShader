@@ -6,6 +6,8 @@ AuroraShader pairs azure days, coral sunsets and indigo nights with world-anchor
 
 [![Moonlit Inlet at the rocky shore, rendered on the GPU](docs/images/water-reflection-edge-cove.png)](docs/WATER_REFLECTION_EDGE.md)
 
+[落日碎金 · Flecks of gold](docs/WATER_SUNSET.md) · [五个太阳高度 · Five sun angles](docs/water-sunset.html). Choose **5°** and **3× detail** in the local comparison. The low sun leaves a broken copper reflection on the water, while the cabin light and the moon keep their previous brightness.
+
 [夕阳水面 · Sunset glints](docs/WATER_ANALYTIC.md) · [逐像素对照 · Local comparison](docs/water-glint.html). Watch the edges of the orange reflection with a one-row shift at a fixed time. The new filter keeps the light steady on flat water.
 
 [浅溪水纹对照 · Shallow stream comparison](docs/creek-view.html) · [水纹为什么会抵消 · How waves cancel](docs/WATER_CREEK.md). Compare the orange window at 49.5, 50 and 50.5 seconds. The near-axis current keeps moving through the middle of its cycle. Switch to the still-water reference to see how much the ripples bend the light.

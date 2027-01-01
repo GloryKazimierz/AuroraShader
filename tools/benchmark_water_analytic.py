@@ -20,16 +20,16 @@ import validate_gpu as gpu
 from validate_gpu import require
 
 
-def run(runner, trees):
+def run(runner, trees, *, sunset=False):
     require(set(trees)=={'baseline','candidate'},'Need two named shader revisions')
     original = gpu.SHADERS
     try:
-        return _run(runner, trees)
+        return _run(runner, trees, sunset)
     finally:
         bind(original)
 
 
-def _run(runner, trees):
+def _run(runner, trees, sunset):
     hashes = {key:bind(tree) for key,tree in trees.items()}
     require(len(set(hashes.values()))==2,'Compare distinct shader revisions')
     vertex = crops.plane_vertex(runner)
@@ -59,6 +59,9 @@ def _run(runner, trees):
         for stage,draws in (('gbuffers_water',capture),('composite1',resolve)):
             name = f'{stage}-{offset}'
             signatures = {k:sha256(pixels.read_bytes()).hexdigest() for k,(_,pixels,_) in draws.items()}
+            if sunset and stage=='gbuffers_water':
+                require(len(set(signatures.values()))==1,'Solar energy changed the captured surface')
+                continue
             require(len(set(signatures.values()))==2,'Missing analytic change in '+name)
             timing = measure(runner,draws,name)
             cases[name] = dict(timing,stage=stage,offset_rows=offset,output_sha256=signatures)
@@ -72,6 +75,8 @@ def _run(runner, trees):
 
 def main(timer=CaptureTimer):
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--sunset',action='store_true',
+                        help='Require identical captures and time only the low sun resolve')
     parser.add_argument('--shaders',type=Path,default=gpu.SHADERS)
     parser.add_argument('--baseline',type=Path,required=True)
     parser.add_argument('--report',type=Path,required=True)
@@ -82,7 +87,9 @@ def main(timer=CaptureTimer):
     require(args.cxx and not path.exists() and all(t not in path.parents for t in trees.values()),
             'Use a new report outside both shader trees and an installed compiler')
     with tempfile.TemporaryDirectory(dir=path.parent,prefix='analytic-timing-') as tmp:
-        result = run(timer(Path(tmp),args.cxx),trees)
+        result = run(timer(Path(tmp),args.cxx),trees,sunset=args.sunset)
+        if args.sunset:
+            result.update(solar_elevation_deg=3.,capture_identical=True)
     with path.open('x',encoding='utf8',newline='\n') as stream:
         json.dump(result,stream,indent=2,allow_nan=False)
         stream.write('\n')

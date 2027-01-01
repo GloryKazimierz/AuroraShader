@@ -89,6 +89,10 @@ vec3 applyWaterGlint(vec3 scene,ivec2 pixel,ivec2 size) {
     float lunar=.5+.5*cos(6.2831853*float(clamp(moonPhase,0,7))/8.0);
     vec3 light=moon?vec3(.045,.064,.105)*lunar
                    :mix(vec3(1.50,.57,.20),vec3(1.10,1.04,.92),smoothstep(.04,.50,alt));
+    // The low sun illuminates through a longer stretch of atmosphere.
+    // Ease out the extra attenuation by daylight. Apply it only to the
+    // solar source so foam, cloud and shadow visibility stay multiplicative.
+    if (!moon) light *= mix(0.025, 1.0, smoothstep(0.08, 0.62, alt));
     float exposure=facing*nl*brdf*visible*smoothstep(.05,.8,owner.b)*env*smoothstep(.01,.12,alt)
                   *(1.0-.92*clamp(rainStrength,0.0,1.0));
 #if FOG_ENABLED != 0

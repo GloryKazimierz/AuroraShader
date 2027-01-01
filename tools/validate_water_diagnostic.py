@@ -184,6 +184,11 @@ CREEK_CAPTURES = {
 }
 
 
+PRE_SUNSET = '1b500b16ed67b4d94fb1d6e9d809d4e30c226ef0'
+SUNSET_RESOLVES = {
+    "92bd81d34d979d544bf37d4dec764e7843709faea3434b1d4cee13d1ff43f2e7": "87af1750b918194d66bd479a3c60ebf329db54f2f4830b441a6a8faedf73b883",
+    "9503d53be3950143ccd8aa4adff3ca55788ac478f11956ba8d57ceef8cc3e228": "539a71dca1c243463c33ed697efbdce2779c36eff805a58a86cc08656af5cd01",
+}
 PRE_ANALYTIC = '2f9371cdcca96c2e3b9513bf77885f5a06d8eff3'
 ANALYTIC_STAGES = {
     "composite1.fsh": {
@@ -227,6 +232,7 @@ def diagnostic_tests():
     checked=set()
     optical_history=((PRE_EXIT_FADE,EXIT_FADE_STAGES),(PRE_POOL,POOL_STAGES),
                      (PRE_FILTER,FILTER_STAGES),(PRE_LEVEL,LEVEL_STAGES))
+    sunset_checked=set()
     analytic_checked=set()
     creek_checked=set()
     edge_checked=set()
@@ -249,6 +255,12 @@ def diagnostic_tests():
         name=case['program']
         source=expand(SHADERS/name)
         live=stage_fingerprint(source,options,legacy_program=name)
+        if name=='composite1.fsh':
+            previous=stage_fingerprint(archived_fft(PRE_SUNSET)[name],options,name)
+            require(SUNSET_RESOLVES.get(previous,previous)==live,'Unexpected sunset change '+str(options))
+            if previous in SUNSET_RESOLVES:
+                sunset_checked.add(previous)
+            live=previous
         if name in ANALYTIC_STAGES:
             previous=stage_fingerprint(archived_fft(PRE_ANALYTIC)[name],options,name)
             mapping=ANALYTIC_STAGES[name]
@@ -347,6 +359,7 @@ def diagnostic_tests():
             checked.add(name)
             live=stage_fingerprint(archived_fft(PRE_CENTER)[name],options,name)
         require(live==case['sha256'],'Diagnostic changed normal/legacy stage '+name+str(case['options']))
+    require(sunset_checked==set(SUNSET_RESOLVES),'Missing solar highlight signatures')
     require(analytic_checked=={(name,key) for name,table in ANALYTIC_STAGES.items() for key in table},
             'Missing analytic wave signatures')
     require(creek_checked==set(CREEK_CAPTURES),'Missing near-axis captures')
@@ -431,7 +444,7 @@ def diagnostic_tests():
         scheduled=bool(support and optics and style and not debug)
         require((props.get('program.composite1.enabled','true')=='true')==scheduled,'Diagnostic4 changed native scheduling')
         evidence_checks+=1
-    print(f'PASS: {len(fixture["stages"])} pinned normal/legacy stage comparisons, plus {len(analytic_checked)} analytic stages, {len(creek_checked)} creek captures, {len(edge_checked)} reflection edge stages, {len(window_checked)} sky window stages, {len(internal_checked)} internal reflection stages, {len(grazing_checked)} grazing stages, {len(optical_checked)} optical and {len(shore_checked)} historical foam resolves, two diagonal captures, {len(rapids_checked)} rapid captures, {len(harmonic_checked)} harmonic captures, {len(endpoint_checked)} endpoint stages, {len(reflection_checked)} reflection stages, {len(slope_checked)} slope stages, two centered and two swell FFT stages, {checks} auxiliary scheduling and {evidence_checks} existing-evidence cases')
+    print(f'PASS: {len(fixture["stages"])} pinned normal/legacy stage comparisons, plus {len(sunset_checked)} sunset resolves, {len(analytic_checked)} analytic stages, {len(creek_checked)} creek captures, {len(edge_checked)} reflection edge stages, {len(window_checked)} sky window stages, {len(internal_checked)} internal reflection stages, {len(grazing_checked)} grazing stages, {len(optical_checked)} optical and {len(shore_checked)} historical foam resolves, two diagonal captures, {len(rapids_checked)} rapid captures, {len(harmonic_checked)} harmonic captures, {len(endpoint_checked)} endpoint stages, {len(reflection_checked)} reflection stages, {len(slope_checked)} slope stages, two centered and two swell FFT stages, {checks} auxiliary scheduling and {evidence_checks} existing-evidence cases')
     return dict(pinned_stages=len(fixture['stages']),routing_cases=checks,evidence_cases=evidence_checks)
 
 if __name__=='__main__':diagnostic_tests()

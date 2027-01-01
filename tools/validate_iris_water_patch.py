@@ -652,7 +652,13 @@ ANALYTIC_FRAGMENTS = (
                               for stage in ("water", "resolve")}
     | {"span-glint-off-water"}
 )
-STEPPED_PAIRS = {"bed_motion", "reflection_edge", "creek", "analytic"}
+SUNSET_RESOLVES = (
+    FILTER_RESOLVES | {"high-resolve", "untiled-resolve", "disabled-resolve",
+                       "inlet-composite1", "inlet-no-images-composite1"}
+    | {f"inlet-legacy-{i}-composite1" for i in range(4)}
+    | {f"span-{name}-resolve" for name in ("waves-off", "detail-off", "zero", "flow-off", "diagnostic")}
+)
+STEPPED_PAIRS = {"bed_motion", "reflection_edge", "creek", "analytic", "sunset"}
 STEPPED_CASES = STEPPED_PAIRS | {"stepped"}
 INLET_CASES = STEPPED_CASES | {"inlet"}
 # Include the three filter-only variants that compile the shared definition
@@ -814,7 +820,7 @@ def validate_tree(location,tree,runner,cp,compiler,binary,footprint=False,worker
     matrix = shore_cases if shore else footprint_cases if footprint else cases
     if shore == "clock":
         matrix = clock_cases
-    if current == "analytic":
+    if current in ("analytic", "sunset"):
         matrix = partial(analytic_cases, candidate=location.name == "candidate")
     elif current in INLET_CASES:
         matrix = partial(inlet_cases, candidate=location.name == "candidate",
@@ -859,8 +865,8 @@ def validate_tree(location,tree,runner,cp,compiler,binary,footprint=False,worker
                       output_sha256={out.suffix[1:]: sha256(out.read_bytes()).hexdigest() for out in outputs})
         if current in INLET_CASES and not compute:
             code = outputs[-1].read_text(encoding="utf8")
-            if current == "analytic" and (label in ANALYTIC_FRAGMENTS or label.startswith("span-")):
-                centered = label in ANALYTIC_FRAGMENTS and location.name == "candidate"
+            if current in ("analytic", "sunset") and (label in ANALYTIC_FRAGMENTS or label.startswith("span-")):
+                centered = label in ANALYTIC_FRAGMENTS and (current == "sunset" or location.name == "candidate")
                 require(code.count("waterFftCenteredFootprint") == (2 if centered else 0),
                         "Unexpected analytic pixel footprint: "+label)
                 record["centered_analytic"] = centered
@@ -1114,6 +1120,8 @@ def main(runner_type=Runner, compute_driver=None):
                        help="Compare animated foam and ripple history routes with the pre-foam-mask revision")
     focus.add_argument("--water-inlet", dest="water_current", action="store_const", const="inlet",
                        help="Compare the original planar Inlet controls to the same settings applied by hand")
+    focus.add_argument("--water-sunset", dest="water_current", action="store_const", const="sunset",
+                       help="Check directional water glints across analytic and FFT paths")
     focus.add_argument("--water-analytic", dest="water_current", action="store_const", const="analytic",
                        help="Verify six-wave capture and glint sampling plus disabled controls")
     focus.add_argument("--water-creek", dest="water_current", action="store_const", const="creek",
@@ -1172,6 +1180,7 @@ def main(runner_type=Runner, compute_driver=None):
             "reflection_edge": "3dbc280f64181789884db92c2a9e4b7f03641fdd",
             "creek": "10bc486a965ea1b30073b0e31d03105e1d6e059a",
             "analytic": "2f9371cdcca96c2e3b9513bf77885f5a06d8eff3",
+            "sunset": "1b500b16ed67b4d94fb1d6e9d809d4e30c226ef0",
         }.get(args.water_current, "cab4f4b15637dbc6cbaab2c482c3098025f03e59")
     target=(ROOT/args.report).resolve()
     require(ROOT.resolve() in target.parents and not target.exists(),"Use a fresh project report")
@@ -1222,6 +1231,11 @@ def main(runner_type=Runner, compute_driver=None):
     if args.water_current == "inlet":
         info["changed_inlet_fragments"] = compare_filters(info["reference"], info["candidate"], set(), count=56)
         info["scope"] += " Includes 16 planar Inlet cases compared to the same settings applied by hand."
+    elif args.water_current == "sunset":
+        info["changed_sunset_resolves"] = compare_filters(
+            info["reference"], info["candidate"], SUNSET_RESOLVES, count=76)
+        info["scope"] += (" Only solar glint resolves may change, including native FFT and its"
+                          " fallback. Capture, disabled glints and compute fields stay identical.")
     elif args.water_current == "analytic":
         info["changed_analytic_fragments"] = compare_filters(
             info["reference"], info["candidate"], ANALYTIC_FRAGMENTS, count=76)
