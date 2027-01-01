@@ -117,6 +117,9 @@ def run(library, suite):
     elif suite == "wind-cost":
         import benchmark_water_wind
         benchmark_water_wind.main(timer=Timer)
+    elif suite == "balance":
+        import validate_gpu_water_balance
+        validate_gpu_water_balance.main(sequence=Draw)
     elif suite == "wind-energy":
         import solar_energy
         solar_energy.main(sequence=Draw)
@@ -253,7 +256,7 @@ def main():
     parser.add_argument("suite",choices=("probe","rays","edges","matrix","iris","resolve","cost",
                                          "currents","stream","capture","rapids","chute","foam",
                                          "foam-strip","foam-cost","glow","glow-replay","level",
-                                         "filters","filter-cost","window-cost","subpixel","stencil","wall","inlay","pool","pool-crops","clip-edge","window","internal-edge","horizon","lake-horizon","lake-extent","reach","focal","clear-tiles","stepped","bed-motion","bed-rim","bed-cost","bed-fast","reflection-edge","creek","analytic","analytic-cost","sunset","wind","wind-cost","wind-phases","wind-energy"))
+                                         "filters","filter-cost","window-cost","subpixel","stencil","wall","inlay","pool","pool-crops","clip-edge","window","internal-edge","horizon","lake-horizon","lake-extent","reach","focal","clear-tiles","stepped","bed-motion","bed-rim","bed-cost","bed-fast","reflection-edge","creek","analytic","analytic-cost","sunset","wind","wind-cost","wind-phases","wind-energy","balance"))
     parser.add_argument("options",nargs=argparse.REMAINDER)
     args = parser.parse_args()
     cl = shutil.which("cl.exe")

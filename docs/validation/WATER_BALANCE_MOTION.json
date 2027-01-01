@@ -1,0 +1,480 @@
+{
+  "scope": "Follow moving analytic water through a fixed perspective highlight crop.\n\nTwelve 30 Hz samples per light direction. Real water capture, composite1\nand final run on a horizontal test plane over a plain linear background.\nNo bloom, shadows or SSR. This is a subsecond synthetic motion test, not\na measurement of Minecraft frame time.\n",
+  "size": [
+    96,
+    144
+  ],
+  "fov_y": 78.0,
+  "full_height": 720,
+  "eye_m": 1.8,
+  "times_s": [
+    17.375,
+    17.408333333333335,
+    17.441666666666666,
+    17.475,
+    17.508333333333333,
+    17.541666666666668,
+    17.575,
+    17.608333333333334,
+    17.641666666666666,
+    17.675,
+    17.708333333333332,
+    17.741666666666667
+  ],
+  "display_region_xywh": [
+    16,
+    12,
+    64,
+    120
+  ],
+  "gl": {
+    "vendor": "Intel",
+    "renderer": "Intel(R) Iris(R) Xe Graphics",
+    "version": "3.3.0 - Build 31.0.101.3962",
+    "glsl_version": "3.30 - Build 31.0.101.3962",
+    "major": 3,
+    "minor": 3,
+    "profile_mask": 2,
+    "profile": "compatibility",
+    "max_texture_size": 16384,
+    "max_texture_units": 32,
+    "max_draw_buffers": 8,
+    "max_color_attachments": 8
+  },
+  "baseline": {
+    "shader_sha256": "d7421121279aca4f703fc0d7ce954042a6650fb97a5d388f5923809a44f6b545",
+    "angles": {
+      "25": {
+        "crest": {
+          "mean": 22.10478515625,
+          "rms": 37.10816635458633,
+          "p99": 137.5,
+          "peak": 184.0
+        },
+        "step": {
+          "mean": 3.4835345643939393,
+          "rms": 5.830445375485063,
+          "p99": 20,
+          "peak": 29
+        },
+        "second_difference": {
+          "mean": 0.7991927083333333,
+          "rms": 1.2559441999282186,
+          "p99": 5,
+          "peak": 10
+        },
+        "clipped_mean": 0.09771050347222222,
+        "clipped_per_frame": [
+          0.10338541666666666,
+          0.10338541666666666,
+          0.10338541666666666,
+          0.10286458333333333,
+          0.10169270833333334,
+          0.099609375,
+          0.09752604166666666,
+          0.09427083333333333,
+          0.091015625,
+          0.091015625,
+          0.09075520833333334,
+          0.09361979166666666
+        ],
+        "mean_red": 167.06463758680556,
+        "shift_peak": 1,
+        "shift_over_eight": 0,
+        "shift_changed": 36,
+        "frozen_exact": true,
+        "file": "solar-motion-baseline-25.png",
+        "sha256": "aef6e5cc3dde57c00315373a69836f03fd5aa0416c322b285bec0934cba3e227"
+      },
+      "30": {
+        "crest": {
+          "mean": 14.693321397569445,
+          "rms": 21.96308165621741,
+          "p99": 65.0,
+          "peak": 92.0
+        },
+        "step": {
+          "mean": 3.726964962121212,
+          "rms": 5.739569756074795,
+          "p99": 18,
+          "peak": 23
+        },
+        "second_difference": {
+          "mean": 0.7894921875,
+          "rms": 1.1816137006230083,
+          "p99": 4,
+          "peak": 7
+        },
+        "clipped_mean": 0.03551432291666667,
+        "clipped_per_frame": [
+          0.03802083333333333,
+          0.037890625,
+          0.039453125,
+          0.040364583333333336,
+          0.040234375,
+          0.040625,
+          0.03984375,
+          0.037109375,
+          0.03333333333333333,
+          0.029947916666666668,
+          0.0265625,
+          0.022786458333333332
+        ],
+        "mean_red": 153.4834201388889,
+        "shift_peak": 1,
+        "shift_over_eight": 0,
+        "shift_changed": 8,
+        "frozen_exact": true,
+        "file": "solar-motion-baseline-30.png",
+        "sha256": "1aa036221b148c96bd3687c58e49b855513054792b3fc552b81d8f12affc95ae"
+      },
+      "35": {
+        "crest": {
+          "mean": 10.694889322916667,
+          "rms": 14.11057619163971,
+          "p99": 41.0,
+          "peak": 69.0
+        },
+        "step": {
+          "mean": 4.480681818181818,
+          "rms": 5.9101743616283,
+          "p99": 16,
+          "peak": 23
+        },
+        "second_difference": {
+          "mean": 0.8246875,
+          "rms": 1.1412255838936198,
+          "p99": 3,
+          "peak": 7
+        },
+        "clipped_mean": 0.0,
+        "clipped_per_frame": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "mean_red": 147.81010199652778,
+        "shift_peak": 1,
+        "shift_over_eight": 0,
+        "shift_changed": 23,
+        "frozen_exact": true,
+        "file": "solar-motion-baseline-35.png",
+        "sha256": "ccb5dec339b6a1d5f1e4c3c2c85e0db5606c0198b9466c88ad7860c84379c356"
+      },
+      "55": {
+        "crest": {
+          "mean": 2.6249891493055557,
+          "rms": 3.255588311156082,
+          "p99": 9.0,
+          "peak": 12.0
+        },
+        "step": {
+          "mean": 3.8653172348484848,
+          "rms": 4.89893840927591,
+          "p99": 13,
+          "peak": 15
+        },
+        "second_difference": {
+          "mean": 0.7858203125,
+          "rms": 1.0701866562271587,
+          "p99": 3,
+          "peak": 4
+        },
+        "clipped_mean": 0.0,
+        "clipped_per_frame": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "mean_red": 158.29994574652778,
+        "shift_peak": 1,
+        "shift_over_eight": 0,
+        "shift_changed": 31,
+        "frozen_exact": true,
+        "file": "solar-motion-baseline-55.png",
+        "sha256": "938e721176981c93f917831ba6cbffbd58e21c01f4e4415c62e1a8e50d4c6856"
+      },
+      "75": {
+        "crest": {
+          "mean": 0.8269476996527778,
+          "rms": 1.0785815760274386,
+          "p99": 3.0,
+          "peak": 4.5
+        },
+        "step": {
+          "mean": 3.2788825757575757,
+          "rms": 4.465148076882205,
+          "p99": 12,
+          "peak": 14
+        },
+        "second_difference": {
+          "mean": 0.709453125,
+          "rms": 0.9782398095559186,
+          "p99": 2,
+          "peak": 4
+        },
+        "clipped_mean": 0.0,
+        "clipped_per_frame": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "mean_red": 113.64210069444444,
+        "shift_peak": 1,
+        "shift_over_eight": 0,
+        "shift_changed": 8,
+        "frozen_exact": true,
+        "file": "solar-motion-baseline-75.png",
+        "sha256": "4a3cc92b3752e0ee8474ba6150eb968df5368e170f386170099968e85b28325f"
+      }
+    }
+  },
+  "candidate": {
+    "shader_sha256": "22aee9aa573b1bdaca3d8198e8a1fdc18bd01a0dedbae05f639228902fd9a042",
+    "angles": {
+      "25": {
+        "crest": {
+          "mean": 22.10478515625,
+          "rms": 37.10816635458633,
+          "p99": 137.5,
+          "peak": 184.0
+        },
+        "step": {
+          "mean": 3.4835345643939393,
+          "rms": 5.830445375485063,
+          "p99": 20,
+          "peak": 29
+        },
+        "second_difference": {
+          "mean": 0.7991927083333333,
+          "rms": 1.2559441999282186,
+          "p99": 5,
+          "peak": 10
+        },
+        "clipped_mean": 0.09771050347222222,
+        "clipped_per_frame": [
+          0.10338541666666666,
+          0.10338541666666666,
+          0.10338541666666666,
+          0.10286458333333333,
+          0.10169270833333334,
+          0.099609375,
+          0.09752604166666666,
+          0.09427083333333333,
+          0.091015625,
+          0.091015625,
+          0.09075520833333334,
+          0.09361979166666666
+        ],
+        "mean_red": 167.06463758680556,
+        "shift_peak": 1,
+        "shift_over_eight": 0,
+        "shift_changed": 36,
+        "frozen_exact": true,
+        "file": "solar-motion-candidate-25.png",
+        "sha256": "aef6e5cc3dde57c00315373a69836f03fd5aa0416c322b285bec0934cba3e227"
+      },
+      "30": {
+        "crest": {
+          "mean": 13.499403211805555,
+          "rms": 20.275297796526868,
+          "p99": 63.0,
+          "peak": 85.5
+        },
+        "step": {
+          "mean": 3.4521780303030303,
+          "rms": 5.230401731485572,
+          "p99": 16,
+          "peak": 21
+        },
+        "second_difference": {
+          "mean": 0.7366145833333333,
+          "rms": 1.0869371148629836,
+          "p99": 3,
+          "peak": 6
+        },
+        "clipped_mean": 0.04541015625,
+        "clipped_per_frame": [
+          0.048828125,
+          0.051041666666666666,
+          0.05065104166666667,
+          0.05,
+          0.050130208333333336,
+          0.0484375,
+          0.04830729166666667,
+          0.04674479166666667,
+          0.043619791666666664,
+          0.038671875,
+          0.03658854166666667,
+          0.031901041666666664
+        ],
+        "mean_red": 169.29303385416668,
+        "shift_peak": 1,
+        "shift_over_eight": 0,
+        "shift_changed": 10,
+        "frozen_exact": true,
+        "file": "solar-motion-candidate-30.png",
+        "sha256": "c35369d0f68d108dd3704ee943d70ed5c0f6c0c63c719f189d0f684ecb457bb2"
+      },
+      "35": {
+        "crest": {
+          "mean": 8.563237847222222,
+          "rms": 11.870752849776888,
+          "p99": 41.0,
+          "peak": 62.5
+        },
+        "step": {
+          "mean": 3.7783735795454545,
+          "rms": 5.133673600858503,
+          "p99": 14,
+          "peak": 20
+        },
+        "second_difference": {
+          "mean": 0.7274348958333333,
+          "rms": 1.0095185011512502,
+          "p99": 3,
+          "peak": 6
+        },
+        "clipped_mean": 0.0,
+        "clipped_per_frame": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "mean_red": 182.8907009548611,
+        "shift_peak": 1,
+        "shift_over_eight": 0,
+        "shift_changed": 30,
+        "frozen_exact": true,
+        "file": "solar-motion-candidate-35.png",
+        "sha256": "1003c030ebdf98370bb673283f30a1b3c11efbffdca93ae69390df63e12d107d"
+      },
+      "55": {
+        "crest": {
+          "mean": 1.7649251302083333,
+          "rms": 2.2320032818465143,
+          "p99": 6.5,
+          "peak": 9.0
+        },
+        "step": {
+          "mean": 2.774147727272727,
+          "rms": 3.7007370273304403,
+          "p99": 11,
+          "peak": 12
+        },
+        "second_difference": {
+          "mean": 0.6248697916666667,
+          "rms": 0.8686975403825353,
+          "p99": 2,
+          "peak": 3
+        },
+        "clipped_mean": 0.0,
+        "clipped_per_frame": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "mean_red": 177.38997395833334,
+        "shift_peak": 1,
+        "shift_over_eight": 0,
+        "shift_changed": 24,
+        "frozen_exact": true,
+        "file": "solar-motion-candidate-55.png",
+        "sha256": "6d545fd4e3d0d581fb0281601d6bcf1a19bd9e81b62ac6551b37d893b276a748"
+      },
+      "75": {
+        "crest": {
+          "mean": 0.7288140190972222,
+          "rms": 0.9424162185537002,
+          "p99": 2.5,
+          "peak": 3.5
+        },
+        "step": {
+          "mean": 2.693335700757576,
+          "rms": 3.6843158440389394,
+          "p99": 10,
+          "peak": 12
+        },
+        "second_difference": {
+          "mean": 0.6302734375,
+          "rms": 0.8725486495510341,
+          "p99": 2,
+          "peak": 3
+        },
+        "clipped_mean": 0.0,
+        "clipped_per_frame": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "mean_red": 137.71871744791667,
+        "shift_peak": 1,
+        "shift_over_eight": 0,
+        "shift_changed": 10,
+        "frozen_exact": true,
+        "file": "solar-motion-candidate-75.png",
+        "sha256": "184dee5f0eeb551314dce10978ca7b7e3d085757b146a2a0f735601c3e75e023"
+      }
+    }
+  },
+  "ok": true,
+  "reference_commit": "158be0350304081fb9dc2882f276f080fc311d8f",
+  "shader_sha256": {
+    "baseline": "d7421121279aca4f703fc0d7ce954042a6650fb97a5d388f5923809a44f6b545",
+    "candidate": "22aee9aa573b1bdaca3d8198e8a1fdc18bd01a0dedbae05f639228902fd9a042"
+  }
+}

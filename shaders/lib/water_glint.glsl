@@ -84,8 +84,7 @@ vec3 applyWaterGlint(vec3 scene,ivec2 pixel,ivec2 size) {
         waterSunRipples(viewToPlayerPosition(point),dx,dy,support,n,alpha2);
         nv = dot(n,v);
         nl = dot(n,l);
-        // The Beckmann peak scales as 1/alpha^2. Keep its former peak
-        // scale when narrowing the lobe, at the cost of integrated light.
+        // Keep the former peak as the roughness narrows.
         crestScale = alpha2 / broadAlpha2;
     }
 #endif
@@ -117,6 +116,19 @@ vec3 applyWaterGlint(vec3 scene,ivec2 pixel,ivec2 size) {
     // solar source so foam, cloud and shadow visibility stay multiplicative.
     if (!moon) light *= mix(0.025, 1.0, smoothstep(0.08, 0.62, alt));
 #ifdef AURORA_WATER_CENTERED_GLINT
+    // Return the missing share to the sides of a daylight glint. Under
+    // the Beckmann slope density exp(-u), E[u] = 1 and E[u*u] = 2.
+    // The polynomial averages to one and vanishes at the peak. Ease in
+    // with solar elevation to keep the existing low-sun highlight rolloff.
+    if (crestScale < 1.0 && alt > .43) {
+        // Use the perturbed normal and the same half-vector as the BRDF.
+        // Its positive return above guarantees a valid denominator.
+        float cosine = dot(n,normalize(v+l));
+        float cosine2 = cosine*cosine;
+        float u = max(0.0,1.0-cosine2)/(alpha2*cosine2);
+        float shoulderWeight = (1.0-crestScale)*smoothstep(.43,.60,alt);
+        crestScale += shoulderWeight*u*(.8+.1*u);
+    }
     light *= crestScale;
 #endif
     float exposure=facing*nl*brdf*visible*smoothstep(.05,.8,owner.b)*env*smoothstep(.01,.12,alt)

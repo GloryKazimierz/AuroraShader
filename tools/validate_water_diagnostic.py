@@ -184,6 +184,11 @@ CREEK_CAPTURES = {
 }
 
 
+PRE_BALANCE = '158be0350304081fb9dc2882f276f080fc311d8f'
+BALANCE_RESOLVES = {
+    "740dccbfb373a61d1cb355bf33b69d0f4c331da03d1a6982d09142fa882d3c42": "e3893486a5b882c2e660064afa8367b564b420843d8a25ccad34bdf25d938d20",
+    "e52a3a947744a03ec8b84cf37b044b95f28176f4700cb772f51a2278bc1ebc8a": "4364eb696b9707754278a42fe0c9ebdc39659c210eaf5f934deee833b407acbb",
+}
 PRE_WIND = 'd5bf78ee1653f9e04addf5d6d65f54f89b8fe6e8'
 WIND_RESOLVES = {
     "539a71dca1c243463c33ed697efbdce2779c36eff805a58a86cc08656af5cd01": "e52a3a947744a03ec8b84cf37b044b95f28176f4700cb772f51a2278bc1ebc8a",
@@ -205,7 +210,7 @@ ANALYTIC_STAGES = {
 }
 
 
-@lru_cache(maxsize=18+len(FOAM_STAGES))
+@lru_cache(maxsize=19+len(FOAM_STAGES))
 def archived_fft(revision):
     data=subprocess.check_output(['git','-C',str(ROOT),'archive','--format=zip',revision,'shaders'])
     with ZipFile(BytesIO(data)) as tree:
@@ -237,6 +242,7 @@ def diagnostic_tests():
     checked=set()
     optical_history=((PRE_EXIT_FADE,EXIT_FADE_STAGES),(PRE_POOL,POOL_STAGES),
                      (PRE_FILTER,FILTER_STAGES),(PRE_LEVEL,LEVEL_STAGES))
+    balance_checked=set()
     wind_checked=set()
     sunset_checked=set()
     analytic_checked=set()
@@ -262,6 +268,11 @@ def diagnostic_tests():
         source=expand(SHADERS/name)
         live=stage_fingerprint(source,options,legacy_program=name)
         if name=='composite1.fsh':
+            previous=stage_fingerprint(archived_fft(PRE_BALANCE)[name],options,name)
+            require(BALANCE_RESOLVES.get(previous,previous)==live,'Unexpected glint balance change '+str(options))
+            if previous in BALANCE_RESOLVES:
+                balance_checked.add(previous)
+            live=previous
             previous=stage_fingerprint(archived_fft(PRE_WIND)[name],options,name)
             require(WIND_RESOLVES.get(previous,previous)==live,'Unexpected wind change '+str(options))
             if previous in WIND_RESOLVES:
@@ -370,6 +381,7 @@ def diagnostic_tests():
             checked.add(name)
             live=stage_fingerprint(archived_fft(PRE_CENTER)[name],options,name)
         require(live==case['sha256'],'Diagnostic changed normal/legacy stage '+name+str(case['options']))
+    require(balance_checked==set(BALANCE_RESOLVES),'Missing glint balance signatures')
     require(wind_checked==set(WIND_RESOLVES),'Missing wind signatures')
     require(sunset_checked==set(SUNSET_RESOLVES),'Missing solar highlight signatures')
     require(analytic_checked=={(name,key) for name,table in ANALYTIC_STAGES.items() for key in table},
@@ -456,7 +468,7 @@ def diagnostic_tests():
         scheduled=bool(support and optics and style and not debug)
         require((props.get('program.composite1.enabled','true')=='true')==scheduled,'Diagnostic4 changed native scheduling')
         evidence_checks+=1
-    print(f'PASS: {len(fixture["stages"])} pinned normal/legacy stage comparisons, plus {len(wind_checked)} wind resolves, {len(sunset_checked)} sunset resolves, {len(analytic_checked)} analytic stages, {len(creek_checked)} creek captures, {len(edge_checked)} reflection edge stages, {len(window_checked)} sky window stages, {len(internal_checked)} internal reflection stages, {len(grazing_checked)} grazing stages, {len(optical_checked)} optical and {len(shore_checked)} historical foam resolves, two diagonal captures, {len(rapids_checked)} rapid captures, {len(harmonic_checked)} harmonic captures, {len(endpoint_checked)} endpoint stages, {len(reflection_checked)} reflection stages, {len(slope_checked)} slope stages, two centered and two swell FFT stages, {checks} auxiliary scheduling and {evidence_checks} existing-evidence cases')
+    print(f'PASS: {len(fixture["stages"])} pinned normal/legacy stage comparisons, plus {len(balance_checked)} balance resolves, {len(wind_checked)} wind resolves, {len(sunset_checked)} sunset resolves, {len(analytic_checked)} analytic stages, {len(creek_checked)} creek captures, {len(edge_checked)} reflection edge stages, {len(window_checked)} sky window stages, {len(internal_checked)} internal reflection stages, {len(grazing_checked)} grazing stages, {len(optical_checked)} optical and {len(shore_checked)} historical foam resolves, two diagonal captures, {len(rapids_checked)} rapid captures, {len(harmonic_checked)} harmonic captures, {len(endpoint_checked)} endpoint stages, {len(reflection_checked)} reflection stages, {len(slope_checked)} slope stages, two centered and two swell FFT stages, {checks} auxiliary scheduling and {evidence_checks} existing-evidence cases')
     return dict(pinned_stages=len(fixture['stages']),routing_cases=checks,evidence_cases=evidence_checks)
 
 if __name__=='__main__':diagnostic_tests()

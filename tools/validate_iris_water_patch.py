@@ -659,7 +659,7 @@ SUNSET_RESOLVES = (
     | {f"span-{name}-resolve" for name in ("waves-off", "detail-off", "zero", "flow-off", "diagnostic")}
 )
 WIND_RESOLVES = SUNSET_RESOLVES - {"span-waves-off-resolve", "span-detail-off-resolve"}
-SPAN_CASES = {"analytic", "sunset", "wind"}
+SPAN_CASES = {"analytic", "sunset", "wind", "balance"}
 STEPPED_PAIRS = {"bed_motion", "reflection_edge", "creek"} | SPAN_CASES
 STEPPED_CASES = STEPPED_PAIRS | {"stepped"}
 INLET_CASES = STEPPED_CASES | {"inlet"}
@@ -872,11 +872,16 @@ def validate_tree(location,tree,runner,cp,compiler,binary,footprint=False,worker
                 require(code.count("waterFftCenteredFootprint") == (2 if centered else 0),
                         "Unexpected analytic pixel footprint: "+label)
                 record["centered_analytic"] = centered
-            if current == "wind":
-                wind = label in WIND_RESOLVES and location.name == "candidate"
+            if current in ("wind", "balance"):
+                wind = label in WIND_RESOLVES and (current == "balance" or location.name == "candidate")
                 require(code.count("waterSunRipples") == (2 if wind else 0),
                         "Unexpected directional ripples: "+label)
                 record["sun_ripples"] = wind
+                if current == "balance":
+                    compensation = wind and location.name == "candidate"
+                    require(("shoulderWeight" in code) == compensation,
+                            "Unexpected solar glint compensation: "+label)
+                    record["sun_compensation"] = compensation
             if label == "inlet-composite1":
                 for symbol in ("waterFilteredRibbon","traceWaterRefractionPlanar","clearRow"):
                     require(symbol in code,"Missing inlet optical path: "+symbol)
@@ -1127,6 +1132,8 @@ def main(runner_type=Runner, compute_driver=None):
                        help="Compare animated foam and ripple history routes with the pre-foam-mask revision")
     focus.add_argument("--water-inlet", dest="water_current", action="store_const", const="inlet",
                        help="Compare the original planar Inlet controls to the same settings applied by hand")
+    focus.add_argument("--water-balance", dest="water_current", action="store_const", const="balance",
+                       help="Compare solar glint compensation on detailed analytic and FFT water")
     focus.add_argument("--water-wind", dest="water_current", action="store_const", const="wind",
                        help="Check filtered solar ripples on both analytic and FFT water")
     focus.add_argument("--water-sunset", dest="water_current", action="store_const", const="sunset",
@@ -1191,6 +1198,7 @@ def main(runner_type=Runner, compute_driver=None):
             "analytic": "2f9371cdcca96c2e3b9513bf77885f5a06d8eff3",
             "sunset": "1b500b16ed67b4d94fb1d6e9d809d4e30c226ef0",
             "wind": "d5bf78ee1653f9e04addf5d6d65f54f89b8fe6e8",
+            "balance": "158be0350304081fb9dc2882f276f080fc311d8f",
         }.get(args.water_current, "cab4f4b15637dbc6cbaab2c482c3098025f03e59")
     target=(ROOT/args.report).resolve()
     require(ROOT.resolve() in target.parents and not target.exists(),"Use a fresh project report")
@@ -1241,6 +1249,12 @@ def main(runner_type=Runner, compute_driver=None):
     if args.water_current == "inlet":
         info["changed_inlet_fragments"] = compare_filters(info["reference"], info["candidate"], set(), count=56)
         info["scope"] += " Includes 16 planar Inlet cases compared to the same settings applied by hand."
+    elif args.water_current == "balance":
+        info["changed_balance_resolves"] = compare_filters(
+            info["reference"], info["candidate"], WIND_RESOLVES, count=76)
+        info["scope"] += (" Both revisions contain filtered solar ripples. Only detailed glint"
+                          " fragment shaders may change, including guarded zero strength."
+                          " Capture, disabled paths and compute readbacks stay identical.")
     elif args.water_current == "wind":
         info["changed_wind_resolves"] = compare_filters(
             info["reference"], info["candidate"], WIND_RESOLVES, count=76)

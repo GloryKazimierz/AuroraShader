@@ -25,7 +25,7 @@ import wind_oracle
 REFERENCE = 'd5bf78ee1653f9e04addf5d6d65f54f89b8fe6e8'
 
 
-def controls(runner,trees):
+def controls(runner,trees,*,sun_degrees=25,strength=.6):
     # Reuse captured records across both revisions. The first three rows
     # are invalid layer, cave and stale depth. FFT cases use valid test
     # moments to isolate the resolve from generation of the height field.
@@ -33,9 +33,9 @@ def controls(runner,trees):
     for name in ('sun','fft','zero','waves-off','detail-off','disabled','rain',
                  'moon','horizon','fft-rain','fft-moon','fft-zero'):
         fft = name.startswith('fft')
-        angle = 5 if name=='horizon' else 25
+        angle = 5 if name=='horizon' else sun_degrees
         textures,u = fixture(angle,angle,fft)
-        inputs = dict(OPTIONS,WATER_FFT=int(fft),IRIS_FEATURE_COMPUTE_SHADERS=fft,
+        inputs = dict(OPTIONS,WATER_WAVE_STRENGTH=strength,WATER_FFT=int(fft),IRIS_FEATURE_COMPUTE_SHADERS=fft,
                       IRIS_FEATURE_CUSTOM_IMAGES=fft,WATER_CELESTIAL_GLINT=int(name!='disabled'))
         if name.endswith('zero'):
             inputs['WATER_WAVE_STRENGTH'] = 0.

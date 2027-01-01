@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AuroraShader · 日光与波峰 / Daylight on the inlet</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--warm:#ffce97;--light:#99eee1;--muted:#b3c6d8}
+body{margin:0;background:#0b1422;color:#f1f6fe;font:15px/1.55 system-ui,"Microsoft YaHei",sans-serif}
+main{max-width:1104px;margin:auto;padding:20px 28px}
+header,.row,figcaption,.controls{display:flex;align-items:center;justify-content:space-between;gap:10px}
+header{color:var(--light);font-weight:600;letter-spacing:.12em;font-size:12px}
+button{cursor:pointer;background:#112238;color:inherit;border:1px solid #3a5268;padding:6px 13px;font:inherit;border-radius:7px}
+button:hover{border-color:var(--warm)}
+button[aria-pressed=true]{color:#0b1422;background:var(--warm)}
+:focus-visible{outline:2px solid var(--light);outline-offset:3px}
+h1,h2{font-weight:600;line-height:1.25;margin:0}
+h1{font-size:clamp(24px,3.1vw,36px)}
+h2{font-size:22px}
+.row{margin-top:12px;flex-wrap:wrap}
+p{margin:8px 0 15px;color:var(--muted)}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+figure{margin:0}
+figure div{overflow:hidden;border-radius:7px;aspect-ratio:16/9}
+img{width:100%;height:100%;display:block;image-rendering:pixelated}
+.zoom img{transform-origin:0 0;transform:translate(-128%,-183%) scale(3)}
+figcaption{color:var(--warm);font-size:14px;margin-top:4px;font-variant-numeric:tabular-nums}
+figure+figure figcaption,output{color:var(--light)}
+section{border-top:1px solid #243d51;margin:18px 0;padding-top:19px;display:grid;grid-template-columns:1fr 1.3fr;gap:32px;align-items:center}
+#detail{width:min(100%,368px);margin:auto}
+#detail figure div{aspect-ratio:2/3}
+#detail img{width:2500%;transform:translateX(var(--shift))}
+input{width:100%;min-width:60px;accent-color:var(--light);cursor:pointer}
+output{font:600 24px system-ui;font-variant-numeric:tabular-nums}
+footer,small{font-size:13px;color:var(--muted)}
+footer{border-top:1px solid #243d51;padding-top:13px}
+table{width:100%;font-variant-numeric:tabular-nums;border-spacing:0;margin:9px 0;text-align:right}
+th{font-weight:500;color:var(--muted)}
+td,th{padding:3px}
+tr>*:first-child{text-align:left}
+tr>*:nth-child(2){color:var(--warm)}
+tr>*:last-child{color:var(--light)}
+@media(max-width:760px){section{grid-template-columns:100%;gap:16px}article{grid-row:1}main{padding:14px}.pair{gap:10px}button{padding:5px 9px}}
+@media(max-width:560px){#inlet{grid-template-columns:100%}body{font-size:14px}h2{font-size:19px}}
+</style>
+<main>
+<header>AURORASHADER / WATER <button id="lang">English</button></header>
+<div class="row"><h1 data-en="Daylight on the inlet">日光与波峰</h1><button aria-pressed="false" id="zoom" data-en="3× detail">放大 3 倍</button></div>
+<p data-en="Look beside the bright crests. The new shader puts more light into their edges. Both inlet views use a 35° sun and the same camera.">留意亮点旁边的水纹。新版把光补在波峰两侧。海湾两图的太阳高度均为 35°，采用同一个机位。</p>
+<div id="inlet" class="pair">
+<figure><div><img id="a" src="images/balance-baseline-35.png" alt="旧版海湾 / Before"></div><figcaption><span data-en="Previous">调整前</span>158be03</figcaption></figure>
+<figure><div><img id="b" src="images/balance-candidate-35.png" alt="新版海湾 / After"></div><figcaption><span data-en="Brighter edges">补亮波峰两侧</span>512 × 288</figcaption></figure>
+</div>
+<section>
+<div id="detail" class="pair">
+<figure><div><img id="old" src="images/solar-sweep-baseline.png" alt="调整前 / Before"></div><figcaption><span data-en="Before">调整前</span><b id="angleA"></b></figcaption></figure>
+<figure><div><img id="new" src="images/solar-sweep-candidate.png" alt="调整后 / After"></div><figcaption><span data-en="After">调整后</span><b id="angleB"></b></figcaption></figure>
+</div>
+<article>
+<div class="row"><h2 data-en="Follow the sun">改变太阳高度</h2><output for="angle" id="degrees"></output></div>
+<p data-en="These close-ups show a separate water plane. Time stays fixed. The camera follows the reflection, so each angle looks at a different part of the waves.">下方控件只改变这组平水面特写。时间固定，镜头随太阳俯转，每个角度看到的波纹位置都不同。</p>
+<div class="controls"><button id="back" aria-label="降低一度 / Lower">−</button><input type="range" id="angle" min="21" max="45" step="1" value="35" aria-label="太阳高度 / Solar elevation"><button id="next" aria-label="升高一度 / Raise">+</button></div>
+<table><thead><tr><th>64 × 120 px</th><th data-en="Before">调整前</th><th data-en="After">调整后</th></tr></thead><tbody>
+<tr><td data-en="Mean red">红通道均值</td><td></td><td></td></tr>
+<tr><td data-en="Red at 255">红通道满值占比</td><td></td><td></td></tr>
+<tr><td data-en="Crest detail">波峰明暗差</td><td></td><td></td></tr>
+</tbody></table>
+<small data-en="At 25° both images match. At 30° more pixels clip. At 35° the central band brightens without red clipping in this frame.">25° 时两版画面相同。30° 时新版满值面积略增。35° 的这一帧中，光带更亮，红通道没有达到满值。</small>
+</article>
+</section>
+<footer data-en="Local GPU renders of synthetic geometry. The table measures displayed red in the center. Crest detail compares each value to the average four rows above and below. Gameplay and frame rate are unverified.">本机显卡渲染的合成场景。表格统计中央区域的显示红通道。波峰明暗差取每点与上下各隔四行两点均值的绝对差，再求平均。游戏内画面与帧率待实测。</footer>
+</main>
+<script>
+const samples=[[[176.78,18.37,36.0],[176.78,18.37,36.0]],[[175.88,16.52,32.87],[175.88,16.52,32.87]],[[173.94,13.37,29.44],[173.94,13.37,29.44]],[[171.04,10.79,25.23],[171.04,10.79,25.23]],[[167.4,10.34,21.0],[167.4,10.34,21.0]],[[166.95,10.35,18.34],[167.29,10.4,18.3]],[[166.47,9.47,16.7],[169.05,9.79,16.42]],[[167.0,9.04,16.9],[173.49,9.49,16.09]],[[161.37,7.14,16.33],[172.51,7.97,15.21]],[[152.69,3.8,15.17],[168.28,4.88,13.84]],[[146.69,0.98,14.89],[167.5,1.77,13.35]],[[143.75,0.13,14.14],[170.44,0.31,12.41]],[[142.29,0.0,12.86],[173.09,0.0,11.27]],[[140.4,0.0,11.05],[173.42,0.0,9.65]],[[144.1,0.0,10.42],[179.37,0.0,8.56]],[[145.88,0.0,9.58],[183.47,0.0,7.91]],[[142.93,0.0,8.27],[179.94,0.0,7.09]],[[141.17,0.0,6.82],[175.99,0.0,6.15]],[[142.52,0.0,5.8],[174.58,0.0,5.23]],[[143.73,0.0,5.27],[173.34,0.0,4.6]],[[144.69,0.0,4.97],[172.99,0.0,4.24]],[[143.64,0.0,5.08],[172.72,0.0,4.11]],[[140.06,0.0,5.17],[170.81,0.0,4.1]],[[133.72,0.0,4.67],[165.72,0.0,3.75]],[[123.02,0.0,4.15],[155.93,0.0,3.36]]]
+const $=id=>document.getElementById(id)
+for(const [id,tag] of [['a','balance-baseline-35'],['b','balance-candidate-35'],['old','solar-sweep-baseline'],['new','solar-sweep-candidate']]){
+ const src = 'images/'+tag+'.png'
+ $(id).src=src
+}
+const cells=[...document.querySelectorAll('tbody tr')]
+function show(angle){
+ $('angle').value=angle
+ const n=Number($('angle').value)
+ for(const id of ['angleA','angleB','degrees'])$(id).textContent=n+'°'
+ $('detail').style.setProperty('--shift',(21-n)*4+'%')
+ samples[n-21].forEach((row,k)=>row.forEach((x,j)=>cells[j].cells[k+1].textContent=x.toFixed(2)+(j===1?'%':'')))
+}
+$('angle').oninput=e=>show(+e.target.value)
+$('back').onclick=()=>show(+$('angle').value-1)
+$('next').onclick=()=>show(+$('angle').value+1)
+document.addEventListener('keydown',e=>{
+ if(e.ctrlKey||e.altKey||e.metaKey||!['ArrowRight','ArrowLeft'].includes(e.key))return
+ e.preventDefault()
+ show(+$('angle').value+(e.key==='ArrowRight'?1:-1))
+})
+$('zoom').onclick=()=>$('zoom').setAttribute('aria-pressed',String($('inlet').classList.toggle('zoom')))
+$('lang').onclick=()=>{
+ const en=document.documentElement.lang!=='en'
+ document.documentElement.lang=en?'en':'zh-CN'
+ for(const el of document.querySelectorAll('[data-en]')){
+  if(!el.dataset.zh)el.dataset.zh=el.textContent
+  el.textContent=en?el.dataset.en:el.dataset.zh
+ }
+ $('lang').textContent=en?'中文':'English'
+}
+show(35)
+</script>
+</html>

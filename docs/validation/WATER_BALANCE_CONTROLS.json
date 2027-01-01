@@ -1,0 +1,53 @@
+{
+  "scope": "Compare the high-sun shoulder against the same water with peak scaling only.\n\nUse a fresh output directory for each study. Captures run on synthetic\ngeometry. The energy study integrates linear light in a finite view.\nThe phase, motion and sweep studies measure the display transform.\n",
+  "cases": {
+    "0.6": {
+      "sun": 0.03171849250793457,
+      "fft": 0.03020167350769043,
+      "zero": 0.0,
+      "waves-off": 0.0,
+      "detail-off": 0.0,
+      "disabled": 0.0,
+      "rain": 0.0,
+      "moon": 0.0,
+      "horizon": 0.0,
+      "fft-rain": 0.0,
+      "fft-moon": 0.0,
+      "fft-zero": 0.0
+    },
+    "1.0": {
+      "sun": 0.1099858283996582,
+      "fft": 0.09323501586914062,
+      "zero": 0.0,
+      "waves-off": 0.0,
+      "detail-off": 0.0,
+      "disabled": 0.0,
+      "rain": 0.0,
+      "moon": 0.0,
+      "horizon": 0.0,
+      "fft-rain": 0.0,
+      "fft-moon": 0.0,
+      "fft-zero": 0.0
+    }
+  },
+  "gl": {
+    "vendor": "Intel",
+    "renderer": "Intel(R) Iris(R) Xe Graphics",
+    "version": "3.3.0 - Build 31.0.101.3962",
+    "glsl_version": "3.30 - Build 31.0.101.3962",
+    "major": 3,
+    "minor": 3,
+    "profile_mask": 2,
+    "profile": "compatibility",
+    "max_texture_size": 16384,
+    "max_texture_units": 32,
+    "max_draw_buffers": 8,
+    "max_color_attachments": 8
+  },
+  "ok": true,
+  "reference_commit": "158be0350304081fb9dc2882f276f080fc311d8f",
+  "shader_sha256": {
+    "baseline": "d7421121279aca4f703fc0d7ce954042a6650fb97a5d388f5923809a44f6b545",
+    "candidate": "22aee9aa573b1bdaca3d8198e8a1fdc18bd01a0dedbae05f639228902fd9a042"
+  }
+}

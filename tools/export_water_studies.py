@@ -19,6 +19,7 @@ SOLAR = ('water-sunset-candidate', *(f'solar-{version}-{angle}'
          if (version,angle)!=('baseline',5)))
 
 
+BALANCE = ('balance-baseline-35','balance-candidate-35','solar-sweep-baseline','solar-sweep-candidate')
 WIND = (*(f'{tag}-candidate-{angle}' for tag in ('solar','wind') for angle in (15,25)),
         *(f'solar-motion-{tag}-{angle}' for tag in ('baseline','candidate') for angle in (15,25,35,55,75)),
         'phase-baseline-35-17','phase-candidate-35-17')
@@ -35,7 +36,7 @@ def embed(viewer, names):
     html = re.sub(r'<a href="WATER_REFLECTION_EDGE.md".*?</a>', '', html)
     html, count = re.subn(r' src="images/[^"]+\.png"', '', html)
     html, dynamic = re.subn(r"const src\s*=\s*('images/[^\n]+?\.png')", r"const src = assets[\1]", html)
-    expected = {'water-wind':6, 'water-glint':3}.get(viewer,2)
+    expected = {'water-balance':4, 'water-wind':6, 'water-glint':3}.get(viewer,2)
     if count!=expected or dynamic!=1 or html.count('<script>')!=1 or 'href=' in html:
         raise ValueError('Viewer asset contract changed in '+viewer)
     script = '<script>const assets = '+json.dumps(images)+'</script><script>'
@@ -50,21 +51,21 @@ def bundle():
 <title>AuroraShader · 水面实验 / Water studies</title>
 <style>
 body{margin:0;background:#08131e;color:#edf8ff;display:grid;grid-template-rows:auto 1fr;height:100vh;height:100dvh}
-nav{display:grid;justify-content:center;grid-template-columns:repeat(5,auto);gap:6px;padding:6px;border-bottom:1px solid #2a4759}
+nav{display:grid;justify-content:center;grid-template-columns:repeat(6,auto);gap:6px;padding:6px;border-bottom:1px solid #2a4759}
 button{color:inherit;background:transparent;border:1px solid #355162;border-radius:8px;padding:7px 10px;
        font:600 13px system-ui,"Microsoft YaHei",sans-serif;cursor:pointer}
 button[aria-pressed=true]{background:#8bf3d6;color:#08131e}
-@media(max-width:740px){nav{grid-template-columns:repeat(6,1fr);gap:4px}
-button{grid-column:span 2;padding:4px 1px;font-size:12px}button:nth-child(-n+2){grid-column:span 3}}
+@media(max-width:900px){nav{grid-template-columns:repeat(6,1fr);gap:4px}
+button{grid-column:span 2;padding:4px 1px;font-size:12px}}
 main{position:relative}
 iframe{position:absolute;inset:0;border:none;width:100%;height:100%}
 iframe[inert]{visibility:hidden}
 </style>
-<nav><button aria-pressed="true">风纹 · Ripples</button><button aria-pressed="false">碎金 · Sunset</button><button aria-pressed="false">稳定性 · Stability</button><button aria-pressed="false">水流 · Currents</button><button aria-pressed="false">倒影 · Reflections</button></nav>
+<nav><button aria-pressed="true">日光 · Sun</button><button aria-pressed="false">风纹 · Ripples</button><button aria-pressed="false">碎金 · Sunset</button><button aria-pressed="false">稳定性 · Stability</button><button aria-pressed="false">水流 · Currents</button><button aria-pressed="false">倒影 · Reflections</button></nav>
 <main>
 """
     frames = []
-    for name,images,inactive in [('water-wind',WIND,''),('water-sunset',SOLAR,' inert'),
+    for name,images,inactive in [('water-balance',BALANCE,''),('water-wind',WIND,' inert'),('water-sunset',SOLAR,' inert'),
                                  ('water-glint',GLINT,' inert'),
                                  ('creek-view',CREEK,' inert'),
                                  ('water-reflection-edge',EDGE,' inert')]:
