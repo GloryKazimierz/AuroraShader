@@ -1,6 +1,6 @@
 # Milestone 16: Water color from a background-depth gap
 
-Date: 2026-11-13. Branch: `codex/milestone-16-water-depth-color`.
+Date: 2026-11-13. Branch: `milestone-16-water-depth-color`.
 Base: M15 commit `bc811801441709143cbb2ef33a2db3dadc597ee7`.
 [中文学习版](MILESTONE_16.zh-CN.md).
 

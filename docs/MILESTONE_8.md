@@ -1,6 +1,6 @@
 # Milestone 8: Linear scene composition and HDR storage
 
-Date: 2026-11-13. Branch: `codex/milestone-8-hdr-color`.
+Date: 2026-11-13. Branch: `milestone-8-hdr-color`.
 Base: M7 commit `0b46bcb663363df21e0b45a89c26b427afe04eeb`.
 [中文学习版](MILESTONE_8.zh-CN.md).
 

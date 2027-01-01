@@ -1,6 +1,6 @@
 # Water 03: Bounded screen-space water reflections
 
-Date: 2026-11-21. Branch: `codex/water-03-screen-reflections`.
+Date: 2026-11-21. Branch: `water-03-screen-reflections`.
 Base: W2 commit `db67a74a9244b81c809ce776a9c8567f17587039`.
 [中文学习版](WATER_03_SCREEN_REFLECTIONS.zh-CN.md) · [Water roadmap](WATER_ROADMAP.md).
 

@@ -15,7 +15,7 @@ focused offline and native checks passed. Water M0–M7 below are a new sequence
 
 ## M0 implementation and observable data
 
-Branch: `codex/water-04a-optics-foundation`. WaterParams has three live fields:
+Branch: `water-04a-optics-foundation`. WaterParams has three live fields:
 `reflectionF0=0.02` feeds the existing production Fresnel function;
 `worldBlockMeters=1.0` and `debugGapRangeMeters=16.0` feed the ray-gap view.
 There are no unused absorption/IOR/biome placeholders. F0 retains the existing

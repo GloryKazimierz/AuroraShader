@@ -14,12 +14,12 @@ skies, dreamlike nights, and expressive color**.
 puts waves, flow, reflections/refraction and all-view stability first, while retaining
 Aurora's fantasy identity. [The water roadmap](WATER_ROADMAP.md) owns the ranked
 dependencies and controlled observation matrix. W1 matched scene/depth capture is
-implemented on `codex/water-01-scene-snapshot`, with CPU/offline/native checks passed.
+implemented on `water-01-scene-snapshot`, with CPU/offline/native checks passed.
 W3 is the first water consumer; Minecraft/Iris runtime remains unobserved.
 [W1 implementation and evidence](WATER_01_SNAPSHOT.md). W2 filtered multiscale
 normals passed CPU/offline/native checks and historical depth regression.
 [W2 evidence](WATER_02_FILTERED_WAVES.md). The previous W3 stage provides bounded screen-space
-reflection on `codex/water-03-screen-reflections`; implementation, CPU/offline/native
+reflection on `water-03-screen-reflections`; implementation, CPU/offline/native
 checks and three static synthetic perspective views are complete. [W3 notes](WATER_03_SCREEN_REFLECTIONS.md). Minecraft/Iris appearance is unobserved.
 The installed Iris 1.10.5 preprocessor, program patchers and preset menu now have headless checks. [Iris transformation evidence](validation/WATER_IRIS_PATCH.json) · [Preset selection](validation/WATER_IRIS_PROFILE_MENU.json)
 

@@ -1,6 +1,6 @@
 # Milestone 18：轻柔植被风动与同步阴影
 
-日期：2026-11-13。分支：`codex/milestone-18-foliage-wind`。
+日期：2026-11-13。分支：`milestone-18-foliage-wind`。
 基线：M17 提交 `b26755b1c3e611dd18a4836db305d6188dafd052`。
 [English learning notes](MILESTONE_18.md)。
 

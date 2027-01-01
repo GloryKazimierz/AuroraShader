@@ -1,6 +1,6 @@
 # Milestone 15: Native GPU validation
 
-Date: 2026-11-13. Branch: `codex/milestone-15-gpu-validation`.
+Date: 2026-11-13. Branch: `milestone-15-gpu-validation`.
 Base: M14 commit `e8007b21b8e0c4f13d44312b3c62959dbac1b326`.
 [中文学习版](MILESTONE_15.zh-CN.md).
 

@@ -1,6 +1,6 @@
 # Milestone 17: Grouped settings, Chinese labels and profiles
 
-Date: 2026-11-13. Branch: `codex/milestone-17-settings-profiles`.
+Date: 2026-11-13. Branch: `milestone-17-settings-profiles`.
 Base: M16 commit `581ffa86d0800b70cdab2d486a65606b2bc9e160`.
 [中文使用与学习版](MILESTONE_17.zh-CN.md).
 

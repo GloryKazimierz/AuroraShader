@@ -1,6 +1,6 @@
 # Milestone 13：水面颜色与解析天空反射
 
-日期：2026-11-13。分支：`codex/milestone-13-water-foundation`。
+日期：2026-11-13。分支：`milestone-13-water-foundation`。
 基线：M12 提交 `4e7b8b4bb943d24eee9e46745ffeaef16bee5f4f`。
 [English version](MILESTONE_13.md)。
 

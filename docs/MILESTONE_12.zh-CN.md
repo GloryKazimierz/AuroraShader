@@ -1,6 +1,6 @@
 # Milestone 12：让原版云融入 Aurora 大气
 
-日期：2026-11-13。分支：`codex/milestone-12-cloud-atmosphere`。
+日期：2026-11-13。分支：`milestone-12-cloud-atmosphere`。
 基于 M11 提交 `b0f6e105a11b1c09e97ff3100cc58f8bed7c986a`。
 [English](MILESTONE_12.md)。
 

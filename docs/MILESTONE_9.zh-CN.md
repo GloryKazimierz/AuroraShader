@@ -1,6 +1,6 @@
 # Milestone 9：距离、高度与天气雾
 
-日期：2026-11-13。分支：`codex/milestone-9-atmospheric-fog`。
+日期：2026-11-13。分支：`milestone-9-atmospheric-fog`。
 基于 M8 提交 `7ac62da5bada1ab0fd0eb6c66cb27222d6ed3586`。
 [English](MILESTONE_9.md)。
 

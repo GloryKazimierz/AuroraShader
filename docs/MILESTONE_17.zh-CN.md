@@ -1,6 +1,6 @@
 # Milestone 17：设置分组、中文界面与预设
 
-日期：2026-11-13。分支：`codex/milestone-17-settings-profiles`。
+日期：2026-11-13。分支：`milestone-17-settings-profiles`。
 基线：M16 提交 `581ffa86d0800b70cdab2d486a65606b2bc9e160`。
 [English version](MILESTONE_17.md)。
 

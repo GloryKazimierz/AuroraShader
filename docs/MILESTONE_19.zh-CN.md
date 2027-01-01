@@ -1,6 +1,6 @@
 # Milestone 19：暖色太阳与冷色月亮天空光晕
 
-日期：2026-11-13。分支：`codex/milestone-19-celestial-glow`。
+日期：2026-11-13。分支：`milestone-19-celestial-glow`。
 基线：M18 提交 `60871f45b7e84e331bacaf541874c7ae4df86090`。
 [English learning notes](MILESTONE_19.md)。
 

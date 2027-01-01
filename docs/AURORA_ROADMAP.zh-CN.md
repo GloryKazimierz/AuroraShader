@@ -12,11 +12,11 @@ Aurora 的配色、效果取舍和代码实现会在本项目中逐步形成。
 **当前首要方向：真实、好看的水。** 用户在 2026-11-21 明确把波纹、流动、
 反射／折射与不同视角的稳定观感放到最前，同时保留 Aurora 的奇幻身份。
 [水体专门路线图](WATER_ROADMAP.zh-CN.md)负责记录优先级、依赖和观察矩阵。
-W1 匹配的场景／深度快照已在 `codex/water-01-scene-snapshot` 分支实现，
+W1 匹配的场景／深度快照已在 `water-01-scene-snapshot` 分支实现，
 CPU／离线／本机检查通过；W3 已成为首个水面消费者，Minecraft／Iris 运行仍未观察。
 详见 [W1 实现与验证](WATER_01_SNAPSHOT.zh-CN.md)。W2 过滤后的多尺度水波法线
 已通过 CPU／离线／本机检查及历史水深颜色回归，见 [W2 验证记录](WATER_02_FILTERED_WAVES.zh-CN.md)。
-W3 有范围限制的屏幕空间反射记录在 `codex/water-03-screen-reflections`，
+W3 有范围限制的屏幕空间反射记录在 `water-03-screen-reflections`，
 实现、CPU／离线／本机检查及三种静态合成透视视角均已完成，见 [W3 笔记](WATER_03_SCREEN_REFLECTIONS.zh-CN.md)。
 Minecraft 存档画面仍待观察。现有测试可直接运行本机 Iris 1.10.5 的预处理、着色器转换和预设匹配代码。[Iris 转换记录](validation/WATER_IRIS_PATCH.json) · [预设选择记录](validation/WATER_IRIS_PROFILE_MENU.json)
 

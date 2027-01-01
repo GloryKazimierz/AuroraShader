@@ -1,6 +1,6 @@
 # Milestone 14：轻柔的水面反射波动
 
-日期：2026-11-13。分支：`codex/milestone-14-water-waves`。
+日期：2026-11-13。分支：`milestone-14-water-waves`。
 基线：M13 提交 `fd394d3e5f60ebbb101f3cc4a48656623dcd3e34`。
 [English version](MILESTONE_14.md)。
 

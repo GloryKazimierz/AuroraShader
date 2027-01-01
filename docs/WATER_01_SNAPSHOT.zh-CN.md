@@ -1,6 +1,6 @@
 # Water 01：匹配的场景颜色与深度快照
 
-日期：2026-11-21。分支：`codex/water-01-scene-snapshot`。
+日期：2026-11-21。分支：`water-01-scene-snapshot`。
 基础：M19 提交 `74c7164874e446ebd8e763f146286c2c6908b820`。
 [English notes](WATER_01_SNAPSHOT.md) · [水体路线图](WATER_ROADMAP.zh-CN.md)。
 

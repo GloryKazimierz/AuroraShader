@@ -1,6 +1,6 @@
 # Milestone 7: Aurora day/night sky and celestial light color
 
-Date: 2026-11-13. Branch: `codex/milestone-7-fantasy-sky`.
+Date: 2026-11-13. Branch: `milestone-7-fantasy-sky`.
 Based on M6 commit `5479a1c3b2b579e965cdb43681422abcb45b6b79`.
 Minecraft/Iris runtime success is **not confirmed**. Development may continue
 while this observation status remains open; see the [roadmap](AURORA_ROADMAP.md).

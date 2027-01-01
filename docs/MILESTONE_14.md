@@ -1,6 +1,6 @@
 # Milestone 14: Gentle water reflection waves
 
-Date: 2026-11-13. Branch: `codex/milestone-14-water-waves`.
+Date: 2026-11-13. Branch: `milestone-14-water-waves`.
 Base: M13 commit `fd394d3e5f60ebbb101f3cc4a48656623dcd3e34`.
 [中文学习版](MILESTONE_14.zh-CN.md).
 

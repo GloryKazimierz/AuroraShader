@@ -1,6 +1,6 @@
 # Milestone 15：本机 GPU 验证
 
-日期：2026-11-13。分支：`codex/milestone-15-gpu-validation`。
+日期：2026-11-13。分支：`milestone-15-gpu-validation`。
 基线：M14 提交 `e8007b21b8e0c4f13d44312b3c62959dbac1b326`。
 [English version](MILESTONE_15.md)。
 

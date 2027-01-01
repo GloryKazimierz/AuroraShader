@@ -1,6 +1,6 @@
 # Water 01: Matched scene color and depth snapshots
 
-Date: 2026-11-21. Branch: `codex/water-01-scene-snapshot`.
+Date: 2026-11-21. Branch: `water-01-scene-snapshot`.
 Base: M19 commit `74c7164874e446ebd8e763f146286c2c6908b820`.
 [中文学习版](WATER_01_SNAPSHOT.zh-CN.md) · [Water roadmap](WATER_ROADMAP.md).
 

@@ -1,6 +1,6 @@
 # Water 03：有范围限制的水面屏幕空间反射
 
-日期：2026-11-21。分支：`codex/water-03-screen-reflections`。
+日期：2026-11-21。分支：`water-03-screen-reflections`。
 基础：W2 提交 `db67a74a9244b81c809ce776a9c8567f17587039`。
 [English notes](WATER_03_SCREEN_REFLECTIONS.md) · [水体路线图](WATER_ROADMAP.zh-CN.md)。
 

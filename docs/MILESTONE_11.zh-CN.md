@@ -1,6 +1,6 @@
 # Milestone 11：极光夜间光带
 
-日期：2026-11-13。分支：`codex/milestone-11-aurora`。
+日期：2026-11-13。分支：`milestone-11-aurora`。
 基于 M10 提交 `9e9bbc06d7f115783a9fa0f52c940325dc7e3f38`。
 [English](MILESTONE_11.md)。
 

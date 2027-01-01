@@ -1,6 +1,6 @@
 # Milestone 10：受控 HDR 辉光
 
-日期：2026-11-13。分支：`codex/milestone-10-bloom`。
+日期：2026-11-13。分支：`milestone-10-bloom`。
 基于 M9 提交 `3c5a2ab0cd90aff32d5145dce7ea461917d886af`。
 [English](MILESTONE_10.md)。
 

@@ -1,6 +1,6 @@
 # Milestone 11: Aurora night ribbons
 
-Date: 2026-11-13. Branch: `codex/milestone-11-aurora`.
+Date: 2026-11-13. Branch: `milestone-11-aurora`.
 Base: M10 commit `9e9bbc06d7f115783a9fa0f52c940325dc7e3f38`.
 [中文学习版](MILESTONE_11.zh-CN.md).
 

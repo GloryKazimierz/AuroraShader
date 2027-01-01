@@ -1,6 +1,6 @@
 # Milestone 13: Water color and analytic sky reflection
 
-Date: 2026-11-13. Branch: `codex/milestone-13-water-foundation`.
+Date: 2026-11-13. Branch: `milestone-13-water-foundation`.
 Base: M12 commit `4e7b8b4bb943d24eee9e46745ffeaef16bee5f4f`.
 [中文学习版](MILESTONE_13.zh-CN.md).
 

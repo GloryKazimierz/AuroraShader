@@ -1,6 +1,6 @@
 # Milestone 12: Native clouds in Aurora's atmosphere
 
-Date: 2026-11-13. Branch: `codex/milestone-12-cloud-atmosphere`.
+Date: 2026-11-13. Branch: `milestone-12-cloud-atmosphere`.
 Base: M11 commit `b0f6e105a11b1c09e97ff3100cc58f8bed7c986a`.
 [中文学习版](MILESTONE_12.zh-CN.md).
 

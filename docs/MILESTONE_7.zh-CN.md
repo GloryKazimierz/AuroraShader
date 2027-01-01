@@ -1,6 +1,6 @@
 # Milestone 7：Aurora 昼夜天空与天体光配色
 
-日期：2026-11-13。开发分支：`codex/milestone-7-fantasy-sky`。
+日期：2026-11-13。开发分支：`milestone-7-fantasy-sky`。
 基于 M6 提交 `5479a1c3b2b579e965cdb43681422abcb45b6b79`。
 **尚未确认 Minecraft／Iris 运行成功。** 这个状态可以继续保留，同时推进后续开发，
 具体工作方式见[路线图](AURORA_ROADMAP.zh-CN.md)。[English](MILESTONE_7.md)。

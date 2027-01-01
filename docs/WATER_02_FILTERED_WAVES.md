@@ -1,6 +1,6 @@
 # Water 02: Filtered multiscale water normals
 
-Date: 2026-11-21. Branch: `codex/water-02-filtered-waves`.
+Date: 2026-11-21. Branch: `water-02-filtered-waves`.
 Base: W1 commit `5d3e91761beaa3747052c11aa429e27be8d42df4`.
 [中文学习版](WATER_02_FILTERED_WAVES.zh-CN.md) · [Water roadmap](WATER_ROADMAP.md).
 

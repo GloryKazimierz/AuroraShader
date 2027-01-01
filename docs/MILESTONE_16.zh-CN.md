@@ -1,6 +1,6 @@
 # Milestone 16：由背景深度间距驱动的水面颜色
 
-日期：2026-11-13。分支：`codex/milestone-16-water-depth-color`。
+日期：2026-11-13。分支：`milestone-16-water-depth-color`。
 基线：M15 提交 `bc811801441709143cbb2ef33a2db3dadc597ee7`。
 [English version](MILESTONE_16.md)。
 

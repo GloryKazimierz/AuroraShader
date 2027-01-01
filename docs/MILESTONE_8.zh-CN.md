@@ -1,6 +1,6 @@
 # Milestone 8：线性场景合成与 HDR 存储基础
 
-日期：2026-11-13。分支：`codex/milestone-8-hdr-color`。
+日期：2026-11-13。分支：`milestone-8-hdr-color`。
 基于 M7 提交 `0b46bcb663363df21e0b45a89c26b427afe04eeb`。
 [English](MILESTONE_8.md)。
 

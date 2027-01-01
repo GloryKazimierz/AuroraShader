@@ -1,6 +1,6 @@
 # Milestone 19: Warm sun and cool moon sky glow
 
-Date: 2026-11-13. Branch: `codex/milestone-19-celestial-glow`.
+Date: 2026-11-13. Branch: `milestone-19-celestial-glow`.
 Base: M18 commit `60871f45b7e84e331bacaf541874c7ae4df86090`.
 [中文学习版](MILESTONE_19.zh-CN.md).
 

@@ -1,6 +1,6 @@
 # Milestone 9: Distance, height and weather fog
 
-Date: 2026-11-13. Branch: `codex/milestone-9-atmospheric-fog`.
+Date: 2026-11-13. Branch: `milestone-9-atmospheric-fog`.
 Base: M8 commit `7ac62da5bada1ab0fd0eb6c66cb27222d6ed3586`.
 [中文学习版](MILESTONE_9.zh-CN.md).
 

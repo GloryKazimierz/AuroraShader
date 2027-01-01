@@ -1,6 +1,6 @@
 # Milestone 10: Controlled HDR bloom
 
-Date: 2026-11-13. Branch: `codex/milestone-10-bloom`.
+Date: 2026-11-13. Branch: `milestone-10-bloom`.
 Base: M9 commit `3c5a2ab0cd90aff32d5145dce7ea461917d886af`.
 [中文学习版](MILESTONE_10.zh-CN.md).
 

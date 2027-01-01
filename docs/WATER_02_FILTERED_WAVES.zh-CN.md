@@ -1,6 +1,6 @@
 # Water 02：按像素范围过滤的多尺度水面法线
 
-日期：2026-11-21。分支：`codex/water-02-filtered-waves`。
+日期：2026-11-21。分支：`water-02-filtered-waves`。
 基础：W1 提交 `5d3e91761beaa3747052c11aa429e27be8d42df4`。
 [English notes](WATER_02_FILTERED_WAVES.md) · [水体路线图](WATER_ROADMAP.zh-CN.md)。
 

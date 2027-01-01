@@ -1,6 +1,6 @@
 # Milestone 18: Gentle foliage wind with matching shadows
 
-Date: 2026-11-13. Branch: `codex/milestone-18-foliage-wind`.
+Date: 2026-11-13. Branch: `milestone-18-foliage-wind`.
 Base: M17 commit `b26755b1c3e611dd18a4836db305d6188dafd052`.
 [中文学习版](MILESTONE_18.zh-CN.md).
 
