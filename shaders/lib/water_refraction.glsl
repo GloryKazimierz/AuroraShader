@@ -30,15 +30,32 @@ bool waterRefractSample(ivec2 pixel, ivec2 size, vec3 sourceSurface, vec3 waterU
     depth=texelFetch(colortex6,pixel,0).r;
     float opaque=texelFetch(depthtex1,pixel,0).r;
     float owner=texelFetch(colortex9,pixel,0).r;
+#if WATER_REFRACTION != 4
     if (!waterRefractFinite3(scene.rgb) || scene.a!=1.0 || any(lessThan(scene.rgb,vec3(0))) || any(greaterThan(scene.rgb,vec3(65504)))
         || isnan(depth) || isinf(depth) || depth<0.0 || depth>=1.0 || depth!=opaque
         || isnan(owner) || isinf(owner) || owner<0.0 || owner>1.0) return false;
+#endif
     vec4 waterRecord=texelFetch(colortex7,pixel,0);
     vec4 ownership=texelFetch(colortex8,pixel,0);
 #ifdef AURORA_WATER_IMPACT_ACTIVE
     ownership = waterImpactOpticalOwner(ownership);
 #endif
     float finalDepth=texelFetch(depthtex0,pixel,0).r;
+#if WATER_REFRACTION == 4
+    // Ordered comparisons exclude NaN. Depth 1 is sky, but 1 is a valid
+    // direct light share. Scene alpha must be exactly 1 on every tap.
+    if (!all(greaterThanEqual(scene,vec4(0.,0.,0.,1.))) ||
+        !all(lessThanEqual(scene,vec4(65504.,65504.,65504.,1.)))) return false;
+    if (any(isnan(ownership)) || any(isinf(ownership))
+        || abs(ownership.r*255.0-1.0)>.002 || ownership.a!=0.0) return false;
+    vec3 depths=vec3(waterRecord.a,finalDepth,depth);
+    if (!all(greaterThanEqual(vec4(depths,owner),vec4(0.))) ||
+        !all(lessThan(depths,vec3(1.))) || owner>1.0 ||
+        depth!=opaque || depth<=waterRecord.a ||
+        abs(waterRecord.a-finalDepth)>1.0/16777215.0) return false;
+    if (!(abs(dot(waterRecord.xyz,waterRecord.xyz)-1.0)<=.001 &&
+          dot(waterRecord.xyz,waterUp)>.65)) return false;
+#else
     if(any(isnan(waterRecord)) || any(isinf(waterRecord))
        || any(isnan(ownership)) || any(isinf(ownership))
        || abs(ownership.r*255.0-1.0)>.002 || ownership.a!=0.0
@@ -48,6 +65,7 @@ bool waterRefractSample(ivec2 pixel, ivec2 size, vec3 sourceSurface, vec3 waterU
        || isnan(finalDepth) || isinf(finalDepth) || finalDepth<0.0 || finalDepth>=1.0
        || abs(waterRecord.a-finalDepth)>1.0/16777215.0
        || depth<=waterRecord.a) return false;
+#endif
     vec2 waterUV=(vec2(pixel)+.5)/vec2(size);
     vec4 front=gbufferProjectionInverse*vec4(waterUV*2.0-1.0,waterRecord.a*2.0-1.0,1.0);
     if(any(isnan(front)) || any(isinf(front)) || front.w<=1e-6) return false;

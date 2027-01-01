@@ -24,7 +24,7 @@ from validate_water_aurora_coast import COAST_SAMPLERS, final_display
 from water_inlet_scene import WIDTH, HEIGHT, make_scene, shadows
 
 
-def snapshots(runner,tree,scene,shadow,frame,seconds,name,variants,*,mute=None):
+def snapshots(runner,tree,scene,shadow,frame,seconds,name,variants,*,mute=None,draws=None):
     profile = load_profiles(tree)[name]
     options = dict(profile,IRIS_FEATURE_PER_BUFFER_BLENDING=True,IRIS_FEATURE_COMPUTE_SHADERS=True,
                    IRIS_FEATURE_CUSTOM_IMAGES=True)
@@ -51,6 +51,9 @@ def snapshots(runner,tree,scene,shadow,frame,seconds,name,variants,*,mute=None):
         active = mute_sources(scene,fields,mute[label]) if mute and label in mute else fields
         hdr = runner.render('Cove',runner.pair('composite1',cfg),WIDTH,HEIGHT,active,bindings,
                             optional=[k for k,_,_ in bindings],storage='RGBA16F')
+        if draws is not None:
+            # Preserve the unmodified composite1 input manifest for paired timing.
+            draws[label]=(*runner.draws[-1],runner.sources)
         require(bench.finite_image(hdr),'Invalid HDR output')
         for m,a,b in zip(scene['mask'],base,hdr):
             require(all(p[3]==q[3] and (k[0] or p==q) for k,p,q in zip(m,a,b)),'Changed land or alpha')

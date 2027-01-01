@@ -49,3 +49,5 @@ python -B tools/benchmark_water_bed_edges.py --output D:/MinecraftShaders/edge-c
 ```powershell
 python -B tools/run_water_cache_msvc.py C:/msys64/ucrt64/include bed-cost --output D:/MinecraftShaders/edge-cost-msvc.json
 ```
+
+[后续优化与五组对照 · Follow-up optimization and five paired scenes](WATER_BED_FAST.md)

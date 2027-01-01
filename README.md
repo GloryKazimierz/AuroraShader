@@ -6,7 +6,7 @@ AuroraShader pairs azure days, coral sunsets and indigo nights with world-anchor
 
 [![Moonlit Inlet at the rocky shore, rendered on the GPU](docs/images/water-bed-motion-cove.png)](docs/WATER_BED_MOTION.md)
 
-[镜头移动时的折射 · Refraction in motion](docs/WATER_BED_MOTION.md) · [33 帧对照 · Frame viewer](docs/water-bed-motion.html). Open the viewer locally to step through a 64 cm camera move. Watch how the upper and lower edges of a submerged step change as the camera approaches.
+[镜头移动时的折射 · Refraction in motion](docs/WATER_BED_MOTION.md) · [折射性能对照 · Refraction timings](docs/WATER_BED_FAST.md) · [33 帧对照 · Frame viewer](docs/water-bed-motion.html). Open the viewer locally to step through a 64 cm camera move. Watch how the upper and lower edges of a submerged step change as the camera approaches.
 
 Switching back to Aurora Coast keeps four artistic choices from Moonlit Inlet. To reproduce the original Coast from factory settings, use reflection strength **0.35**, wave strength **0.6**, clarity **1.0** and aurora reflection filtering **off**.
 

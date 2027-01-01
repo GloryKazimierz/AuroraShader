@@ -1,0 +1,458 @@
+{
+  "shader_sha256": "3ef75c5ed165028c3fccff40963f7613ed7f1744717451b6baa930a75bd9c3c4",
+  "reference_commit": "97eb49ba2d7e06a5d28f178165c101df80ff13b7",
+  "scope": "Check stepped refraction while moving over a stationary underwater ledge.\n\nAll scenes are analytic. GPU timer queries cover only composite1 on identical\n320x192 inputs. No Minecraft frame time or in-game camera path is measured.\n",
+  "reference_sha256": "8ff99c6435d1c7ec03de942165d25043271f671105e4e786240393ae95843682",
+  "quarter_turn": {
+    "y": {
+      "source": [
+        80,
+        55
+      ],
+      "hit": [
+        80.0,
+        50.0,
+        1.2414264678955078,
+        0.8021029829978943
+      ],
+      "broken": [
+        80,
+        52
+      ],
+      "rejected": true,
+      "unchanged": [
+        84,
+        55
+      ]
+    },
+    "x": {
+      "source": [
+        55,
+        79
+      ],
+      "hit": [
+        50.0,
+        79.0,
+        1.2414270639419556,
+        0.8021029829978943
+      ],
+      "broken": [
+        52,
+        79
+      ],
+      "rejected": true,
+      "unchanged": [
+        55,
+        75
+      ]
+    }
+  },
+  "probes": [
+    {
+      "pitch": 42.0,
+      "step": 5.71,
+      "source": [
+        80,
+        55
+      ],
+      "target": [
+        80.48141617009432,
+        50.97214744283282
+      ],
+      "baseline": 1.0,
+      "candidate": 0.9694874882698059
+    },
+    {
+      "pitch": 42.0,
+      "step": 5.73,
+      "source": [
+        80,
+        55
+      ],
+      "target": [
+        80.48141617009432,
+        50.97214744283282
+      ],
+      "baseline": 0.0,
+      "candidate": 0.8021029829978943
+    },
+    {
+      "pitch": 42.0,
+      "step": 5.85,
+      "source": [
+        80,
+        55
+      ],
+      "target": [
+        80.48141617009432,
+        50.97214744283282
+      ],
+      "baseline": 0.0,
+      "candidate": 0.0
+    },
+    {
+      "pitch": 41.9,
+      "step": 5.72,
+      "source": [
+        80,
+        55
+      ],
+      "target": [
+        80.48145165991033,
+        50.965879715891475
+      ],
+      "baseline": 1.0,
+      "candidate": 1.0
+    },
+    {
+      "pitch": 42.0,
+      "step": 5.72,
+      "source": [
+        80,
+        55
+      ],
+      "target": [
+        80.48141617009432,
+        50.97214744283282
+      ],
+      "baseline": 0.0,
+      "candidate": 0.8813638091087341
+    },
+    {
+      "pitch": 42.1,
+      "step": 5.72,
+      "source": [
+        80,
+        55
+      ],
+      "target": [
+        80.4813808146649,
+        50.978446311944296
+      ],
+      "baseline": 0.0,
+      "candidate": 0.7410449385643005
+    },
+    {
+      "pitch": 42.6,
+      "step": 5.72,
+      "source": [
+        80,
+        55
+      ],
+      "target": [
+        80.48120602922582,
+        51.01040507880825
+      ],
+      "baseline": 0.0,
+      "candidate": 0.0
+    },
+    {
+      "pitch": 42.0,
+      "step": 5.49,
+      "source": [
+        80,
+        53
+      ],
+      "target": [
+        80.48143437609897,
+        49.05084573586006
+      ],
+      "baseline": 1.0,
+      "candidate": 1.0
+    },
+    {
+      "pitch": 42.0,
+      "step": 5.505,
+      "source": [
+        80,
+        53
+      ],
+      "target": [
+        80.48143437609897,
+        49.05084573586006
+      ],
+      "baseline": 1.0,
+      "candidate": 0.9446210265159607
+    }
+  ],
+  "motion": [
+    {
+      "near": false,
+      "frames": 33,
+      "rays": 253440,
+      "hidden": 0,
+      "pairs": 223652,
+      "cross_pairs": 45258,
+      "new_hits": 7551,
+      "lost_hits": 0,
+      "new_mixed_taps": 0,
+      "baseline": {
+        "hits": 228042,
+        "weight": 228042.0,
+        "cross_weight": 41088.0,
+        "hidden_rejected": 0,
+        "wrong_face": 0,
+        "max_path_error_m": 0.00014795605244222187,
+        "pixel_mismatches": 0,
+        "max_pixel_error": 0.0,
+        "mixed_taps": 0,
+        "squared_delta": 4054.0,
+        "cross_squared_delta": 1994.0,
+        "jumps_05": 4054,
+        "jumps_09": 4054,
+        "hdr_squared_delta": 643.3873746800236,
+        "hdr_energy": 0.0009589114259057578,
+        "energy": 0.01812637490386851,
+        "cross_energy": 0.044058508992885236
+      },
+      "candidate": {
+        "hits": 235593,
+        "weight": 224071.04773457078,
+        "cross_weight": 39142.472864842624,
+        "hidden_rejected": 0,
+        "wrong_face": 0,
+        "max_path_error_m": 0.00014795605244222187,
+        "pixel_mismatches": 0,
+        "max_pixel_error": 0.0,
+        "mixed_taps": 0,
+        "squared_delta": 1122.1823129775116,
+        "cross_squared_delta": 509.45061162020227,
+        "jumps_05": 206,
+        "jumps_09": 108,
+        "hdr_squared_delta": 158.0929301972501,
+        "hdr_energy": 0.00023562339437645702,
+        "energy": 0.005017537571662724,
+        "cross_energy": 0.01125658693756247
+      },
+      "sheet_sha256": "91556d0a9995a3b495a0ec7937121fa79181240e0bf8845331fe8bbe39544f67"
+    },
+    {
+      "near": true,
+      "frames": 33,
+      "rays": 253440,
+      "hidden": 19064,
+      "pairs": 220918,
+      "cross_pairs": 15760,
+      "new_hits": 4402,
+      "lost_hits": 0,
+      "new_mixed_taps": 0,
+      "baseline": {
+        "hits": 225210,
+        "weight": 225210.0,
+        "cross_weight": 12946.0,
+        "hidden_rejected": 19064,
+        "wrong_face": 0,
+        "max_path_error_m": 0.00010961595282665826,
+        "pixel_mismatches": 0,
+        "max_pixel_error": 0.0,
+        "mixed_taps": 0,
+        "squared_delta": 2188.0,
+        "cross_squared_delta": 1048.0,
+        "jumps_05": 2188,
+        "jumps_09": 2188,
+        "energy": 0.009904127323260214,
+        "cross_energy": 0.066497461928934
+      },
+      "candidate": {
+        "hits": 229612,
+        "weight": 223841.21794656664,
+        "cross_weight": 12288.723151318729,
+        "hidden_rejected": 19064,
+        "wrong_face": 0,
+        "max_path_error_m": 0.00012847326760745403,
+        "pixel_mismatches": 0,
+        "max_pixel_error": 0.0,
+        "mixed_taps": 0,
+        "squared_delta": 1023.4789966462087,
+        "cross_squared_delta": 472.33810658024254,
+        "jumps_05": 1478,
+        "jumps_09": 82,
+        "energy": 0.004632845656063375,
+        "cross_energy": 0.02997069204189356
+      }
+    }
+  ],
+  "checker": {
+    "changed_hdr": 1363,
+    "timing": {
+      "summary": {
+        "baseline": {
+          "median_us": 587.392,
+          "p10_us": 556.712,
+          "p90_us": 1579.864
+        },
+        "candidate": {
+          "median_us": 807.456,
+          "p10_us": 778.44,
+          "p90_us": 1206.816
+        }
+      },
+      "runs": [
+        {
+          "order": [
+            "baseline",
+            "candidate",
+            "candidate",
+            "baseline"
+          ],
+          "gpu_ns": [
+            606736,
+            801320,
+            2355652,
+            628004,
+            560456,
+            794300,
+            776048,
+            576888,
+            555360,
+            815308,
+            779584,
+            1452464,
+            591500,
+            807560,
+            800696,
+            588536,
+            2227680,
+            840372,
+            789672,
+            1579864,
+            590876,
+            810888,
+            799448,
+            584324,
+            1405976,
+            832208,
+            777036,
+            586144,
+            557440,
+            1206816,
+            803920,
+            577824,
+            562068,
+            809432,
+            1206556,
+            594412,
+            555360,
+            803712,
+            787384,
+            582764,
+            1609036,
+            820456,
+            789412,
+            587184,
+            2397980,
+            844948,
+            780156,
+            588848,
+            1599520,
+            837928,
+            798928,
+            602316,
+            1676220,
+            825136,
+            797992,
+            595920,
+            568932,
+            2698488,
+            840424,
+            586924,
+            554580,
+            795132,
+            769548,
+            583596
+          ]
+        },
+        {
+          "order": [
+            "candidate",
+            "baseline",
+            "baseline",
+            "candidate"
+          ],
+          "gpu_ns": [
+            1212172,
+            603564,
+            584376,
+            1720524,
+            833092,
+            592436,
+            581412,
+            824928,
+            2389036,
+            634816,
+            566696,
+            817284,
+            800124,
+            599352,
+            561704,
+            817700,
+            790712,
+            578708,
+            552916,
+            796016,
+            778180,
+            587600,
+            560924,
+            810576,
+            772824,
+            582348,
+            556504,
+            816556,
+            778440,
+            581464,
+            556712,
+            791700,
+            777504,
+            585520,
+            562536,
+            808340,
+            1209156,
+            612976,
+            567684,
+            842140,
+            784316,
+            2903420,
+            625248,
+            808860,
+            784368,
+            589472,
+            555620,
+            807352,
+            786604,
+            1388660,
+            602264,
+            832364,
+            798616,
+            604760,
+            1668472,
+            835692,
+            792896,
+            590720,
+            565292,
+            812604,
+            3467568,
+            635336,
+            562640,
+            798668
+          ]
+        }
+      ],
+      "timed_readbacks_match": true
+    }
+  },
+  "graphics": {
+    "vendor": "Intel",
+    "renderer": "Intel(R) Iris(R) Xe Graphics",
+    "version": "3.3.0 - Build 31.0.101.3962",
+    "glsl_version": "3.30 - Build 31.0.101.3962",
+    "major": 3,
+    "minor": 3,
+    "profile_mask": 2,
+    "profile": "compatibility",
+    "max_texture_size": 16384,
+    "max_texture_units": 32,
+    "max_draw_buffers": 8,
+    "max_color_attachments": 8
+  },
+  "ok": true
+}
