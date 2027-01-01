@@ -8,6 +8,8 @@ AuroraShader pairs azure days, coral sunsets and indigo nights with world-anchor
 
 [镜头移动时的折射 · Refraction in motion](docs/WATER_BED_MOTION.md) · [折射性能对照 · Refraction timings](docs/WATER_BED_FAST.md) · [33 帧对照 · Frame viewer](docs/water-bed-motion.html). Open the viewer locally to step through a 64 cm camera move. Watch how the upper and lower edges of a submerged step change as the camera approaches.
 
+[水底边缘渐变 · Smoother refraction at tile boundaries](docs/WATER_BED_RIM.md) — In the local frame viewer, choose **Checker** and step from frame 30 to 32. The ring shows how much refracted light reaches the same pixel as the camera moves.
+
 Switching back to Aurora Coast keeps four artistic choices from Moonlit Inlet. To reproduce the original Coast from factory settings, use reflection strength **0.35**, wave strength **0.6**, clarity **1.0** and aurora reflection filtering **off**.
 
 **Water / Coastal (Medium)** keeps currents, wakes, local foam and sun/moon glints at a lower rendering cost. **Water → Water Body** offers freshwater, glacial turquoise, amber woodland streams, blue open sea and a smooth automatic camera-biome selection. Use **Water / Caustics (Ultra)** for illuminated beds, planar refraction, persistent foam and dual-cascade spectral normals on supported hardware.

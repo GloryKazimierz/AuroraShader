@@ -1,0 +1,572 @@
+{
+  "rays": [
+    {
+      "pitch": 42.0,
+      "wave_slope": 0.0,
+      "near_shelf": false,
+      "rays": 15360,
+      "counts": {
+        "planar": 6518,
+        "stepped": 10527,
+        "deep": 1965,
+        "crossed_faces": 1560,
+        "wall": 1419,
+        "shelf": 7143
+      },
+      "max_path_error_m": 0.00013261391315322335,
+      "matched_first_pixels": true,
+      "existing_geometry_exact": true,
+      "unchanged_outside_rim": true
+    },
+    {
+      "pitch": 62.0,
+      "wave_slope": 0.08,
+      "near_shelf": false,
+      "rays": 15360,
+      "counts": {
+        "planar": 8310,
+        "stepped": 11191,
+        "deep": 7941,
+        "crossed_faces": 1519,
+        "wall": 1352,
+        "shelf": 1898,
+        "rim": 144
+      },
+      "max_path_error_m": 9.712920657634072e-05,
+      "matched_first_pixels": true,
+      "existing_geometry_exact": true,
+      "unchanged_outside_rim": true
+    },
+    {
+      "pitch": 42.0,
+      "wave_slope": 0.0,
+      "near_shelf": true,
+      "rays": 15360,
+      "counts": {
+        "planar": 8574,
+        "stepped": 10454,
+        "shelf": 3993,
+        "crossed_faces": 526,
+        "hidden": 734,
+        "deep": 6461
+      },
+      "max_path_error_m": 0.000182871876198476,
+      "matched_first_pixels": true,
+      "existing_geometry_exact": true,
+      "unchanged_outside_rim": true
+    }
+  ],
+  "barriers": {
+    "tile_y": 3,
+    "producer_rejections": [
+      [
+        "layer",
+        28,
+        26
+      ],
+      [
+        "mismatched-depth",
+        44,
+        26
+      ],
+      [
+        "alpha",
+        60,
+        26
+      ],
+      [
+        "foreground",
+        76,
+        26
+      ],
+      [
+        "unpaired-sun",
+        92,
+        26
+      ],
+      [
+        "missing-normal",
+        108,
+        26
+      ],
+      [
+        "invalid-wave",
+        124,
+        26
+      ]
+    ],
+    "invalid_record_rejections": 7
+  },
+  "adjacent_rows": [
+    {
+      "tile_y": 2,
+      "producer_rejections": [
+        [
+          "layer",
+          28,
+          24
+        ],
+        [
+          "mismatched-depth",
+          44,
+          24
+        ],
+        [
+          "alpha",
+          60,
+          24
+        ],
+        [
+          "foreground",
+          76,
+          24
+        ],
+        [
+          "unpaired-sun",
+          92,
+          24
+        ],
+        [
+          "missing-normal",
+          108,
+          24
+        ],
+        [
+          "invalid-wave",
+          124,
+          24
+        ]
+      ],
+      "invalid_record_rejections": 7
+    },
+    {
+      "tile_y": 3,
+      "producer_rejections": [
+        [
+          "layer",
+          28,
+          25
+        ],
+        [
+          "mismatched-depth",
+          44,
+          25
+        ],
+        [
+          "alpha",
+          60,
+          25
+        ],
+        [
+          "foreground",
+          76,
+          25
+        ],
+        [
+          "unpaired-sun",
+          92,
+          25
+        ],
+        [
+          "missing-normal",
+          108,
+          25
+        ],
+        [
+          "invalid-wave",
+          124,
+          25
+        ]
+      ],
+      "invalid_record_rejections": 7
+    }
+  ],
+  "lip": {
+    "width": 160,
+    "invalid_hits": 0
+  },
+  "board": {
+    "source": [
+      80,
+      68
+    ],
+    "strip_centre": 0.9942497777662169,
+    "strip_edge": 0.9943437039506301,
+    "blocked": [
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0
+    ],
+    "clear": [
+      80.0,
+      63.0,
+      1.3082845211029053,
+      1.0
+    ]
+  },
+  "graphics": {
+    "vendor": "Intel",
+    "renderer": "Intel(R) Iris(R) Xe Graphics",
+    "version": "3.3.0 - Build 31.0.101.3962",
+    "glsl_version": "3.30 - Build 31.0.101.3962",
+    "major": 3,
+    "minor": 3,
+    "profile_mask": 2,
+    "profile": "compatibility",
+    "max_texture_size": 16384,
+    "max_texture_units": 32,
+    "max_draw_buffers": 8,
+    "max_color_attachments": 8
+  },
+  "shader_sha256": "a919d366f9582532799d88f38138262dd134781b506ce23a457e58e2a7f065e0",
+  "checker": {
+    "size": [
+      320,
+      192
+    ],
+    "pitch": 42.0,
+    "wave_slope": 0.07,
+    "changed_hdr": 12178,
+    "alpha_preserved": true,
+    "sha256": {
+      "baseline": "af138ea80edee6151cbe1fc9019b637d8b93cb35ce256adb9f4e288ed88ec0ed",
+      "candidate": "f7d97b1604f2a4125ed4e707eaf5a5d8f1bfcee8174d08ded9c1dc9d9d5ef1fe"
+    },
+    "timing": {
+      "bounds": {
+        "summary": {
+          "baseline": {
+            "median_us": 547.274,
+            "p10_us": 491.712,
+            "p90_us": 1537.588
+          },
+          "candidate": {
+            "median_us": 558.064,
+            "p10_us": 504.816,
+            "p90_us": 1062.204
+          }
+        },
+        "runs": [
+          {
+            "order": [
+              "baseline",
+              "candidate",
+              "candidate",
+              "baseline"
+            ],
+            "gpu_ns": [
+              717860,
+              688012,
+              1787136,
+              707772,
+              552344,
+              612716,
+              559416,
+              1599104,
+              630760,
+              609596,
+              557856,
+              571324,
+              1562392,
+              634660,
+              555724,
+              600444,
+              548184,
+              1696760,
+              649532,
+              594412,
+              546884,
+              579800,
+              1898572,
+              640224,
+              543400,
+              610480,
+              561704,
+              1537588,
+              648596,
+              606788,
+              541996,
+              549640,
+              515372,
+              546780,
+              527176,
+              540124,
+              513188,
+              547820,
+              534820,
+              539240,
+              521664,
+              549016,
+              523640,
+              536692,
+              512772,
+              549588,
+              531856,
+              543972,
+              515892,
+              547196,
+              1062204,
+              604968,
+              517660,
+              592852,
+              535964,
+              541736,
+              515840,
+              544284,
+              526240,
+              540644,
+              390936,
+              414336,
+              398788,
+              406588
+            ]
+          },
+          {
+            "order": [
+              "candidate",
+              "baseline",
+              "baseline",
+              "candidate"
+            ],
+            "gpu_ns": [
+              715988,
+              670124,
+              615784,
+              656864,
+              1803880,
+              723320,
+              556816,
+              630084,
+              565552,
+              567008,
+              545636,
+              580996,
+              557804,
+              567684,
+              547664,
+              580528,
+              1883076,
+              646776,
+              516100,
+              559260,
+              507624,
+              1758224,
+              583492,
+              561548,
+              508976,
+              511212,
+              1551108,
+              578292,
+              503048,
+              533624,
+              490100,
+              525044,
+              1997684,
+              584116,
+              493220,
+              558272,
+              504816,
+              1763372,
+              597740,
+              557180,
+              506948,
+              510432,
+              1794780,
+              583648,
+              503568,
+              535080,
+              487812,
+              527956,
+              1525056,
+              576628,
+              491712,
+              563628,
+              510640,
+              508092,
+              487240,
+              524316,
+              500396,
+              505024,
+              486616,
+              520832,
+              502632,
+              506220,
+              2241720,
+              605748
+            ]
+          }
+        ],
+        "timed_readbacks_match": true
+      },
+      "resolve": {
+        "summary": {
+          "baseline": {
+            "median_us": 685.594,
+            "p10_us": 612.872,
+            "p90_us": 1706.588
+          },
+          "candidate": {
+            "median_us": 866.086,
+            "p10_us": 815.048,
+            "p90_us": 1072.344
+          }
+        },
+        "runs": [
+          {
+            "order": [
+              "baseline",
+              "candidate",
+              "candidate",
+              "baseline"
+            ],
+            "gpu_ns": [
+              708344,
+              864812,
+              815048,
+              1466660,
+              678704,
+              850252,
+              816920,
+              651092,
+              604552,
+              836316,
+              822848,
+              689572,
+              687908,
+              819520,
+              802152,
+              643604,
+              612872,
+              829660,
+              819364,
+              659152,
+              601744,
+              830752,
+              809276,
+              648544,
+              607308,
+              826592,
+              1567020,
+              832832,
+              706992,
+              923312,
+              813280,
+              648284,
+              624052,
+              886964,
+              3791892,
+              755196,
+              642876,
+              2149056,
+              932568,
+              689936,
+              1654276,
+              919152,
+              850460,
+              1762020,
+              796172,
+              989300,
+              914160,
+              650364,
+              606528,
+              846404,
+              819988,
+              657696,
+              1706588,
+              886028,
+              841620,
+              680836,
+              1830348,
+              857740,
+              822380,
+              655460,
+              1805544,
+              866060,
+              833716,
+              667056
+            ]
+          },
+          {
+            "order": [
+              "candidate",
+              "baseline",
+              "baseline",
+              "candidate"
+            ],
+            "gpu_ns": [
+              1072344,
+              766532,
+              681148,
+              921492,
+              910572,
+              728416,
+              688168,
+              936416,
+              910572,
+              729508,
+              684476,
+              940056,
+              915564,
+              731900,
+              686712,
+              938756,
+              927836,
+              739856,
+              682812,
+              939380,
+              1470300,
+              800020,
+              703404,
+              959400,
+              909844,
+              714012,
+              615004,
+              840892,
+              812240,
+              2067156,
+              845156,
+              969800,
+              855400,
+              658060,
+              604396,
+              842504,
+              905580,
+              2178228,
+              780676,
+              961220,
+              838500,
+              2450552,
+              723164,
+              857324,
+              814216,
+              2131168,
+              701116,
+              2100904,
+              897364,
+              678912,
+              613756,
+              2250508,
+              876980,
+              661388,
+              607516,
+              822848,
+              798564,
+              645840,
+              617292,
+              2077088,
+              866112,
+              657176,
+              614068,
+              842764
+            ]
+          }
+        ],
+        "timed_readbacks_match": true
+      }
+    },
+    "scope": "Identical synthetic scene. Matched GPU queries on composite and composite1 separately, 64 draws per variant per pass, no reflections, FFT, uploads, compilation or final pass in timings."
+  },
+  "ok": true,
+  "scope": "Validate stepped-bed refraction against bounded geometry and occlusion.\n\nThe driver runs the real post-water producer and a readback of the production\nray function. A second check draws composite1 itself on the same receivers.\nAll geometry is synthetic. No game timing or Minecraft draw order is implied.\n"
+}

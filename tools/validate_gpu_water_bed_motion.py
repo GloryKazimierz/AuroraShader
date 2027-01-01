@@ -189,7 +189,7 @@ def draw_sheet(runner, frames):
     return [a+b for a,b in zip(*images)]
 
 
-def sequence(runner, trees, dest, near):
+def sequence(runner, trees, dest, near, *, track=None):
     metrics = MotionStats(near)
     sheet = []
     for i in range(33):
@@ -201,6 +201,8 @@ def sequence(runner, trees, dest, near):
         for tree in trees.values():
             bind(tree)
             traces.append(trace(runner,sc,4,tex))
+        if track is not None:
+            track.append([image[36][50] for image in traces])
         frames = None
         if not near:
             frames = resolve_pair(runner,sc,tex,trees)
@@ -235,11 +237,7 @@ def check_motion(result):
         require(after['hdr_energy'] < before['hdr_energy'],'Final water colour less stable')
 
 
-def side_probe(runner):
-    """Rotate the depth fixture clockwise, preserving the same physical ray."""
-    scene = bed.terrace_scene(pitch=42.,step=5.73)
-    oracle = bed.expected_hit(scene,80,55)
-    require(not oracle['supported'] and oracle['pixel']==(80,50),'Expected an off-centre witness')
+def roll_quarter(scene):
     # (x,y,z) -> (y,-x,z). Only the focal entries change in P and inverse P.
     uniforms = []
     for name,kind,value in scene['uniforms']:
@@ -253,8 +251,16 @@ def side_probe(runner):
                 for k,image in scene['textures'].items()}
     for key,offset in (('colortex1',1.),('colortex7',0.)):
         textures[key] = [[(y,offset-x,z,a) for x,y,z,a in row] for row in textures[key]]
-    rolled = dict(width=96,height=160,textures=textures,up=up,
+    return dict(width=scene["height"],height=scene["width"],textures=textures,up=up,
                   uniforms=uniforms+[('upPosition','f3',up)])
+
+
+def side_probe(runner):
+    """Rotate the depth fixture clockwise, preserving the same physical ray."""
+    scene = bed.terrace_scene(pitch=42.,step=5.73)
+    oracle = bed.expected_hit(scene,80,55)
+    require(not oracle['supported'] and oracle['pixel']==(80,50),'Expected an off-centre witness')
+    rolled = roll_quarter(scene)
     results = {}
     for axis,sc,source,target,broken,control in (
         ('y',scene,(80,55),(80,50),(80,52),(84,55)),

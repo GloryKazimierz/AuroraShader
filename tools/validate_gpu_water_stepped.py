@@ -23,6 +23,7 @@ from validate_gpu_water_refraction import HEADER
 from validate_gpu_water_planar import prepare_tiles
 from validate_gpu_water_transport import FORMATS
 import bed_fixture as bed
+from bed_rim_oracle import check_planar_hit
 
 
 FRAG="""
@@ -68,7 +69,9 @@ def compare(runner,pitch,waves,near):
                 require(actual[3]<0,'Occluded receiver was visible')
             if before[3]>0:
                 counts['planar']+=1
-                require(before==actual,'Existing flat result changed')
+                scale=check_planar_hit(scene,x,y,expected,before,actual)
+                if scale<1.:
+                    counts['rim']+=1
             require(all(map(math.isfinite,actual)),'Nonfinite ray')
             if actual[3]<0:
                 require(actual==(-1.,)*4,'Invalid fallback')
@@ -87,7 +90,8 @@ def compare(runner,pitch,waves,near):
     require(error<.0005,'Intersection error over half a millimetre')
     print(pitch,waves,near,counts,error,flush=True)
     return dict(pitch=pitch,wave_slope=waves,near_shelf=near,rays=scene['width']*scene['height'],
-                counts=dict(counts),max_path_error_m=error,matched_first_pixels=True,existing_hits_exact=True)
+                counts=dict(counts),max_path_error_m=error,matched_first_pixels=True,
+                existing_geometry_exact=True,unchanged_outside_rim=True)
 
 
 def barriers(runner,y=26):

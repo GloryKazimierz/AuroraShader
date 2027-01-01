@@ -68,6 +68,23 @@ section{padding:10px 0 4px}
 h2{font-size:clamp(20px,3vw,26px);margin-bottom:4px}
 section img{width:100%;height:auto;border:1px solid var(--line);display:block}
 @media(max-width:600px){section .pair{grid-template-columns:1fr}}
+nav{display:flex;gap:1.3em;margin-top:1.2rem;font-size:.92rem}
+nav [aria-current]{font-weight:bold;text-decoration-thickness:2px}
+nav a:not([aria-current]){color:var(--sub);text-decoration:none}
+figure:last-child{--meter:var(--green)}
+figure:first-child{--meter:var(--gold)}
+.sample{position:relative}
+.rim .sample::after{position:absolute;content:'';pointer-events:none;
+  width:12px;height:12px;border-radius:50%;border:1px solid var(--meter);
+  box-shadow:0 0 0 1px #071822;left:var(--u);top:var(--v);transform:translate(-50%,-50%)}
+.gauge{display:none}
+.rim .gauge{display:flex;align-items:center;justify-content:space-between;
+  margin-top:8px;font-variant-numeric:tabular-nums;font-size:.86rem;color:var(--sub)}
+.gauge output{color:var(--meter);font-weight:650}
+.bar{display:none}
+.rim .bar{display:block;background:var(--line);height:4px;margin-top:5px}
+.bar b{display:block;height:100%;width:0;background:var(--meter)}
+@media(max-width:420px){.rim .gauge{font-size:.75rem;flex-wrap:wrap;gap:0 6px}}
 </style>
 </head>
 <body>
@@ -76,16 +93,25 @@ section img{width:100%;height:auto;border:1px solid var(--line);display:block}
     <small><svg aria-hidden="true" width="32" height="22" viewBox="0 0 32 22" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 8 10 2l10 6 11-6M1 14l9-6 10 6 11-6M1 20l9-6 10 6 11-6"/></svg>AURORASHADER</small>
     <button id="language" lang="en">English</button>
   </header>
+  <nav aria-label="对比版本 / Comparison">
+    <a href="water-bed-motion.html" data-en="Step edges">台阶边缘</a>
+    <a href="?rim" data-en="Tile transition">分块交界</a>
+    <a href="?pattern" data-en="Checker">格纹水底</a>
+  </nav>
   <h1 data-en="Refraction over a submerged step">水下台阶的折射</h1>
   <p data-en="Camera pitched down 42° · Still water · Fixed lighting · 33 views, 2 cm apart">俯角 42° · 静水 · 固定光照 · 33 帧，每帧 2 cm</p>
   <div class="pair">
     <figure>
       <figcaption id="left"><span data-en="Before">旧版</span><code>97eb49b</code></figcaption>
-      <canvas id="before" width="160" height="96" role="img" aria-labelledby="left"></canvas>
+      <div class="sample"><canvas id="before" width="160" height="96" role="img" aria-labelledby="left"></canvas></div>
+      <div class="gauge"><span data-en="Ray weight">折射权重</span><output></output></div>
+      <div class="bar" aria-hidden="true"><b></b></div>
     </figure>
     <figure>
       <figcaption id="right"><span data-en="After">新版</span><code data-en="Same camera">同一机位</code></figcaption>
-      <canvas id="after" width="160" height="96" role="img" aria-labelledby="right"></canvas>
+      <div class="sample"><canvas id="after" width="160" height="96" role="img" aria-labelledby="right"></canvas></div>
+      <div class="gauge"><span data-en="Ray weight">折射权重</span><output></output></div>
+      <div class="bar" aria-hidden="true"><b></b></div>
     </figure>
   </div>
   <noscript>请启用 JavaScript 查看对照。 Enable JavaScript to compare the frames.</noscript>
@@ -135,13 +161,45 @@ section img{width:100%;height:auto;border:1px solid var(--line);display:block}
 'use strict'
 const $ = selector => document.querySelector(selector)
 const frame = $('#frame')
+const query = new URLSearchParams(location.search)
+const pattern = query.has('pattern')
+const rim = pattern || query.has('rim')
+const first = pattern ? 29 : 0
 const last = Number(frame.max)
+frame.min = first
 const sheet = new Image()
 const views = ['#before','#after'].map(id => $(id).getContext('2d'))
+const atlas = pattern ? 'images/water-bed-rim-pattern.png' :
+  rim ? 'images/water-bed-rim.png' : 'images/water-bed-motion.png'
+document.querySelectorAll('nav a')[pattern ? 2 : rim ? 1 : 0].setAttribute('aria-current','page')
+// Percent from the GPU probe at (50,36), counted up from the lower left.
+// A rejected receiver mixes in no refracted colour.
+const weights = [[100.0,100.0],[100.0,100.0],[100.0,100.0],[100.0,100.0],[100.0,100.0],[100.0,100.0],[100.0,100.0],[100.0,100.0],[100.0,100.0],[100.0,100.0],[100.0,100.0],[100.0,100.0],[100.0,100.0],[100.0,100.0],[100.0,100.0],[100.0,100.0],[100.0,100.0],[100.0,100.0],[100.0,100.0],[100.0,100.0],[100.0,100.0],[100.0,100.0],[84.28,84.28],[39.32,39.32],[15.33,15.33],[3.44,3.44],[0.0,0.0],[0.78,0.78],[2.04,2.04],[3.3,3.3],[4.57,4.57],[100.0,22.3],[100.0,48.03]]
+if (rim) {
+  document.body.classList.add('rim')
+  frame.value = 30
+  $('#left code').textContent = 'e2b47a9'
+  const title = $('aside strong'), note = $('aside p')
+  title.textContent = '从第 30 帧前进两步，观察圆圈处的折射权重。'
+  title.dataset.en = 'Step forward twice from frame 30. Watch the weight at the ring.'
+  note.textContent = '旧版在第 31 帧一次恢复到 100%。右图沿用同一个水底落点，让折射颜色逐渐显现。这片浅色台面和水底的颜色接近，所以肉眼差异很小。'
+  note.dataset.en = 'The old weight reaches 100% at frame 31. The new weight rises gradually at the same receiver. The colours here are similar, so the visible change is subtle.'
+  $('section').hidden = true
+  $('footer a').href = 'WATER_BED_RIM.md'
+}
+if (pattern) {
+  const subtitle = $('h1 + p'), note = $('aside p')
+  subtitle.textContent = '相同的 42° 俯角 · 最后 4 帧 · 每帧 2 cm'
+  subtitle.dataset.en = 'Same 42° pitch · Last four frames · 2 cm apart'
+  note.textContent = '换上格纹材质。第 30 到 31 帧，圆圈内像素的绿色通道原本从 130 跳到 140。新版先到 132，下一帧再到 135。'
+  note.dataset.en = 'With a checker texture, the green channel at the ring changes from 130 to 140 in one step on the left. On the right it reaches 132, then 135.'
+  $('.measure').innerHTML = '<span>58 cm</span><span>60</span><span>62</span><span>64 cm</span>'
+}
 const labels = [...document.querySelectorAll('[data-en]')]
 for (const node of labels) node.dataset.zh = node.textContent
-let en = false, zoom = false, ready = false, failed = false, direction = 1, timer = null
+let en = false, zoom = rim, ready = false, failed = false, direction = 1, timer = null
 
+$('#zoom').setAttribute('aria-pressed', String(zoom))
 function render() {
   const i = Number(frame.value)
   const position = i * 2 + ' cm'
@@ -152,10 +210,20 @@ function render() {
   if (!ready) return
   // The atlas is already top-down. Each source rectangle is wholly inside one frame.
   const [x,y,w,h] = zoom ? [40,40,80,48] : [0,0,160,96]
+  if (rim) {
+    document.body.style.setProperty('--u', ((50.5-x)/w*100)+'%')
+    document.body.style.setProperty('--v', ((59.5-y)/h*100)+'%')
+    document.querySelectorAll('.gauge output').forEach((node,k) => {
+      node.textContent = weights[i][k].toFixed(2)+'%'
+    })
+    document.querySelectorAll('.bar b').forEach((bar,k) => {
+      bar.style.width = weights[i][k]+'%'
+    })
+  }
   views.forEach((ctx, side) => {
     ctx.imageSmoothingEnabled = false
     ctx.clearRect(0,0,160,96)
-    ctx.drawImage(sheet, side * 160 + x, i * 96 + y, w,h, 0,0,160,96)
+    ctx.drawImage(sheet, side * 160 + x, (i-first) * 96 + y, w,h, 0,0,160,96)
   })
 }
 
@@ -174,7 +242,7 @@ function translate() {
   $('#next').setAttribute('aria-label',en ? 'Next frame' : '下一帧')
   frame.setAttribute('aria-label',en ? 'Camera travel' : '镜头平移距离')
   $('#status').textContent = failed
-    ? (en ? 'Check images/water-bed-motion.png. The atlas must be 320 × 3168.' : '请检查 images/water-bed-motion.png，图像尺寸应为 320 × 3168。')
+    ? (en ? 'Check the image and its dimensions in ' + atlas : '请检查图集和尺寸 ' + atlas)
     : (en ? 'Loading images…' : '载入图像…')
   playLabel()
   render()
@@ -189,7 +257,7 @@ function pause() {
 function step(delta) {
   pause()
   direction = delta
-  frame.value = Math.min(last, Math.max(0, Number(frame.value) + delta))
+  frame.value = Math.min(last, Math.max(first, Number(frame.value) + delta))
   render()
 }
 
@@ -198,7 +266,7 @@ $('#play').onclick = () => {
   timer = setInterval(() => {
     const i = Number(frame.value)
     if (i === last) direction = -1
-    if (i === 0) direction = 1
+    if (i === first) direction = 1
     frame.value = i + direction
     render()
   }, 125)
@@ -225,7 +293,7 @@ document.addEventListener('visibilitychange', () => { if (document.hidden) pause
 
 sheet.onerror = () => { failed = true; translate() }
 sheet.onload = () => {
-  if (sheet.naturalWidth !== 320 || sheet.naturalHeight !== 96 * (last + 1) || !views.every(Boolean)) {
+  if (sheet.naturalWidth !== 320 || sheet.naturalHeight !== 96 * (last - first + 1) || !views.every(Boolean)) {
     sheet.onerror()
     return
   }
@@ -235,7 +303,7 @@ sheet.onload = () => {
   render()
 }
 translate()
-sheet.src = 'images/water-bed-motion.png'
+sheet.src = atlas
 </script>
 </body>
 </html>

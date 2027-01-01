@@ -46,6 +46,35 @@ bool waterPlanarPath(vec2 first,vec2 last,ivec2 tiles,float waterHeight,float be
     }
     return false;
 }
+#include "/lib/water_stepped_bed.glsl"
+#if WATER_REFRACTION == 4
+// The tile proves one texel beyond each edge. The two colour taps can
+// need up to three in front or two behind to estimate edge coverage.
+// Recheck only axes that can reach past that halo. Depth here can only
+// attenuate an accepted hit. It cannot select a new receiver.
+float waterPlanarBedSupport(ivec2 pixel, ivec2 size, vec2 screen) {
+    vec2 offset = screen-(vec2(pixel)+.5);
+    ivec2 side = ivec2(offset.x<0.0?-1:1,offset.y<0.0?-1:1);
+    ivec2 local = pixel & ivec2(7);
+    ivec2 ahead = ivec2(side.x<0?local.x:7-local.x,side.y<0?local.y:7-local.y);
+    bool checkX = ahead.x<2 || ahead.x==7;
+    bool checkY = ahead.y<2 || ahead.y==7;
+    if (!checkX && !checkY) return 1.0;
+    float z = texelFetch(colortex6,pixel,0).r;
+    float weight = 1.0;
+    if (checkX) {
+        ivec2 dx = ivec2(side.x,0);
+        float zx = texelFetch(colortex6,pixel+dx,0).r;
+        weight = waterBedSupport(pixel,dx,size,z,zx,abs(offset.x));
+    }
+    if (checkY) {
+        ivec2 dy = ivec2(0,side.y);
+        float zy = texelFetch(colortex6,pixel+dy,0).r;
+        weight = min(weight,waterBedSupport(pixel,dy,size,z,zy,abs(offset.y)));
+    }
+    return weight;
+}
+#endif
 bool traceWaterRefractionPlanar(vec3 surface,vec3 geometricNormal,vec3 shadingNormal,
                                 float incidentIOR,float transmittedIOR,out WaterRefractionHit hit){
     hit=WaterRefractionHit(ivec2(0),vec3(0),vec3(0),vec3(0),0.0,0.0,0.0,vec3(0),0,8);
@@ -99,12 +128,14 @@ bool traceWaterRefractionPlanar(vec3 surface,vec3 geometricNormal,vec3 shadingNo
     float confidence=smoothstep(0.0,8.0,min(edge.x,edge.y))*(1.0-smoothstep(48.0,64.0,corrected))
         *(1.0-smoothstep(24.0,32.0,float(visited)));
     if(confidence<=0.0)return false;
+#if WATER_REFRACTION == 4
+    confidence *= waterPlanarBedSupport(pixel,size,finalScreen);
+#endif
     hit.pixel=pixel;hit.position=point;hit.pathLength=corrected;hit.confidence=confidence;
     waterFilterRefraction(finalScreen,rgb,hit,cached.filterable);
     hit.receiverNormal=dot(receiverNormal,-point)>=0.0?receiverNormal:-receiverNormal;
     hit.steps=visited;hit.reason=0;return true;
 }
-#include "/lib/water_stepped_bed.glsl"
 bool selectWaterRefraction(vec3 surface,vec3 up,vec3 normal,float incidentIOR,float transmittedIOR,
                            int budget,out WaterRefractionHit hit){
     if(traceWaterRefractionPlanar(surface,up,normal,incidentIOR,transmittedIOR,hit))return true;
