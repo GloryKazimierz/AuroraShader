@@ -1,4 +1,4 @@
-"""Check three intentional scene edits separately from old water comparisons.
+"""Check reviewed scene edits separately from old water comparisons.
 
 Only the two pinned comparison entry points use legacy_scene_source.
 Resolve nested includes by path, so the fog's celestial dependency is
@@ -18,7 +18,8 @@ from compile_glsl import ROOT, SHADERS
 PRE_SCENE = '2a261677b516ceffe97ad598e075ecbe7fe7dcd8'
 # SHA-256 of LF-normalized original, a NUL separator and approved replacement.
 SCENE_PAIRS = {
-    'deferred.fsh': '5c0e4fb25038a2bf4ca9ecc91b1909351473a3d3fc72cd4655e10b9c90dd32ce',
+    'deferred.fsh': 'ae4d3b35c8cde3e0f400471dfd1b3c532e102401472ef50de797dffcf28433e4',
+    'lib/shadow.glsl': '434d98c7bda32a4f2a1b9be1b2ef1b0829aea5fcd1f0b6f3d9d8f2cb17f4d252',
     'lib/fog.glsl': 'f070a55b570c292275ba4c8e5f9b9085670dba7009200976f7aed60f6e33e05f',
     'lib/celestial.glsl': 'c8533dc8ddaff175c31c98ab31b254e5142cc361c14f5620750b321015b72860',
 }

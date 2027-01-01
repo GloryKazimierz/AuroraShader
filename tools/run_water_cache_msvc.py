@@ -120,6 +120,15 @@ def run(library, suite):
     elif suite == "foreground":
         import validate_gpu_foreground
         validate_gpu_foreground.main(sequence=Draw)
+    elif suite == "weather-light":
+        import validate_gpu_weather_light
+        validate_gpu_weather_light.main(sequence=Draw)
+    elif suite == "shadow-edge":
+        import validate_gpu_shadow_edge
+        validate_gpu_shadow_edge.main(sequence=Draw)
+    elif suite == "shadow-rain":
+        import validate_gpu_shadow_rain
+        validate_gpu_shadow_rain.main(sequence=Draw)
     elif suite == "dimension-fog":
         import validate_gpu_dimension_fog
         validate_gpu_dimension_fog.main(sequence=Draw)
@@ -266,7 +275,8 @@ def main():
                                          "currents","stream","capture","rapids","chute","foam",
                                          "foam-strip","foam-cost","glow","glow-replay","level",
                                          "filters","filter-cost","window-cost","subpixel","stencil","wall","inlay","pool","pool-crops","clip-edge","window","internal-edge","horizon","lake-horizon","lake-extent","reach","focal","clear-tiles","stepped","bed-motion","bed-rim","bed-cost","bed-fast","reflection-edge","creek","analytic","analytic-cost","sunset","wind","wind-cost","wind-phases","wind-energy","balance",
-                                         "foreground","dimension-fog","dimension-gallery"))
+                                         "foreground","dimension-fog","dimension-gallery",
+                                         "weather-light","shadow-edge","shadow-rain"))
     parser.add_argument("options",nargs=argparse.REMAINDER)
     args = parser.parse_args()
     cl = shutil.which("cl.exe")

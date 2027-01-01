@@ -14,7 +14,7 @@ skies, dreamlike nights, and expressive color**.
 
 | Area | Implemented | Next checks or additions |
 |---|---|---|
-| Overworld | Sky, moon, aurora, clouds, fog, bloom, foliage and filtered shadows | Rain and direct light, distant shadow transitions |
+| Overworld | Sky, moon, aurora, clouds, fog, bloom, foliage and [rain-aware light with fading shadows](WORLD_LIGHT.md) | Local shelter, snow and moving shadows in-game |
 | Nether and End | [Native light and distance fog](SCENE_COVERAGE.md) | Portals, biome transitions and status effects in Minecraft |
 | First person and entities | Opaque foreground depth guard, entity and glint programs | Translucent hands, armor, emissive layers and particles |
 | Image quality | HDR, grading, water-specific history | Whole-scene edge smoothing and frame time by preset |

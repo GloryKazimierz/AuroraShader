@@ -4,6 +4,8 @@ AuroraShader is a fantasy shader pack for Minecraft with Iris. Start with **Bala
 
 **整包进展**　下界远景逐渐融入暖雾，末地浮岛保留原生光照。手持物挡住地形时，身后墙壁的阴影不再参与这部分前景的着色。
 
+[晴雨光照与阴影过渡 · Rain and shadow distance](docs/WORLD_LIGHT.md) · [五档雨量对照 · Local viewer](docs/scene-coverage.html). Choose **晴雨光照 / Rain** to compare three surface samples at the same rain level. 阴影在贴图边缘逐渐消退，雨天的直射光也随雨量减弱。
+
 [功能总览 · Features](#current-features) · [设置 · Settings](#settings-and-quality-profiles) · [中文路线](docs/AURORA_ROADMAP.zh-CN.md) · [English roadmap](docs/AURORA_ROADMAP.md)
 
 [![末地浮岛，显卡合成测试 · End islands, synthetic GPU scene](docs/images/fog-islands-candidate.png)](docs/SCENE_COVERAGE.md)
@@ -128,7 +130,7 @@ waterfall and translucent edges at different depths, times and weather condition
 
 | System | Implemented scope |
 |---|---|
-| Lighting and shadows | Deferred directional light; ambient/block-light protection; hard, 3x3, 5x5 or eight-tap Poisson shadows; constant or angle-aware bias |
+| Lighting and shadows | Rain-aware directional light and fading shadow borders, ambient/block-light protection; hard, 3x3, 5x5 or eight-tap Poisson shadows; constant or angle-aware bias |
 | Sky and light color | Continuous azure/coral/indigo palette; warm angular sun glow and cool phase-aware moon glow in the background |
 | Scene color | Linear HDR scene storage, exposure once, highlight shoulder, sRGB display conversion and configurable grading |
 | Dimensions and held items | Native light and distance fog in End biomes and unskylit worlds. Depth-aware protection for closer opaque foreground draws |

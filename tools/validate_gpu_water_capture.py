@@ -251,10 +251,12 @@ def deferred_capture_tests(runner):
               ('colortex8',rows([(s['flag'],0,0,0) for s in samples]),'RGBA8')]
     # The shadow fixture projects every valid receiver to shadow depth .5,
     # independently of camera near/far depth, against a constant zero caster.
+    # Keep XY inside the map to isolate occlusion from the border fade.
     identity=matrix_uniform(IDENTITY4)
-    uniforms=[('shadowLightPosition','f3',(0,1,0)),('gbufferProjectionInverse','m4',identity),
+    uniforms=[('hasSkylight','i1',(1,)),('auroraEndBiome','i1',(0,)),('rainStrength','f1',(0.,)),
+              ('shadowLightPosition','f3',(0,1,0)),('gbufferProjectionInverse','m4',identity),
               ('gbufferModelViewInverse','m4',identity),('shadowModelView','m4',identity),
-              ('shadowProjection','m4',matrix_uniform(((1.,0.,0.,0.),(0.,1.,0.,0.),(0.,0.,0.,0.),(0.,0.,0.,1.))))]
+              ('shadowProjection','m4',matrix_uniform(((.5,0.,0.,0.),(0.,.5,0.,0.),(0.,0.,0.,0.),(0.,0.,0.,1.))))]
     optional=[n for n,_,_ in uniforms]+['colortex2','shadowtex1']
     cases=[dict(label='lit',strength=1.,direct=.55,shadow=False),
            dict(label='strength-zero',strength=0.,direct=.55,shadow=False),

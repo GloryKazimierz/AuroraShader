@@ -28,14 +28,37 @@ footer{color:#a5b2cc;font-size:13px}
 article{margin:20px 0;border-top:1px solid #323b53;padding-top:16px}
 strong{color:var(--accent);font-size:17px}
 @media(max-width:560px){body{font-size:14px}button{padding:6px 10px}section{display:block}figure{margin-top:12px}footer{gap:2px}i:after{width:30px;height:30px}}
+main[data-world=weather]{--accent:#84e6d6}
+[hidden]{display:none!important}
+#measure{display:block;padding:clamp(14px,3vw,26px);background:#121e30;border-radius:14px}
+#amount{position:static;opacity:1;height:30px;accent-color:var(--accent);margin:6px 0 14px}
+.readings>div{display:flex;justify-content:space-between}
+.swatches{height:clamp(68px,13vh,112px);border-radius:8px;overflow:hidden;margin:6px 0 14px}
+.swatches span,.legend span{width:33.333%;text-align:center}
+output{color:var(--accent);font-variant-numeric:tabular-nums}
+.legend{font-size:13px;color:#bfcee1;margin-bottom:18px}
+#measure p{margin-bottom:0}
 </style>
 </head>
 <body>
 <main data-world="islands">
 <header>AURORA / WORLDS <button id="lang" lang="en">English</button></header>
 <section><h1 id="title"></h1>
-<nav><button id="islands" aria-pressed="true"></button><button id="vault" aria-pressed="false"></button></nav></section>
+<nav><button id="islands" aria-pressed="true"></button><button id="vault" aria-pressed="false"></button><button id="weather" aria-pressed="false"></button></nav></section>
 <p id="tip"></p>
+<section id="measure" hidden>
+  <label for="amount"><span id="rainLabel"></span> <b id="rainValue"></b></label>
+  <input type="range" id="amount" min="0" max="4" value="4" step="1">
+  <div class="readings">
+    <div><span id="past"></span><output id="oldDelta"></output></div>
+    <div class="swatches" id="baseColors"></div>
+    <div><span id="present"></span><output id="newDelta"></output></div>
+    <div class="swatches" id="nextColors"></div>
+    <div class="legend"><span id="lit"></span><span id="partial"></span><span id="shade"></span></div>
+  </div>
+  <strong id="effect"></strong>
+  <p id="detail"></p>
+</section>
 <figure>
 <img id="now" src="images/fog-islands-candidate.png" alt="">
 <img id="old" src="images/fog-islands-baseline.png" alt="">
@@ -52,6 +75,11 @@ let en = false
 const captions = {
   title: ['维度里的光与雾','Light and fog across worlds'],
   islands: ['末地浮岛','End islands'], vault: ['下界长廊','Nether vault'],
+  weather: ['晴雨光照','Rain'],
+  rainLabel: ['雨量','Rain intensity'],
+  past: ['之前','Before'], present: ['现在','After'],
+  lit: ['光照面','Lit'], partial: ['部分遮挡','Partial'], shade: ['阴影面','Shadow'],
+  detail: ['每一行都取自显卡实测的三个像素。色块仅经过 sRGB 转换，右侧数值是亮面与阴影面在线性红色通道上的差。把雨量拉回零，两行便完全一致。','Each row uses three measured GPU pixels, shown with sRGB encoding only. Values give the difference in linear red between lit and shaded samples. With the rain set to zero the rows match.'],
   before: ['之前','Before'], after: ['现在','After'],
   usage: ['拖动分界线或使用方向键','Drag the divider or use the arrow keys'],
   source: ['显卡合成场景 · 非游戏截图','Synthetic GPU scenes · outside Minecraft'],
@@ -62,9 +90,32 @@ const captions = {
   ]
 }
 const views = {
+  weather:['看右侧的阴影面。雨越大，受光面越接近它的颜色，阴影里的细节仍然保留。','Watch the rightmost sample. As rain builds, the lit surface approaches the shaded color while the shadow keeps its detail.'],
   islands:['看远处石岛和桥门。去掉主世界的日照偏色，再让远景融入末地的紫雾。','Watch the distant islands and arch. The Overworld sun tint is gone and the horizon fades into violet.'],
   vault:['看远处的门框。红雾沿长廊逐渐加深，身旁的灯柱和石砖仍然清晰。','Follow the arches into the red haze. Nearby lamps and paving stones stay clear.']
 }
+const samples = [[0.0,[[0.27854999899864197,0.42502501606941223,0.7128749489784241,0.5],[0.1868833303451538,0.29247498512268066,0.5084583163261414,0.5],[0.14104999601840973,0.22619998455047607,0.40625,0.5]],[[0.27854999899864197,0.42502501606941223,0.7128749489784241,0.5],[0.1868833303451538,0.29247498512268066,0.5084583163261414,0.5],[0.14104999601840973,0.22619998455047607,0.40625,0.5]]],[0.25,[[0.27908438444137573,0.4258054792881012,0.7172343730926514,0.5],[0.1880364567041397,0.2931007742881775,0.508692741394043,0.5],[0.1425124853849411,0.22674840688705444,0.404421865940094,0.5]],[[0.26201286911964417,0.40092334151268005,0.6781327724456787,0.5],[0.1823459416627884,0.2848067283630371,0.49565884470939636,0.5],[0.1425124853849411,0.22674840688705444,0.404421865940094,0.5]]],[0.5,[[0.2796187400817871,0.42658594250679016,0.7215937376022339,0.5],[0.1891895830631256,0.2937265634536743,0.508927047252655,0.5],[0.14397498965263367,0.2272968739271164,0.4025937616825104,0.5]],[[0.22536125779151917,0.3468703031539917,0.5939937233924866,0.5],[0.17110374569892883,0.26715466380119324,0.46639373898506165,0.5],[0.14397498965263367,0.2272968739271164,0.4025937616825104,0.5]]],[0.75,[[0.2801531255245209,0.4273664057254791,0.7259531021118164,0.5],[0.1903427094221115,0.29435235261917114,0.5091614723205566,0.5],[0.14543749392032623,0.22784531116485596,0.400765597820282,0.5]],[[0.18922007083892822,0.29268965125083923,0.5064515471458435,0.5],[0.16003167629241943,0.2494601011276245,0.4359942078590393,0.5],[0.14543749392032623,0.22784531116485596,0.400765597820282,0.5]]],[1.0,[[0.28068751096725464,0.4281468689441681,0.7303124666213989,0.5],[0.1914958357810974,0.2949781119823456,0.5093957781791687,0.5],[0.1468999981880188,0.22839373350143433,0.39893749356269836,0.5]],[[0.17365750670433044,0.26834437251091003,0.46521246433258057,0.5],[0.15581916272640228,0.2417106032371521,0.42102915048599243,0.5],[0.1468999981880188,0.22839373350143433,0.39893749356269836,0.5]]]]
+function readWeather(){
+  const [amount,before,after] = samples[Number(el('amount').value)]
+  const direct = Math.round(100*(after[0][0]-after[2][0])/(before[0][0]-before[2][0]))
+  el('rainValue').textContent = Math.round(100*amount)+'%'
+  el('amount').setAttribute('aria-valuetext',el('rainValue').textContent)
+  function srgb(x){
+    const encoded = x<=0.0031308 ? 12.92*x : 1.055*Math.pow(x,1/2.4)-.055
+    return Math.round(255*encoded)
+  }
+  for(const [chips,delta,row] of [['baseColors','oldDelta',before],['nextColors','newDelta',after]]){
+    el(delta).textContent = 'ΔR  '+(row[0][0]-row[2][0]).toFixed(5)
+    el(chips).replaceChildren(...row.map(pixel=>{
+      const chip = document.createElement('span')
+      chip.style.backgroundColor = 'rgb('+pixel.slice(0,3).map(srgb).join(',')+')'
+      return chip
+    }))
+  }
+  el('effect').textContent = en ? 'Lit–shadow contrast retains '+direct+'% of its previous value.' :
+    '同样的雨量下，明暗差保留了之前的 '+direct+'%。'
+}
+el('amount').oninput = readWeather
 function show(world){
   main.dataset.world = world
   document.documentElement.lang = en ? 'en' : 'zh-CN'
@@ -73,6 +124,11 @@ function show(world){
   for(const [key,text] of Object.entries(captions)) el(key).textContent = text[+en]
   for(const key of Object.keys(views)) el(key).setAttribute('aria-pressed',String(key===world))
   el('tip').textContent = views[world][+en]
+  const weather = world==='weather'
+  el('measure').hidden = !weather
+  document.querySelector('figure').hidden = weather
+  document.querySelector('footer').hidden = weather
+  if(weather) return readWeather()
   el('slider').setAttribute('aria-label',en?'Before image coverage':'旧版画面占比')
   for(const [id,version,label] of [['old','baseline','before'],['now','candidate','after']]){
     const src = 'images/fog-'+world+'-'+version+'.png'

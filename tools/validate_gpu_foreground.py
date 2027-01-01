@@ -68,7 +68,9 @@ def deferred(runner,options,active,scene,shadow,variant):
     if active:
         textures.append(('colortex8',constant(ZERO,W,H),'RGBA8'))
     matrices = ['gbufferProjectionInverse','gbufferModelViewInverse','shadowProjection','shadowModelView']
-    u = [(k,'m4',matrix_uniform(IDENTITY4)) for k in matrices]
+    # Keep foreground controls clear of the separate shadow-frustum fade.
+    projection = ((.5,0.,0.,0.),(0.,.5,0.,0.),(0.,0.,.5,0.),(0.,0.,0.,1.))
+    u = [(k,'m4',matrix_uniform(projection if k=='shadowProjection' else IDENTITY4)) for k in matrices]
     u += [('shadowLightPosition','f3',(0.,1.,0.)),('sunPosition','f3',(0.,1.,0.)),
           ('upPosition','f3',(0.,1.,0.)),('rainStrength','f1',(0.,)),('hasSkylight','i1',(1,)),
           ('hasCeiling','i1',(0,)),('isEyeInWater','i1',(0,)),('blindness','f1',(0.,)),

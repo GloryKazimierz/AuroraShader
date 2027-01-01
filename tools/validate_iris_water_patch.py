@@ -802,7 +802,7 @@ def analytic_cases(tree, *, candidate):
         yield f"span-{label}-resolve","composite1","COMPOSITE_AND_FINAL","graphics",options
 
 
-def scene_cases(tree):
+def scene_cases(tree, world_light=False):
     """Link every graphics entry at least once plus a few common alternatives."""
     profiles = load_profiles(tree)
     features = dict(IRIS_FEATURE_PER_BUFFER_BLENDING=True, IRIS_FEATURE_COMPUTE_SHADERS=True,
@@ -835,8 +835,38 @@ def scene_cases(tree):
         yield name+"-deferred","deferred","DEFERRED","graphics",settings
         yield name+"-water","gbuffers_water","GBUFFERS_AND_SHADOW","sodium",settings
         yield name+"-resolve","composite1","COMPOSITE_AND_FINAL","graphics",settings
+    if world_light:
+        for label,options in (("debug",dict(DEBUG_VIEW=5)),("legacy",dict(SCENE_COLOR_MODE=0)),
+                              ("no-map",dict(SHADOWS_ENABLED=False))):
+            settings = dict(standard,**options)
+            yield label+"-deferred","deferred","DEFERRED","graphics",settings
+            yield label+"-final","final","COMPOSITE_AND_FINAL","graphics",settings
     for program in COMPUTE:
         yield program,program,"SETUP" if program=="setup" else "BEGIN","compute",ultra
+
+
+def compare_world_light(before,after):
+    old,new = ({r["case"]:r for r in run["linked"]} for run in (before,after))
+    require(len(old)==48 and old.keys()==new.keys(),"Incomplete light coverage")
+    changed = []
+    for name in sorted(old):
+        a,b = [item[name]["output_sha256"] for item in (old,new)]
+        diff = {k for k in a if a[k]!=b[k]}
+        affected = new[name]["entry"] in ("deferred","final")
+        require(a.keys()==b.keys() and diff<=({"frag"} if affected else set()),
+                "Unexpected weather or shadow difference in "+name)
+        if affected:
+            require(not old[name]["overcast"] and not old[name]["fade"],"Unexpected reference "+name)
+            expect_rain = new[name]["entry"]=="deferred" and name not in ("legacy-deferred","debug-deferred")
+            expect_fade = not name.startswith(("legacy-","no-map-"))
+            require(new[name]["overcast"]==expect_rain and new[name]["fade"]==expect_fade,
+                    f"Incorrect rain or edge guard in {name} {new[name]}")
+            require(diff or not (expect_rain or expect_fade),"Missing lighting change in "+name)
+        if diff:
+            changed.append(name)
+    require(before["compute"]==after["compute"] and len(after["compute"]["readback_sha256"])==10,
+            "Changed compute graph")
+    return changed
 
 
 def compare_scene(before,after):
@@ -846,7 +876,8 @@ def compare_scene(before,after):
     for name in sorted(old):
         a,b = [item[name]['output_sha256'] for item in (old,new)]
         diff = {k for k in a if a[k]!=b[k]}
-        expected = new[name].get("end_biome",False)
+        expected = new[name].get("end_biome",False) or (
+            name=="scene-final" and new[name].get("fade",False))
         require(a.keys()==b.keys() and diff==({"frag"} if expected else set()),
                 "Unexpected patch difference in "+name)
         if diff:
@@ -888,8 +919,8 @@ def validate_tree(location,tree,runner,cp,compiler,binary,footprint=False,worker
     matrix = shore_cases if shore else footprint_cases if footprint else cases
     if shore == "clock":
         matrix = clock_cases
-    if current == "scene":
-        matrix = scene_cases
+    if current in ("scene","world-light"):
+        matrix = partial(scene_cases,world_light=current=="world-light")
     elif current in SPAN_CASES:
         matrix = partial(analytic_cases, candidate=location.name == "candidate")
     elif current in INLET_CASES:
@@ -933,15 +964,21 @@ def validate_tree(location,tree,runner,cp,compiler,binary,footprint=False,worker
             native_pairs.append(" ".join(map(quote, (label,*outputs))))
         record = dict(case=label, entry=program, patch=kind,
                       output_sha256={out.suffix[1:]: sha256(out.read_bytes()).hexdigest() for out in outputs})
-        if current=="scene" and not compute:
+        if current in ("scene","world-light") and not compute:
             code = outputs[-1].read_text(encoding="utf8")
             record["end_biome"] = "auroraEndBiome" in code
+            if program in ("deferred","final"):
+                # Sky color also has a vec3 overcast. Check the scalar light
+                # and shadow terms specifically after Iris preprocessing.
+                flat = "".join(code.split())
+                record["overcast"] = "floatovercast=" in flat
+                record["fade"] = "floatedgeDistance=" in flat
             if program=="deferred":
                 # The old snapshot helper also has a preHandDepth argument.
                 # Only the foreground guard compares it with surfaceDepth.
                 compact = "".join(code.split())
                 require(("surfaceDepth<preHandDepth" in compact and "textureSize(depthtex2" in compact) ==
-                        (location.name=="candidate"),"Missing foreground check in "+label)
+                        (current=="world-light" or location.name=="candidate"),"Missing foreground check in "+label)
         elif current in INLET_CASES and not compute:
             code = outputs[-1].read_text(encoding="utf8")
             if current in SPAN_CASES and (label in ANALYTIC_FRAGMENTS or label.startswith("span-")):
@@ -1209,6 +1246,8 @@ def main(runner_type=Runner, compute_driver=None):
                        help="Compare animated foam and ripple history routes with the pre-foam-mask revision")
     focus.add_argument("--water-inlet", dest="water_current", action="store_const", const="inlet",
                        help="Compare the original planar Inlet controls to the same settings applied by hand")
+    focus.add_argument("--world-light", dest="water_current", action="store_const", const="world-light",
+                       help="Check rain light and shadow edges against the previous scene")
     focus.add_argument("--scene-coverage", dest="water_current", action="store_const", const="scene",
                        help="Patch every pack entry plus alternate foreground and atmosphere paths")
     focus.add_argument("--water-balance", dest="water_current", action="store_const", const="balance",
@@ -1277,6 +1316,7 @@ def main(runner_type=Runner, compute_driver=None):
             "analytic": "2f9371cdcca96c2e3b9513bf77885f5a06d8eff3",
             "sunset": "1b500b16ed67b4d94fb1d6e9d809d4e30c226ef0",
             "wind": "d5bf78ee1653f9e04addf5d6d65f54f89b8fe6e8",
+            "world-light": "89d87d1941701e0880a0b5be126cbf1b99837962",
             "scene": "2a261677b516ceffe97ad598e075ecbe7fe7dcd8",
             "balance": "158be0350304081fb9dc2882f276f080fc311d8f",
         }.get(args.water_current, "cab4f4b15637dbc6cbaab2c482c3098025f03e59")
@@ -1294,8 +1334,9 @@ def main(runner_type=Runner, compute_driver=None):
     with tempfile.TemporaryDirectory(dir=ROOT.parent,prefix="aurora-iris-transform-") as tmp:
         work=Path(tmp)
         vanilla_sky = args.water_current in WINDOW_CHECKS or args.water_current in STEPPED_CASES
-        cp,iris=prepare_java(work,args.iris_jar,water_window=vanilla_sky or args.water_current=="scene",
-                             scene=args.water_current=="scene")
+        scene_matrix = args.water_current in ("scene","world-light")
+        cp,iris=prepare_java(work,args.iris_jar,water_window=vanilla_sky or scene_matrix,
+                             scene=scene_matrix)
         baseline,tree=archived_tree(work,args.reference)
         runner=runner_type(work,args.cxx)
         binary=compute_driver
@@ -1330,6 +1371,10 @@ def main(runner_type=Runner, compute_driver=None):
     if args.water_current == "inlet":
         info["changed_inlet_fragments"] = compare_filters(info["reference"], info["candidate"], set(), count=56)
         info["scope"] += " Includes 16 planar Inlet cases compared to the same settings applied by hand."
+    elif args.water_current == "world-light":
+        info["changed_world_fragments"] = compare_world_light(info["reference"],info["candidate"])
+        info["scope"] += (" Includes legacy, shadows off and debug 5. Vertex formats are representative."
+                          " Actual in-game draw scheduling and VAO bindings are unobserved.")
     elif args.water_current == "scene":
         info["changed_scene_fragments"] = compare_scene(info["reference"],info["candidate"])
         info["scope"] += (" Includes patchVanilla with representative color, lit, entity and sky attribute"

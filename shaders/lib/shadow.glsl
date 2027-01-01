@@ -60,6 +60,7 @@ float filterShadow(vec3 shadowCoord, float effectiveBias) {
     return visibility / sampleCount;
 #endif
 }
+#include "/lib/pipeline_settings.glsl"
 float shadowVisibility(ivec2 pixel, vec3 normalView, vec3 lightDirectionView) {
 #ifdef SHADOWS_ENABLED
     float depth = texelFetch(depthtex1, pixel, 0).r;
@@ -77,7 +78,18 @@ float shadowVisibility(ivec2 pixel, vec3 normalView, vec3 lightDirectionView) {
         any(greaterThanEqual(shadowCoord, vec3(1.0)))) return 1.0;
     // VIEW-space angle only; the tested position transforms above stay unchanged.
     float effectiveBias = effectiveShadowBias(normalView, lightDirectionView);
-    return filterShadow(shadowCoord, effectiveBias);
+    float visibility = filterShadow(shadowCoord, effectiveBias);
+#if SCENE_COLOR_MODE == 1
+    // As the receiver leaves the light frustum, fade the *filtered*
+    // occlusion into the fully lit fallback. The final 1/16 of either
+    // map axis spans 128 texels at 2048. A narrower 1/64 band closes
+    // the two depth clip planes without losing distant map coverage.
+    vec3 margin = min(shadowCoord, 1.0 - shadowCoord);
+    float edgeDistance = min(min(margin.x, margin.y), 4.0 * margin.z);
+    if (edgeDistance < 0.0625)
+        return mix(1.0, visibility, smoothstep(0.0, 0.0625, edgeDistance));
+#endif
+    return visibility;
 #else
     return 1.0; // Restores Milestone 2 lighting; map remains available for debug.
 #endif

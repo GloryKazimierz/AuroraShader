@@ -145,6 +145,13 @@ void main() {
         float visibility = 0.0;
         if (hasSkylight && !auroraEndBiome) {
             visibility = shadowVisibility(pixel, normalView, shadowLightPosition);
+#if SCENE_COLOR_MODE != 0 && DEBUG_VIEW == 0
+            // Overcast skies soften the added directional contrast. Use the
+            // same weight for light, tint and the pre-fog directional fraction.
+            // The shadow map and its visibility debug view remain geometric.
+            float overcast = smoothstep(0.0, 1.0, rainStrength) * celestialEnvironmentWeight();
+            visibility *= mix(1.0, 0.20, overcast);
+#endif
             color.rgb = lightScene(scene.rgb, normalView, levels, visibility);
             color.rgb = applyCelestialPalette(color.rgb, normalView, levels, visibility);
         }

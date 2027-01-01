@@ -1,0 +1,1362 @@
+{
+  "ok": true,
+  "shader_sha256": "5c81a42ab6cc51b3d6b48e32d76196ac6fe5b1d6c3745c314ce4f637772bc782",
+  "reference_commit": "89d87d1941701e0880a0b5be126cbf1b99837962",
+  "iris": {
+    "name": "iris-fabric-1.10.5+mc1.21.11.jar",
+    "version": "1.10.5+mc1.21.11",
+    "sha256": "616d64a2522a7c864835175fd929c675b8d00a7fa37c8cc3c601f6034b90a09e",
+    "game_version": "1.21.11",
+    "bundled": {
+      "antlr4-runtime-4.13.1.jar": "8e07b800ff81b68f1581af6d5fc3f2f376889ec99f4946bef957914a5b4b4631",
+      "glsl-transformer-3.0.0-pre3.jar": "92531f3ddada790c4be93fe45d9908709be5ee4ea065ad770511342758fd7447",
+      "jcpp-1.4.14.jar": "1d115a6fd07ee28db7c33b87c41e912361dd037fa8e5202ccfb4ed264d668d54"
+    }
+  },
+  "reference": {
+    "linked": [
+      {
+        "case": "scene-composite",
+        "entry": "composite",
+        "patch": "graphics",
+        "output_sha256": {
+          "vert": "412e08bec9d45a4eb260e7139b29c69c10b424b6c5f71dc9d494d43de652a52e",
+          "frag": "e9853909db30952a59d277537172570bdd18135a16e0d7266dde4283faab41b4"
+        },
+        "end_biome": false
+      },
+      {
+        "case": "scene-composite1",
+        "entry": "composite1",
+        "patch": "graphics",
+        "output_sha256": {
+          "vert": "412e08bec9d45a4eb260e7139b29c69c10b424b6c5f71dc9d494d43de652a52e",
+          "frag": "1a54b4d9222f599e3448721cbf8d64d23c1427bedd3a87d03a5c63a489dc406b"
+        },
+        "end_biome": false
+      },
+      {
+        "case": "scene-composite2",
+        "entry": "composite2",
+        "patch": "graphics",
+        "output_sha256": {
+          "vert": "412e08bec9d45a4eb260e7139b29c69c10b424b6c5f71dc9d494d43de652a52e",
+          "frag": "2a72778dd9556623492575f83af2ff0b94e3ed751294eac4238f43cfbcb8f81e"
+        },
+        "end_biome": false
+      },
+      {
+        "case": "scene-composite3",
+        "entry": "composite3",
+        "patch": "graphics",
+        "output_sha256": {
+          "vert": "412e08bec9d45a4eb260e7139b29c69c10b424b6c5f71dc9d494d43de652a52e",
+          "frag": "26c4205976b037602235ca623022020cd3348bb8656d7aacca535ee3557adf21"
+        },
+        "end_biome": false
+      },
+      {
+        "case": "scene-composite4",
+        "entry": "composite4",
+        "patch": "graphics",
+        "output_sha256": {
+          "vert": "412e08bec9d45a4eb260e7139b29c69c10b424b6c5f71dc9d494d43de652a52e",
+          "frag": "73eac8524b95eb449ba5d1063bb5ed8160304c40b19be9ac81a6b5caa60bc5a6"
+        },
+        "end_biome": false
+      },
+      {
+        "case": "scene-composite5",
+        "entry": "composite5",
+        "patch": "graphics",
+        "output_sha256": {
+          "vert": "412e08bec9d45a4eb260e7139b29c69c10b424b6c5f71dc9d494d43de652a52e",
+          "frag": "ba2a5005d8170d4529143de90e0e51e9b92c2af067dcf49ba552a860ac6fe5b3"
+        },
+        "end_biome": false
+      },
+      {
+        "case": "scene-deferred",
+        "entry": "deferred",
+        "patch": "graphics",
+        "output_sha256": {
+          "vert": "412e08bec9d45a4eb260e7139b29c69c10b424b6c5f71dc9d494d43de652a52e",
+          "frag": "bf8df583a4ac9bb85a66e686fbb2fdad130b7e67e1d92adc0228b7f986d02bd5"
+        },
+        "end_biome": true,
+        "overcast": false,
+        "fade": false
+      },
+      {
+        "case": "scene-deferred1",
+        "entry": "deferred1",
+        "patch": "graphics",
+        "output_sha256": {
+          "vert": "412e08bec9d45a4eb260e7139b29c69c10b424b6c5f71dc9d494d43de652a52e",
+          "frag": "2a216d0ffb24cfa42bd634653f30f7f66893097c03d076b43d7ccaefe18ad5fe"
+        },
+        "end_biome": false
+      },
+      {
+        "case": "scene-final",
+        "entry": "final",
+        "patch": "graphics",
+        "output_sha256": {
+          "vert": "412e08bec9d45a4eb260e7139b29c69c10b424b6c5f71dc9d494d43de652a52e",
+          "frag": "d3f269928546bc6c63f99e23b4f74576b22f8d7416a2f3f3ef17a66f86ed0880"
+        },
+        "end_biome": false,
+        "overcast": false,
+        "fade": false
+      },
+      {
+        "case": "scene-gbuffers_armor_glint",
+        "entry": "gbuffers_armor_glint",
+        "patch": "vanilla",
+        "output_sha256": {
+          "vert": "62e7a5556e94c2fd61e4abaf4a147d36bd243030d819c75f8b2dc9a89a07c6e3",
+          "frag": "987625a64a0f07fde8035732d0016f2d7178fdf8caf36f596b1e2b842e47abfb"
+        },
+        "end_biome": false
+      },
+      {
+        "case": "scene-gbuffers_basic",
+        "entry": "gbuffers_basic",
+        "patch": "vanilla-color",
+        "output_sha256": {
+          "vert": "fdbbc430dcbf0bbed217de5f62a2f37e889828ed1da3a02c6ce0a090eb4614fc",
+          "frag": "407665f8b98032e4c3b73a01c15de0ef7bf965f0b6b9f3a0f4390215c72ac773"
+        },
+        "end_biome": false
+      },
+      {
+        "case": "scene-gbuffers_beaconbeam",
+        "entry": "gbuffers_beaconbeam",
+        "patch": "vanilla",
+        "output_sha256": {
+          "vert": "e9240bb7dcef18a4971a6fd84d6850725f21ad1df11c9da06be16dece09612ef",
+          "frag": "d42e256f65a233df945f61a0b8651da98b8a2789a4068fe9cf3306a0450b7012"
+        },
+        "end_biome": false
+      },
+      {
+        "case": "scene-gbuffers_block",
+        "entry": "gbuffers_block",
+        "patch": "vanilla-entity",
+        "output_sha256": {
+          "vert": "b42f8a188776b0f3144db243191756534b79ddb9e21f21e9e42f894a35799bf6",
+          "frag": "1a92f5b95f2a877f089118c2a3d7f20cf6be5c63bcb230135f48267b6fff384e"
+        },
+        "end_biome": false
+      },
+      {
+        "case": "scene-gbuffers_clouds",
+        "entry": "gbuffers_clouds",
+        "patch": "vanilla",
+        "output_sha256": {
+          "vert": "e9240bb7dcef18a4971a6fd84d6850725f21ad1df11c9da06be16dece09612ef",
+          "frag": "d0bf8401495f71f76048df64755d48e0a30b40deddf57f67853e58a724111797"
+        },
+        "end_biome": true
+      },
+      {
+        "case": "scene-gbuffers_entities",
+        "entry": "gbuffers_entities",
+        "patch": "vanilla-entity",
+        "output_sha256": {
+          "vert": "b42f8a188776b0f3144db243191756534b79ddb9e21f21e9e42f894a35799bf6",
+          "frag": "7a59c8f6dcaf526eebf987b9745998af6825c1799149ca67807f160805276677"
+        },
+        "end_biome": false
+      },
+      {
+        "case": "scene-gbuffers_hand",
+        "entry": "gbuffers_hand",
+        "patch": "vanilla-entity",
+        "output_sha256": {
+          "vert": "b42f8a188776b0f3144db243191756534b79ddb9e21f21e9e42f894a35799bf6",
+          "frag": "3ddd76c670f48646ad44ea32179c8ee8fcbf83e0985337942b5a65c26ab82c4f"
+        },
+        "end_biome": false
+      },
+      {
+        "case": "scene-gbuffers_hand_water",
+        "entry": "gbuffers_hand_water",
+        "patch": "vanilla",
+        "output_sha256": {
+          "vert": "62e7a5556e94c2fd61e4abaf4a147d36bd243030d819c75f8b2dc9a89a07c6e3",
+          "frag": "987625a64a0f07fde8035732d0016f2d7178fdf8caf36f596b1e2b842e47abfb"
+        },
+        "end_biome": false
+      },
+      {
+        "case": "scene-gbuffers_skybasic",
+        "entry": "gbuffers_skybasic",
+        "patch": "sky-basic",
+        "output_sha256": {
+          "vert": "c1f18164cc20d7cb6904093c055d53d6c2ef5ca866658f1aac45dcffe9e8b82e",
+          "frag": "1127476da19503d2eea0a240d4d98824b909e19f76523a13993293f475e54e54"
+        },
+        "end_biome": true
+      },
+      {
+        "case": "scene-gbuffers_skytextured",
+        "entry": "gbuffers_skytextured",
+        "patch": "vanilla",
+        "output_sha256": {
+          "vert": "e9240bb7dcef18a4971a6fd84d6850725f21ad1df11c9da06be16dece09612ef",
+          "frag": "d42e256f65a233df945f61a0b8651da98b8a2789a4068fe9cf3306a0450b7012"
+        },
+        "end_biome": false
+      },
+      {
+        "case": "scene-gbuffers_spidereyes",
+        "entry": "gbuffers_spidereyes",
+        "patch": "vanilla",
+        "output_sha256": {
+          "vert": "e9240bb7dcef18a4971a6fd84d6850725f21ad1df11c9da06be16dece09612ef",
+          "frag": "d42e256f65a233df945f61a0b8651da98b8a2789a4068fe9cf3306a0450b7012"
+        },
+        "end_biome": false
+      },
+      {
+        "case": "scene-gbuffers_terrain",
+        "entry": "gbuffers_terrain",
+        "patch": "sodium",
+        "output_sha256": {
+          "vert": "ca02ec8ef4e79e4b9c8eb4952f29ef5dacfccc63995f50cac6090765a923c2ef",
+          "frag": "43097cbb3602c88bf1ee1d4e340409c81dc84299a01d5d0bc196e4a2684dd0e5"
+        },
+        "end_biome": false
+      },
+      {
+        "case": "scene-gbuffers_textured",
+        "entry": "gbuffers_textured",
+        "patch": "vanilla",
+        "output_sha256": {
+          "vert": "62e7a5556e94c2fd61e4abaf4a147d36bd243030d819c75f8b2dc9a89a07c6e3",
+          "frag": "7a390281bed94f902c853399b082f0fbfa5fa1757d3fb94c37dac3327fd54235"
+        },
+        "end_biome": true
+      },
+      {
+        "case": "scene-gbuffers_textured_lit",
+        "entry": "gbuffers_textured_lit",
+        "patch": "vanilla",
+        "output_sha256": {
+          "vert": "62e7a5556e94c2fd61e4abaf4a147d36bd243030d819c75f8b2dc9a89a07c6e3",
+          "frag": "7a390281bed94f902c853399b082f0fbfa5fa1757d3fb94c37dac3327fd54235"
+        },
+        "end_biome": true
+      },
+      {
+        "case": "scene-gbuffers_water",
+        "entry": "gbuffers_water",
+        "patch": "sodium",
+        "output_sha256": {
+          "vert": "bda6f565e39bc60c2d1bdab3a33bc785853424038b4c2735809450d71bde47ad",
+          "frag": "458364a001f75b7880a9ec7e931b022eb09b0f1ebda032df2c4ae9ed1082a1bf"
+        },
+        "end_biome": true
+      },
+      {
+        "case": "scene-gbuffers_weather",
+        "entry": "gbuffers_weather",
+        "patch": "vanilla",
+        "output_sha256": {
+          "vert": "62e7a5556e94c2fd61e4abaf4a147d36bd243030d819c75f8b2dc9a89a07c6e3",
+          "frag": "7a390281bed94f902c853399b082f0fbfa5fa1757d3fb94c37dac3327fd54235"
+        },
+        "end_biome": true
+      },
+      {
+        "case": "scene-prepare",
+        "entry": "prepare",
+        "patch": "graphics",
+        "output_sha256": {
+          "vert": "412e08bec9d45a4eb260e7139b29c69c10b424b6c5f71dc9d494d43de652a52e",
+          "frag": "db58bb945a52b4abe1728b490427a7e6a4627b811f57420c443ab577c3ed52b3"
+        },
+        "end_biome": false
+      },
+      {
+        "case": "scene-prepare1",
+        "entry": "prepare1",
+        "patch": "graphics",
+        "output_sha256": {
+          "vert": "412e08bec9d45a4eb260e7139b29c69c10b424b6c5f71dc9d494d43de652a52e",
+          "frag": "012cdc585edee733adc2158cb76a3ff16efa4b6a5e65c066ef7b6edc0d91347e"
+        },
+        "end_biome": false
+      },
+      {
+        "case": "scene-shadow",
+        "entry": "shadow",
+        "patch": "sodium",
+        "output_sha256": {
+          "vert": "43411ea3166be7be886fabbf7c119da639e83486212b00ba298aadca757255ba",
+          "frag": "ed23b1bb0521c0b0dfc67acbdec62195ab88947508940635ceccecd5a4e593e6"
+        },
+        "end_biome": false
+      },
+      {
+        "case": "color-sky",
+        "entry": "gbuffers_skybasic",
+        "patch": "sky-basic-color",
+        "output_sha256": {
+          "vert": "8d8f28cf4937add6ed26ea1c5c650b099f512a2e575597bc7ecb11c9d7b3dfb3",
+          "frag": "1127476da19503d2eea0a240d4d98824b909e19f76523a13993293f475e54e54"
+        },
+        "end_biome": true
+      },
+      {
+        "case": "light-deferred",
+        "entry": "deferred",
+        "patch": "graphics",
+        "output_sha256": {
+          "vert": "412e08bec9d45a4eb260e7139b29c69c10b424b6c5f71dc9d494d43de652a52e",
+          "frag": "df26d1ce094fa8fd02cee85266d885c028e92dcbb70d254b7a72eb6b3ac0cb0c"
+        },
+        "end_biome": true,
+        "overcast": false,
+        "fade": false
+      },
+      {
+        "case": "light-water",
+        "entry": "gbuffers_water",
+        "patch": "sodium",
+        "output_sha256": {
+          "vert": "bda6f565e39bc60c2d1bdab3a33bc785853424038b4c2735809450d71bde47ad",
+          "frag": "a90537d5f8556099fa735b6bb2ed94c2788e29eb002ad3a2d1673f4a51bc1519"
+        },
+        "end_biome": true
+      },
+      {
+        "case": "light-resolve",
+        "entry": "composite1",
+        "patch": "graphics",
+        "output_sha256": {
+          "vert": "412e08bec9d45a4eb260e7139b29c69c10b424b6c5f71dc9d494d43de652a52e",
+          "frag": "1a54b4d9222f599e3448721cbf8d64d23c1427bedd3a87d03a5c63a489dc406b"
+        },
+        "end_biome": false
+      },
+      {
+        "case": "high-deferred",
+        "entry": "deferred",
+        "patch": "graphics",
+        "output_sha256": {
+          "vert": "412e08bec9d45a4eb260e7139b29c69c10b424b6c5f71dc9d494d43de652a52e",
+          "frag": "976406525965358a3c457e4177a98fa53bd99ee9a2ca1e680f2c6ca63fe4eb1b"
+        },
+        "end_biome": true,
+        "overcast": false,
+        "fade": false
+      },
+      {
+        "case": "high-water",
+        "entry": "gbuffers_water",
+        "patch": "sodium",
+        "output_sha256": {
+          "vert": "9612a4f3b8eddcf2325c235d1ec16f2c77e12141c8d2aaf459f8c0f8ac223ce2",
+          "frag": "e225c680fa7e53e4e69d8799bdf4b711eef3b6cc528fb498af7b682ae850436a"
+        },
+        "end_biome": true
+      },
+      {
+        "case": "high-resolve",
+        "entry": "composite1",
+        "patch": "graphics",
+        "output_sha256": {
+          "vert": "412e08bec9d45a4eb260e7139b29c69c10b424b6c5f71dc9d494d43de652a52e",
+          "frag": "25b3fb5b64b3bfd200c068142cddb720b99755f10e897c28d565ff80ccb449bc"
+        },
+        "end_biome": true
+      },
+      {
+        "case": "ultra-deferred",
+        "entry": "deferred",
+        "patch": "graphics",
+        "output_sha256": {
+          "vert": "412e08bec9d45a4eb260e7139b29c69c10b424b6c5f71dc9d494d43de652a52e",
+          "frag": "976406525965358a3c457e4177a98fa53bd99ee9a2ca1e680f2c6ca63fe4eb1b"
+        },
+        "end_biome": true,
+        "overcast": false,
+        "fade": false
+      },
+      {
+        "case": "ultra-water",
+        "entry": "gbuffers_water",
+        "patch": "sodium",
+        "output_sha256": {
+          "vert": "9612a4f3b8eddcf2325c235d1ec16f2c77e12141c8d2aaf459f8c0f8ac223ce2",
+          "frag": "2d37b0b87dbd16296f0dc0688b436d6275d908e4a192a6c1b9506c40af7ff6f4"
+        },
+        "end_biome": true
+      },
+      {
+        "case": "ultra-resolve",
+        "entry": "composite1",
+        "patch": "graphics",
+        "output_sha256": {
+          "vert": "412e08bec9d45a4eb260e7139b29c69c10b424b6c5f71dc9d494d43de652a52e",
+          "frag": "cd22bcfcf705727468bf24c94ea8140c765dd6c490e2def99b6a248adce75270"
+        },
+        "end_biome": true
+      },
+      {
+        "case": "debug-deferred",
+        "entry": "deferred",
+        "patch": "graphics",
+        "output_sha256": {
+          "vert": "412e08bec9d45a4eb260e7139b29c69c10b424b6c5f71dc9d494d43de652a52e",
+          "frag": "6677641ea9e58e5b01038d78f0cc04ed69e725d3f771f4ddf22575c9f221a624"
+        },
+        "end_biome": true,
+        "overcast": false,
+        "fade": false
+      },
+      {
+        "case": "debug-final",
+        "entry": "final",
+        "patch": "graphics",
+        "output_sha256": {
+          "vert": "412e08bec9d45a4eb260e7139b29c69c10b424b6c5f71dc9d494d43de652a52e",
+          "frag": "b01f013a24ed3cc90f473444582dd81701e0260880fbb36cc7bf54684cbef9d4"
+        },
+        "end_biome": false,
+        "overcast": false,
+        "fade": false
+      },
+      {
+        "case": "legacy-deferred",
+        "entry": "deferred",
+        "patch": "graphics",
+        "output_sha256": {
+          "vert": "412e08bec9d45a4eb260e7139b29c69c10b424b6c5f71dc9d494d43de652a52e",
+          "frag": "800e8862377b7c0cc8e41ad3f9684600077129be82965742b01d91594d90a699"
+        },
+        "end_biome": true,
+        "overcast": false,
+        "fade": false
+      },
+      {
+        "case": "legacy-final",
+        "entry": "final",
+        "patch": "graphics",
+        "output_sha256": {
+          "vert": "412e08bec9d45a4eb260e7139b29c69c10b424b6c5f71dc9d494d43de652a52e",
+          "frag": "2b5feaf903a50547b4b5a43bbd70dcbeb87c85ea78d6ed3ad0024e73ce87a257"
+        },
+        "end_biome": false,
+        "overcast": false,
+        "fade": false
+      },
+      {
+        "case": "no-map-deferred",
+        "entry": "deferred",
+        "patch": "graphics",
+        "output_sha256": {
+          "vert": "412e08bec9d45a4eb260e7139b29c69c10b424b6c5f71dc9d494d43de652a52e",
+          "frag": "ac7f4a06f8b70a17dfb777b890922397bc5b1004cdb63a39bcde3a3343efcbcf"
+        },
+        "end_biome": true,
+        "overcast": false,
+        "fade": false
+      },
+      {
+        "case": "no-map-final",
+        "entry": "final",
+        "patch": "graphics",
+        "output_sha256": {
+          "vert": "412e08bec9d45a4eb260e7139b29c69c10b424b6c5f71dc9d494d43de652a52e",
+          "frag": "dfa33eaf24b4e022e6decda2416982d02cae71b8373287038e0b559029399fe7"
+        },
+        "end_biome": false,
+        "overcast": false,
+        "fade": false
+      },
+      {
+        "case": "setup",
+        "entry": "setup",
+        "patch": "compute",
+        "output_sha256": {
+          "comp": "4c78e91412b4457d88e6c1eb224ff208fb06fb26ce0de0512dc8730cf3b7d6d8"
+        }
+      },
+      {
+        "case": "begin",
+        "entry": "begin",
+        "patch": "compute",
+        "output_sha256": {
+          "comp": "3ab03b24abbb6a00af9580a9295457de0a5e4aaf85758521866fc2bb32ae6744"
+        }
+      },
+      {
+        "case": "begin1",
+        "entry": "begin1",
+        "patch": "compute",
+        "output_sha256": {
+          "comp": "8832178c891c89ae4b09dc4c15072c5028e4153b51fa48ea43dadc8865a4c3d8"
+        }
+      },
+      {
+        "case": "begin2",
+        "entry": "begin2",
+        "patch": "compute",
+        "output_sha256": {
+          "comp": "6430dd27814a59c1e0af0ef289e88c3ddebdf923433e9079a6707008fdce423c"
+        }
+      }
+    ],
+    "native_graphics_links": 44,
+    "graphics_driver": {
+      "vendor": "Intel",
+      "renderer": "Intel(R) Iris(R) Xe Graphics",
+      "version": "3.3.0 - Build 31.0.101.3962",
+      "glsl_version": "3.30 - Build 31.0.101.3962",
+      "major": 3,
+      "minor": 3,
+      "profile_mask": 2,
+      "profile": "compatibility",
+      "max_texture_size": 16384,
+      "max_texture_units": 32,
+      "max_draw_buffers": 8,
+      "max_color_attachments": 8
+    },
+    "compute": {
+      "gl": {
+        "vendor": "Intel",
+        "renderer": "Intel(R) Iris(R) Xe Graphics",
+        "version": "4.3.0 - Build 31.0.101.3962",
+        "glsl_version": "4.30 - Build 31.0.101.3962",
+        "major": 4,
+        "minor": 3,
+        "profile_mask": 2,
+        "profile": "compatibility",
+        "max_texture_size": 16384,
+        "max_texture_units": 32,
+        "max_draw_buffers": 8,
+        "max_color_attachments": 8
+      },
+      "frames": [
+        0,
+        17
+      ],
+      "component_max_abs_error": {
+        "seed": 0.0,
+        "field": 0.0,
+        "displacement": 0.0,
+        "previous": 0.0,
+        "moments": 0.0
+      },
+      "readback_sha256": {
+        "seed-0.raw": {
+          "original": "32cc6af314f6e63c757ee2583ea940cdb7f2c90a5d5556a8adc91bb7f535318c",
+          "patched": "32cc6af314f6e63c757ee2583ea940cdb7f2c90a5d5556a8adc91bb7f535318c"
+        },
+        "seed-1.raw": {
+          "original": "32cc6af314f6e63c757ee2583ea940cdb7f2c90a5d5556a8adc91bb7f535318c",
+          "patched": "32cc6af314f6e63c757ee2583ea940cdb7f2c90a5d5556a8adc91bb7f535318c"
+        },
+        "field-0.raw": {
+          "original": "e2a5cf33aaa9ee055e3e9696c5ef2d6ecdf4a3a2da05e8535131c56d04ec2e63",
+          "patched": "e2a5cf33aaa9ee055e3e9696c5ef2d6ecdf4a3a2da05e8535131c56d04ec2e63"
+        },
+        "field-1.raw": {
+          "original": "2a501b93f588a53017a068a2980223753ac8c418b9aee4ad9f83c28091787b8a",
+          "patched": "2a501b93f588a53017a068a2980223753ac8c418b9aee4ad9f83c28091787b8a"
+        },
+        "displacement-0.raw": {
+          "original": "d6a88d84b9fa7faf9f214d3892c4933f18ddf097528a75582b459ae425fe3a4f",
+          "patched": "d6a88d84b9fa7faf9f214d3892c4933f18ddf097528a75582b459ae425fe3a4f"
+        },
+        "displacement-1.raw": {
+          "original": "ea5a5a7308ccc9b6a98b1667e7be597ad7bb50096646ed76544334b299112ac7",
+          "patched": "ea5a5a7308ccc9b6a98b1667e7be597ad7bb50096646ed76544334b299112ac7"
+        },
+        "previous-0.raw": {
+          "original": "170e3348244ca998482410eb2dd662e12b35b3729361f33f67fcc0beabacb7d4",
+          "patched": "170e3348244ca998482410eb2dd662e12b35b3729361f33f67fcc0beabacb7d4"
+        },
+        "previous-1.raw": {
+          "original": "d6a88d84b9fa7faf9f214d3892c4933f18ddf097528a75582b459ae425fe3a4f",
+          "patched": "d6a88d84b9fa7faf9f214d3892c4933f18ddf097528a75582b459ae425fe3a4f"
+        },
+        "moments-0.raw": {
+          "original": "722f670ef46e57cfad6476f4ceee863881eb4486112622075e850768bcfdbb09",
+          "patched": "722f670ef46e57cfad6476f4ceee863881eb4486112622075e850768bcfdbb09"
+        },
+        "moments-1.raw": {
+          "original": "7534fafc93d1432c6cdd5f4c3134b423a4ceb589c3d76c30a917f7f7d45897e9",
+          "patched": "7534fafc93d1432c6cdd5f4c3134b423a4ceb589c3d76c30a917f7f7d45897e9"
+        }
+      },
+      "peak_height": 0.35981321334838867,
+      "field_width": 192,
+      "moment_width": 3,
+      "begin2_groups": 67,
+      "image_bytes": 592992
+    }
+  },
+  "candidate": {
+    "linked": [
+      {
+        "case": "scene-composite",
+        "entry": "composite",
+        "patch": "graphics",
+        "output_sha256": {
+          "vert": "412e08bec9d45a4eb260e7139b29c69c10b424b6c5f71dc9d494d43de652a52e",
+          "frag": "e9853909db30952a59d277537172570bdd18135a16e0d7266dde4283faab41b4"
+        },
+        "end_biome": false
+      },
+      {
+        "case": "scene-composite1",
+        "entry": "composite1",
+        "patch": "graphics",
+        "output_sha256": {
+          "vert": "412e08bec9d45a4eb260e7139b29c69c10b424b6c5f71dc9d494d43de652a52e",
+          "frag": "1a54b4d9222f599e3448721cbf8d64d23c1427bedd3a87d03a5c63a489dc406b"
+        },
+        "end_biome": false
+      },
+      {
+        "case": "scene-composite2",
+        "entry": "composite2",
+        "patch": "graphics",
+        "output_sha256": {
+          "vert": "412e08bec9d45a4eb260e7139b29c69c10b424b6c5f71dc9d494d43de652a52e",
+          "frag": "2a72778dd9556623492575f83af2ff0b94e3ed751294eac4238f43cfbcb8f81e"
+        },
+        "end_biome": false
+      },
+      {
+        "case": "scene-composite3",
+        "entry": "composite3",
+        "patch": "graphics",
+        "output_sha256": {
+          "vert": "412e08bec9d45a4eb260e7139b29c69c10b424b6c5f71dc9d494d43de652a52e",
+          "frag": "26c4205976b037602235ca623022020cd3348bb8656d7aacca535ee3557adf21"
+        },
+        "end_biome": false
+      },
+      {
+        "case": "scene-composite4",
+        "entry": "composite4",
+        "patch": "graphics",
+        "output_sha256": {
+          "vert": "412e08bec9d45a4eb260e7139b29c69c10b424b6c5f71dc9d494d43de652a52e",
+          "frag": "73eac8524b95eb449ba5d1063bb5ed8160304c40b19be9ac81a6b5caa60bc5a6"
+        },
+        "end_biome": false
+      },
+      {
+        "case": "scene-composite5",
+        "entry": "composite5",
+        "patch": "graphics",
+        "output_sha256": {
+          "vert": "412e08bec9d45a4eb260e7139b29c69c10b424b6c5f71dc9d494d43de652a52e",
+          "frag": "ba2a5005d8170d4529143de90e0e51e9b92c2af067dcf49ba552a860ac6fe5b3"
+        },
+        "end_biome": false
+      },
+      {
+        "case": "scene-deferred",
+        "entry": "deferred",
+        "patch": "graphics",
+        "output_sha256": {
+          "vert": "412e08bec9d45a4eb260e7139b29c69c10b424b6c5f71dc9d494d43de652a52e",
+          "frag": "b816e20fca464e5bdab6c6a31f41ebaff25cecdb113c855c35687d6a0d368951"
+        },
+        "end_biome": true,
+        "overcast": true,
+        "fade": true
+      },
+      {
+        "case": "scene-deferred1",
+        "entry": "deferred1",
+        "patch": "graphics",
+        "output_sha256": {
+          "vert": "412e08bec9d45a4eb260e7139b29c69c10b424b6c5f71dc9d494d43de652a52e",
+          "frag": "2a216d0ffb24cfa42bd634653f30f7f66893097c03d076b43d7ccaefe18ad5fe"
+        },
+        "end_biome": false
+      },
+      {
+        "case": "scene-final",
+        "entry": "final",
+        "patch": "graphics",
+        "output_sha256": {
+          "vert": "412e08bec9d45a4eb260e7139b29c69c10b424b6c5f71dc9d494d43de652a52e",
+          "frag": "d7204cf5c1826d3fa2b0d8091727d98c99f7cbe98234d3fcae4db84580357a0a"
+        },
+        "end_biome": false,
+        "overcast": false,
+        "fade": true
+      },
+      {
+        "case": "scene-gbuffers_armor_glint",
+        "entry": "gbuffers_armor_glint",
+        "patch": "vanilla",
+        "output_sha256": {
+          "vert": "62e7a5556e94c2fd61e4abaf4a147d36bd243030d819c75f8b2dc9a89a07c6e3",
+          "frag": "987625a64a0f07fde8035732d0016f2d7178fdf8caf36f596b1e2b842e47abfb"
+        },
+        "end_biome": false
+      },
+      {
+        "case": "scene-gbuffers_basic",
+        "entry": "gbuffers_basic",
+        "patch": "vanilla-color",
+        "output_sha256": {
+          "vert": "fdbbc430dcbf0bbed217de5f62a2f37e889828ed1da3a02c6ce0a090eb4614fc",
+          "frag": "407665f8b98032e4c3b73a01c15de0ef7bf965f0b6b9f3a0f4390215c72ac773"
+        },
+        "end_biome": false
+      },
+      {
+        "case": "scene-gbuffers_beaconbeam",
+        "entry": "gbuffers_beaconbeam",
+        "patch": "vanilla",
+        "output_sha256": {
+          "vert": "e9240bb7dcef18a4971a6fd84d6850725f21ad1df11c9da06be16dece09612ef",
+          "frag": "d42e256f65a233df945f61a0b8651da98b8a2789a4068fe9cf3306a0450b7012"
+        },
+        "end_biome": false
+      },
+      {
+        "case": "scene-gbuffers_block",
+        "entry": "gbuffers_block",
+        "patch": "vanilla-entity",
+        "output_sha256": {
+          "vert": "b42f8a188776b0f3144db243191756534b79ddb9e21f21e9e42f894a35799bf6",
+          "frag": "1a92f5b95f2a877f089118c2a3d7f20cf6be5c63bcb230135f48267b6fff384e"
+        },
+        "end_biome": false
+      },
+      {
+        "case": "scene-gbuffers_clouds",
+        "entry": "gbuffers_clouds",
+        "patch": "vanilla",
+        "output_sha256": {
+          "vert": "e9240bb7dcef18a4971a6fd84d6850725f21ad1df11c9da06be16dece09612ef",
+          "frag": "d0bf8401495f71f76048df64755d48e0a30b40deddf57f67853e58a724111797"
+        },
+        "end_biome": true
+      },
+      {
+        "case": "scene-gbuffers_entities",
+        "entry": "gbuffers_entities",
+        "patch": "vanilla-entity",
+        "output_sha256": {
+          "vert": "b42f8a188776b0f3144db243191756534b79ddb9e21f21e9e42f894a35799bf6",
+          "frag": "7a59c8f6dcaf526eebf987b9745998af6825c1799149ca67807f160805276677"
+        },
+        "end_biome": false
+      },
+      {
+        "case": "scene-gbuffers_hand",
+        "entry": "gbuffers_hand",
+        "patch": "vanilla-entity",
+        "output_sha256": {
+          "vert": "b42f8a188776b0f3144db243191756534b79ddb9e21f21e9e42f894a35799bf6",
+          "frag": "3ddd76c670f48646ad44ea32179c8ee8fcbf83e0985337942b5a65c26ab82c4f"
+        },
+        "end_biome": false
+      },
+      {
+        "case": "scene-gbuffers_hand_water",
+        "entry": "gbuffers_hand_water",
+        "patch": "vanilla",
+        "output_sha256": {
+          "vert": "62e7a5556e94c2fd61e4abaf4a147d36bd243030d819c75f8b2dc9a89a07c6e3",
+          "frag": "987625a64a0f07fde8035732d0016f2d7178fdf8caf36f596b1e2b842e47abfb"
+        },
+        "end_biome": false
+      },
+      {
+        "case": "scene-gbuffers_skybasic",
+        "entry": "gbuffers_skybasic",
+        "patch": "sky-basic",
+        "output_sha256": {
+          "vert": "c1f18164cc20d7cb6904093c055d53d6c2ef5ca866658f1aac45dcffe9e8b82e",
+          "frag": "1127476da19503d2eea0a240d4d98824b909e19f76523a13993293f475e54e54"
+        },
+        "end_biome": true
+      },
+      {
+        "case": "scene-gbuffers_skytextured",
+        "entry": "gbuffers_skytextured",
+        "patch": "vanilla",
+        "output_sha256": {
+          "vert": "e9240bb7dcef18a4971a6fd84d6850725f21ad1df11c9da06be16dece09612ef",
+          "frag": "d42e256f65a233df945f61a0b8651da98b8a2789a4068fe9cf3306a0450b7012"
+        },
+        "end_biome": false
+      },
+      {
+        "case": "scene-gbuffers_spidereyes",
+        "entry": "gbuffers_spidereyes",
+        "patch": "vanilla",
+        "output_sha256": {
+          "vert": "e9240bb7dcef18a4971a6fd84d6850725f21ad1df11c9da06be16dece09612ef",
+          "frag": "d42e256f65a233df945f61a0b8651da98b8a2789a4068fe9cf3306a0450b7012"
+        },
+        "end_biome": false
+      },
+      {
+        "case": "scene-gbuffers_terrain",
+        "entry": "gbuffers_terrain",
+        "patch": "sodium",
+        "output_sha256": {
+          "vert": "ca02ec8ef4e79e4b9c8eb4952f29ef5dacfccc63995f50cac6090765a923c2ef",
+          "frag": "43097cbb3602c88bf1ee1d4e340409c81dc84299a01d5d0bc196e4a2684dd0e5"
+        },
+        "end_biome": false
+      },
+      {
+        "case": "scene-gbuffers_textured",
+        "entry": "gbuffers_textured",
+        "patch": "vanilla",
+        "output_sha256": {
+          "vert": "62e7a5556e94c2fd61e4abaf4a147d36bd243030d819c75f8b2dc9a89a07c6e3",
+          "frag": "7a390281bed94f902c853399b082f0fbfa5fa1757d3fb94c37dac3327fd54235"
+        },
+        "end_biome": true
+      },
+      {
+        "case": "scene-gbuffers_textured_lit",
+        "entry": "gbuffers_textured_lit",
+        "patch": "vanilla",
+        "output_sha256": {
+          "vert": "62e7a5556e94c2fd61e4abaf4a147d36bd243030d819c75f8b2dc9a89a07c6e3",
+          "frag": "7a390281bed94f902c853399b082f0fbfa5fa1757d3fb94c37dac3327fd54235"
+        },
+        "end_biome": true
+      },
+      {
+        "case": "scene-gbuffers_water",
+        "entry": "gbuffers_water",
+        "patch": "sodium",
+        "output_sha256": {
+          "vert": "bda6f565e39bc60c2d1bdab3a33bc785853424038b4c2735809450d71bde47ad",
+          "frag": "458364a001f75b7880a9ec7e931b022eb09b0f1ebda032df2c4ae9ed1082a1bf"
+        },
+        "end_biome": true
+      },
+      {
+        "case": "scene-gbuffers_weather",
+        "entry": "gbuffers_weather",
+        "patch": "vanilla",
+        "output_sha256": {
+          "vert": "62e7a5556e94c2fd61e4abaf4a147d36bd243030d819c75f8b2dc9a89a07c6e3",
+          "frag": "7a390281bed94f902c853399b082f0fbfa5fa1757d3fb94c37dac3327fd54235"
+        },
+        "end_biome": true
+      },
+      {
+        "case": "scene-prepare",
+        "entry": "prepare",
+        "patch": "graphics",
+        "output_sha256": {
+          "vert": "412e08bec9d45a4eb260e7139b29c69c10b424b6c5f71dc9d494d43de652a52e",
+          "frag": "db58bb945a52b4abe1728b490427a7e6a4627b811f57420c443ab577c3ed52b3"
+        },
+        "end_biome": false
+      },
+      {
+        "case": "scene-prepare1",
+        "entry": "prepare1",
+        "patch": "graphics",
+        "output_sha256": {
+          "vert": "412e08bec9d45a4eb260e7139b29c69c10b424b6c5f71dc9d494d43de652a52e",
+          "frag": "012cdc585edee733adc2158cb76a3ff16efa4b6a5e65c066ef7b6edc0d91347e"
+        },
+        "end_biome": false
+      },
+      {
+        "case": "scene-shadow",
+        "entry": "shadow",
+        "patch": "sodium",
+        "output_sha256": {
+          "vert": "43411ea3166be7be886fabbf7c119da639e83486212b00ba298aadca757255ba",
+          "frag": "ed23b1bb0521c0b0dfc67acbdec62195ab88947508940635ceccecd5a4e593e6"
+        },
+        "end_biome": false
+      },
+      {
+        "case": "color-sky",
+        "entry": "gbuffers_skybasic",
+        "patch": "sky-basic-color",
+        "output_sha256": {
+          "vert": "8d8f28cf4937add6ed26ea1c5c650b099f512a2e575597bc7ecb11c9d7b3dfb3",
+          "frag": "1127476da19503d2eea0a240d4d98824b909e19f76523a13993293f475e54e54"
+        },
+        "end_biome": true
+      },
+      {
+        "case": "light-deferred",
+        "entry": "deferred",
+        "patch": "graphics",
+        "output_sha256": {
+          "vert": "412e08bec9d45a4eb260e7139b29c69c10b424b6c5f71dc9d494d43de652a52e",
+          "frag": "f63b7e37f290f8d80b5182e7421d3aad276bcd62d23d6b398dd8ca8b7b7b0da3"
+        },
+        "end_biome": true,
+        "overcast": true,
+        "fade": true
+      },
+      {
+        "case": "light-water",
+        "entry": "gbuffers_water",
+        "patch": "sodium",
+        "output_sha256": {
+          "vert": "bda6f565e39bc60c2d1bdab3a33bc785853424038b4c2735809450d71bde47ad",
+          "frag": "a90537d5f8556099fa735b6bb2ed94c2788e29eb002ad3a2d1673f4a51bc1519"
+        },
+        "end_biome": true
+      },
+      {
+        "case": "light-resolve",
+        "entry": "composite1",
+        "patch": "graphics",
+        "output_sha256": {
+          "vert": "412e08bec9d45a4eb260e7139b29c69c10b424b6c5f71dc9d494d43de652a52e",
+          "frag": "1a54b4d9222f599e3448721cbf8d64d23c1427bedd3a87d03a5c63a489dc406b"
+        },
+        "end_biome": false
+      },
+      {
+        "case": "high-deferred",
+        "entry": "deferred",
+        "patch": "graphics",
+        "output_sha256": {
+          "vert": "412e08bec9d45a4eb260e7139b29c69c10b424b6c5f71dc9d494d43de652a52e",
+          "frag": "01eb3cb6fa526a93f33aa55b6522a4b4fc8c1ef00c14060fc554f42588fd83c3"
+        },
+        "end_biome": true,
+        "overcast": true,
+        "fade": true
+      },
+      {
+        "case": "high-water",
+        "entry": "gbuffers_water",
+        "patch": "sodium",
+        "output_sha256": {
+          "vert": "9612a4f3b8eddcf2325c235d1ec16f2c77e12141c8d2aaf459f8c0f8ac223ce2",
+          "frag": "e225c680fa7e53e4e69d8799bdf4b711eef3b6cc528fb498af7b682ae850436a"
+        },
+        "end_biome": true
+      },
+      {
+        "case": "high-resolve",
+        "entry": "composite1",
+        "patch": "graphics",
+        "output_sha256": {
+          "vert": "412e08bec9d45a4eb260e7139b29c69c10b424b6c5f71dc9d494d43de652a52e",
+          "frag": "25b3fb5b64b3bfd200c068142cddb720b99755f10e897c28d565ff80ccb449bc"
+        },
+        "end_biome": true
+      },
+      {
+        "case": "ultra-deferred",
+        "entry": "deferred",
+        "patch": "graphics",
+        "output_sha256": {
+          "vert": "412e08bec9d45a4eb260e7139b29c69c10b424b6c5f71dc9d494d43de652a52e",
+          "frag": "01eb3cb6fa526a93f33aa55b6522a4b4fc8c1ef00c14060fc554f42588fd83c3"
+        },
+        "end_biome": true,
+        "overcast": true,
+        "fade": true
+      },
+      {
+        "case": "ultra-water",
+        "entry": "gbuffers_water",
+        "patch": "sodium",
+        "output_sha256": {
+          "vert": "9612a4f3b8eddcf2325c235d1ec16f2c77e12141c8d2aaf459f8c0f8ac223ce2",
+          "frag": "2d37b0b87dbd16296f0dc0688b436d6275d908e4a192a6c1b9506c40af7ff6f4"
+        },
+        "end_biome": true
+      },
+      {
+        "case": "ultra-resolve",
+        "entry": "composite1",
+        "patch": "graphics",
+        "output_sha256": {
+          "vert": "412e08bec9d45a4eb260e7139b29c69c10b424b6c5f71dc9d494d43de652a52e",
+          "frag": "cd22bcfcf705727468bf24c94ea8140c765dd6c490e2def99b6a248adce75270"
+        },
+        "end_biome": true
+      },
+      {
+        "case": "debug-deferred",
+        "entry": "deferred",
+        "patch": "graphics",
+        "output_sha256": {
+          "vert": "412e08bec9d45a4eb260e7139b29c69c10b424b6c5f71dc9d494d43de652a52e",
+          "frag": "7540d4f6f74e79859565cc0cd930750f33c7c19fb95c4b2c0ca8f484eb3cad45"
+        },
+        "end_biome": true,
+        "overcast": false,
+        "fade": true
+      },
+      {
+        "case": "debug-final",
+        "entry": "final",
+        "patch": "graphics",
+        "output_sha256": {
+          "vert": "412e08bec9d45a4eb260e7139b29c69c10b424b6c5f71dc9d494d43de652a52e",
+          "frag": "72592b613982123e62f503062a152a2040b230710fb56702fa31a83f4b663f2d"
+        },
+        "end_biome": false,
+        "overcast": false,
+        "fade": true
+      },
+      {
+        "case": "legacy-deferred",
+        "entry": "deferred",
+        "patch": "graphics",
+        "output_sha256": {
+          "vert": "412e08bec9d45a4eb260e7139b29c69c10b424b6c5f71dc9d494d43de652a52e",
+          "frag": "02662d5b6e2e393bdd6b2a89a2b5433f38ec978133a8f914d4cd10ce780fbeff"
+        },
+        "end_biome": true,
+        "overcast": false,
+        "fade": false
+      },
+      {
+        "case": "legacy-final",
+        "entry": "final",
+        "patch": "graphics",
+        "output_sha256": {
+          "vert": "412e08bec9d45a4eb260e7139b29c69c10b424b6c5f71dc9d494d43de652a52e",
+          "frag": "acff72f1145a8b3aa85ae2fd30ef0a7ddf2425a92472f1df9312eaa5d7c4dcd5"
+        },
+        "end_biome": false,
+        "overcast": false,
+        "fade": false
+      },
+      {
+        "case": "no-map-deferred",
+        "entry": "deferred",
+        "patch": "graphics",
+        "output_sha256": {
+          "vert": "412e08bec9d45a4eb260e7139b29c69c10b424b6c5f71dc9d494d43de652a52e",
+          "frag": "7fdafd6a726804d60cd031bd7810813c571b6c6c796c735096c7321927c5582b"
+        },
+        "end_biome": true,
+        "overcast": true,
+        "fade": false
+      },
+      {
+        "case": "no-map-final",
+        "entry": "final",
+        "patch": "graphics",
+        "output_sha256": {
+          "vert": "412e08bec9d45a4eb260e7139b29c69c10b424b6c5f71dc9d494d43de652a52e",
+          "frag": "dfa33eaf24b4e022e6decda2416982d02cae71b8373287038e0b559029399fe7"
+        },
+        "end_biome": false,
+        "overcast": false,
+        "fade": false
+      },
+      {
+        "case": "setup",
+        "entry": "setup",
+        "patch": "compute",
+        "output_sha256": {
+          "comp": "4c78e91412b4457d88e6c1eb224ff208fb06fb26ce0de0512dc8730cf3b7d6d8"
+        }
+      },
+      {
+        "case": "begin",
+        "entry": "begin",
+        "patch": "compute",
+        "output_sha256": {
+          "comp": "3ab03b24abbb6a00af9580a9295457de0a5e4aaf85758521866fc2bb32ae6744"
+        }
+      },
+      {
+        "case": "begin1",
+        "entry": "begin1",
+        "patch": "compute",
+        "output_sha256": {
+          "comp": "8832178c891c89ae4b09dc4c15072c5028e4153b51fa48ea43dadc8865a4c3d8"
+        }
+      },
+      {
+        "case": "begin2",
+        "entry": "begin2",
+        "patch": "compute",
+        "output_sha256": {
+          "comp": "6430dd27814a59c1e0af0ef289e88c3ddebdf923433e9079a6707008fdce423c"
+        }
+      }
+    ],
+    "native_graphics_links": 44,
+    "graphics_driver": {
+      "vendor": "Intel",
+      "renderer": "Intel(R) Iris(R) Xe Graphics",
+      "version": "3.3.0 - Build 31.0.101.3962",
+      "glsl_version": "3.30 - Build 31.0.101.3962",
+      "major": 3,
+      "minor": 3,
+      "profile_mask": 2,
+      "profile": "compatibility",
+      "max_texture_size": 16384,
+      "max_texture_units": 32,
+      "max_draw_buffers": 8,
+      "max_color_attachments": 8
+    },
+    "compute": {
+      "gl": {
+        "vendor": "Intel",
+        "renderer": "Intel(R) Iris(R) Xe Graphics",
+        "version": "4.3.0 - Build 31.0.101.3962",
+        "glsl_version": "4.30 - Build 31.0.101.3962",
+        "major": 4,
+        "minor": 3,
+        "profile_mask": 2,
+        "profile": "compatibility",
+        "max_texture_size": 16384,
+        "max_texture_units": 32,
+        "max_draw_buffers": 8,
+        "max_color_attachments": 8
+      },
+      "frames": [
+        0,
+        17
+      ],
+      "component_max_abs_error": {
+        "seed": 0.0,
+        "field": 0.0,
+        "displacement": 0.0,
+        "previous": 0.0,
+        "moments": 0.0
+      },
+      "readback_sha256": {
+        "seed-0.raw": {
+          "original": "32cc6af314f6e63c757ee2583ea940cdb7f2c90a5d5556a8adc91bb7f535318c",
+          "patched": "32cc6af314f6e63c757ee2583ea940cdb7f2c90a5d5556a8adc91bb7f535318c"
+        },
+        "seed-1.raw": {
+          "original": "32cc6af314f6e63c757ee2583ea940cdb7f2c90a5d5556a8adc91bb7f535318c",
+          "patched": "32cc6af314f6e63c757ee2583ea940cdb7f2c90a5d5556a8adc91bb7f535318c"
+        },
+        "field-0.raw": {
+          "original": "e2a5cf33aaa9ee055e3e9696c5ef2d6ecdf4a3a2da05e8535131c56d04ec2e63",
+          "patched": "e2a5cf33aaa9ee055e3e9696c5ef2d6ecdf4a3a2da05e8535131c56d04ec2e63"
+        },
+        "field-1.raw": {
+          "original": "2a501b93f588a53017a068a2980223753ac8c418b9aee4ad9f83c28091787b8a",
+          "patched": "2a501b93f588a53017a068a2980223753ac8c418b9aee4ad9f83c28091787b8a"
+        },
+        "displacement-0.raw": {
+          "original": "d6a88d84b9fa7faf9f214d3892c4933f18ddf097528a75582b459ae425fe3a4f",
+          "patched": "d6a88d84b9fa7faf9f214d3892c4933f18ddf097528a75582b459ae425fe3a4f"
+        },
+        "displacement-1.raw": {
+          "original": "ea5a5a7308ccc9b6a98b1667e7be597ad7bb50096646ed76544334b299112ac7",
+          "patched": "ea5a5a7308ccc9b6a98b1667e7be597ad7bb50096646ed76544334b299112ac7"
+        },
+        "previous-0.raw": {
+          "original": "170e3348244ca998482410eb2dd662e12b35b3729361f33f67fcc0beabacb7d4",
+          "patched": "170e3348244ca998482410eb2dd662e12b35b3729361f33f67fcc0beabacb7d4"
+        },
+        "previous-1.raw": {
+          "original": "d6a88d84b9fa7faf9f214d3892c4933f18ddf097528a75582b459ae425fe3a4f",
+          "patched": "d6a88d84b9fa7faf9f214d3892c4933f18ddf097528a75582b459ae425fe3a4f"
+        },
+        "moments-0.raw": {
+          "original": "722f670ef46e57cfad6476f4ceee863881eb4486112622075e850768bcfdbb09",
+          "patched": "722f670ef46e57cfad6476f4ceee863881eb4486112622075e850768bcfdbb09"
+        },
+        "moments-1.raw": {
+          "original": "7534fafc93d1432c6cdd5f4c3134b423a4ceb589c3d76c30a917f7f7d45897e9",
+          "patched": "7534fafc93d1432c6cdd5f4c3134b423a4ceb589c3d76c30a917f7f7d45897e9"
+        }
+      },
+      "peak_height": 0.35981321334838867,
+      "field_width": 192,
+      "moment_width": 3,
+      "begin2_groups": 67,
+      "image_bytes": 592992
+    }
+  },
+  "scope": "Public Iris patchSodium, patchComposite and patchCompute on real pack sources after option selection and Iris Jcpp preprocessing. Empty texture-rename overrides, Sodium AlphaTest.ALWAYS. Only the Iris application host is replaced with real IrisLogging and a default uninitialized IrisConfig (no config disk I/O). glslang link and native driver link for each pair; two persistent compute frames compared before/after patching. Game scheduling, buffer binding and world visuals require an actual Iris runtime. Includes legacy, shadows off and debug 5. Vertex formats are representative. Actual in-game draw scheduling and VAO bindings are unobserved.",
+  "harness": {
+    "compiler": "g++.EXE",
+    "flags": [
+      "-std=c++17",
+      "-O2",
+      "-Wall",
+      "-Wextra",
+      "-Wpedantic",
+      "-static"
+    ],
+    "diagnostics": ""
+  },
+  "shared_cases": {
+    "begin": {
+      "patched_sources_identical": true
+    },
+    "begin1": {
+      "patched_sources_identical": true
+    },
+    "begin2": {
+      "patched_sources_identical": true
+    },
+    "color-sky": {
+      "patched_sources_identical": true
+    },
+    "debug-deferred": {
+      "patched_sources_identical": false
+    },
+    "debug-final": {
+      "patched_sources_identical": false
+    },
+    "high-deferred": {
+      "patched_sources_identical": false
+    },
+    "high-resolve": {
+      "patched_sources_identical": true
+    },
+    "high-water": {
+      "patched_sources_identical": true
+    },
+    "legacy-deferred": {
+      "patched_sources_identical": false
+    },
+    "legacy-final": {
+      "patched_sources_identical": false
+    },
+    "light-deferred": {
+      "patched_sources_identical": false
+    },
+    "light-resolve": {
+      "patched_sources_identical": true
+    },
+    "light-water": {
+      "patched_sources_identical": true
+    },
+    "no-map-deferred": {
+      "patched_sources_identical": false
+    },
+    "no-map-final": {
+      "patched_sources_identical": true
+    },
+    "scene-composite": {
+      "patched_sources_identical": true
+    },
+    "scene-composite1": {
+      "patched_sources_identical": true
+    },
+    "scene-composite2": {
+      "patched_sources_identical": true
+    },
+    "scene-composite3": {
+      "patched_sources_identical": true
+    },
+    "scene-composite4": {
+      "patched_sources_identical": true
+    },
+    "scene-composite5": {
+      "patched_sources_identical": true
+    },
+    "scene-deferred": {
+      "patched_sources_identical": false
+    },
+    "scene-deferred1": {
+      "patched_sources_identical": true
+    },
+    "scene-final": {
+      "patched_sources_identical": false
+    },
+    "scene-gbuffers_armor_glint": {
+      "patched_sources_identical": true
+    },
+    "scene-gbuffers_basic": {
+      "patched_sources_identical": true
+    },
+    "scene-gbuffers_beaconbeam": {
+      "patched_sources_identical": true
+    },
+    "scene-gbuffers_block": {
+      "patched_sources_identical": true
+    },
+    "scene-gbuffers_clouds": {
+      "patched_sources_identical": true
+    },
+    "scene-gbuffers_entities": {
+      "patched_sources_identical": true
+    },
+    "scene-gbuffers_hand": {
+      "patched_sources_identical": true
+    },
+    "scene-gbuffers_hand_water": {
+      "patched_sources_identical": true
+    },
+    "scene-gbuffers_skybasic": {
+      "patched_sources_identical": true
+    },
+    "scene-gbuffers_skytextured": {
+      "patched_sources_identical": true
+    },
+    "scene-gbuffers_spidereyes": {
+      "patched_sources_identical": true
+    },
+    "scene-gbuffers_terrain": {
+      "patched_sources_identical": true
+    },
+    "scene-gbuffers_textured": {
+      "patched_sources_identical": true
+    },
+    "scene-gbuffers_textured_lit": {
+      "patched_sources_identical": true
+    },
+    "scene-gbuffers_water": {
+      "patched_sources_identical": true
+    },
+    "scene-gbuffers_weather": {
+      "patched_sources_identical": true
+    },
+    "scene-prepare": {
+      "patched_sources_identical": true
+    },
+    "scene-prepare1": {
+      "patched_sources_identical": true
+    },
+    "scene-shadow": {
+      "patched_sources_identical": true
+    },
+    "setup": {
+      "patched_sources_identical": true
+    },
+    "ultra-deferred": {
+      "patched_sources_identical": false
+    },
+    "ultra-resolve": {
+      "patched_sources_identical": true
+    },
+    "ultra-water": {
+      "patched_sources_identical": true
+    }
+  },
+  "candidate_only_cases": [],
+  "changed_world_fragments": [
+    "debug-deferred",
+    "debug-final",
+    "high-deferred",
+    "legacy-deferred",
+    "legacy-final",
+    "light-deferred",
+    "no-map-deferred",
+    "scene-deferred",
+    "scene-final",
+    "ultra-deferred"
+  ]
+}

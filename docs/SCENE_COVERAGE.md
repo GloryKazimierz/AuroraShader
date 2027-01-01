@@ -41,9 +41,9 @@ Opaque first-person geometry can change color and depth while leaving the world 
 | [场景快照 / Snapshot](validation/SCENE_SNAPSHOT.json) | 224 helper samples and 105 deferred pixels. GCC and MSVC runs agreed on the measurements. |
 | [Iris 程序 / Programs](validation/SCENE_COVERAGE_IRIS.json) | 38 graphics and four compute programs per revision. Representative vertex layouts and two compute readback frames. |
 
-独立 GLSL 编译覆盖 1,596 组配置。本机 Iris 还解析了 812 组片元配置和 906 组设置。历史水体源码对照只在核验三个文件的精确变更后读取原版实现。上表的显卡测试和编译检查使用实际候选版本。
+独立 GLSL 编译覆盖 1,596 组配置。本机 Iris 还解析了 812 组片元配置和 906 组设置。这一版历史对照核验了三个文件的精确变更。后续[天气与阴影](WORLD_LIGHT.md)还增加了阴影函数的核验。上表的显卡测试和编译检查使用实际候选版本。
 
-Historical source comparisons use [a checked reference](../tools/validate_scene_history.py) for exactly three reviewed shader changes. Live compilation and GPU tests use the actual candidate. Reproduce from the repository root with the installed Iris dependencies and fresh report paths.
+Historical source comparisons use [a checked reference](../tools/validate_scene_history.py) for the reviewed changes. This revision covered three files, with shadow filtering added in [the next revision](WORLD_LIGHT.md). Live compilation and GPU tests use the actual candidate. Reproduce from the repository root with the installed Iris dependencies and fresh report paths.
 
 ```powershell
 python tools/validate.py --historical
