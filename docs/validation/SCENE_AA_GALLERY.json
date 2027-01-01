@@ -1,0 +1,689 @@
+{
+  "frames": [
+    {
+      "offset_pixels": [
+        0.0,
+        0.0
+      ],
+      "scores": {
+        "0": {
+          "full": {
+            "rmse": 0.04270363524951073,
+            "gradient_rmse": 0.05327686210876621,
+            "gradient_ratio": 1.317446429454186,
+            "step_rmse": null
+          },
+          "cables": {
+            "rmse": 0.06381279347052457,
+            "gradient_rmse": 0.08146604240652802,
+            "gradient_ratio": 1.414286253162172,
+            "step_rmse": null
+          },
+          "stars": {
+            "rmse": 0.017405623588240465,
+            "gradient_rmse": 0.022560877176142566,
+            "gradient_ratio": 1.2623439759708857,
+            "step_rmse": null
+          },
+          "gables": {
+            "rmse": 0.07100196043752287,
+            "gradient_rmse": 0.08997969770037949,
+            "gradient_ratio": 1.3200023078956489,
+            "step_rmse": null
+          },
+          "needles": {
+            "rmse": 0.031354105274562394,
+            "gradient_rmse": 0.041894619718186914,
+            "gradient_ratio": 1.3619057076708938,
+            "step_rmse": null
+          }
+        },
+        "1": {
+          "full": {
+            "rmse": 0.03826426249392172,
+            "gradient_rmse": 0.046261803176967264,
+            "gradient_ratio": 1.2397192794185135,
+            "step_rmse": null
+          },
+          "cables": {
+            "rmse": 0.052173295530043344,
+            "gradient_rmse": 0.06445712352127113,
+            "gradient_ratio": 1.2970327797587975,
+            "step_rmse": null
+          },
+          "stars": {
+            "rmse": 0.018327077262484292,
+            "gradient_rmse": 0.023343879313822615,
+            "gradient_ratio": 1.2111673706839157,
+            "step_rmse": null
+          },
+          "gables": {
+            "rmse": 0.06644953658106634,
+            "gradient_rmse": 0.0831880483195904,
+            "gradient_ratio": 1.2599587011204858,
+            "step_rmse": null
+          },
+          "needles": {
+            "rmse": 0.025332066969421543,
+            "gradient_rmse": 0.03258334089667032,
+            "gradient_ratio": 1.220781488163331,
+            "step_rmse": null
+          }
+        },
+        "2": {
+          "full": {
+            "rmse": 0.037322788131940114,
+            "gradient_rmse": 0.04517713078104624,
+            "gradient_ratio": 1.2223717034111432,
+            "step_rmse": null
+          },
+          "cables": {
+            "rmse": 0.04940410508149505,
+            "gradient_rmse": 0.06127108966567619,
+            "gradient_ratio": 1.2641603849071552,
+            "step_rmse": null
+          },
+          "stars": {
+            "rmse": 0.018209837456820987,
+            "gradient_rmse": 0.023324554542398603,
+            "gradient_ratio": 1.2058288132835064,
+            "step_rmse": null
+          },
+          "gables": {
+            "rmse": 0.06572511880332067,
+            "gradient_rmse": 0.08233714017678456,
+            "gradient_ratio": 1.2509299217121068,
+            "step_rmse": null
+          },
+          "needles": {
+            "rmse": 0.0238770288082124,
+            "gradient_rmse": 0.031069697210443992,
+            "gradient_ratio": 1.190337170381264,
+            "step_rmse": null
+          }
+        }
+      }
+    },
+    {
+      "offset_pixels": [
+        0.2,
+        0.2
+      ],
+      "scores": {
+        "0": {
+          "full": {
+            "rmse": 0.043925865682551885,
+            "gradient_rmse": 0.05383886526962826,
+            "gradient_ratio": 1.3194988897703712,
+            "step_rmse": 0.052091318012611555
+          },
+          "cables": {
+            "rmse": 0.06247502879784897,
+            "gradient_rmse": 0.07940093150116698,
+            "gradient_ratio": 1.3951941328469437,
+            "step_rmse": 0.07949347860888173
+          },
+          "stars": {
+            "rmse": 0.02194283870991959,
+            "gradient_rmse": 0.02781913431992629,
+            "gradient_ratio": 1.2575676246964052,
+            "step_rmse": 0.025718157908626374
+          },
+          "gables": {
+            "rmse": 0.07170106498187981,
+            "gradient_rmse": 0.09039758147376874,
+            "gradient_ratio": 1.3240821456502982,
+            "step_rmse": 0.08022835884518086
+          },
+          "needles": {
+            "rmse": 0.029041708439747783,
+            "gradient_rmse": 0.03953422016551682,
+            "gradient_ratio": 1.3646692207476776,
+            "step_rmse": 0.03882879689484994
+          }
+        },
+        "1": {
+          "full": {
+            "rmse": 0.039770979141895126,
+            "gradient_rmse": 0.04718127845114598,
+            "gradient_ratio": 1.244276983581265,
+            "step_rmse": 0.0465388334065149
+          },
+          "cables": {
+            "rmse": 0.051650535555576714,
+            "gradient_rmse": 0.0633253409607514,
+            "gradient_ratio": 1.2814337858255225,
+            "step_rmse": 0.06468729187572618
+          },
+          "stars": {
+            "rmse": 0.021687724114783563,
+            "gradient_rmse": 0.027318239491107312,
+            "gradient_ratio": 1.2383855178929104,
+            "step_rmse": 0.025513631139327565
+          },
+          "gables": {
+            "rmse": 0.0676753909929311,
+            "gradient_rmse": 0.08447104859883381,
+            "gradient_ratio": 1.27049257858214,
+            "step_rmse": 0.075840889179339
+          },
+          "needles": {
+            "rmse": 0.02275444189196136,
+            "gradient_rmse": 0.029814474210362832,
+            "gradient_ratio": 1.2303194971342934,
+            "step_rmse": 0.03051080596966154
+          }
+        },
+        "2": {
+          "full": {
+            "rmse": 0.038932423695169624,
+            "gradient_rmse": 0.046153296559303336,
+            "gradient_ratio": 1.2273851103605518,
+            "step_rmse": 0.04551566840954581
+          },
+          "cables": {
+            "rmse": 0.04897559086597701,
+            "gradient_rmse": 0.060158808492257645,
+            "gradient_ratio": 1.250342810196561,
+            "step_rmse": 0.06168704949716582
+          },
+          "stars": {
+            "rmse": 0.02160823733439099,
+            "gradient_rmse": 0.027200185620689488,
+            "gradient_ratio": 1.23704072079501,
+            "step_rmse": 0.025308342919122193
+          },
+          "gables": {
+            "rmse": 0.06721260999430662,
+            "gradient_rmse": 0.08392799236879661,
+            "gradient_ratio": 1.2638145050044873,
+            "step_rmse": 0.07529947124082836
+          },
+          "needles": {
+            "rmse": 0.021398701208111957,
+            "gradient_rmse": 0.028181435803123753,
+            "gradient_ratio": 1.1984184158859055,
+            "step_rmse": 0.02883049774330737
+          }
+        }
+      }
+    },
+    {
+      "offset_pixels": [
+        0.4,
+        0.4
+      ],
+      "scores": {
+        "0": {
+          "full": {
+            "rmse": 0.04491046626656465,
+            "gradient_rmse": 0.05425545619479463,
+            "gradient_ratio": 1.3050649387056552,
+            "step_rmse": 0.05361293021792714
+          },
+          "cables": {
+            "rmse": 0.06089231638956642,
+            "gradient_rmse": 0.07882509323434196,
+            "gradient_ratio": 1.375377568446748,
+            "step_rmse": 0.07882106745414004
+          },
+          "stars": {
+            "rmse": 0.019924509630273327,
+            "gradient_rmse": 0.02565070861849246,
+            "gradient_ratio": 1.2895128444840238,
+            "step_rmse": 0.025080278674314564
+          },
+          "gables": {
+            "rmse": 0.07248683388538943,
+            "gradient_rmse": 0.0897009325900501,
+            "gradient_ratio": 1.291980606549613,
+            "step_rmse": 0.07389689756201856
+          },
+          "needles": {
+            "rmse": 0.030419409698367896,
+            "gradient_rmse": 0.04125978159376073,
+            "gradient_ratio": 1.3720530586721864,
+            "step_rmse": 0.0328133722198044
+          }
+        },
+        "1": {
+          "full": {
+            "rmse": 0.040646286233071,
+            "gradient_rmse": 0.04735867894167848,
+            "gradient_ratio": 1.2272843841416936,
+            "step_rmse": 0.04878691683292091
+          },
+          "cables": {
+            "rmse": 0.04897282248145605,
+            "gradient_rmse": 0.06143217933134025,
+            "gradient_ratio": 1.264478794824912,
+            "step_rmse": 0.0645260639171299
+          },
+          "stars": {
+            "rmse": 0.01931439332727631,
+            "gradient_rmse": 0.025054744675341863,
+            "gradient_ratio": 1.2564396298144895,
+            "step_rmse": 0.02563561739282022
+          },
+          "gables": {
+            "rmse": 0.06926989774496449,
+            "gradient_rmse": 0.08466917303493857,
+            "gradient_ratio": 1.2355746710519726,
+            "step_rmse": 0.07114328943229291
+          },
+          "needles": {
+            "rmse": 0.023814121326194933,
+            "gradient_rmse": 0.031297497098492194,
+            "gradient_ratio": 1.2319772488131295,
+            "step_rmse": 0.026512676890059313
+          }
+        },
+        "2": {
+          "full": {
+            "rmse": 0.039803291846537074,
+            "gradient_rmse": 0.04632906533222446,
+            "gradient_ratio": 1.209901074028573,
+            "step_rmse": 0.047868711749291755
+          },
+          "cables": {
+            "rmse": 0.04611694741930697,
+            "gradient_rmse": 0.05816484719528711,
+            "gradient_ratio": 1.233585162589151,
+            "step_rmse": 0.06160144324256027
+          },
+          "stars": {
+            "rmse": 0.01934592719606306,
+            "gradient_rmse": 0.025225741130960218,
+            "gradient_ratio": 1.2531949944767231,
+            "step_rmse": 0.02586340059808107
+          },
+          "gables": {
+            "rmse": 0.06885239158462828,
+            "gradient_rmse": 0.08422844093262681,
+            "gradient_ratio": 1.2286490616797403,
+            "step_rmse": 0.0706332692839159
+          },
+          "needles": {
+            "rmse": 0.022334329101612285,
+            "gradient_rmse": 0.029566560601419455,
+            "gradient_ratio": 1.2021206293660767,
+            "step_rmse": 0.025020424698391563
+          }
+        }
+      }
+    },
+    {
+      "offset_pixels": [
+        0.6,
+        0.6
+      ],
+      "scores": {
+        "0": {
+          "full": {
+            "rmse": 0.04550497329900761,
+            "gradient_rmse": 0.054687492321016565,
+            "gradient_ratio": 1.310443883030971,
+            "step_rmse": 0.05466065103805613
+          },
+          "cables": {
+            "rmse": 0.06332701137082941,
+            "gradient_rmse": 0.07948116381791316,
+            "gradient_ratio": 1.3982112847176296,
+            "step_rmse": 0.08058966688185527
+          },
+          "stars": {
+            "rmse": 0.019560155765326978,
+            "gradient_rmse": 0.026297671771269168,
+            "gradient_ratio": 1.3316902911288908,
+            "step_rmse": 0.024264712147198247
+          },
+          "gables": {
+            "rmse": 0.07832015252872455,
+            "gradient_rmse": 0.09437500849399529,
+            "gradient_ratio": 1.3038310623723168,
+            "step_rmse": 0.08115037092572804
+          },
+          "needles": {
+            "rmse": 0.02947390988982574,
+            "gradient_rmse": 0.039948892907884975,
+            "gradient_ratio": 1.3723973192750418,
+            "step_rmse": 0.03762807034353706
+          }
+        },
+        "1": {
+          "full": {
+            "rmse": 0.04151743048810202,
+            "gradient_rmse": 0.04813037519872275,
+            "gradient_ratio": 1.231986768076715,
+            "step_rmse": 0.049831710246883085
+          },
+          "cables": {
+            "rmse": 0.05314613936025549,
+            "gradient_rmse": 0.06409003173455913,
+            "gradient_ratio": 1.2787163411142661,
+            "step_rmse": 0.06618137479573198
+          },
+          "stars": {
+            "rmse": 0.018906379270864148,
+            "gradient_rmse": 0.025674328205084754,
+            "gradient_ratio": 1.3008445219369371,
+            "step_rmse": 0.024231580658839652
+          },
+          "gables": {
+            "rmse": 0.07501217195691931,
+            "gradient_rmse": 0.08900902652182835,
+            "gradient_ratio": 1.2466953556092764,
+            "step_rmse": 0.07835785511142322
+          },
+          "needles": {
+            "rmse": 0.022110018557962536,
+            "gradient_rmse": 0.029025335432325005,
+            "gradient_ratio": 1.2292073317932424,
+            "step_rmse": 0.030661766423978165
+          }
+        },
+        "2": {
+          "full": {
+            "rmse": 0.04069720686776826,
+            "gradient_rmse": 0.04713500144188668,
+            "gradient_ratio": 1.2146642310488482,
+            "step_rmse": 0.04883337280349747
+          },
+          "cables": {
+            "rmse": 0.050700162013828876,
+            "gradient_rmse": 0.06115855193489775,
+            "gradient_ratio": 1.246117261284919,
+            "step_rmse": 0.06322121550479416
+          },
+          "stars": {
+            "rmse": 0.018930185326709995,
+            "gradient_rmse": 0.02583092768478449,
+            "gradient_ratio": 1.2978005436129922,
+            "step_rmse": 0.02419384747227674
+          },
+          "gables": {
+            "rmse": 0.07458002780069983,
+            "gradient_rmse": 0.08848950332464457,
+            "gradient_ratio": 1.2400354904980557,
+            "step_rmse": 0.07790624044407235
+          },
+          "needles": {
+            "rmse": 0.020605099838262007,
+            "gradient_rmse": 0.027428593500053826,
+            "gradient_ratio": 1.198984470576367,
+            "step_rmse": 0.02888466328965991
+          }
+        }
+      }
+    },
+    {
+      "offset_pixels": [
+        0.8,
+        0.8
+      ],
+      "scores": {
+        "0": {
+          "full": {
+            "rmse": 0.04527611830755754,
+            "gradient_rmse": 0.05515835465416604,
+            "gradient_ratio": 1.3154694988881677,
+            "step_rmse": 0.0535398963378277
+          },
+          "cables": {
+            "rmse": 0.06763378472617673,
+            "gradient_rmse": 0.08285333743656767,
+            "gradient_ratio": 1.4123445420590217,
+            "step_rmse": 0.08496812988935076
+          },
+          "stars": {
+            "rmse": 0.02082132215599303,
+            "gradient_rmse": 0.026777734029444583,
+            "gradient_ratio": 1.2713152075455632,
+            "step_rmse": 0.023397549544766787
+          },
+          "gables": {
+            "rmse": 0.07894041506450006,
+            "gradient_rmse": 0.09630971186878667,
+            "gradient_ratio": 1.3348285134186766,
+            "step_rmse": 0.07957749668471134
+          },
+          "needles": {
+            "rmse": 0.030555333273654024,
+            "gradient_rmse": 0.04158185230680236,
+            "gradient_ratio": 1.3990632372642964,
+            "step_rmse": 0.03539076035604557
+          }
+        },
+        "1": {
+          "full": {
+            "rmse": 0.04100234564968062,
+            "gradient_rmse": 0.04819419613984558,
+            "gradient_ratio": 1.2382431082569134,
+            "step_rmse": 0.048421506403792725
+          },
+          "cables": {
+            "rmse": 0.0573102855304704,
+            "gradient_rmse": 0.06693496161400482,
+            "gradient_ratio": 1.2983553740383815,
+            "step_rmse": 0.0712723056693015
+          },
+          "stars": {
+            "rmse": 0.020532598450180132,
+            "gradient_rmse": 0.02622329750566406,
+            "gradient_ratio": 1.2546571208848256,
+            "step_rmse": 0.02397735357116478
+          },
+          "gables": {
+            "rmse": 0.07567822495142547,
+            "gradient_rmse": 0.09109873924111242,
+            "gradient_ratio": 1.2782354889244485,
+            "step_rmse": 0.0775426831113675
+          },
+          "needles": {
+            "rmse": 0.023997722546901194,
+            "gradient_rmse": 0.03210066670466196,
+            "gradient_ratio": 1.2606488389119217,
+            "step_rmse": 0.027350034443299653
+          }
+        },
+        "2": {
+          "full": {
+            "rmse": 0.04011168215162878,
+            "gradient_rmse": 0.047121710204937245,
+            "gradient_ratio": 1.2204780178300876,
+            "step_rmse": 0.04736903237190728
+          },
+          "cables": {
+            "rmse": 0.05460996675915839,
+            "gradient_rmse": 0.06370633749369331,
+            "gradient_ratio": 1.2630083943992216,
+            "step_rmse": 0.06832756361559716
+          },
+          "stars": {
+            "rmse": 0.020447037536804363,
+            "gradient_rmse": 0.026094447900421786,
+            "gradient_ratio": 1.253530483715278,
+            "step_rmse": 0.024214388692589146
+          },
+          "gables": {
+            "rmse": 0.07510853056508897,
+            "gradient_rmse": 0.09048437501675106,
+            "gradient_ratio": 1.2704700644751765,
+            "step_rmse": 0.07690529132463815
+          },
+          "needles": {
+            "rmse": 0.022515151511234795,
+            "gradient_rmse": 0.030478975701279217,
+            "gradient_ratio": 1.2305860221057414,
+            "step_rmse": 0.025848769117240104
+          }
+        }
+      }
+    }
+  ],
+  "files": {
+    "valley-0-0.png": "cabfa7707969ab5a3f21008a7ec0af1bf5681d98ebd7cb2967ab824460efaad2",
+    "valley-0-1.png": "13e8984d3ce83c4e734043732b8a0f1e2010fb75900d057f04fd7691c02017da",
+    "valley-0-2.png": "36b512d9c406dcea3ecf3cd3ff96b0b8e18d98ca991510ca2c10f7a8e70a4252",
+    "valley-0-ref.png": "756eb4b0d678887a7662027942760a8bda2c5dcf84bf6f95bba7b6e9eb9db68d",
+    "valley-4-0.png": "2b3b5ab72d4862e9256a91255888d1d9758f26461953a2c35d576edc51ffe466",
+    "valley-4-1.png": "ea14ed8c9f84a8c88a54133ea4adab058be124a25ed457d594ef9dd695512b18",
+    "valley-4-2.png": "e0da99ca07d40bc99c18e24d94cc1dc1bfa09720f831c39e5a7509308a52eb7f",
+    "valley-4-ref.png": "d30d404edc622c92a693482cd5f0f387da321521be9c3974d29545fc911244bd",
+    "valley.png": "e9f5843156077bae606bf45ca735f979cab6d3c1b09e28b4604b16521b0a93cf"
+  },
+  "aggregate": {
+    "0": {
+      "full": {
+        "rmse": 0.044476199486261025,
+        "gradient_rmse": 0.05424733704265853,
+        "gradient_ratio": 1.3135950732173136,
+        "step_rmse": 0.05348401389810987
+      },
+      "cables": {
+        "rmse": 0.0636674410270099,
+        "gradient_rmse": 0.08041958746258977,
+        "gradient_ratio": 1.3991531461706508,
+        "step_rmse": 0.08100347418625453
+      },
+      "stars": {
+        "rmse": 0.019987781953180368,
+        "gradient_rmse": 0.02588231383102746,
+        "gradient_ratio": 1.2827683663754255,
+        "step_rmse": 0.024630598880663285
+      },
+      "gables": {
+        "rmse": 0.07456848880715444,
+        "gradient_rmse": 0.09219167952757282,
+        "gradient_ratio": 1.3150327835018016,
+        "step_rmse": 0.07876436648680522
+      },
+      "needles": {
+        "rmse": 0.030180062918166536,
+        "gradient_rmse": 0.04085449250308288,
+        "gradient_ratio": 1.3740808694012232,
+        "step_rmse": 0.036237999603641755
+      }
+    },
+    "1": {
+      "full": {
+        "rmse": 0.04025641447958277,
+        "gradient_rmse": 0.047430550279130734,
+        "gradient_ratio": 1.2363165820332556,
+        "step_rmse": 0.04840936866310988
+      },
+      "cables": {
+        "rmse": 0.05272029758627522,
+        "gradient_rmse": 0.0640726985413208,
+        "gradient_ratio": 1.2840650575506545,
+        "step_rmse": 0.06672288696565148
+      },
+      "stars": {
+        "rmse": 0.019790521489414424,
+        "gradient_rmse": 0.025556977919587283,
+        "gradient_ratio": 1.252639341178856,
+        "step_rmse": 0.024850619904376793
+      },
+      "gables": {
+        "rmse": 0.07091944425187692,
+        "gradient_rmse": 0.08654023964689854,
+        "gradient_ratio": 1.258286721168937,
+        "step_rmse": 0.0757727346486395
+      },
+      "needles": {
+        "rmse": 0.02362767117330074,
+        "gradient_rmse": 0.030993654837407996,
+        "gradient_ratio": 1.2346617033056841,
+        "step_rmse": 0.02881839525842518
+      }
+    },
+    "2": {
+      "full": {
+        "rmse": 0.039390952926817394,
+        "gradient_rmse": 0.04638889124999869,
+        "gradient_ratio": 1.2189752405661476,
+        "step_rmse": 0.04741205849391238
+      },
+      "cables": {
+        "rmse": 0.050037789392648,
+        "gradient_rmse": 0.060918378226792115,
+        "gradient_ratio": 1.2514942595420937,
+        "step_rmse": 0.06376834623223983
+      },
+      "stars": {
+        "rmse": 0.019744428381260646,
+        "gradient_rmse": 0.025567088196710636,
+        "gradient_ratio": 1.2498332281258087,
+        "step_rmse": 0.024905353777231732
+      },
+      "gables": {
+        "rmse": 0.07040092317758402,
+        "gradient_rmse": 0.08594830671782148,
+        "gradient_ratio": 1.2508727746084503,
+        "step_rmse": 0.07523774855871818
+      },
+      "needles": {
+        "rmse": 0.02217359403182076,
+        "gradient_rmse": 0.029376850122714075,
+        "gradient_ratio": 1.204168510197686,
+        "step_rmse": 0.02720157114234464
+      }
+    }
+  },
+  "coordinates": "Offsets and half-open regions in pixels from the top left.",
+  "metrics": "Rec.709 luma of unquantized display RGB. RMSE against the 25-sample reference. Step RMSE compares signed frame differences against reference differences. Gradient RMSE uses right and down pixel pairs inside each region. Gradient ratio compares RMS gradients to reference, pooled as RMS across phases.",
+  "ok": true,
+  "scope": "Subpixel pan across a synthetic alpine footbridge using the actual final pass.\n\nOne 5x raster, five camera phases. Reference pixels average 25 linear HDR\nsamples before the same unfiltered display transform. No Minecraft input.\n",
+  "gl": {
+    "vendor": "Intel",
+    "renderer": "Intel(R) Iris(R) Xe Graphics",
+    "version": "3.3.0 - Build 31.0.101.3962",
+    "glsl_version": "3.30 - Build 31.0.101.3962",
+    "major": 3,
+    "minor": 3,
+    "profile_mask": 2,
+    "profile": "compatibility",
+    "max_texture_size": 16384,
+    "max_texture_units": 32,
+    "max_draw_buffers": 8,
+    "max_color_attachments": 8
+  },
+  "shader_sha256": "7dff844cad2bb0b66706a9301efde6f9362c6866b906c7bb28747975578e40a9",
+  "size": [
+    512,
+    288
+  ],
+  "samples_per_pixel": 25,
+  "regions_xyxy": {
+    "full": [
+      0,
+      0,
+      512,
+      288
+    ],
+    "cables": [
+      153,
+      160,
+      312,
+      236
+    ],
+    "stars": [
+      93,
+      10,
+      258,
+      50
+    ],
+    "gables": [
+      333,
+      112,
+      460,
+      171
+    ],
+    "needles": [
+      20,
+      49,
+      92,
+      151
+    ]
+  }
+}

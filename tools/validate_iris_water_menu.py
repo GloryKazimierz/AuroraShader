@@ -71,6 +71,17 @@ class WaterProfileMenu {
         expected.put("WATER_LAKE_GUARD", "1");
         int rippleChecks = 0;
         var pages = properties.getSubScreenOptions();
+        String aa = "SCENE_AA";
+        boolean hasAA = options.getStringOptions().containsKey(aa);
+        int aaChecks = 0;
+        if (hasAA) {
+            check(options.getStringOptions().get(aa).getOption().getAllowedValues().equals(List.of("0","1","2"))
+                  && defaults.getStringValueOrDefault(aa).equals("1"), "Unexpected AA modes or default");
+            check(properties.getMainScreenOptions().orElseThrow().contains("[ADVANCED]") &&
+                  pages.getOrDefault("ADVANCED",List.of()).contains("[COLOR_PIPELINE]") &&
+                  Collections.frequency(pages.getOrDefault("COLOR_PIPELINE",List.of()),aa)==1,
+                  "Scene AA unreachable");
+        }
         check(properties.getMainScreenOptions().orElseThrow().contains("[WATER]") &&
               pages.getOrDefault("WATER", List.of()).contains("[WATER_MOTION]") &&
               Collections.frequency(pages.getOrDefault("WATER_MOTION", List.of()), impact) == 1,
@@ -175,6 +186,15 @@ class WaterProfileMenu {
                           "Falling water intensity lost in " + source.name + " -> " + target.name);
                     ++streakChecks;
                 }
+                if (hasAA) for (String value : List.of("0","1","2")) {
+                    var manual = base.mutableCopy();
+                    manual.addAll(Map.of(aa, value));
+                    manual.addAll(target.optionValues);
+                    check(value.equals(manual.getStringValueOrDefault(aa)) &&
+                          profiles.scan(options, manual).current.orElseThrow() == target,
+                          "Manual AA lost in " + source.name + " -> " + target.name);
+                    ++aaChecks;
+                }
                 recognized.add(result.name);
             }
             transitions.put(source.name, recognized);
@@ -197,6 +217,11 @@ class WaterProfileMenu {
         }
         var report = new LinkedHashMap<String, Object>();
         report.put("default", start.name);
+        report.put("manual_aa_transitions", aaChecks);
+        if (hasAA) {
+            report.put("scene_aa_default", defaults.getStringValueOrDefault(aa));
+            report.put("scene_aa_path", List.of("ADVANCED","COLOR_PIPELINE",aa));
+        }
         report.put("resolved_profiles", profileValues);
         report.put("refraction_modes", modes);
         report.put("inlet_override_cases", inletSelections);
@@ -229,9 +254,17 @@ class WaterProfileMenu {
 
 
 def compare_menu_access(previous, current, prior_results, results):
-    require(previous["main"] == current["main"] and previous["pages"] == current["pages"],
-            "Iris root/subscreen contents or ordering changed")
-    require(previous["string_names"] == current["string_names"], "Registered string option names changed")
+    add_aa = "SCENE_AA" not in previous["string_names"]
+    pages = previous["pages"].copy()
+    names = previous["string_names"]
+    if add_aa:
+        pages["COLOR_PIPELINE"] = [*pages["COLOR_PIPELINE"],"SCENE_AA"]
+        names = sorted([*names,"SCENE_AA"])
+    require(previous["main"] == current["main"] and pages == current["pages"],
+            "Unexpected Iris root/subscreen change")
+    require(names == current["string_names"], "Unexpected registered string option names")
+    require(prior_results["string_options"] + int(add_aa) == results["string_options"],
+            "Unexpected string option count")
     # Compare the entire profile dictionaries. The old selectors either
     # predate Inlet or use its planar mode. A same-version reference is exact.
     before, after = prior_results["resolved_profiles"], results["resolved_profiles"]
@@ -245,7 +278,7 @@ def compare_menu_access(previous, current, prior_results, results):
     for key in ("recognized_transitions", "menu_cycles"):
         common = {k: [name for name in results[key][k] if name in before] for k in prior_results[key]}
         require(common == prior_results[key], "Existing Iris profile order or transitions changed")
-    stable = ("default", "string_options", "impact_option_path", "ripple_option_path", "aurora_options")
+    stable = ("default", "impact_option_path", "ripple_option_path", "aurora_options")
     require(all(prior_results[k] == results[k] for k in stable), "Default or water menu controls changed")
     added = sorted(set(current["boolean_names"]) - set(previous["boolean_names"]))
     removed = sorted(set(previous["boolean_names"]) - set(current["boolean_names"]))
@@ -264,7 +297,8 @@ def compare_menu_access(previous, current, prior_results, results):
     require(not reachable.intersection(added + removed), "A reachable Iris boolean changed")
     return dict(unchanged_reference_profiles=sorted(before.keys() - changed.keys()),
                 changed_reference_options=changed, unchanged_reference_transitions=len(before)**2,
-                main_and_all_subscreen_contents_exact=True, registered_boolean_added=added,
+                main_and_all_subscreen_contents_exact=not add_aa,
+                registered_string_added=["SCENE_AA"] if add_aa else [], registered_boolean_added=added,
                 registered_boolean_removed=removed, reachable_changed_booleans=sorted(reachable.intersection(added+removed)),
                 reached_menu_pages=sorted(visited-{"@root"}), registered_boolean_counts=[len(previous["boolean_names"]),
                                                                                        len(current["boolean_names"])])
@@ -294,6 +328,8 @@ def main():
         require(data["refraction_modes"] == ["0", "1", "2", "3", "4"] and
                 data["resolved_profiles"]["WATER_INLET"]["WATER_REFRACTION"] == "4",
                 "Missing Stepped Bed mode or Inlet override")
+        require(data["manual_aa_transitions"] == 243 and data["scene_aa_default"]=="1",
+                "Missing AA choices or incomplete transitions")
         require(len(data["resolved_profiles"]) == 9 and data["inlet_to_other_presets"] == 8 and
                 data["inlet_override_cases"] == 18 and data["manual_filter_transitions"] == 144 and
                 data["manual_falling_intensity_transitions"] == 324 and

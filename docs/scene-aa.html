@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AuroraShader · 暮色索桥 / Dusk crossing</title>
+<style>
+*{box-sizing:border-box}
+body{background:#0b1020;color:#f2effa;margin:0;font:15px/1.55 system-ui,"Microsoft YaHei",sans-serif}
+main{width:min(904px,94%);margin:clamp(10px,2vh,22px) auto 36px}
+header,section,nav,.choices,footer{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px}
+header{color:#93eede;letter-spacing:.16em;font-size:12px;font-weight:700}
+button{border-radius:8px;border:1px solid #49536e;background:#131b31;color:#edeffd;padding:7px 12px;font:600 14px system-ui;cursor:pointer}
+button:hover{border-color:#a0f0db}
+button[aria-pressed=true]{color:#091327;background:#96ebd7;border-color:transparent}
+button:focus-visible,figure:focus-visible{outline:2px solid #fff;outline-offset:3px}
+h1{margin:10px 0;font-size:clamp(25px,4vw,36px);letter-spacing:-.02em;line-height:1.16}
+p{margin:8px 0 12px;color:#c9d0e2}
+figure{width:100%;aspect-ratio:16/9;position:relative;border-radius:10px;overflow:hidden;background:#181631;margin:0;cursor:crosshair;touch-action:pan-y}
+img{position:absolute;width:100%;height:100%;image-rendering:pixelated;user-select:none;pointer-events:none}
+#box{position:absolute;border:2px solid #f8ffee;box-shadow:0 0 0 1px #162038,0 0 0 100vw #14142c28}
+.tag{position:absolute;left:10px;top:10px;padding:3px 11px;font-weight:600;font-size:13px;background:#050a19d9;border-radius:6px}
+#compare{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.crop{position:relative;overflow:hidden;border-radius:8px;aspect-ratio:4/1;background:#151a30}
+.choices{margin:12px 0}
+.choices nav{gap:5px}
+.choices button{font-size:13px;padding:6px 10px}
+footer{font-size:13px;color:#a5b3cc;margin-top:12px}
+#metric{font-size:15px;font-weight:650;color:#8be9da}
+@media(min-width:900px) and (max-height:850px){main{width:min(780px,94%)}}
+@media(max-width:640px){body{font-size:14px}h1{margin-bottom:2px}section{display:block}button,.choices button{font-size:13px;padding:6px 8px}nav{justify-content:start;gap:5px}#compare{grid-template-columns:1fr}.choices{margin:10px 0}.tag{font-size:12px;left:5px;top:5px;padding:2px 6px}.crop{aspect-ratio:4/1}.choices nav{gap:4px}#metric{font-size:14px}footer{gap:4px}}
+</style>
+</head>
+<body>
+<main>
+<header>AURORA / SCENE AA <button id="lang" lang="en">English</button></header>
+<section><h1 id="title"></h1><nav id="modes"><button id="m0"></button><button id="m1"></button><button id="m2"></button><button id="mref"></button></nav></section>
+<p id="tip"></p>
+<figure tabindex="0" aria-describedby="tip">
+<img id="picture" alt="" src="images/valley-0-1.png">
+<span id="box"></span><span class="tag" id="photo"></span>
+</figure>
+<div class="choices">
+<nav id="regions"><button id="bridge"></button><button id="pines"></button><button id="gable"></button><button id="stars"></button></nav>
+<button id="step" aria-pressed="false"></button>
+</div>
+<div id="compare">
+<div class="crop"><img id="old" alt="" src="images/valley-0-0.png"><span id="off" class="tag"></span></div>
+<div class="crop"><img id="new" alt="" src="images/valley-0-1.png"><span id="mode" class="tag"></span></div>
+</div>
+<footer><span id="metric"></span><span id="sample"></span></footer>
+<p id="explain"></p>
+</main>
+<script>
+const el = id => document.getElementById(id)
+const modes = ['0','1','2','ref']
+const labels = {
+  title:['暮色索桥','Dusk crossing'],
+  m0:['关闭','Off'],m1:['均衡','Balanced'],m2:['精细','Fine'],mref:['25 次采样参考','25-sample reference'],
+  bridge:['桥索','Cables'],pines:['树梢','Pines'],gable:['屋檐','Roofs'],stars:['星光','Stars'],
+  tip:['点选画面或用方向键移动取景框，在下方对比同一处细节。','Click the scene or use the arrow keys to compare the same detail below.'],
+  sample:['显卡合成场景 · 非游戏截图','Synthetic GPU scene · outside Minecraft'],
+  explain:['误差取五个镜头位置的全画面亮度，与每像素 25 次采样的参考图比较，越小越好。微移用于检查细线变化。个别星芒仍会闪动。','Lower is better. Error compares full-frame luma at five offsets against 25 samples per pixel. Toggle the offset to check fine lines. Some stars still shimmer.']
+}
+const regions = {bridge:[208,216],pines:[59,131],gable:[397,152],stars:[102,22]}
+const errors = {"0": 0.044476199486261025, "1": 0.04025641447958277, "2": 0.039390952926817394}
+const frame = document.querySelector('figure')
+let mode='1',region='bridge',en=false,phase=0
+let [x,y] = regions.bridge
+const w=112,h=28
+function move(nx,ny){
+  x=Math.max(w/2,Math.min(512-w/2,Math.round(nx)))
+  y=Math.max(h/2,Math.min(288-h/2,Math.round(ny)))
+  Object.assign(el('box').style,{width:w/512*100+'%',height:h/288*100+'%',left:(x-w/2)/512*100+'%',top:(y-h/2)/288*100+'%'})
+  for(const id of ['old','new']){
+    Object.assign(el(id).style,{width:512/w*100+'%',height:288/h*100+'%',left:(.5-x/w)*100+'%',top:(.5-y/h)*100+'%'})
+  }
+  for(const key of Object.keys(regions)) el(key).setAttribute('aria-pressed',String(key===region))
+}
+function source(id,key){
+  const src = 'images/valley-'+phase+'-'+key+'.png'
+  el(id).src = src
+  el(id).alt = labels.title[+en]+' · '+labels['m'+key][+en]
+}
+function update(){
+  document.documentElement.lang=en?'en':'zh-CN'
+  el('lang').textContent=en?'中文':'English'
+  el('lang').lang=en?'zh-CN':'en'
+  for(const [id,text] of Object.entries(labels))el(id).textContent=text[+en]
+  for(const k of modes)el('m'+k).setAttribute('aria-pressed',String(k===mode))
+  el('off').textContent=labels.m0[+en]
+  el('photo').textContent=el('mode').textContent=labels['m'+mode][+en]
+  el('step').textContent=(en?'Offset ':'镜头微移 ')+(phase?'0.8':'0.0')+' px'
+  el('step').setAttribute('aria-pressed',String(phase>0))
+  el('metric').textContent=mode==='ref' ? (en?'Reference only · offline':'离线参考图 · 非游戏档位') :
+      (en?'Luma RMSE   ':'全图亮度误差   ')+errors[mode].toFixed(6)
+  source('picture',mode)
+  source('old','0')
+  source('new',mode)
+  move(x,y)
+}
+el('lang').onclick=()=>{en=!en;update()}
+el('step').onclick=()=>{phase=4-phase;update()}
+for(const k of modes)el('m'+k).onclick=()=>{mode=k;update()}
+for(const k of Object.keys(regions))el(k).onclick=()=>{region=k;move(...regions[k])}
+frame.onclick=e=>{
+  const rect=frame.getBoundingClientRect()
+  region=''
+  move((e.clientX-rect.left)*512/rect.width,(e.clientY-rect.top)*288/rect.height)
+}
+frame.onkeydown=e=>{
+  const arrow={ArrowLeft:[-4,0],ArrowRight:[4,0],ArrowUp:[0,-4],ArrowDown:[0,4]}[e.key]
+  if(arrow){e.preventDefault();region='';move(x+arrow[0],y+arrow[1])}
+}
+update()
+</script>
+</body>
+</html>

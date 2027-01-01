@@ -845,6 +845,40 @@ def scene_cases(tree, world_light=False):
         yield program,program,"SETUP" if program=="setup" else "BEGIN","compute",ultra
 
 
+def scene_aa_cases(tree):
+    yield from scene_cases(tree, world_light=True)
+    for label,settings in (("off",dict(SCENE_AA=0)),("balanced",dict(SCENE_AA=1)),
+                           ("fine",dict(SCENE_AA=2)),("exposed",dict(EXPOSURE=1.5,SCENE_AA=2)),
+                           ("clip",dict(TONE_MAPPING=0,SCENE_AA=1)),
+                           ("legacy",dict(SCENE_COLOR_MODE=0,SCENE_AA=2))):
+        yield "aa-"+label,"final","COMPOSITE_AND_FINAL","graphics",settings
+    for i in range(1,10):
+        yield "aa-debug-"+str(i),"final","COMPOSITE_AND_FINAL","graphics",dict(DEBUG_VIEW=i,SCENE_AA=2)
+    for i in range(1,9):
+        options = dict(WATER_DIAGNOSTIC=i, SCENE_AA=2, IRIS_FEATURE_PER_BUFFER_BLENDING=True)
+        yield "aa-water-"+str(i),"final","COMPOSITE_AND_FINAL","graphics",options
+
+
+def compare_scene_aa(before,after):
+    old,new = ({row["case"]:row for row in r["linked"]} for r in (before,after))
+    require(len(old)==71 and old.keys()==new.keys(),"Incomplete scene AA comparison")
+    enabled = {"scene-final","no-map-final","aa-balanced","aa-fine","aa-exposed","aa-clip"}
+    for name in sorted(old):
+        a,b = [item[name]["output_sha256"] for item in (old,new)]
+        diff = {k for k in a if a[k]!=b[k]}
+        require(a.keys()==b.keys() and diff==({"frag"} if name in enabled else set()),
+                "Unexpected AA difference in "+name)
+        require(not old[name].get("scene_aa") and new[name].get("scene_aa",False)==(name in enabled),
+                "Wrong AA guard in "+name)
+    def frag(label):
+        return new[label]["output_sha256"]["frag"]
+    require(frag("scene-final")==frag("aa-balanced") and len({frag("aa-"+k) for k in
+            ("off","balanced","fine")})==3, "Scene AA mode or default mismatch")
+    require(before["compute"]==after["compute"] and len(after["compute"]["readback_sha256"])==10,
+            "Changed compute graph")
+    return sorted(enabled)
+
+
 def compare_world_light(before,after):
     old,new = ({r["case"]:r for r in run["linked"]} for run in (before,after))
     require(len(old)==48 and old.keys()==new.keys(),"Incomplete light coverage")
@@ -919,7 +953,9 @@ def validate_tree(location,tree,runner,cp,compiler,binary,footprint=False,worker
     matrix = shore_cases if shore else footprint_cases if footprint else cases
     if shore == "clock":
         matrix = clock_cases
-    if current in ("scene","world-light"):
+    if current=="scene-aa":
+        matrix = scene_aa_cases
+    elif current in ("scene","world-light"):
         matrix = partial(scene_cases,world_light=current=="world-light")
     elif current in SPAN_CASES:
         matrix = partial(analytic_cases, candidate=location.name == "candidate")
@@ -964,7 +1000,10 @@ def validate_tree(location,tree,runner,cp,compiler,binary,footprint=False,worker
             native_pairs.append(" ".join(map(quote, (label,*outputs))))
         record = dict(case=label, entry=program, patch=kind,
                       output_sha256={out.suffix[1:]: sha256(out.read_bytes()).hexdigest() for out in outputs})
-        if current in ("scene","world-light") and not compute:
+        if current == "scene-aa" and not compute:
+            code = outputs[-1].read_text(encoding="utf8")
+            record["scene_aa"] = "smoothSceneEdges(" in "".join(code.split())
+        elif current in ("scene","world-light") and not compute:
             code = outputs[-1].read_text(encoding="utf8")
             record["end_biome"] = "auroraEndBiome" in code
             if program in ("deferred","final"):
@@ -1246,6 +1285,8 @@ def main(runner_type=Runner, compute_driver=None):
                        help="Compare animated foam and ripple history routes with the pre-foam-mask revision")
     focus.add_argument("--water-inlet", dest="water_current", action="store_const", const="inlet",
                        help="Compare the original planar Inlet controls to the same settings applied by hand")
+    focus.add_argument("--scene-aa", dest="water_current", action="store_const", const="scene-aa",
+                       help="Check final smoothing, every legacy debug mode and every water diagnostic")
     focus.add_argument("--world-light", dest="water_current", action="store_const", const="world-light",
                        help="Check rain light and shadow edges against the previous scene")
     focus.add_argument("--scene-coverage", dest="water_current", action="store_const", const="scene",
@@ -1316,6 +1357,7 @@ def main(runner_type=Runner, compute_driver=None):
             "analytic": "2f9371cdcca96c2e3b9513bf77885f5a06d8eff3",
             "sunset": "1b500b16ed67b4d94fb1d6e9d809d4e30c226ef0",
             "wind": "d5bf78ee1653f9e04addf5d6d65f54f89b8fe6e8",
+            "scene-aa": "390ac16246ed9569a96b555ba6e064a8fe93f8bf",
             "world-light": "89d87d1941701e0880a0b5be126cbf1b99837962",
             "scene": "2a261677b516ceffe97ad598e075ecbe7fe7dcd8",
             "balance": "158be0350304081fb9dc2882f276f080fc311d8f",
@@ -1334,7 +1376,7 @@ def main(runner_type=Runner, compute_driver=None):
     with tempfile.TemporaryDirectory(dir=ROOT.parent,prefix="aurora-iris-transform-") as tmp:
         work=Path(tmp)
         vanilla_sky = args.water_current in WINDOW_CHECKS or args.water_current in STEPPED_CASES
-        scene_matrix = args.water_current in ("scene","world-light")
+        scene_matrix = args.water_current in ("scene","world-light","scene-aa")
         cp,iris=prepare_java(work,args.iris_jar,water_window=vanilla_sky or scene_matrix,
                              scene=scene_matrix)
         baseline,tree=archived_tree(work,args.reference)
@@ -1371,6 +1413,9 @@ def main(runner_type=Runner, compute_driver=None):
     if args.water_current == "inlet":
         info["changed_inlet_fragments"] = compare_filters(info["reference"], info["candidate"], set(), count=56)
         info["scope"] += " Includes 16 planar Inlet cases compared to the same settings applied by hand."
+    elif args.water_current == "scene-aa":
+        info["changed_aa_fragments"] = compare_scene_aa(info["reference"],info["candidate"])
+        info["scope"] += " Includes representative vanilla attributes, three AA modes and diagnostic bypasses."
     elif args.water_current == "world-light":
         info["changed_world_fragments"] = compare_world_light(info["reference"],info["candidate"])
         info["scope"] += (" Includes legacy, shadows off and debug 5. Vertex formats are representative."

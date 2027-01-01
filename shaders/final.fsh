@@ -27,6 +27,10 @@ uniform sampler2D depthtex1;
 // Normal mode keeps Milestone 1 grading after deferred lighting/translucency.
 // Debug reads raw surface buffers, bypassing grading and later color overlays.
 uniform sampler2D colortex0;
+#include "/lib/scene_aa_settings.glsl"
+#if SCENE_AA > 0 && SCENE_COLOR_MODE == 1 && DEBUG_VIEW == 0 && WATER_DIAGNOSTIC == 0
+#include "/lib/scene_aa.glsl"
+#endif
 uniform sampler2D colortex1;
 uniform sampler2D colortex2;
 #if DEBUG_VIEW == 7 || DEBUG_VIEW == 8 || DEBUG_VIEW == 9
@@ -71,6 +75,9 @@ void main() {
 #if SCENE_COLOR_MODE == 0
     color = vec4(gradeColor(scene.rgb), scene.a);
 #else
+#if SCENE_AA > 0
+    scene.rgb = smoothSceneEdges(texcoord, scene.rgb);
+#endif
     // Exposure in linear light, one tone map, one display encode. Debug skips all three.
     vec3 exposed = max(scene.rgb, vec3(0.0)) * exp2(EXPOSURE);
     vec3 displayColor = linearToSrgb(toneMapScene(exposed));

@@ -218,6 +218,15 @@ def verify(work, iris_jar, slf4j_jar, fastutil_jar):
         (work/'jcpp.jar').write_bytes(iris.read(jcpp))
     cp=os.pathsep.join(map(str,(work,iris_jar.resolve(),work/'jcpp.jar',slf4j_jar.resolve(),fastutil_jar)))
     lines=[]
+    # Iris should keep both the definition and call out of every diagnostic.
+    for mode in range(3):
+        variants = [dict(DEBUG_VIEW=d) for d in range(10)]
+        variants += [dict(SCENE_COLOR_MODE=0)]
+        variants += [dict(WATER_DIAGNOSTIC=d,IRIS_FEATURE_PER_BUFFER_BLENDING=True) for d in range(1,9)]
+        for index,opts in enumerate(variants):
+            name = f'scene-aa-{mode}-{index}.fsh'
+            (work/name).write_text(configure(expand(SHADERS/'final.fsh'),dict(opts,SCENE_AA=mode)),encoding='utf8')
+            lines.append(['shader',name,'-','-',str(int(index==0 and mode>0)),'smoothSceneEdges('])
     for support,enabled,hdr,style,debug in product((0,1),(0,1),(0,1),(0,1),(0,7,8,9)):
         active=bool(support and enabled and hdr and style and not debug)
         macro=dict(WATER_OPTICS=enabled,SCENE_COLOR_MODE=hdr,WATER_STYLE=style,DEBUG_VIEW=debug)

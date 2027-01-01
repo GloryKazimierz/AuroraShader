@@ -289,10 +289,38 @@ def test_lake_guard():
     print('PASS: 32 lake shadow routing cases across capture and both reflection paths', flush=True)
 
 
+def test_scene_aa():
+    """Inspect the live final pass, including unsupported diagnostic paths."""
+    from validate_water_diagnostic import stage_fingerprint
+    source = expand(SHADERS/'final.fsh')
+    checks = 0
+    for hdr, debug, diagnostic, blend in product((0,1), range(10), range(9), (False,True)):
+        base = dict(SCENE_COLOR_MODE=hdr, DEBUG_VIEW=debug, WATER_DIAGNOSTIC=diagnostic,
+                    IRIS_FEATURE_PER_BUFFER_BLENDING=blend)
+        active = bool(hdr and not debug and not diagnostic)
+        hashes = []
+        for mode in (0,1,2):
+            case = dict(base, SCENE_AA=mode)
+            body, _ = select(source, case)
+            enabled = active and mode != 0
+            require(body.count('smoothSceneEdges(')==(2 if enabled else 0), f'Scene AA gate: {case}')
+            if enabled:
+                call = 'scene.rgb = smoothSceneEdges(texcoord, scene.rgb);'
+                require(body.count(call)==1 and body.index(call)<body.index('vec3 exposed ='),
+                        f'Scene AA must precede exposure and preserve alpha: {case}')
+            hashes.append(stage_fingerprint(source, case))
+        require(stage_fingerprint(source, base)==hashes[1], f'Unexpected default AA: {base}')
+        require(len(set(hashes))==(3 if active else 1), f'Unexpected AA mode selection: {base}')
+        checks += 1
+    print(f'PASS: {checks} scene AA selections, distinct HDR modes and unchanged diagnostic paths')
+
+
 def test_pack():
     from validate_scene_history import legacy_scene_source
     options = option_definitions(ROOT)
     defaults = {key: spec['default'] for key, spec in options.items()}
+    require(options.get('SCENE_AA')==dict(kind='number', default='1', values=('0','1','2')),
+            'Scene AA must default to 1 and offer modes 0, 1 and 2')
     require(defaults['WATER_OPTICS'] == '0' and defaults['WATER_CLARITY'] == '1.0', 'Water defaults')
     require(options['WATER_AURORA_REFLECTION']['default']=='0' and
             options['WATER_AURORA_REFLECTION']['values']==('0','1'),'Reflected aurora must be opt-in')
@@ -308,6 +336,7 @@ def test_pack():
     from validate_settings_profiles import matching_profiles
     expected=('BALANCED','LIGHT','SOFT_SHADOWS','WATER_LOW','WATER_MEDIUM','WATER_HIGH','WATER_ULTRA','WATER_AURORA','WATER_INLET')
     require(set(profiles)==set(expected),'Unexpected selectable quality profiles')
+    require(all('SCENE_AA' not in profile for profile in profiles.values()), 'Profile overrides scene AA')
     require(matching_profiles(profiles,defaults)==('BALANCED',),'Default shaderpack profile')
     for before,after in product(profiles,repeat=2):
         selected=dict(defaults,**profiles[before]);selected.update(profiles[after])
@@ -355,12 +384,14 @@ def test_pack():
                 new_source = legacy_scene_source(SHADERS/(BLOOM.get(name,name)+ext))
                 for case in cases:
                     a, ma = select(old_source, case)
-                    b, mb = legacy_selection(name+ext, new_source, case)
+                    # The archived display predates AA. Exercise its live option-off path.
+                    settings = dict(case, SCENE_AA=0) if name+ext=='final.fsh' else case
+                    b, mb = legacy_selection(name+ext, new_source, settings)
                     require(semantic_lines(a) == semantic_lines(b), f'Legacy stage differs: {name}{ext} {case}')
                     words = set(re.findall(r'\b\w+\b', a))
                     require(all(ma.get(k)==mb.get(k) for k in words), f'Legacy macro differs: {name}{ext} {case}')
                     checks += 1
-    print(f'PASS: {checks} legacy stages matched with pinned scene edits, reviewed water IDs, shared flow and opt-in temporal hook', flush=True)
+    print(f'PASS: {checks} legacy stages matched with scene AA off, pinned scene edits, reviewed water IDs, shared flow and opt-in temporal hook', flush=True)
     for supported, enabled, style, hdr, debug in product((False,True),(0,1),(0,1),(0,1),(0,7,8,9)):
         case = {FEATURE:supported, 'WATER_OPTICS':enabled, 'WATER_STYLE':style, 'SCENE_COLOR_MODE':hdr, 'DEBUG_VIEW':debug}
         active = bool(supported and enabled and style and hdr and not debug)
@@ -370,6 +401,8 @@ def test_pack():
         require(set(properties['iris.features.optional'].split())=={ 'PER_BUFFER_BLENDING','COMPUTE_SHADERS','CUSTOM_IMAGES' }, 'Missing optional feature')
         require((properties.get('program.composite1.enabled', 'true')=='true') == active, 'Resolve scheduling')
         require(menu_options(properties, options)[0].count('WATER_OPTICS') == 1, 'Water option placement')
+        require(properties['screen.COLOR_PIPELINE'].split()[-1]=='SCENE_AA' and
+                'SCENE_AA' not in properties.get('sliders','').split(), 'Scene AA menu placement')
         for name in geometry | {'deferred','composite1'}:
             source, macros = select(expand(SHADERS/(name+'.fsh')), case)
             require(('AURORA_WATER_OPTICS_ACTIVE' in macros) == active, 'Shader/property option mismatch')
@@ -429,6 +462,9 @@ def test_pack():
     for language in ('en_us','zh_cn'):
         labels = parse_language((SHADERS/'lang'/(language+'.lang')).read_text(encoding='utf-8'))
         require(all('option.'+key in labels for key in options), 'Missing translation for '+language)
+        choices = [labels.get('value.SCENE_AA.'+mode) for mode in options['SCENE_AA']['values']]
+        require('option.SCENE_AA.comment' in labels and all(choices) and len(set(choices))==3,
+                'Missing or duplicate scene AA labels in '+language)
     print('PASS: 64 live capability/setting combinations, writer routing, formats, profiles and translations')
 
 
@@ -570,6 +606,7 @@ if __name__ == '__main__':
     parser.add_argument('--migration-base', help='Compare this pass-layout migration with its pre-migration commit')
     args = parser.parse_args()
     test_pack()
+    test_scene_aa()
     test_lake_guard()
     test_cloud_capture()
     test_reflected_aurora()

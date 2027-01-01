@@ -120,6 +120,12 @@ def run(library, suite):
     elif suite == "foreground":
         import validate_gpu_foreground
         validate_gpu_foreground.main(sequence=Draw)
+    elif suite == "scene-aa":
+        import validate_gpu_scene_aa
+        validate_gpu_scene_aa.main(sequence=Draw,timer=Timer)
+    elif suite == "scene-gallery":
+        import render_scene_aa
+        render_scene_aa.main(sequence=Draw)
     elif suite == "weather-light":
         import validate_gpu_weather_light
         validate_gpu_weather_light.main(sequence=Draw)
@@ -276,7 +282,8 @@ def main():
                                          "foam-strip","foam-cost","glow","glow-replay","level",
                                          "filters","filter-cost","window-cost","subpixel","stencil","wall","inlay","pool","pool-crops","clip-edge","window","internal-edge","horizon","lake-horizon","lake-extent","reach","focal","clear-tiles","stepped","bed-motion","bed-rim","bed-cost","bed-fast","reflection-edge","creek","analytic","analytic-cost","sunset","wind","wind-cost","wind-phases","wind-energy","balance",
                                          "foreground","dimension-fog","dimension-gallery",
-                                         "weather-light","shadow-edge","shadow-rain"))
+                                         "weather-light","shadow-edge","shadow-rain",
+                                         "scene-aa","scene-gallery"))
     parser.add_argument("options",nargs=argparse.REMAINDER)
     args = parser.parse_args()
     cl = shutil.which("cl.exe")

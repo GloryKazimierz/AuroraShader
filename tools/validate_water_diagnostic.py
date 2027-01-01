@@ -265,6 +265,9 @@ def diagnostic_tests():
         options = dict(case['options'])
         if case['program'] == 'composite1.fsh':
             options['CELESTIAL_GLOW'] = 0
+        elif case['program'] == 'final.fsh':
+            # These display snapshots predate AA. Compare the live unfiltered path.
+            options['SCENE_AA'] = 0
         name=case['program']
         source=legacy_scene_source(SHADERS/name)
         live=stage_fingerprint(source,options,legacy_program=name)

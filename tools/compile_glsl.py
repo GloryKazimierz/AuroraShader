@@ -41,6 +41,17 @@ def configure(source, overrides):
         if overrides.get(feature):lines.insert(1,'#define '+feature)
     return '\n'.join(lines) + '\n'
 
+def scene_aa_configurations():
+    """Final-pass modes and bypasses on the live scene pipeline."""
+    for aa in (0, 1, 2):
+        for hdr, tone, exposure in product((0, 1), (0, 1), (-2.0, 0.0, 2.0)):
+            yield 'final',dict(SCENE_AA=aa, SCENE_COLOR_MODE=hdr, TONE_MAPPING=tone, EXPOSURE=exposure)
+        for debug in range(1,10):
+            yield 'final',dict(SCENE_AA=aa, DEBUG_VIEW=debug)
+        for diagnostic, support in product(range(1,9), (False, True)):
+            yield 'final',dict(SCENE_AA=aa, WATER_DIAGNOSTIC=diagnostic, IRIS_FEATURE_PER_BUFFER_BLENDING=support)
+
+
 def water_debug_configurations():
     """M0 live debug paths, without multiplying unrelated graphics controls."""
     for debug, mode in product((7, 8, 9), (0, 1)):
@@ -361,6 +372,7 @@ def configurations():
                                         WATER_SURFACE_DETAIL=detail, WATER_WAVES=waves, FOG_ENABLED=fog)
 
     # M0 keeps every W3 configuration and adds live water diagnostic paths.
+    yield from scene_aa_configurations()
     yield from water_debug_configurations()
     yield from water_optics_configurations()
     yield from water_temporal_configurations()
@@ -374,6 +386,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--compiler', help='Path to installed glslangValidator')
     scope = parser.add_mutually_exclusive_group()
+    scope.add_argument('--scene-aa-only',action='store_true',help='Compile scene AA and its bypasses')
     scope.add_argument('--water-diagnostic-only',action='store_true',help='Compile water diagnostic gates')
     scope.add_argument('--water-temporal-only',action='store_true',help='Compile K temporal routes')
     scope.add_argument('--water-optics-only', action='store_true', help='Compile the water optics and capability matrix')
@@ -383,7 +396,9 @@ def main():
     compiler = args.compiler or shutil.which('glslangValidator')
     if not compiler:
         raise SystemExit('glslangValidator unavailable; install separately or pass --compiler. No runtime validation performed.')
-    if args.water_diagnostic_only:
+    if args.scene_aa_only:
+        configs=list(scene_aa_configurations())
+    elif args.water_diagnostic_only:
         configs=list(water_diagnostic_configurations())
     elif args.water_temporal_only:
         configs=list(water_temporal_configurations())

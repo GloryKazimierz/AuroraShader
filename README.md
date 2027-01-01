@@ -2,6 +2,12 @@
 
 AuroraShader is a fantasy shader pack for Minecraft with Iris. Start with **Balanced** for everyday play. The Overworld moves from azure days through coral sunsets to nights lit by teal and violet auroras. The Nether and End keep their own light and fog.
 
+**全场景抗锯齿 · Scene anti-aliasing**　默认使用均衡档。点选索桥、屋檐或针叶，再切换镜头位置，对比同一个细节。Choose **Fine** for longer stair steps or **Off** to keep sharp pixels. The scene below is a synthetic test of the final pass outside Minecraft.
+
+[![暮色索桥，均衡档 · Dusk crossing in Balanced mode](docs/images/valley-0-1.png)](docs/SCENE_AA.md)
+
+[交互放大 · Local viewer](docs/scene-aa.html) · [原理与性能 · Method and timings](docs/SCENE_AA.md) · [四图对照 · Comparison sheet](docs/images/valley.png)
+
 **整包进展**　下界远景逐渐融入暖雾，末地浮岛保留原生光照。手持物挡住地形时，身后墙壁的阴影不再参与这部分前景的着色。
 
 [晴雨光照与阴影过渡 · Rain and shadow distance](docs/WORLD_LIGHT.md) · [五档雨量对照 · Local viewer](docs/scene-coverage.html). Choose **晴雨光照 / Rain** to compare three surface samples at the same rain level. 阴影在贴图边缘逐渐消退，雨天的直射光也随雨量减弱。
@@ -132,6 +138,7 @@ waterfall and translucent edges at different depths, times and weather condition
 |---|---|
 | Lighting and shadows | Rain-aware directional light and fading shadow borders, ambient/block-light protection; hard, 3x3, 5x5 or eight-tap Poisson shadows; constant or angle-aware bias |
 | Sky and light color | Continuous azure/coral/indigo palette; warm angular sun glow and cool phase-aware moon glow in the background |
+| Scene anti-aliasing | Spatial edge smoothing before exposure. Balanced by default, Fine for longer steps, Off for the original display. All debugging and legacy views bypass it. |
 | Scene color | Linear HDR scene storage, exposure once, highlight shoulder, sRGB display conversion and configurable grading |
 | Dimensions and held items | Native light and distance fog in End biomes and unskylit worlds. Depth-aware protection for closer opaque foreground draws |
 | Fog and clouds | Height/distance atmosphere, compatible late-source fog and native-cloud color; original cloud geometry retained |
@@ -153,6 +160,8 @@ Refraction checks the water layer and the opaque receiver along the displaced ra
 Use Iris's Shader Pack Settings. Minecraft's Simplified Chinese language selects
 `zh_cn.lang`; English remains available. Pages group sky/light, shadows, water,
 clouds, aurora, bloom, fog, foliage, grading and advanced/debug controls.
+
+**Advanced and Debug → Scene Color and Highlights → Scene Anti-Aliasing** keeps your selection when you switch profiles. 中文路径为 **高级与调试 → 场景颜色与高光 → 全场景抗锯齿**。
 
 In Shader Pack Settings, choose **Water / Coastal (Medium)** for moving water, rain and contact ripples, local foam and sun/moon glints. The first three profiles retain the historical rendering choices.
 
@@ -195,7 +204,8 @@ flowchart LR
     O --> K["Optional temporal filtering of water"]
     K --> C["Add this frame's bloom"]
     B --> C
-    C --> F["Final exposure, tone map and grading"]
+    C --> A["Optional scene anti-aliasing"]
+    A --> F["Final exposure, tone map and grading"]
 ```
 
 Sky, clouds and water retain their category-specific paths. Some geometry arrives
