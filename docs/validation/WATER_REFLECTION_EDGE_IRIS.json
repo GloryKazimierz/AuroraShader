@@ -1,0 +1,1619 @@
+{
+  "ok": true,
+  "shader_sha256": "04ba89d32fb132aa2b190c098f01c873dc977f32507c1f050bbe99ca8d73ed1b",
+  "reference_commit": "3dbc280f64181789884db92c2a9e4b7f03641fdd",
+  "iris": {
+    "name": "iris-fabric-1.10.5+mc1.21.11.jar",
+    "version": "1.10.5+mc1.21.11",
+    "sha256": "616d64a2522a7c864835175fd929c675b8d00a7fa37c8cc3c601f6034b90a09e",
+    "game_version": "1.21.11",
+    "bundled": {
+      "antlr4-runtime-4.13.1.jar": "8e07b800ff81b68f1581af6d5fc3f2f376889ec99f4946bef957914a5b4b4631",
+      "glsl-transformer-3.0.0-pre3.jar": "92531f3ddada790c4be93fe45d9908709be5ee4ea065ad770511342758fd7447",
+      "jcpp-1.4.14.jar": "1d115a6fd07ee28db7c33b87c41e912361dd037fa8e5202ccfb4ed264d668d54"
+    }
+  },
+  "reference": {
+    "linked": [
+      {
+        "case": "coastal-resolve",
+        "entry": "composite1",
+        "patch": "graphics",
+        "output_sha256": {
+          "vert": "412e08bec9d45a4eb260e7139b29c69c10b424b6c5f71dc9d494d43de652a52e",
+          "frag": "f420c8875e5776574e5d1a1fcc023e76eef8a33fd4fc38f23120e8a89c7ec915"
+        },
+        "stepped_bed": false
+      },
+      {
+        "case": "filter-march",
+        "entry": "composite1",
+        "patch": "graphics",
+        "output_sha256": {
+          "vert": "412e08bec9d45a4eb260e7139b29c69c10b424b6c5f71dc9d494d43de652a52e",
+          "frag": "1fb81f43d88a4cf748602434727257fa364d4e4bae64c179c20e4d7a5489b690"
+        },
+        "stepped_bed": false
+      },
+      {
+        "case": "filter-rgb",
+        "entry": "composite1",
+        "patch": "graphics",
+        "output_sha256": {
+          "vert": "412e08bec9d45a4eb260e7139b29c69c10b424b6c5f71dc9d494d43de652a52e",
+          "frag": "e6c012bed533e28f205c95474ed78e760e2c5069cd12d72ebc484c130fa80095"
+        },
+        "stepped_bed": false
+      },
+      {
+        "case": "filter-legacy",
+        "entry": "composite1",
+        "patch": "graphics",
+        "output_sha256": {
+          "vert": "412e08bec9d45a4eb260e7139b29c69c10b424b6c5f71dc9d494d43de652a52e",
+          "frag": "1a54b4d9222f599e3448721cbf8d64d23c1427bedd3a87d03a5c63a489dc406b"
+        },
+        "stepped_bed": false
+      },
+      {
+        "case": "filter-no-blend",
+        "entry": "composite1",
+        "patch": "graphics",
+        "output_sha256": {
+          "vert": "412e08bec9d45a4eb260e7139b29c69c10b424b6c5f71dc9d494d43de652a52e",
+          "frag": "1a54b4d9222f599e3448721cbf8d64d23c1427bedd3a87d03a5c63a489dc406b"
+        },
+        "stepped_bed": false
+      },
+      {
+        "case": "ultra-water",
+        "entry": "gbuffers_water",
+        "patch": "sodium",
+        "output_sha256": {
+          "vert": "9612a4f3b8eddcf2325c235d1ec16f2c77e12141c8d2aaf459f8c0f8ac223ce2",
+          "frag": "6eeb975d3e373cd0ffcd8fea5315663f12c9cb876bc416b8a867ed1d8dbc1d3b"
+        }
+      },
+      {
+        "case": "ultra-bed-tiles",
+        "entry": "composite",
+        "patch": "graphics",
+        "output_sha256": {
+          "vert": "412e08bec9d45a4eb260e7139b29c69c10b424b6c5f71dc9d494d43de652a52e",
+          "frag": "338d34a844d5e29a257f5f94516b9788b09b09a262dd9c1fb78cee3d951deffd"
+        },
+        "stepped_bed": false
+      },
+      {
+        "case": "ultra-resolve",
+        "entry": "composite1",
+        "patch": "graphics",
+        "output_sha256": {
+          "vert": "412e08bec9d45a4eb260e7139b29c69c10b424b6c5f71dc9d494d43de652a52e",
+          "frag": "4222bf881046ba733c059024fa8a6ceb0cd97d286322c601e0cdb6589b0cb5af"
+        },
+        "stepped_bed": false
+      },
+      {
+        "case": "aurora-resolve",
+        "entry": "composite1",
+        "patch": "graphics",
+        "output_sha256": {
+          "vert": "412e08bec9d45a4eb260e7139b29c69c10b424b6c5f71dc9d494d43de652a52e",
+          "frag": "9457ba02c13e500f4cdbafa8f7ff02f80271d38566421ca1d14116f14fc09f1f"
+        },
+        "stepped_bed": false
+      },
+      {
+        "case": "aurora-final",
+        "entry": "final",
+        "patch": "graphics",
+        "output_sha256": {
+          "vert": "412e08bec9d45a4eb260e7139b29c69c10b424b6c5f71dc9d494d43de652a52e",
+          "frag": "d3f269928546bc6c63f99e23b4f74576b22f8d7416a2f3f3ef17a66f86ed0880"
+        }
+      },
+      {
+        "case": "setup",
+        "entry": "setup",
+        "patch": "compute",
+        "output_sha256": {
+          "comp": "4c78e91412b4457d88e6c1eb224ff208fb06fb26ce0de0512dc8730cf3b7d6d8"
+        }
+      },
+      {
+        "case": "begin",
+        "entry": "begin",
+        "patch": "compute",
+        "output_sha256": {
+          "comp": "3ab03b24abbb6a00af9580a9295457de0a5e4aaf85758521866fc2bb32ae6744"
+        }
+      },
+      {
+        "case": "begin1",
+        "entry": "begin1",
+        "patch": "compute",
+        "output_sha256": {
+          "comp": "8832178c891c89ae4b09dc4c15072c5028e4153b51fa48ea43dadc8865a4c3d8"
+        }
+      },
+      {
+        "case": "begin2",
+        "entry": "begin2",
+        "patch": "compute",
+        "output_sha256": {
+          "comp": "6430dd27814a59c1e0af0ef289e88c3ddebdf923433e9079a6707008fdce423c"
+        }
+      },
+      {
+        "case": "high-water",
+        "entry": "gbuffers_water",
+        "patch": "sodium",
+        "output_sha256": {
+          "vert": "9612a4f3b8eddcf2325c235d1ec16f2c77e12141c8d2aaf459f8c0f8ac223ce2",
+          "frag": "885cd747b66c2f44805c20b5fa226d0203c8053e1d0d71bbe9ffad6d6cc82fbd"
+        }
+      },
+      {
+        "case": "high-sky",
+        "entry": "gbuffers_skybasic",
+        "patch": "sky-basic",
+        "output_sha256": {
+          "vert": "c1f18164cc20d7cb6904093c055d53d6c2ef5ca866658f1aac45dcffe9e8b82e",
+          "frag": "564368fd012a66cbb6caa6e5ed8293b069163eca8d2aa73a6d9d3b91ce9b7e49"
+        }
+      },
+      {
+        "case": "high-deferred",
+        "entry": "deferred",
+        "patch": "graphics",
+        "output_sha256": {
+          "vert": "412e08bec9d45a4eb260e7139b29c69c10b424b6c5f71dc9d494d43de652a52e",
+          "frag": "1bc6ba3e18bf0739760401f914dac3c1d0abb72533f810069272230a5231ee5e"
+        }
+      },
+      {
+        "case": "high-bed-tiles",
+        "entry": "composite",
+        "patch": "graphics",
+        "output_sha256": {
+          "vert": "412e08bec9d45a4eb260e7139b29c69c10b424b6c5f71dc9d494d43de652a52e",
+          "frag": "c361de7931c865ffe2cfff9c039613765f739fec5a055bc64fa5311537cb7487"
+        },
+        "stepped_bed": false
+      },
+      {
+        "case": "high-resolve",
+        "entry": "composite1",
+        "patch": "graphics",
+        "output_sha256": {
+          "vert": "412e08bec9d45a4eb260e7139b29c69c10b424b6c5f71dc9d494d43de652a52e",
+          "frag": "180b32ce661c4a3a50827b621ba085dd2f3e0c51f0c38a27413a14635bbcbc2b"
+        },
+        "stepped_bed": false
+      },
+      {
+        "case": "aurora-water",
+        "entry": "gbuffers_water",
+        "patch": "sodium",
+        "output_sha256": {
+          "vert": "0ba762441921d3c674a80bc3ff33f9bb371751038189936f0e1217c0deeab5fe",
+          "frag": "59ab2cc1a2366075aae2e9e39fd472ccb085928f946905ad314669257fd11a25"
+        }
+      },
+      {
+        "case": "aurora-sky",
+        "entry": "gbuffers_skybasic",
+        "patch": "sky-basic",
+        "output_sha256": {
+          "vert": "c1f18164cc20d7cb6904093c055d53d6c2ef5ca866658f1aac45dcffe9e8b82e",
+          "frag": "564368fd012a66cbb6caa6e5ed8293b069163eca8d2aa73a6d9d3b91ce9b7e49"
+        }
+      },
+      {
+        "case": "aurora-deferred",
+        "entry": "deferred",
+        "patch": "graphics",
+        "output_sha256": {
+          "vert": "412e08bec9d45a4eb260e7139b29c69c10b424b6c5f71dc9d494d43de652a52e",
+          "frag": "1bc6ba3e18bf0739760401f914dac3c1d0abb72533f810069272230a5231ee5e"
+        }
+      },
+      {
+        "case": "aurora-bed-tiles",
+        "entry": "composite",
+        "patch": "graphics",
+        "output_sha256": {
+          "vert": "412e08bec9d45a4eb260e7139b29c69c10b424b6c5f71dc9d494d43de652a52e",
+          "frag": "c361de7931c865ffe2cfff9c039613765f739fec5a055bc64fa5311537cb7487"
+        },
+        "stepped_bed": false
+      },
+      {
+        "case": "ultra-sky",
+        "entry": "gbuffers_skybasic",
+        "patch": "sky-basic",
+        "output_sha256": {
+          "vert": "c1f18164cc20d7cb6904093c055d53d6c2ef5ca866658f1aac45dcffe9e8b82e",
+          "frag": "564368fd012a66cbb6caa6e5ed8293b069163eca8d2aa73a6d9d3b91ce9b7e49"
+        }
+      },
+      {
+        "case": "ultra-deferred",
+        "entry": "deferred",
+        "patch": "graphics",
+        "output_sha256": {
+          "vert": "412e08bec9d45a4eb260e7139b29c69c10b424b6c5f71dc9d494d43de652a52e",
+          "frag": "1bc6ba3e18bf0739760401f914dac3c1d0abb72533f810069272230a5231ee5e"
+        }
+      },
+      {
+        "case": "coastal-water",
+        "entry": "gbuffers_water",
+        "patch": "sodium",
+        "output_sha256": {
+          "vert": "56d8a0b5063837d9f21a81c9f8dd531fd244e5bd745ab2454ece60699107dccd",
+          "frag": "4a028289c43386a3fb3909e12d13ad61b07071dc9aa4c98a65db318e59e5f059"
+        }
+      },
+      {
+        "case": "coastal-sky",
+        "entry": "gbuffers_skybasic",
+        "patch": "sky-basic",
+        "output_sha256": {
+          "vert": "c1f18164cc20d7cb6904093c055d53d6c2ef5ca866658f1aac45dcffe9e8b82e",
+          "frag": "6557aa0b69106386956cbcfe56f5d87df4ed493ea7c08f7c418b26e30e536ffb"
+        }
+      },
+      {
+        "case": "coastal-deferred",
+        "entry": "deferred",
+        "patch": "graphics",
+        "output_sha256": {
+          "vert": "412e08bec9d45a4eb260e7139b29c69c10b424b6c5f71dc9d494d43de652a52e",
+          "frag": "0a2d398fad6a0df8f6f2e2e98e7e8fd9a1f198f4cd4dd607ae2ce9ba286e68f1"
+        }
+      },
+      {
+        "case": "coastal-bed-tiles",
+        "entry": "composite",
+        "patch": "graphics",
+        "output_sha256": {
+          "vert": "412e08bec9d45a4eb260e7139b29c69c10b424b6c5f71dc9d494d43de652a52e",
+          "frag": "e9853909db30952a59d277537172570bdd18135a16e0d7266dde4283faab41b4"
+        },
+        "stepped_bed": false
+      },
+      {
+        "case": "untiled-water",
+        "entry": "gbuffers_water",
+        "patch": "sodium",
+        "output_sha256": {
+          "vert": "9612a4f3b8eddcf2325c235d1ec16f2c77e12141c8d2aaf459f8c0f8ac223ce2",
+          "frag": "c8807e01c71640733ae9ef794a2c24d0fdab74e61edbb53c1b637f661825355f"
+        }
+      },
+      {
+        "case": "untiled-sky",
+        "entry": "gbuffers_skybasic",
+        "patch": "sky-basic",
+        "output_sha256": {
+          "vert": "c1f18164cc20d7cb6904093c055d53d6c2ef5ca866658f1aac45dcffe9e8b82e",
+          "frag": "564368fd012a66cbb6caa6e5ed8293b069163eca8d2aa73a6d9d3b91ce9b7e49"
+        }
+      },
+      {
+        "case": "untiled-deferred",
+        "entry": "deferred",
+        "patch": "graphics",
+        "output_sha256": {
+          "vert": "412e08bec9d45a4eb260e7139b29c69c10b424b6c5f71dc9d494d43de652a52e",
+          "frag": "1bc6ba3e18bf0739760401f914dac3c1d0abb72533f810069272230a5231ee5e"
+        }
+      },
+      {
+        "case": "untiled-bed-tiles",
+        "entry": "composite",
+        "patch": "graphics",
+        "output_sha256": {
+          "vert": "412e08bec9d45a4eb260e7139b29c69c10b424b6c5f71dc9d494d43de652a52e",
+          "frag": "c361de7931c865ffe2cfff9c039613765f739fec5a055bc64fa5311537cb7487"
+        },
+        "stepped_bed": false
+      },
+      {
+        "case": "untiled-resolve",
+        "entry": "composite1",
+        "patch": "graphics",
+        "output_sha256": {
+          "vert": "412e08bec9d45a4eb260e7139b29c69c10b424b6c5f71dc9d494d43de652a52e",
+          "frag": "ee188303242c378ac590c2cbb36b237b706c3e2a84cc5f58b31423e4efcde8a3"
+        },
+        "stepped_bed": false
+      },
+      {
+        "case": "disabled-water",
+        "entry": "gbuffers_water",
+        "patch": "sodium",
+        "output_sha256": {
+          "vert": "56d8a0b5063837d9f21a81c9f8dd531fd244e5bd745ab2454ece60699107dccd",
+          "frag": "701b265e89ed6e481b31b559bd43f7f64155259be2fcbd216c26f01e590662a3"
+        }
+      },
+      {
+        "case": "disabled-sky",
+        "entry": "gbuffers_skybasic",
+        "patch": "sky-basic",
+        "output_sha256": {
+          "vert": "c1f18164cc20d7cb6904093c055d53d6c2ef5ca866658f1aac45dcffe9e8b82e",
+          "frag": "6557aa0b69106386956cbcfe56f5d87df4ed493ea7c08f7c418b26e30e536ffb"
+        }
+      },
+      {
+        "case": "disabled-deferred",
+        "entry": "deferred",
+        "patch": "graphics",
+        "output_sha256": {
+          "vert": "412e08bec9d45a4eb260e7139b29c69c10b424b6c5f71dc9d494d43de652a52e",
+          "frag": "0a2d398fad6a0df8f6f2e2e98e7e8fd9a1f198f4cd4dd607ae2ce9ba286e68f1"
+        }
+      },
+      {
+        "case": "disabled-bed-tiles",
+        "entry": "composite",
+        "patch": "graphics",
+        "output_sha256": {
+          "vert": "412e08bec9d45a4eb260e7139b29c69c10b424b6c5f71dc9d494d43de652a52e",
+          "frag": "e9853909db30952a59d277537172570bdd18135a16e0d7266dde4283faab41b4"
+        },
+        "stepped_bed": false
+      },
+      {
+        "case": "disabled-resolve",
+        "entry": "composite1",
+        "patch": "graphics",
+        "output_sha256": {
+          "vert": "412e08bec9d45a4eb260e7139b29c69c10b424b6c5f71dc9d494d43de652a52e",
+          "frag": "6f0f9311602de5ee8c6122f1d2dcf3e5458413f836451082c34c5d4a33c8b9af"
+        },
+        "stepped_bed": false
+      },
+      {
+        "case": "high-sky-color",
+        "entry": "gbuffers_skybasic",
+        "patch": "sky-basic-color",
+        "output_sha256": {
+          "vert": "8d8f28cf4937add6ed26ea1c5c650b099f512a2e575597bc7ecb11c9d7b3dfb3",
+          "frag": "564368fd012a66cbb6caa6e5ed8293b069163eca8d2aa73a6d9d3b91ce9b7e49"
+        }
+      },
+      {
+        "case": "inlet-legacy-0-composite",
+        "entry": "composite",
+        "patch": "graphics",
+        "output_sha256": {
+          "vert": "412e08bec9d45a4eb260e7139b29c69c10b424b6c5f71dc9d494d43de652a52e",
+          "frag": "c361de7931c865ffe2cfff9c039613765f739fec5a055bc64fa5311537cb7487"
+        },
+        "stepped_bed": false
+      },
+      {
+        "case": "inlet-legacy-0-composite1",
+        "entry": "composite1",
+        "patch": "graphics",
+        "output_sha256": {
+          "vert": "412e08bec9d45a4eb260e7139b29c69c10b424b6c5f71dc9d494d43de652a52e",
+          "frag": "9c2b98595bf4f2014aac71202d978312eb3e752ae34c708bfccc7d6f4b9fdd49"
+        },
+        "stepped_bed": false
+      },
+      {
+        "case": "inlet-legacy-1-composite",
+        "entry": "composite",
+        "patch": "graphics",
+        "output_sha256": {
+          "vert": "412e08bec9d45a4eb260e7139b29c69c10b424b6c5f71dc9d494d43de652a52e",
+          "frag": "7e1b455e415ef0d25b4119304277ba4fe3dad494f8b1e8cd283191d025b3412c"
+        },
+        "stepped_bed": false
+      },
+      {
+        "case": "inlet-legacy-1-composite1",
+        "entry": "composite1",
+        "patch": "graphics",
+        "output_sha256": {
+          "vert": "412e08bec9d45a4eb260e7139b29c69c10b424b6c5f71dc9d494d43de652a52e",
+          "frag": "6dd2ff20e37782c3b333c971f0fb249a2d0c5e4eb0d215896b213b614d231ac8"
+        },
+        "stepped_bed": false
+      },
+      {
+        "case": "inlet-legacy-2-composite",
+        "entry": "composite",
+        "patch": "graphics",
+        "output_sha256": {
+          "vert": "412e08bec9d45a4eb260e7139b29c69c10b424b6c5f71dc9d494d43de652a52e",
+          "frag": "7e1b455e415ef0d25b4119304277ba4fe3dad494f8b1e8cd283191d025b3412c"
+        },
+        "stepped_bed": false
+      },
+      {
+        "case": "inlet-legacy-2-composite1",
+        "entry": "composite1",
+        "patch": "graphics",
+        "output_sha256": {
+          "vert": "412e08bec9d45a4eb260e7139b29c69c10b424b6c5f71dc9d494d43de652a52e",
+          "frag": "45fe42ebd244c718c9f261038ab2f244ee16ccdb2d689d40f041e19b4ed50cdb"
+        },
+        "stepped_bed": false
+      },
+      {
+        "case": "inlet-legacy-3-composite",
+        "entry": "composite",
+        "patch": "graphics",
+        "output_sha256": {
+          "vert": "412e08bec9d45a4eb260e7139b29c69c10b424b6c5f71dc9d494d43de652a52e",
+          "frag": "7e1b455e415ef0d25b4119304277ba4fe3dad494f8b1e8cd283191d025b3412c"
+        },
+        "stepped_bed": false
+      },
+      {
+        "case": "inlet-legacy-3-composite1",
+        "entry": "composite1",
+        "patch": "graphics",
+        "output_sha256": {
+          "vert": "412e08bec9d45a4eb260e7139b29c69c10b424b6c5f71dc9d494d43de652a52e",
+          "frag": "a7b17ae2850e7a77afe67bbd598c5d2782af9405dfc66d078cd62dbd8b10f8b2"
+        },
+        "stepped_bed": false
+      },
+      {
+        "case": "inlet-shadow",
+        "entry": "shadow",
+        "patch": "sodium",
+        "output_sha256": {
+          "vert": "c483889ed4a8611e2ca0b5d60165ab26c6d4a6fcc0562b6b277821031d0ac27e",
+          "frag": "f40fd0d4da78b51c28463b13ae0ffab0873bf80a3ccdfd8a34a54add3bf5b356"
+        }
+      },
+      {
+        "case": "inlet-gbuffers_water",
+        "entry": "gbuffers_water",
+        "patch": "sodium",
+        "output_sha256": {
+          "vert": "0ba762441921d3c674a80bc3ff33f9bb371751038189936f0e1217c0deeab5fe",
+          "frag": "df7e6491da3a8673a4117e8c1bf6b2252d5ad6cee91fea60ab80abbd9ec7949d"
+        }
+      },
+      {
+        "case": "inlet-gbuffers_skybasic",
+        "entry": "gbuffers_skybasic",
+        "patch": "sky-basic",
+        "output_sha256": {
+          "vert": "c1f18164cc20d7cb6904093c055d53d6c2ef5ca866658f1aac45dcffe9e8b82e",
+          "frag": "564368fd012a66cbb6caa6e5ed8293b069163eca8d2aa73a6d9d3b91ce9b7e49"
+        }
+      },
+      {
+        "case": "inlet-deferred",
+        "entry": "deferred",
+        "patch": "graphics",
+        "output_sha256": {
+          "vert": "412e08bec9d45a4eb260e7139b29c69c10b424b6c5f71dc9d494d43de652a52e",
+          "frag": "1bc6ba3e18bf0739760401f914dac3c1d0abb72533f810069272230a5231ee5e"
+        }
+      },
+      {
+        "case": "inlet-deferred1",
+        "entry": "deferred1",
+        "patch": "graphics",
+        "output_sha256": {
+          "vert": "412e08bec9d45a4eb260e7139b29c69c10b424b6c5f71dc9d494d43de652a52e",
+          "frag": "106215c8bcc8a7a3f7d3c7e95136e25a6fce46e3b7a6cccd5ed78696ba7429e9"
+        }
+      },
+      {
+        "case": "inlet-composite",
+        "entry": "composite",
+        "patch": "graphics",
+        "output_sha256": {
+          "vert": "412e08bec9d45a4eb260e7139b29c69c10b424b6c5f71dc9d494d43de652a52e",
+          "frag": "d525c405238de74746a50186c70a5f8905b588409e695312268c231487faf7e3"
+        },
+        "stepped_bed": true
+      },
+      {
+        "case": "inlet-composite1",
+        "entry": "composite1",
+        "patch": "graphics",
+        "output_sha256": {
+          "vert": "412e08bec9d45a4eb260e7139b29c69c10b424b6c5f71dc9d494d43de652a52e",
+          "frag": "18e3a16f27ca09df14467982ab1990cf77b37f9d5e60278ae3327e44bd38c085"
+        },
+        "stepped_bed": true
+      },
+      {
+        "case": "inlet-composite2",
+        "entry": "composite2",
+        "patch": "graphics",
+        "output_sha256": {
+          "vert": "412e08bec9d45a4eb260e7139b29c69c10b424b6c5f71dc9d494d43de652a52e",
+          "frag": "2a72778dd9556623492575f83af2ff0b94e3ed751294eac4238f43cfbcb8f81e"
+        }
+      },
+      {
+        "case": "inlet-composite3",
+        "entry": "composite3",
+        "patch": "graphics",
+        "output_sha256": {
+          "vert": "412e08bec9d45a4eb260e7139b29c69c10b424b6c5f71dc9d494d43de652a52e",
+          "frag": "26c4205976b037602235ca623022020cd3348bb8656d7aacca535ee3557adf21"
+        }
+      },
+      {
+        "case": "inlet-composite4",
+        "entry": "composite4",
+        "patch": "graphics",
+        "output_sha256": {
+          "vert": "412e08bec9d45a4eb260e7139b29c69c10b424b6c5f71dc9d494d43de652a52e",
+          "frag": "73eac8524b95eb449ba5d1063bb5ed8160304c40b19be9ac81a6b5caa60bc5a6"
+        }
+      },
+      {
+        "case": "inlet-composite5",
+        "entry": "composite5",
+        "patch": "graphics",
+        "output_sha256": {
+          "vert": "412e08bec9d45a4eb260e7139b29c69c10b424b6c5f71dc9d494d43de652a52e",
+          "frag": "ba2a5005d8170d4529143de90e0e51e9b92c2af067dcf49ba552a860ac6fe5b3"
+        }
+      },
+      {
+        "case": "inlet-final",
+        "entry": "final",
+        "patch": "graphics",
+        "output_sha256": {
+          "vert": "412e08bec9d45a4eb260e7139b29c69c10b424b6c5f71dc9d494d43de652a52e",
+          "frag": "d3f269928546bc6c63f99e23b4f74576b22f8d7416a2f3f3ef17a66f86ed0880"
+        }
+      },
+      {
+        "case": "inlet-no-images-gbuffers_water",
+        "entry": "gbuffers_water",
+        "patch": "sodium",
+        "output_sha256": {
+          "vert": "0ba762441921d3c674a80bc3ff33f9bb371751038189936f0e1217c0deeab5fe",
+          "frag": "904576b7b7720be72a8a74a0285d92d280cac2573714a20b46eaf144ca715636"
+        }
+      },
+      {
+        "case": "inlet-no-images-composite1",
+        "entry": "composite1",
+        "patch": "graphics",
+        "output_sha256": {
+          "vert": "412e08bec9d45a4eb260e7139b29c69c10b424b6c5f71dc9d494d43de652a52e",
+          "frag": "cecda0f44919c7330335db3eee31e338482fcf0da0e8076897407226b2d13ebb"
+        },
+        "stepped_bed": true
+      },
+      {
+        "case": "inlet-no-blend-gbuffers_water",
+        "entry": "gbuffers_water",
+        "patch": "sodium",
+        "output_sha256": {
+          "vert": "bda6f565e39bc60c2d1bdab3a33bc785853424038b4c2735809450d71bde47ad",
+          "frag": "f8b8b8825e945b71cc4e7569fe1530888878a8d8da64d80f32ec07dbf6b875b0"
+        }
+      },
+      {
+        "case": "inlet-no-blend-composite1",
+        "entry": "composite1",
+        "patch": "graphics",
+        "output_sha256": {
+          "vert": "412e08bec9d45a4eb260e7139b29c69c10b424b6c5f71dc9d494d43de652a52e",
+          "frag": "1a54b4d9222f599e3448721cbf8d64d23c1427bedd3a87d03a5c63a489dc406b"
+        },
+        "stepped_bed": false
+      }
+    ],
+    "native_graphics_links": 60,
+    "graphics_driver": {
+      "vendor": "Intel",
+      "renderer": "Intel(R) Iris(R) Xe Graphics",
+      "version": "3.3.0 - Build 31.0.101.3962",
+      "glsl_version": "3.30 - Build 31.0.101.3962",
+      "major": 3,
+      "minor": 3,
+      "profile_mask": 2,
+      "profile": "compatibility",
+      "max_texture_size": 16384,
+      "max_texture_units": 32,
+      "max_draw_buffers": 8,
+      "max_color_attachments": 8
+    },
+    "compute": {
+      "gl": {
+        "vendor": "Intel",
+        "renderer": "Intel(R) Iris(R) Xe Graphics",
+        "version": "4.3.0 - Build 31.0.101.3962",
+        "glsl_version": "4.30 - Build 31.0.101.3962",
+        "major": 4,
+        "minor": 3,
+        "profile_mask": 2,
+        "profile": "compatibility",
+        "max_texture_size": 16384,
+        "max_texture_units": 32,
+        "max_draw_buffers": 8,
+        "max_color_attachments": 8
+      },
+      "frames": [
+        0,
+        17
+      ],
+      "component_max_abs_error": {
+        "seed": 0.0,
+        "field": 0.0,
+        "displacement": 0.0,
+        "previous": 0.0,
+        "moments": 0.0
+      },
+      "readback_sha256": {
+        "seed-0.raw": {
+          "original": "32cc6af314f6e63c757ee2583ea940cdb7f2c90a5d5556a8adc91bb7f535318c",
+          "patched": "32cc6af314f6e63c757ee2583ea940cdb7f2c90a5d5556a8adc91bb7f535318c"
+        },
+        "seed-1.raw": {
+          "original": "32cc6af314f6e63c757ee2583ea940cdb7f2c90a5d5556a8adc91bb7f535318c",
+          "patched": "32cc6af314f6e63c757ee2583ea940cdb7f2c90a5d5556a8adc91bb7f535318c"
+        },
+        "field-0.raw": {
+          "original": "e2a5cf33aaa9ee055e3e9696c5ef2d6ecdf4a3a2da05e8535131c56d04ec2e63",
+          "patched": "e2a5cf33aaa9ee055e3e9696c5ef2d6ecdf4a3a2da05e8535131c56d04ec2e63"
+        },
+        "field-1.raw": {
+          "original": "2a501b93f588a53017a068a2980223753ac8c418b9aee4ad9f83c28091787b8a",
+          "patched": "2a501b93f588a53017a068a2980223753ac8c418b9aee4ad9f83c28091787b8a"
+        },
+        "displacement-0.raw": {
+          "original": "d6a88d84b9fa7faf9f214d3892c4933f18ddf097528a75582b459ae425fe3a4f",
+          "patched": "d6a88d84b9fa7faf9f214d3892c4933f18ddf097528a75582b459ae425fe3a4f"
+        },
+        "displacement-1.raw": {
+          "original": "ea5a5a7308ccc9b6a98b1667e7be597ad7bb50096646ed76544334b299112ac7",
+          "patched": "ea5a5a7308ccc9b6a98b1667e7be597ad7bb50096646ed76544334b299112ac7"
+        },
+        "previous-0.raw": {
+          "original": "170e3348244ca998482410eb2dd662e12b35b3729361f33f67fcc0beabacb7d4",
+          "patched": "170e3348244ca998482410eb2dd662e12b35b3729361f33f67fcc0beabacb7d4"
+        },
+        "previous-1.raw": {
+          "original": "d6a88d84b9fa7faf9f214d3892c4933f18ddf097528a75582b459ae425fe3a4f",
+          "patched": "d6a88d84b9fa7faf9f214d3892c4933f18ddf097528a75582b459ae425fe3a4f"
+        },
+        "moments-0.raw": {
+          "original": "722f670ef46e57cfad6476f4ceee863881eb4486112622075e850768bcfdbb09",
+          "patched": "722f670ef46e57cfad6476f4ceee863881eb4486112622075e850768bcfdbb09"
+        },
+        "moments-1.raw": {
+          "original": "7534fafc93d1432c6cdd5f4c3134b423a4ceb589c3d76c30a917f7f7d45897e9",
+          "patched": "7534fafc93d1432c6cdd5f4c3134b423a4ceb589c3d76c30a917f7f7d45897e9"
+        }
+      },
+      "peak_height": 0.35981321334838867,
+      "field_width": 192,
+      "moment_width": 3,
+      "begin2_groups": 67,
+      "image_bytes": 592992
+    }
+  },
+  "candidate": {
+    "linked": [
+      {
+        "case": "coastal-resolve",
+        "entry": "composite1",
+        "patch": "graphics",
+        "output_sha256": {
+          "vert": "412e08bec9d45a4eb260e7139b29c69c10b424b6c5f71dc9d494d43de652a52e",
+          "frag": "e24f36799596cd05731e990b120837cb55c71d6f71e3e4857adee5bd347eabab"
+        },
+        "stepped_bed": false
+      },
+      {
+        "case": "filter-march",
+        "entry": "composite1",
+        "patch": "graphics",
+        "output_sha256": {
+          "vert": "412e08bec9d45a4eb260e7139b29c69c10b424b6c5f71dc9d494d43de652a52e",
+          "frag": "8ee4c6d91dafc5dd11a76a475dd86285554dab3d58e29a08a604205942cadd98"
+        },
+        "stepped_bed": false
+      },
+      {
+        "case": "filter-rgb",
+        "entry": "composite1",
+        "patch": "graphics",
+        "output_sha256": {
+          "vert": "412e08bec9d45a4eb260e7139b29c69c10b424b6c5f71dc9d494d43de652a52e",
+          "frag": "83473855839e44d7b4281b129af4b285177febbe49ffdf00394e99e14be443a2"
+        },
+        "stepped_bed": false
+      },
+      {
+        "case": "filter-legacy",
+        "entry": "composite1",
+        "patch": "graphics",
+        "output_sha256": {
+          "vert": "412e08bec9d45a4eb260e7139b29c69c10b424b6c5f71dc9d494d43de652a52e",
+          "frag": "1a54b4d9222f599e3448721cbf8d64d23c1427bedd3a87d03a5c63a489dc406b"
+        },
+        "stepped_bed": false
+      },
+      {
+        "case": "filter-no-blend",
+        "entry": "composite1",
+        "patch": "graphics",
+        "output_sha256": {
+          "vert": "412e08bec9d45a4eb260e7139b29c69c10b424b6c5f71dc9d494d43de652a52e",
+          "frag": "1a54b4d9222f599e3448721cbf8d64d23c1427bedd3a87d03a5c63a489dc406b"
+        },
+        "stepped_bed": false
+      },
+      {
+        "case": "ultra-water",
+        "entry": "gbuffers_water",
+        "patch": "sodium",
+        "output_sha256": {
+          "vert": "9612a4f3b8eddcf2325c235d1ec16f2c77e12141c8d2aaf459f8c0f8ac223ce2",
+          "frag": "6eeb975d3e373cd0ffcd8fea5315663f12c9cb876bc416b8a867ed1d8dbc1d3b"
+        }
+      },
+      {
+        "case": "ultra-bed-tiles",
+        "entry": "composite",
+        "patch": "graphics",
+        "output_sha256": {
+          "vert": "412e08bec9d45a4eb260e7139b29c69c10b424b6c5f71dc9d494d43de652a52e",
+          "frag": "338d34a844d5e29a257f5f94516b9788b09b09a262dd9c1fb78cee3d951deffd"
+        },
+        "stepped_bed": false
+      },
+      {
+        "case": "ultra-resolve",
+        "entry": "composite1",
+        "patch": "graphics",
+        "output_sha256": {
+          "vert": "412e08bec9d45a4eb260e7139b29c69c10b424b6c5f71dc9d494d43de652a52e",
+          "frag": "4dfadeeb5ac81b9db1545a0e8e11f60851aadcfd3226fef416d351f878943f94"
+        },
+        "stepped_bed": false
+      },
+      {
+        "case": "aurora-resolve",
+        "entry": "composite1",
+        "patch": "graphics",
+        "output_sha256": {
+          "vert": "412e08bec9d45a4eb260e7139b29c69c10b424b6c5f71dc9d494d43de652a52e",
+          "frag": "d95de895f8d1d9daa594771f18ab0ba28ba37b963df54134122b2188f342a995"
+        },
+        "stepped_bed": false
+      },
+      {
+        "case": "aurora-final",
+        "entry": "final",
+        "patch": "graphics",
+        "output_sha256": {
+          "vert": "412e08bec9d45a4eb260e7139b29c69c10b424b6c5f71dc9d494d43de652a52e",
+          "frag": "d3f269928546bc6c63f99e23b4f74576b22f8d7416a2f3f3ef17a66f86ed0880"
+        }
+      },
+      {
+        "case": "setup",
+        "entry": "setup",
+        "patch": "compute",
+        "output_sha256": {
+          "comp": "4c78e91412b4457d88e6c1eb224ff208fb06fb26ce0de0512dc8730cf3b7d6d8"
+        }
+      },
+      {
+        "case": "begin",
+        "entry": "begin",
+        "patch": "compute",
+        "output_sha256": {
+          "comp": "3ab03b24abbb6a00af9580a9295457de0a5e4aaf85758521866fc2bb32ae6744"
+        }
+      },
+      {
+        "case": "begin1",
+        "entry": "begin1",
+        "patch": "compute",
+        "output_sha256": {
+          "comp": "8832178c891c89ae4b09dc4c15072c5028e4153b51fa48ea43dadc8865a4c3d8"
+        }
+      },
+      {
+        "case": "begin2",
+        "entry": "begin2",
+        "patch": "compute",
+        "output_sha256": {
+          "comp": "6430dd27814a59c1e0af0ef289e88c3ddebdf923433e9079a6707008fdce423c"
+        }
+      },
+      {
+        "case": "high-water",
+        "entry": "gbuffers_water",
+        "patch": "sodium",
+        "output_sha256": {
+          "vert": "9612a4f3b8eddcf2325c235d1ec16f2c77e12141c8d2aaf459f8c0f8ac223ce2",
+          "frag": "885cd747b66c2f44805c20b5fa226d0203c8053e1d0d71bbe9ffad6d6cc82fbd"
+        }
+      },
+      {
+        "case": "high-sky",
+        "entry": "gbuffers_skybasic",
+        "patch": "sky-basic",
+        "output_sha256": {
+          "vert": "c1f18164cc20d7cb6904093c055d53d6c2ef5ca866658f1aac45dcffe9e8b82e",
+          "frag": "564368fd012a66cbb6caa6e5ed8293b069163eca8d2aa73a6d9d3b91ce9b7e49"
+        }
+      },
+      {
+        "case": "high-deferred",
+        "entry": "deferred",
+        "patch": "graphics",
+        "output_sha256": {
+          "vert": "412e08bec9d45a4eb260e7139b29c69c10b424b6c5f71dc9d494d43de652a52e",
+          "frag": "1bc6ba3e18bf0739760401f914dac3c1d0abb72533f810069272230a5231ee5e"
+        }
+      },
+      {
+        "case": "high-bed-tiles",
+        "entry": "composite",
+        "patch": "graphics",
+        "output_sha256": {
+          "vert": "412e08bec9d45a4eb260e7139b29c69c10b424b6c5f71dc9d494d43de652a52e",
+          "frag": "c361de7931c865ffe2cfff9c039613765f739fec5a055bc64fa5311537cb7487"
+        },
+        "stepped_bed": false
+      },
+      {
+        "case": "high-resolve",
+        "entry": "composite1",
+        "patch": "graphics",
+        "output_sha256": {
+          "vert": "412e08bec9d45a4eb260e7139b29c69c10b424b6c5f71dc9d494d43de652a52e",
+          "frag": "d7651d824702be895ba1a7a6fda233ff7275c1f4c809e34cad7ed77219f8f0ec"
+        },
+        "stepped_bed": false
+      },
+      {
+        "case": "aurora-water",
+        "entry": "gbuffers_water",
+        "patch": "sodium",
+        "output_sha256": {
+          "vert": "0ba762441921d3c674a80bc3ff33f9bb371751038189936f0e1217c0deeab5fe",
+          "frag": "59ab2cc1a2366075aae2e9e39fd472ccb085928f946905ad314669257fd11a25"
+        }
+      },
+      {
+        "case": "aurora-sky",
+        "entry": "gbuffers_skybasic",
+        "patch": "sky-basic",
+        "output_sha256": {
+          "vert": "c1f18164cc20d7cb6904093c055d53d6c2ef5ca866658f1aac45dcffe9e8b82e",
+          "frag": "564368fd012a66cbb6caa6e5ed8293b069163eca8d2aa73a6d9d3b91ce9b7e49"
+        }
+      },
+      {
+        "case": "aurora-deferred",
+        "entry": "deferred",
+        "patch": "graphics",
+        "output_sha256": {
+          "vert": "412e08bec9d45a4eb260e7139b29c69c10b424b6c5f71dc9d494d43de652a52e",
+          "frag": "1bc6ba3e18bf0739760401f914dac3c1d0abb72533f810069272230a5231ee5e"
+        }
+      },
+      {
+        "case": "aurora-bed-tiles",
+        "entry": "composite",
+        "patch": "graphics",
+        "output_sha256": {
+          "vert": "412e08bec9d45a4eb260e7139b29c69c10b424b6c5f71dc9d494d43de652a52e",
+          "frag": "c361de7931c865ffe2cfff9c039613765f739fec5a055bc64fa5311537cb7487"
+        },
+        "stepped_bed": false
+      },
+      {
+        "case": "ultra-sky",
+        "entry": "gbuffers_skybasic",
+        "patch": "sky-basic",
+        "output_sha256": {
+          "vert": "c1f18164cc20d7cb6904093c055d53d6c2ef5ca866658f1aac45dcffe9e8b82e",
+          "frag": "564368fd012a66cbb6caa6e5ed8293b069163eca8d2aa73a6d9d3b91ce9b7e49"
+        }
+      },
+      {
+        "case": "ultra-deferred",
+        "entry": "deferred",
+        "patch": "graphics",
+        "output_sha256": {
+          "vert": "412e08bec9d45a4eb260e7139b29c69c10b424b6c5f71dc9d494d43de652a52e",
+          "frag": "1bc6ba3e18bf0739760401f914dac3c1d0abb72533f810069272230a5231ee5e"
+        }
+      },
+      {
+        "case": "coastal-water",
+        "entry": "gbuffers_water",
+        "patch": "sodium",
+        "output_sha256": {
+          "vert": "56d8a0b5063837d9f21a81c9f8dd531fd244e5bd745ab2454ece60699107dccd",
+          "frag": "4a028289c43386a3fb3909e12d13ad61b07071dc9aa4c98a65db318e59e5f059"
+        }
+      },
+      {
+        "case": "coastal-sky",
+        "entry": "gbuffers_skybasic",
+        "patch": "sky-basic",
+        "output_sha256": {
+          "vert": "c1f18164cc20d7cb6904093c055d53d6c2ef5ca866658f1aac45dcffe9e8b82e",
+          "frag": "6557aa0b69106386956cbcfe56f5d87df4ed493ea7c08f7c418b26e30e536ffb"
+        }
+      },
+      {
+        "case": "coastal-deferred",
+        "entry": "deferred",
+        "patch": "graphics",
+        "output_sha256": {
+          "vert": "412e08bec9d45a4eb260e7139b29c69c10b424b6c5f71dc9d494d43de652a52e",
+          "frag": "0a2d398fad6a0df8f6f2e2e98e7e8fd9a1f198f4cd4dd607ae2ce9ba286e68f1"
+        }
+      },
+      {
+        "case": "coastal-bed-tiles",
+        "entry": "composite",
+        "patch": "graphics",
+        "output_sha256": {
+          "vert": "412e08bec9d45a4eb260e7139b29c69c10b424b6c5f71dc9d494d43de652a52e",
+          "frag": "e9853909db30952a59d277537172570bdd18135a16e0d7266dde4283faab41b4"
+        },
+        "stepped_bed": false
+      },
+      {
+        "case": "untiled-water",
+        "entry": "gbuffers_water",
+        "patch": "sodium",
+        "output_sha256": {
+          "vert": "9612a4f3b8eddcf2325c235d1ec16f2c77e12141c8d2aaf459f8c0f8ac223ce2",
+          "frag": "c8807e01c71640733ae9ef794a2c24d0fdab74e61edbb53c1b637f661825355f"
+        }
+      },
+      {
+        "case": "untiled-sky",
+        "entry": "gbuffers_skybasic",
+        "patch": "sky-basic",
+        "output_sha256": {
+          "vert": "c1f18164cc20d7cb6904093c055d53d6c2ef5ca866658f1aac45dcffe9e8b82e",
+          "frag": "564368fd012a66cbb6caa6e5ed8293b069163eca8d2aa73a6d9d3b91ce9b7e49"
+        }
+      },
+      {
+        "case": "untiled-deferred",
+        "entry": "deferred",
+        "patch": "graphics",
+        "output_sha256": {
+          "vert": "412e08bec9d45a4eb260e7139b29c69c10b424b6c5f71dc9d494d43de652a52e",
+          "frag": "1bc6ba3e18bf0739760401f914dac3c1d0abb72533f810069272230a5231ee5e"
+        }
+      },
+      {
+        "case": "untiled-bed-tiles",
+        "entry": "composite",
+        "patch": "graphics",
+        "output_sha256": {
+          "vert": "412e08bec9d45a4eb260e7139b29c69c10b424b6c5f71dc9d494d43de652a52e",
+          "frag": "c361de7931c865ffe2cfff9c039613765f739fec5a055bc64fa5311537cb7487"
+        },
+        "stepped_bed": false
+      },
+      {
+        "case": "untiled-resolve",
+        "entry": "composite1",
+        "patch": "graphics",
+        "output_sha256": {
+          "vert": "412e08bec9d45a4eb260e7139b29c69c10b424b6c5f71dc9d494d43de652a52e",
+          "frag": "780634b243c1710c2d09d9d4e553da767ee2852b61f29d00e318f70f845ba8d2"
+        },
+        "stepped_bed": false
+      },
+      {
+        "case": "disabled-water",
+        "entry": "gbuffers_water",
+        "patch": "sodium",
+        "output_sha256": {
+          "vert": "56d8a0b5063837d9f21a81c9f8dd531fd244e5bd745ab2454ece60699107dccd",
+          "frag": "701b265e89ed6e481b31b559bd43f7f64155259be2fcbd216c26f01e590662a3"
+        }
+      },
+      {
+        "case": "disabled-sky",
+        "entry": "gbuffers_skybasic",
+        "patch": "sky-basic",
+        "output_sha256": {
+          "vert": "c1f18164cc20d7cb6904093c055d53d6c2ef5ca866658f1aac45dcffe9e8b82e",
+          "frag": "6557aa0b69106386956cbcfe56f5d87df4ed493ea7c08f7c418b26e30e536ffb"
+        }
+      },
+      {
+        "case": "disabled-deferred",
+        "entry": "deferred",
+        "patch": "graphics",
+        "output_sha256": {
+          "vert": "412e08bec9d45a4eb260e7139b29c69c10b424b6c5f71dc9d494d43de652a52e",
+          "frag": "0a2d398fad6a0df8f6f2e2e98e7e8fd9a1f198f4cd4dd607ae2ce9ba286e68f1"
+        }
+      },
+      {
+        "case": "disabled-bed-tiles",
+        "entry": "composite",
+        "patch": "graphics",
+        "output_sha256": {
+          "vert": "412e08bec9d45a4eb260e7139b29c69c10b424b6c5f71dc9d494d43de652a52e",
+          "frag": "e9853909db30952a59d277537172570bdd18135a16e0d7266dde4283faab41b4"
+        },
+        "stepped_bed": false
+      },
+      {
+        "case": "disabled-resolve",
+        "entry": "composite1",
+        "patch": "graphics",
+        "output_sha256": {
+          "vert": "412e08bec9d45a4eb260e7139b29c69c10b424b6c5f71dc9d494d43de652a52e",
+          "frag": "6726e9536e3e4dd50c0be07d10a4e6e97d99bb63365086b9703aa533a1e183ca"
+        },
+        "stepped_bed": false
+      },
+      {
+        "case": "high-sky-color",
+        "entry": "gbuffers_skybasic",
+        "patch": "sky-basic-color",
+        "output_sha256": {
+          "vert": "8d8f28cf4937add6ed26ea1c5c650b099f512a2e575597bc7ecb11c9d7b3dfb3",
+          "frag": "564368fd012a66cbb6caa6e5ed8293b069163eca8d2aa73a6d9d3b91ce9b7e49"
+        }
+      },
+      {
+        "case": "inlet-legacy-0-composite",
+        "entry": "composite",
+        "patch": "graphics",
+        "output_sha256": {
+          "vert": "412e08bec9d45a4eb260e7139b29c69c10b424b6c5f71dc9d494d43de652a52e",
+          "frag": "c361de7931c865ffe2cfff9c039613765f739fec5a055bc64fa5311537cb7487"
+        },
+        "stepped_bed": false
+      },
+      {
+        "case": "inlet-legacy-0-composite1",
+        "entry": "composite1",
+        "patch": "graphics",
+        "output_sha256": {
+          "vert": "412e08bec9d45a4eb260e7139b29c69c10b424b6c5f71dc9d494d43de652a52e",
+          "frag": "1a34d3371cd1639bef04d2d7d65917bae1d62a3286ab34176720665c5f5faec8"
+        },
+        "stepped_bed": false
+      },
+      {
+        "case": "inlet-legacy-1-composite",
+        "entry": "composite",
+        "patch": "graphics",
+        "output_sha256": {
+          "vert": "412e08bec9d45a4eb260e7139b29c69c10b424b6c5f71dc9d494d43de652a52e",
+          "frag": "7e1b455e415ef0d25b4119304277ba4fe3dad494f8b1e8cd283191d025b3412c"
+        },
+        "stepped_bed": false
+      },
+      {
+        "case": "inlet-legacy-1-composite1",
+        "entry": "composite1",
+        "patch": "graphics",
+        "output_sha256": {
+          "vert": "412e08bec9d45a4eb260e7139b29c69c10b424b6c5f71dc9d494d43de652a52e",
+          "frag": "efc06eb80996a371a0866920df5c29c34ef64cec137b5cea44ce3b39890c78e6"
+        },
+        "stepped_bed": false
+      },
+      {
+        "case": "inlet-legacy-2-composite",
+        "entry": "composite",
+        "patch": "graphics",
+        "output_sha256": {
+          "vert": "412e08bec9d45a4eb260e7139b29c69c10b424b6c5f71dc9d494d43de652a52e",
+          "frag": "7e1b455e415ef0d25b4119304277ba4fe3dad494f8b1e8cd283191d025b3412c"
+        },
+        "stepped_bed": false
+      },
+      {
+        "case": "inlet-legacy-2-composite1",
+        "entry": "composite1",
+        "patch": "graphics",
+        "output_sha256": {
+          "vert": "412e08bec9d45a4eb260e7139b29c69c10b424b6c5f71dc9d494d43de652a52e",
+          "frag": "1d705d8ae1d801c1101a4611e18696d42e1cd839d63e044f572680760fdf3b01"
+        },
+        "stepped_bed": false
+      },
+      {
+        "case": "inlet-legacy-3-composite",
+        "entry": "composite",
+        "patch": "graphics",
+        "output_sha256": {
+          "vert": "412e08bec9d45a4eb260e7139b29c69c10b424b6c5f71dc9d494d43de652a52e",
+          "frag": "7e1b455e415ef0d25b4119304277ba4fe3dad494f8b1e8cd283191d025b3412c"
+        },
+        "stepped_bed": false
+      },
+      {
+        "case": "inlet-legacy-3-composite1",
+        "entry": "composite1",
+        "patch": "graphics",
+        "output_sha256": {
+          "vert": "412e08bec9d45a4eb260e7139b29c69c10b424b6c5f71dc9d494d43de652a52e",
+          "frag": "e4d1c1d6ab71252d70977ad361e3a46e83738e44efa30599c4ed55b1101c9855"
+        },
+        "stepped_bed": false
+      },
+      {
+        "case": "inlet-shadow",
+        "entry": "shadow",
+        "patch": "sodium",
+        "output_sha256": {
+          "vert": "c483889ed4a8611e2ca0b5d60165ab26c6d4a6fcc0562b6b277821031d0ac27e",
+          "frag": "f40fd0d4da78b51c28463b13ae0ffab0873bf80a3ccdfd8a34a54add3bf5b356"
+        }
+      },
+      {
+        "case": "inlet-gbuffers_water",
+        "entry": "gbuffers_water",
+        "patch": "sodium",
+        "output_sha256": {
+          "vert": "0ba762441921d3c674a80bc3ff33f9bb371751038189936f0e1217c0deeab5fe",
+          "frag": "df7e6491da3a8673a4117e8c1bf6b2252d5ad6cee91fea60ab80abbd9ec7949d"
+        }
+      },
+      {
+        "case": "inlet-gbuffers_skybasic",
+        "entry": "gbuffers_skybasic",
+        "patch": "sky-basic",
+        "output_sha256": {
+          "vert": "c1f18164cc20d7cb6904093c055d53d6c2ef5ca866658f1aac45dcffe9e8b82e",
+          "frag": "564368fd012a66cbb6caa6e5ed8293b069163eca8d2aa73a6d9d3b91ce9b7e49"
+        }
+      },
+      {
+        "case": "inlet-deferred",
+        "entry": "deferred",
+        "patch": "graphics",
+        "output_sha256": {
+          "vert": "412e08bec9d45a4eb260e7139b29c69c10b424b6c5f71dc9d494d43de652a52e",
+          "frag": "1bc6ba3e18bf0739760401f914dac3c1d0abb72533f810069272230a5231ee5e"
+        }
+      },
+      {
+        "case": "inlet-deferred1",
+        "entry": "deferred1",
+        "patch": "graphics",
+        "output_sha256": {
+          "vert": "412e08bec9d45a4eb260e7139b29c69c10b424b6c5f71dc9d494d43de652a52e",
+          "frag": "106215c8bcc8a7a3f7d3c7e95136e25a6fce46e3b7a6cccd5ed78696ba7429e9"
+        }
+      },
+      {
+        "case": "inlet-composite",
+        "entry": "composite",
+        "patch": "graphics",
+        "output_sha256": {
+          "vert": "412e08bec9d45a4eb260e7139b29c69c10b424b6c5f71dc9d494d43de652a52e",
+          "frag": "d525c405238de74746a50186c70a5f8905b588409e695312268c231487faf7e3"
+        },
+        "stepped_bed": true
+      },
+      {
+        "case": "inlet-composite1",
+        "entry": "composite1",
+        "patch": "graphics",
+        "output_sha256": {
+          "vert": "412e08bec9d45a4eb260e7139b29c69c10b424b6c5f71dc9d494d43de652a52e",
+          "frag": "c945cb93be0ae289a4d6119d2d03ec9f2c4ca05b56331e0c4ff54631df252a9b"
+        },
+        "stepped_bed": true
+      },
+      {
+        "case": "inlet-composite2",
+        "entry": "composite2",
+        "patch": "graphics",
+        "output_sha256": {
+          "vert": "412e08bec9d45a4eb260e7139b29c69c10b424b6c5f71dc9d494d43de652a52e",
+          "frag": "2a72778dd9556623492575f83af2ff0b94e3ed751294eac4238f43cfbcb8f81e"
+        }
+      },
+      {
+        "case": "inlet-composite3",
+        "entry": "composite3",
+        "patch": "graphics",
+        "output_sha256": {
+          "vert": "412e08bec9d45a4eb260e7139b29c69c10b424b6c5f71dc9d494d43de652a52e",
+          "frag": "26c4205976b037602235ca623022020cd3348bb8656d7aacca535ee3557adf21"
+        }
+      },
+      {
+        "case": "inlet-composite4",
+        "entry": "composite4",
+        "patch": "graphics",
+        "output_sha256": {
+          "vert": "412e08bec9d45a4eb260e7139b29c69c10b424b6c5f71dc9d494d43de652a52e",
+          "frag": "73eac8524b95eb449ba5d1063bb5ed8160304c40b19be9ac81a6b5caa60bc5a6"
+        }
+      },
+      {
+        "case": "inlet-composite5",
+        "entry": "composite5",
+        "patch": "graphics",
+        "output_sha256": {
+          "vert": "412e08bec9d45a4eb260e7139b29c69c10b424b6c5f71dc9d494d43de652a52e",
+          "frag": "ba2a5005d8170d4529143de90e0e51e9b92c2af067dcf49ba552a860ac6fe5b3"
+        }
+      },
+      {
+        "case": "inlet-final",
+        "entry": "final",
+        "patch": "graphics",
+        "output_sha256": {
+          "vert": "412e08bec9d45a4eb260e7139b29c69c10b424b6c5f71dc9d494d43de652a52e",
+          "frag": "d3f269928546bc6c63f99e23b4f74576b22f8d7416a2f3f3ef17a66f86ed0880"
+        }
+      },
+      {
+        "case": "inlet-no-images-gbuffers_water",
+        "entry": "gbuffers_water",
+        "patch": "sodium",
+        "output_sha256": {
+          "vert": "0ba762441921d3c674a80bc3ff33f9bb371751038189936f0e1217c0deeab5fe",
+          "frag": "904576b7b7720be72a8a74a0285d92d280cac2573714a20b46eaf144ca715636"
+        }
+      },
+      {
+        "case": "inlet-no-images-composite1",
+        "entry": "composite1",
+        "patch": "graphics",
+        "output_sha256": {
+          "vert": "412e08bec9d45a4eb260e7139b29c69c10b424b6c5f71dc9d494d43de652a52e",
+          "frag": "a669c18c74a7148614af07a758d6981da46cf56a03725c4b862f1c83be39928f"
+        },
+        "stepped_bed": true
+      },
+      {
+        "case": "inlet-no-blend-gbuffers_water",
+        "entry": "gbuffers_water",
+        "patch": "sodium",
+        "output_sha256": {
+          "vert": "bda6f565e39bc60c2d1bdab3a33bc785853424038b4c2735809450d71bde47ad",
+          "frag": "f8b8b8825e945b71cc4e7569fe1530888878a8d8da64d80f32ec07dbf6b875b0"
+        }
+      },
+      {
+        "case": "inlet-no-blend-composite1",
+        "entry": "composite1",
+        "patch": "graphics",
+        "output_sha256": {
+          "vert": "412e08bec9d45a4eb260e7139b29c69c10b424b6c5f71dc9d494d43de652a52e",
+          "frag": "1a54b4d9222f599e3448721cbf8d64d23c1427bedd3a87d03a5c63a489dc406b"
+        },
+        "stepped_bed": false
+      }
+    ],
+    "native_graphics_links": 60,
+    "graphics_driver": {
+      "vendor": "Intel",
+      "renderer": "Intel(R) Iris(R) Xe Graphics",
+      "version": "3.3.0 - Build 31.0.101.3962",
+      "glsl_version": "3.30 - Build 31.0.101.3962",
+      "major": 3,
+      "minor": 3,
+      "profile_mask": 2,
+      "profile": "compatibility",
+      "max_texture_size": 16384,
+      "max_texture_units": 32,
+      "max_draw_buffers": 8,
+      "max_color_attachments": 8
+    },
+    "compute": {
+      "gl": {
+        "vendor": "Intel",
+        "renderer": "Intel(R) Iris(R) Xe Graphics",
+        "version": "4.3.0 - Build 31.0.101.3962",
+        "glsl_version": "4.30 - Build 31.0.101.3962",
+        "major": 4,
+        "minor": 3,
+        "profile_mask": 2,
+        "profile": "compatibility",
+        "max_texture_size": 16384,
+        "max_texture_units": 32,
+        "max_draw_buffers": 8,
+        "max_color_attachments": 8
+      },
+      "frames": [
+        0,
+        17
+      ],
+      "component_max_abs_error": {
+        "seed": 0.0,
+        "field": 0.0,
+        "displacement": 0.0,
+        "previous": 0.0,
+        "moments": 0.0
+      },
+      "readback_sha256": {
+        "seed-0.raw": {
+          "original": "32cc6af314f6e63c757ee2583ea940cdb7f2c90a5d5556a8adc91bb7f535318c",
+          "patched": "32cc6af314f6e63c757ee2583ea940cdb7f2c90a5d5556a8adc91bb7f535318c"
+        },
+        "seed-1.raw": {
+          "original": "32cc6af314f6e63c757ee2583ea940cdb7f2c90a5d5556a8adc91bb7f535318c",
+          "patched": "32cc6af314f6e63c757ee2583ea940cdb7f2c90a5d5556a8adc91bb7f535318c"
+        },
+        "field-0.raw": {
+          "original": "e2a5cf33aaa9ee055e3e9696c5ef2d6ecdf4a3a2da05e8535131c56d04ec2e63",
+          "patched": "e2a5cf33aaa9ee055e3e9696c5ef2d6ecdf4a3a2da05e8535131c56d04ec2e63"
+        },
+        "field-1.raw": {
+          "original": "2a501b93f588a53017a068a2980223753ac8c418b9aee4ad9f83c28091787b8a",
+          "patched": "2a501b93f588a53017a068a2980223753ac8c418b9aee4ad9f83c28091787b8a"
+        },
+        "displacement-0.raw": {
+          "original": "d6a88d84b9fa7faf9f214d3892c4933f18ddf097528a75582b459ae425fe3a4f",
+          "patched": "d6a88d84b9fa7faf9f214d3892c4933f18ddf097528a75582b459ae425fe3a4f"
+        },
+        "displacement-1.raw": {
+          "original": "ea5a5a7308ccc9b6a98b1667e7be597ad7bb50096646ed76544334b299112ac7",
+          "patched": "ea5a5a7308ccc9b6a98b1667e7be597ad7bb50096646ed76544334b299112ac7"
+        },
+        "previous-0.raw": {
+          "original": "170e3348244ca998482410eb2dd662e12b35b3729361f33f67fcc0beabacb7d4",
+          "patched": "170e3348244ca998482410eb2dd662e12b35b3729361f33f67fcc0beabacb7d4"
+        },
+        "previous-1.raw": {
+          "original": "d6a88d84b9fa7faf9f214d3892c4933f18ddf097528a75582b459ae425fe3a4f",
+          "patched": "d6a88d84b9fa7faf9f214d3892c4933f18ddf097528a75582b459ae425fe3a4f"
+        },
+        "moments-0.raw": {
+          "original": "722f670ef46e57cfad6476f4ceee863881eb4486112622075e850768bcfdbb09",
+          "patched": "722f670ef46e57cfad6476f4ceee863881eb4486112622075e850768bcfdbb09"
+        },
+        "moments-1.raw": {
+          "original": "7534fafc93d1432c6cdd5f4c3134b423a4ceb589c3d76c30a917f7f7d45897e9",
+          "patched": "7534fafc93d1432c6cdd5f4c3134b423a4ceb589c3d76c30a917f7f7d45897e9"
+        }
+      },
+      "peak_height": 0.35981321334838867,
+      "field_width": 192,
+      "moment_width": 3,
+      "begin2_groups": 67,
+      "image_bytes": 592992
+    }
+  },
+  "scope": "Public Iris patchSodium, patchComposite and patchCompute on real pack sources after option selection and Iris Jcpp preprocessing. Empty texture-rename overrides, Sodium AlphaTest.ALWAYS. Only the Iris application host is replaced with real IrisLogging and a default uninitialized IrisConfig (no config disk I/O). glslang link and native driver link for each pair; two persistent compute frames compared before/after patching. Game scheduling, buffer binding and world visuals require an actual Iris runtime. Both trees use stepped Inlet. Only the 14 fragments containing the shared reflection filter may change. The capture, tile pass, blend bypass, other graphics programs and all ten FFT readbacks must match.",
+  "harness": {
+    "compiler": "MSVC",
+    "mode": "in-process",
+    "source_sha256": "9fcc5dae49ff28d2f7d7dccadde0185f7d9799a8b793b03abb61cd5b6ae1f413"
+  },
+  "shared_cases": {
+    "aurora-bed-tiles": {
+      "patched_sources_identical": true
+    },
+    "aurora-deferred": {
+      "patched_sources_identical": true
+    },
+    "aurora-final": {
+      "patched_sources_identical": true
+    },
+    "aurora-resolve": {
+      "patched_sources_identical": false
+    },
+    "aurora-sky": {
+      "patched_sources_identical": true
+    },
+    "aurora-water": {
+      "patched_sources_identical": true
+    },
+    "begin": {
+      "patched_sources_identical": true
+    },
+    "begin1": {
+      "patched_sources_identical": true
+    },
+    "begin2": {
+      "patched_sources_identical": true
+    },
+    "coastal-bed-tiles": {
+      "patched_sources_identical": true
+    },
+    "coastal-deferred": {
+      "patched_sources_identical": true
+    },
+    "coastal-resolve": {
+      "patched_sources_identical": false
+    },
+    "coastal-sky": {
+      "patched_sources_identical": true
+    },
+    "coastal-water": {
+      "patched_sources_identical": true
+    },
+    "disabled-bed-tiles": {
+      "patched_sources_identical": true
+    },
+    "disabled-deferred": {
+      "patched_sources_identical": true
+    },
+    "disabled-resolve": {
+      "patched_sources_identical": false
+    },
+    "disabled-sky": {
+      "patched_sources_identical": true
+    },
+    "disabled-water": {
+      "patched_sources_identical": true
+    },
+    "filter-legacy": {
+      "patched_sources_identical": true
+    },
+    "filter-march": {
+      "patched_sources_identical": false
+    },
+    "filter-no-blend": {
+      "patched_sources_identical": true
+    },
+    "filter-rgb": {
+      "patched_sources_identical": false
+    },
+    "high-bed-tiles": {
+      "patched_sources_identical": true
+    },
+    "high-deferred": {
+      "patched_sources_identical": true
+    },
+    "high-resolve": {
+      "patched_sources_identical": false
+    },
+    "high-sky": {
+      "patched_sources_identical": true
+    },
+    "high-sky-color": {
+      "patched_sources_identical": true
+    },
+    "high-water": {
+      "patched_sources_identical": true
+    },
+    "inlet-composite": {
+      "patched_sources_identical": true
+    },
+    "inlet-composite1": {
+      "patched_sources_identical": false
+    },
+    "inlet-composite2": {
+      "patched_sources_identical": true
+    },
+    "inlet-composite3": {
+      "patched_sources_identical": true
+    },
+    "inlet-composite4": {
+      "patched_sources_identical": true
+    },
+    "inlet-composite5": {
+      "patched_sources_identical": true
+    },
+    "inlet-deferred": {
+      "patched_sources_identical": true
+    },
+    "inlet-deferred1": {
+      "patched_sources_identical": true
+    },
+    "inlet-final": {
+      "patched_sources_identical": true
+    },
+    "inlet-gbuffers_skybasic": {
+      "patched_sources_identical": true
+    },
+    "inlet-gbuffers_water": {
+      "patched_sources_identical": true
+    },
+    "inlet-legacy-0-composite": {
+      "patched_sources_identical": true
+    },
+    "inlet-legacy-0-composite1": {
+      "patched_sources_identical": false
+    },
+    "inlet-legacy-1-composite": {
+      "patched_sources_identical": true
+    },
+    "inlet-legacy-1-composite1": {
+      "patched_sources_identical": false
+    },
+    "inlet-legacy-2-composite": {
+      "patched_sources_identical": true
+    },
+    "inlet-legacy-2-composite1": {
+      "patched_sources_identical": false
+    },
+    "inlet-legacy-3-composite": {
+      "patched_sources_identical": true
+    },
+    "inlet-legacy-3-composite1": {
+      "patched_sources_identical": false
+    },
+    "inlet-no-blend-composite1": {
+      "patched_sources_identical": true
+    },
+    "inlet-no-blend-gbuffers_water": {
+      "patched_sources_identical": true
+    },
+    "inlet-no-images-composite1": {
+      "patched_sources_identical": false
+    },
+    "inlet-no-images-gbuffers_water": {
+      "patched_sources_identical": true
+    },
+    "inlet-shadow": {
+      "patched_sources_identical": true
+    },
+    "setup": {
+      "patched_sources_identical": true
+    },
+    "ultra-bed-tiles": {
+      "patched_sources_identical": true
+    },
+    "ultra-deferred": {
+      "patched_sources_identical": true
+    },
+    "ultra-resolve": {
+      "patched_sources_identical": false
+    },
+    "ultra-sky": {
+      "patched_sources_identical": true
+    },
+    "ultra-water": {
+      "patched_sources_identical": true
+    },
+    "untiled-bed-tiles": {
+      "patched_sources_identical": true
+    },
+    "untiled-deferred": {
+      "patched_sources_identical": true
+    },
+    "untiled-resolve": {
+      "patched_sources_identical": false
+    },
+    "untiled-sky": {
+      "patched_sources_identical": true
+    },
+    "untiled-water": {
+      "patched_sources_identical": true
+    }
+  },
+  "candidate_only_cases": [],
+  "changed_reflection_edge_fragments": [
+    "aurora-resolve",
+    "coastal-resolve",
+    "disabled-resolve",
+    "filter-march",
+    "filter-rgb",
+    "high-resolve",
+    "inlet-composite1",
+    "inlet-legacy-0-composite1",
+    "inlet-legacy-1-composite1",
+    "inlet-legacy-2-composite1",
+    "inlet-legacy-3-composite1",
+    "inlet-no-images-composite1",
+    "ultra-resolve",
+    "untiled-resolve"
+  ]
+}

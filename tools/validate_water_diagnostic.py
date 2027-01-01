@@ -79,6 +79,15 @@ REFLECTION_STAGES = {
 }
 
 
+# Only the two active reflected footprint snapshots change. Verify
+# 3dbc280 independently before walking the earlier grazing/water chain.
+PRE_REFLECTION_EDGE = '3dbc280f64181789884db92c2a9e4b7f03641fdd'
+REFLECTION_EDGE_STAGES = {
+    "3cf8c924ed82904068b16985a62d71b81e6e7135c80fcc6b1535a2d52044bc7c": "1a8ec708cebfd7ee073d78d3ca0b97744bd6a2c15d03d29404a61be52c55ed15",
+    "b225f24e644b7eff50d87756a3feb510bbb9c5858f8bb38b0ed13ad4625db5a9": "9503d53be3950143ccd8aa4adff3ca55788ac478f11956ba8d57ceef8cc3e228"
+}
+
+
 # The sky window joins four programs. Only the resolve has a second
 # (FFT) snapshot. Check the full chain before replaying earlier optics.
 PRE_GRAZING = '477d5497e930644c5ec95e359796cd2553b836a5'
@@ -168,7 +177,7 @@ RAPID_CAPTURES = {
 }
 
 
-@lru_cache(maxsize=15+len(FOAM_STAGES))
+@lru_cache(maxsize=16+len(FOAM_STAGES))
 def archived_fft(revision):
     data=subprocess.check_output(['git','-C',str(ROOT),'archive','--format=zip',revision,'shaders'])
     with ZipFile(BytesIO(data)) as tree:
@@ -200,6 +209,7 @@ def diagnostic_tests():
     checked=set()
     optical_history=((PRE_EXIT_FADE,EXIT_FADE_STAGES),(PRE_POOL,POOL_STAGES),
                      (PRE_FILTER,FILTER_STAGES),(PRE_LEVEL,LEVEL_STAGES))
+    edge_checked=set()
     grazing_checked=set()
     internal_checked=set()
     window_checked=set()
@@ -219,6 +229,13 @@ def diagnostic_tests():
         name=case['program']
         source=expand(SHADERS/name)
         live=stage_fingerprint(source,options,legacy_program=name)
+        if name=='composite1.fsh':
+            previous=stage_fingerprint(archived_fft(PRE_REFLECTION_EDGE)[name],options,name)
+            require(REFLECTION_EDGE_STAGES.get(previous,previous)==live,
+                    'Unexpected reflection edge change '+str(options))
+            if previous in REFLECTION_EDGE_STAGES:
+                edge_checked.add(previous)
+            live=previous
         if name in GRAZING_STAGES:
             previous=stage_fingerprint(archived_fft(PRE_GRAZING)[name],options,name)
             mapping=GRAZING_STAGES[name]
@@ -297,6 +314,7 @@ def diagnostic_tests():
             checked.add(name)
             live=stage_fingerprint(archived_fft(PRE_CENTER)[name],options,name)
         require(live==case['sha256'],'Diagnostic changed normal/legacy stage '+name+str(case['options']))
+    require(edge_checked==set(REFLECTION_EDGE_STAGES),'Missing reflection edge signatures')
     require(grazing_checked=={(name,sig) for name,table in GRAZING_STAGES.items() for sig in table},
             'Incomplete grazing capture or footprint coverage')
     require(internal_checked==set(INTERNAL_STAGES),'Incomplete internal reflection origin comparison')
@@ -377,7 +395,7 @@ def diagnostic_tests():
         scheduled=bool(support and optics and style and not debug)
         require((props.get('program.composite1.enabled','true')=='true')==scheduled,'Diagnostic4 changed native scheduling')
         evidence_checks+=1
-    print(f'PASS: {len(fixture["stages"])} pinned normal/legacy stage comparisons, plus {len(window_checked)} sky window stages, {len(internal_checked)} internal reflection stages, {len(grazing_checked)} grazing stages, {len(optical_checked)} optical and {len(shore_checked)} historical foam resolves, two diagonal captures, {len(rapids_checked)} rapid captures, {len(harmonic_checked)} harmonic captures, {len(endpoint_checked)} endpoint stages, {len(reflection_checked)} reflection stages, {len(slope_checked)} slope stages, two centered and two swell FFT stages, {checks} auxiliary scheduling and {evidence_checks} existing-evidence cases')
+    print(f'PASS: {len(fixture["stages"])} pinned normal/legacy stage comparisons, plus {len(edge_checked)} reflection edge stages, {len(window_checked)} sky window stages, {len(internal_checked)} internal reflection stages, {len(grazing_checked)} grazing stages, {len(optical_checked)} optical and {len(shore_checked)} historical foam resolves, two diagonal captures, {len(rapids_checked)} rapid captures, {len(harmonic_checked)} harmonic captures, {len(endpoint_checked)} endpoint stages, {len(reflection_checked)} reflection stages, {len(slope_checked)} slope stages, two centered and two swell FFT stages, {checks} auxiliary scheduling and {evidence_checks} existing-evidence cases')
     return dict(pinned_stages=len(fixture['stages']),routing_cases=checks,evidence_cases=evidence_checks)
 
 if __name__=='__main__':diagnostic_tests()

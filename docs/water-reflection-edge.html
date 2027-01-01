@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AuroraShader · 窗光倒影</title>
+<style>
+:root{color-scheme:dark;--ice:#8bf3d6;--gold:#ffc186;--line:#2a4759;--sub:#abc6d5}
+*{box-sizing:border-box}
+body{margin:0;color:#ebf6fa;background:radial-gradient(100% 700px at 16% 0,#13313e,transparent),#08131e;font:16px/1.6 system-ui,"Microsoft YaHei",sans-serif}
+main{width:min(1000px,94vw);margin:auto;padding:24px 0}
+header,.row,figcaption,footer,.controls{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header strong{letter-spacing:.18em;color:var(--ice);font-size:.83rem}
+header svg{margin-right:9px;vertical-align:middle}
+h1{font-size:clamp(26px,4vw,40px);line-height:1.15;margin:24px 0 8px}
+h2{font-size:1.17rem;margin:0}
+p,footer{color:var(--sub);margin:6px 0 15px}
+button,a{color:var(--ice);font:inherit}
+button{color:inherit;background:#112533;border:1px solid #375361;border-radius:9px;padding:6px 13px;min-height:40px;cursor:pointer;font-size:.89rem}
+button[aria-pressed=true],#play{background:var(--ice);border-color:transparent;color:#07252b;font-weight:640}
+button:hover{border-color:var(--ice)}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #ffffff;outline-offset:3px}
+.pair{display:grid;gap:18px;grid-template-columns:repeat(2,minmax(0,1fr))}
+figure{margin:0;--series:var(--gold)}
+figure+figure{--series:var(--ice)}
+figcaption{margin-bottom:7px;font-weight:650;color:var(--series)}
+figcaption small{font-size:.78rem;color:var(--sub);font-weight:400}
+.frame{overflow:hidden;aspect-ratio:2/1;position:relative;outline:1px solid var(--line)}
+.frame img{width:200%;position:absolute;left:-50%;top:-93.75%;image-rendering:pixelated}
+.close .frame img{width:800%;left:-331.25%;top:-643.75%}
+.close .frame::after{content:"";width:3.125%;height:6.25%;position:absolute;left:46.875%;top:50%;outline:2px solid var(--series);box-shadow:0 0 0 3px #0b1320}
+.row{margin:12px 0 20px}
+.row p{margin:0;flex:1;font-size:.93rem}
+section{border-top:1px solid var(--line);padding:18px 0}
+section p{font-size:.92rem}
+.legend{display:flex;gap:24px;font-size:.94rem;font-variant-numeric:tabular-nums}
+.legend span{color:var(--gold)}
+.legend span+span{color:var(--ice)}
+output{font-weight:bold}
+canvas{width:100%;height:158px;display:block}
+input{accent-color:var(--ice);margin:0 0 4px;width:100%;height:30px}
+.controls{justify-content:flex-start;gap:9px}
+#number{margin-left:auto;font-variant-numeric:tabular-nums}
+footer{border-top:1px solid var(--line);padding-top:14px;font-size:.85rem;flex-wrap:wrap}
+@media(max-width:600px){
+ .pair{gap:8px}figcaption{display:block}small{display:block}
+ .row{align-items:flex-start}.row p,section p{font-size:.86rem}
+ .controls{gap:5px}button{padding:5px 10px;min-height:44px}
+ .legend{gap:14px}main{padding:14px 0}canvas{height:135px}
+}
+nav{display:flex;gap:9px;margin:18px 0 14px;flex-wrap:wrap}
+nav button{border-radius:7px;font-size:.86rem}
+.night .frame{aspect-ratio:16/9}
+.night .frame img{width:100%;left:0;top:0}
+.night.close .frame img{width:400%;left:-98.4375%;top:-243.055556%}
+.night.close.muted .frame img{left:-42.1875%;top:-200%}
+.night.close .frame::after{left:50%;top:50%;width:.78125%;height:1.388889%;outline-width:1px;box-shadow:0 0 0 2px #061425}
+@media(max-width:420px){nav{gap:5px}nav button{padding:4px 8px;font-size:.8rem}}
+</style>
+<main>
+<header><strong><svg width="28" height="23" viewBox="0 0 28 23" stroke="currentColor" stroke-width="2" fill="none"><path d="M1 9 10 3 19 9 27 3M1 15 10 9 19 15 27 9M1 21 10 15 19 21 27 15"/></svg>AURORASHADER</strong><button id="lang" lang="en">English</button></header>
+<h1 data-en="Window light on water">水面上的窗光</h1>
+<p data-en="A post can sit beside a reflected ray without blocking it. Follow the warm panes at the centre of the gallery.">立柱挨着反射光线，但没挡住它。留意灯廊中央暖色窗户的倒影。</p>
+<nav aria-label="Scene / 场景">
+  <button data-en="Gallery" aria-pressed="true">灯廊</button>
+  <button data-en="Moonlit Inlet" aria-pressed="false">月映湾</button>
+  <button data-en="Window light" aria-pressed="false">窗光开关</button>
+</nav>
+<div class="pair">
+<figure>
+ <figcaption><span data-en="Before">改动前</span><small data-en="Nearest at the post">柱边单点采样</small></figcaption>
+ <div class="frame"><img src="images/reflection-edge-before.png" alt="旧版灯廊倒影 · Original reflections"></div>
+</figure>
+<figure>
+ <figcaption><span data-en="After">改动后</span><small data-en="Along the frame">沿窗框取色</small></figcaption>
+ <div class="frame"><img src="images/reflection-edge-after.png" alt="新版灯廊倒影 · Updated reflections"></div>
+</figure>
+</div>
+<div class="row"><p id="description"></p><button id="zoom" aria-pressed="false" data-en="Detail ×4">局部放大 ×4</button></div>
+<section>
+<h2 data-en="A ray crossing a bright edge">一条光线经过亮窗边缘</h2>
+<p data-en="Separate ray test. The reflection moves less than one pixel. Compare samples 15 and 16. The lines show linear red before tone mapping.">下图来自单独的光线测试。倒影移动不到一个像素。比较采样 15 和 16，曲线显示色调映射前的线性红色通道。</p>
+<div class="legend">
+ <span><b data-en="Before">旧版</b> <output id="old"></output></span>
+ <span><b data-en="After">新版</b> <output id="now"></output></span>
+</div>
+<canvas role="img" aria-label="红色通道变化 · Linear red vs. sample"></canvas>
+<input type="range" min="0" max="63" value="15" step="1" aria-label="采样 / Sample">
+<div class="controls">
+ <button id="play"></button><button id="back" aria-label="上一步 / Back">←</button><button id="next" aria-label="下一步 / Next">→</button>
+ <output id="number"></output>
+</div>
+</section>
+<footer><span data-en="Synthetic scenes on Intel Iris Xe. No game frame rate was measured.">Intel Iris Xe 合成场景，未测量游戏帧率。</span><a href="WATER_REFLECTION_EDGE.md" data-en="Method and results ↗">原理与结果 ↗</a></footer>
+</main>
+<script>
+'use strict'
+// Red radiance, 64-step untiled trace, centre offset next to the foreground post.
+const rays = [[8.0,8.0,8.0,8.0,8.0,8.0,8.0,8.0,8.0,8.0,8.0,8.0,8.0,8.0,8.0,8.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,8.0,8.0,8.0,8.0,8.0,8.0,8.0,8.0,8.0,8.0,8.0,8.0,8.0,8.0,8.0,8.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],[4.2118072509765625,4.908843994140625,5.570953369140625,6.1726837158203125,6.69091796875,7.1056976318359375,7.40118408203125,7.5659332275390625,7.5936279296875,7.4832611083984375,7.2389984130859375,6.8702239990234375,6.39117431640625,5.82025146484375,5.1793365478515625,4.4931488037109375,3.7879180908203125,3.0909042358398438,2.4287948608398438,1.82708740234375,1.3088302612304688,0.8940277099609375,0.5985641479492188,0.433837890625,0.40612030029296875,0.516510009765625,0.760772705078125,1.1295013427734375,1.6085739135742188,2.1794967651367188,2.8203887939453125,3.506622314453125,4.2118072509765625,4.908843994140625,5.570953369140625,6.1726837158203125,6.69091796875,7.1056976318359375,7.40118408203125,7.5659332275390625,7.5936279296875,7.4832611083984375,7.2389984130859375,6.8702239990234375,6.39117431640625,5.82025146484375,5.1793365478515625,4.4931488037109375,3.7879180908203125,3.0909042358398438,2.4287948608398438,1.82708740234375,1.3088302612304688,0.8940277099609375,0.5985641479492188,0.433837890625,0.40612030029296875,0.516510009765625,0.760772705078125,1.1295013427734375,1.6085739135742188,2.1794967651367188,2.8203887939453125,3.506622314453125]]
+const $ = selector => document.querySelector(selector)
+const slider = $('input'), canvas = $('canvas'), ctx = canvas.getContext('2d')
+const text = [...document.querySelectorAll('[data-en]')]
+for (const el of text) el.dataset.zh = el.textContent
+let en = false, zoom = false, timer = null
+let mode = 0
+const presets = [
+  {files:['reflection-edge-before','reflection-edge-after'],
+   captions:[['改动前','Before'],['柱边单点采样','Nearest at the post'],['改动后','After'],['沿窗框取色','Along the frame']],
+   intro:['立柱挨着反射光线，但没挡住它。留意灯廊中央暖色窗户的倒影。','A post sits beside the ray without blocking it. Follow the central panes in the water.'],
+   info:['同一机位和水面倾角。只有立柱旁的倒影发生变化。','Same camera and surface tilt. Only the water beside the posts changes.'],
+   detail:['框内像素 (121, 111) 的 RGB 从 (63, 61, 70) 变为 (216, 138, 82)。','Pixel (121, 111) reads RGB 63, 61, 70 on the left and 216, 138, 82 on the right.']},
+  {files:['water-bed-motion-cove','water-reflection-edge-cove'],
+   captions:[['改动前','Before'],['3dbc280','3dbc280'],['改动后','After'],['沿窗框取色','Edge filter']],
+   intro:['两组 FFT 波浪、极光和辉光全部开启。此机位的改动很细微。','Both FFT bands, aurora and bloom are active. The change is subtle at this angle.'],
+   info:['147,456 个显示像素中仅 37 个变化。任意通道最大相差 5 级。','Only 37 of 147,456 pixels change. The largest 8-bit channel difference is five.'],
+   detail:['框内像素 (190, 211) 的 RGB 从 (4, 29, 45) 变为 (9, 32, 48)。','Pixel (190, 211) changes from RGB 4, 29, 45 to 9, 32, 48.']},
+  {files:['water-reflection-edge-muted','water-reflection-edge-cove'],
+   captions:[['关','Muted'],['只关倒影光源','Reflection only'],['开','Lit'],['正常渲染','Normal render']],
+   intro:['同一版光影，只把用于反射的窗户颜色清零。房子仍亮着，水中窗光消失。','Same shader. Only the window colour sent to the mirror ray changes. The house stays lit.'],
+   info:['窗户的深度和水波保持原样。打开窗光后有 315 个显示像素变化。','Window depth and waves stay fixed. Restoring the window light changes 315 display pixels.'],
+   detail:['框内像素 (118, 180) 的 RGB 从 (7, 18, 32) 变为 (219, 146, 72)。','Pixel (118, 180) changes from RGB 7, 18, 32 to 219, 146, 72.']}
+]
+function showScene(){
+  const p=presets[mode], lang=Number(en)
+  $('h1 + p').textContent=p.intro[lang]
+  $('nav').querySelectorAll('button').forEach((el,k)=>el.setAttribute('aria-pressed',String(k===mode)))
+  document.querySelectorAll('figcaption > *').forEach((el,k)=>el.textContent=p.captions[k][lang])
+  document.querySelectorAll('.frame img').forEach((img,k)=>{
+    const src='images/'+p.files[k]+'.png'
+    if(img.getAttribute('src')!==src)img.src=src
+    img.alt=$('nav button[aria-pressed="true"]').textContent+' · '+p.captions[2*k][lang]
+  })
+  $('.pair').classList.toggle('night',mode!==0)
+  $('.pair').classList.toggle('muted',mode===2)
+  $('#description').textContent=(zoom?p.detail:p.info)[lang]
+}
+document.querySelectorAll('nav button').forEach((el,k)=>{el.onclick=()=>{mode=k;showScene()}})
+function plot(){
+  const w = canvas.clientWidth, h = canvas.clientHeight, d = window.devicePixelRatio || 1
+  canvas.width = w*d
+  canvas.height = h*d
+  ctx.scale(d,d)
+  const x = i => 9+(w-18)*i/63
+  const y = v => 13+(h-26)*(1-v/8)
+  for(const v of [0,2,4,6,8]){
+    ctx.fillStyle='#284052'
+    ctx.fillRect(0,y(v),w,1)
+  }
+  const i = Number(slider.value)
+  ctx.fillStyle='#91a8b8'
+  ctx.fillRect(x(i),2,1,h-4)
+  rays.forEach((values,k)=>{
+    ctx.lineWidth=2.4
+    ctx.strokeStyle=ctx.fillStyle=k?'#8bf3d6':'#ffc186'
+    ctx.beginPath()
+    values.forEach((v,j)=>ctx.lineTo(x(j),y(v)))
+    ctx.stroke()
+    ctx.beginPath()
+    ctx.arc(x(i),y(values[i]),4.8,0,2*Math.PI)
+    ctx.fill()
+    $(k?'#now':'#old').textContent=values[i].toFixed(3)
+  })
+  $('#number').textContent=(en?'Sample ':'采样 ')+i+' / 63'
+}
+function labels(){
+  for(const el of text) el.textContent = en?el.dataset.en:el.dataset.zh
+  document.documentElement.lang=en?'en':'zh-CN'
+  document.title='AuroraShader · '+$('h1').textContent
+  $('#lang').lang=en?'zh-CN':'en'
+  $('#lang').textContent=en?'中文':'English'
+  $('#play').textContent=timer===null?(en?'Play':'播放'):(en?'Pause':'暂停')
+  showScene()
+  plot()
+}
+function pause(){clearInterval(timer);timer=null;labels()}
+function move(by){slider.value=Number(slider.value)+by;pause()}
+$('#back').onclick=()=>move(-1)
+$('#next').onclick=()=>move(1)
+$('#lang').onclick=()=>{en=!en;labels()}
+$('#play').onclick=()=>{
+  if(timer!==null)return pause()
+  timer=setInterval(()=>{slider.value=(Number(slider.value)+1)%64;plot()},125)
+  labels()
+}
+$('#zoom').onclick=()=>{
+  zoom=!zoom
+  $('.pair').classList.toggle('close',zoom)
+  $('#zoom').setAttribute('aria-pressed',String(zoom))
+  labels()
+}
+slider.oninput=pause
+slider.onpointerdown=pause
+window.addEventListener('resize',plot)
+document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()})
+document.addEventListener('keydown',e=>{
+  if(e.target===slider||e.altKey||e.ctrlKey||e.metaKey)return
+  if(e.key==='ArrowLeft'||e.key==='ArrowRight'){
+    e.preventDefault()
+    move(e.key==='ArrowLeft'?-1:1)
+  }
+})
+labels()
+</script>
+</html>

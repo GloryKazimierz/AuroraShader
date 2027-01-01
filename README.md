@@ -4,7 +4,9 @@ AuroraShader pairs azure days, coral sunsets and indigo nights with world-anchor
 
 **Water / Moonlit Inlet** brings out warm cabin lights against dark northern water. It uses stronger waves, a longer reflection search, filtered aurora reflections and [refraction over submerged steps](docs/WATER_STEPPED.md). Follow a stone edge as a ripple passes over it. The light bends toward the first visible face, including the vertical side of a step. The image below uses the shader on a synthetic scene. Balanced remains the default.
 
-[![Moonlit Inlet at the rocky shore, rendered on the GPU](docs/images/water-bed-motion-cove.png)](docs/WATER_BED_MOTION.md)
+[![Moonlit Inlet at the rocky shore, rendered on the GPU](docs/images/water-reflection-edge-cove.png)](docs/WATER_REFLECTION_EDGE.md)
+
+[窗光倒影 · Window reflections](docs/WATER_REFLECTION_EDGE.md) · [离线灯廊对照 · Local gallery](docs/water-reflection-edge.html). Follow the edge of a lit pane beside a post. Open the gallery locally to zoom in and step through the measured reflection curve.
 
 [镜头移动时的折射 · Refraction in motion](docs/WATER_BED_MOTION.md) · [折射性能对照 · Refraction timings](docs/WATER_BED_FAST.md) · [33 帧对照 · Frame viewer](docs/water-bed-motion.html). Open the viewer locally to step through a 64 cm camera move. Watch how the upper and lower edges of a submerged step change as the camera approaches.
 

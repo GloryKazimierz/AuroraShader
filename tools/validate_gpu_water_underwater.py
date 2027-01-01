@@ -241,14 +241,22 @@ def producer_tests(runner,fft_field=None):
         count=runner.render('Actual exit ownership '+label,(vertex,fs),width,height,textures,list(bindings.values()),
                              optional=optional,extra_targets=WATER_TARGETS,read_target=2)
         covered=0
+        grazing=0
         for y in range(height):
             for x in range(width):
                 if depth[y][x][3]==-13:continue
                 covered+=1
-                # The actual raster contains a near-horizon band intentionally
-                # excluded by the .03 camera-side guard; derive it geometrically.
-                eligible=valid and sum(v*u for v,u in zip(data['rays'][y][x],data['up']))>.03
-                if eligible:
+                # Classify these horizontal tops from the fixture geometry.
+                # A grazing ray records coverage only, never a full optical exit.
+                facing=sum(v*u for v,u in zip(data['rays'][y][x],data['up']))
+                if valid and 1e-5<facing<=.03:
+                    require(count[y][x]==(f32(1/255),0.,0.,f32(4/255)),
+                            'Wrong grazing count, light or tag '+label)
+                    require(record[y][x][3]==depth[y][x][0] and
+                            max(abs(a-b) for a,b in zip(record[y][x][:3],data['up']))<2e-6,
+                            'Grazing exit lost geometric normal or raster depth '+label)
+                    grazing+=1
+                elif valid and facing>.03:
                     require(record[y][x][3]==depth[y][x][0],'Exit producer changed raw depth')
                     drift=max(abs(a-b) for a,b in zip(record[y][x][:3],data['up']))
                     if fft_field is None:
@@ -260,6 +268,7 @@ def producer_tests(runner,fft_field=None):
                 else:
                     require(record[y][x]==(0,0,0,0) and count[y][x]==(1,0,0,0),'Invalid exit not an opaque ownership blocker')
         require(covered>100,'Producer fixture has no rasterized exit')
+        require(0<grazing<covered if valid else grazing==0,'Missing grazing control '+label)
         if fft_field is not None and valid:
             if reference is None:
                 reference=record
@@ -269,7 +278,7 @@ def producer_tests(runner,fft_field=None):
         on=runner.render('Exit producer color',(vertex,fs),width,height,textures,list(bindings.values()),optional=optional,extra_targets=WATER_TARGETS)
         _,fs0=runner.pair('gbuffers_water',dict(options,WATER_UNDERWATER=0))
         off=runner.render('Exit producer baseline',(vertex,fs0),width,height,textures,list(bindings.values()),optional=optional,extra_targets=WATER_TARGETS)
-        results.append(dict(case=label,covered=covered,color=compare(on,off,'Exit metadata color0 '+label)))
+        results.append(dict(case=label,covered=covered,grazing=grazing,color=compare(on,off,'Exit metadata color0 '+label)))
     if fft_field is not None:
         require(varied>100,'FFT field was not visible on the underside')
     return dict(cases=results,spectral_exit_normals=varied)

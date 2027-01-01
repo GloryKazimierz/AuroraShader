@@ -1,0 +1,3148 @@
+{
+  "reference_commit": "3dbc280f64181789884db92c2a9e4b7f03641fdd",
+  "baseline_sha256": "a919d366f9582532799d88f38138262dd134781b506ce23a457e58e2a7f065e0",
+  "shader_sha256": "04ba89d32fb132aa2b190c098f01c873dc977f32507c1f050bbe99ca8d73ed1b",
+  "scope": "Compare water reflection stability and occlusion against the last stepped bed.\n\nSynthetic OpenGL tests only. Timings cover composite1 in the lantern gallery.\nThe optional inlet replay uses production FFT inputs, bloom and final colour.\n",
+  "controls": {
+    "silhouette": {
+      "summary": {
+        "rms_red": 3.4521073460256795e-05,
+        "max_rgb_error": 7.62939453125e-05,
+        "peak_red_step": 0.7052135467529297,
+        "nearest_cases": 0
+      },
+      "eligible_queries": 3072,
+      "exact_rejections": 9984,
+      "cases": [
+        {
+          "source": "sky",
+          "edge": "left",
+          "offset": -0.375,
+          "nearest_exact": false,
+          "max_rgb_error": 5.435943603515625e-05,
+          "rms_red": 3.1020538618553815e-05,
+          "peak_red_step": 0.7051849365234375
+        },
+        {
+          "source": "sky",
+          "edge": "left",
+          "offset": 0.0,
+          "nearest_exact": false,
+          "max_rgb_error": 5.435943603515625e-05,
+          "rms_red": 3.1020538618553815e-05,
+          "peak_red_step": 0.7051849365234375
+        },
+        {
+          "source": "sky",
+          "edge": "left",
+          "offset": 0.375,
+          "nearest_exact": false,
+          "max_rgb_error": 5.435943603515625e-05,
+          "rms_red": 3.1020538618553815e-05,
+          "peak_red_step": 0.7051849365234375
+        },
+        {
+          "source": "sky",
+          "edge": "right",
+          "offset": -0.375,
+          "nearest_exact": false,
+          "max_rgb_error": 5.435943603515625e-05,
+          "rms_red": 3.1020538618553815e-05,
+          "peak_red_step": 0.7051849365234375
+        },
+        {
+          "source": "sky",
+          "edge": "right",
+          "offset": 0.0,
+          "nearest_exact": false,
+          "max_rgb_error": 5.435943603515625e-05,
+          "rms_red": 3.1020538618553815e-05,
+          "peak_red_step": 0.7051849365234375
+        },
+        {
+          "source": "sky",
+          "edge": "right",
+          "offset": 0.375,
+          "nearest_exact": false,
+          "max_rgb_error": 5.435943603515625e-05,
+          "rms_red": 3.1020538618553815e-05,
+          "peak_red_step": 0.7051849365234375
+        },
+        {
+          "source": "sky",
+          "edge": "bottom",
+          "offset": -0.375,
+          "nearest_exact": false,
+          "max_rgb_error": 6.103515625e-05,
+          "rms_red": 2.96176913323775e-05,
+          "peak_red_step": 0.7052135467529297
+        },
+        {
+          "source": "sky",
+          "edge": "bottom",
+          "offset": 0.0,
+          "nearest_exact": false,
+          "max_rgb_error": 6.103515625e-05,
+          "rms_red": 2.96176913323775e-05,
+          "peak_red_step": 0.7052135467529297
+        },
+        {
+          "source": "sky",
+          "edge": "bottom",
+          "offset": 0.375,
+          "nearest_exact": false,
+          "max_rgb_error": 6.103515625e-05,
+          "rms_red": 2.96176913323775e-05,
+          "peak_red_step": 0.7052135467529297
+        },
+        {
+          "source": "sky",
+          "edge": "top",
+          "offset": -0.375,
+          "nearest_exact": false,
+          "max_rgb_error": 4.00543212890625e-05,
+          "rms_red": 2.6889557227843636e-05,
+          "peak_red_step": 0.7051849365234375
+        },
+        {
+          "source": "sky",
+          "edge": "top",
+          "offset": 0.0,
+          "nearest_exact": false,
+          "max_rgb_error": 4.00543212890625e-05,
+          "rms_red": 2.6889557227843636e-05,
+          "peak_red_step": 0.7051849365234375
+        },
+        {
+          "source": "sky",
+          "edge": "top",
+          "offset": 0.375,
+          "nearest_exact": false,
+          "max_rgb_error": 4.00543212890625e-05,
+          "rms_red": 2.6889557227843636e-05,
+          "peak_red_step": 0.7051849365234375
+        },
+        {
+          "source": "sky-oblique",
+          "edge": "left",
+          "offset": -0.375,
+          "nearest_exact": false,
+          "max_rgb_error": 5.14984130859375e-05,
+          "rms_red": 1.7448591674358355e-05,
+          "peak_red_step": 0.7051420211791992
+        },
+        {
+          "source": "sky-oblique",
+          "edge": "left",
+          "offset": 0.0,
+          "nearest_exact": false,
+          "max_rgb_error": 5.14984130859375e-05,
+          "rms_red": 1.7448591674358355e-05,
+          "peak_red_step": 0.7051420211791992
+        },
+        {
+          "source": "sky-oblique",
+          "edge": "left",
+          "offset": 0.375,
+          "nearest_exact": false,
+          "max_rgb_error": 5.14984130859375e-05,
+          "rms_red": 1.7448591674358355e-05,
+          "peak_red_step": 0.7051420211791992
+        },
+        {
+          "source": "sky-oblique",
+          "edge": "right",
+          "offset": -0.375,
+          "nearest_exact": false,
+          "max_rgb_error": 5.14984130859375e-05,
+          "rms_red": 1.7448591674358355e-05,
+          "peak_red_step": 0.7051420211791992
+        },
+        {
+          "source": "sky-oblique",
+          "edge": "right",
+          "offset": 0.0,
+          "nearest_exact": false,
+          "max_rgb_error": 5.14984130859375e-05,
+          "rms_red": 1.7448591674358355e-05,
+          "peak_red_step": 0.7051420211791992
+        },
+        {
+          "source": "sky-oblique",
+          "edge": "right",
+          "offset": 0.375,
+          "nearest_exact": false,
+          "max_rgb_error": 5.14984130859375e-05,
+          "rms_red": 1.7448591674358355e-05,
+          "peak_red_step": 0.7051420211791992
+        },
+        {
+          "source": "sky-oblique",
+          "edge": "bottom",
+          "offset": -0.375,
+          "nearest_exact": false,
+          "max_rgb_error": 6.866455078125e-05,
+          "rms_red": 4.444060918686774e-05,
+          "peak_red_step": 0.7051277160644531
+        },
+        {
+          "source": "sky-oblique",
+          "edge": "bottom",
+          "offset": 0.0,
+          "nearest_exact": false,
+          "max_rgb_error": 6.866455078125e-05,
+          "rms_red": 4.444060918686774e-05,
+          "peak_red_step": 0.7051277160644531
+        },
+        {
+          "source": "sky-oblique",
+          "edge": "bottom",
+          "offset": 0.375,
+          "nearest_exact": false,
+          "max_rgb_error": 6.866455078125e-05,
+          "rms_red": 4.444060918686774e-05,
+          "peak_red_step": 0.7051277160644531
+        },
+        {
+          "source": "sky-oblique",
+          "edge": "top",
+          "offset": -0.375,
+          "nearest_exact": false,
+          "max_rgb_error": 7.62939453125e-05,
+          "rms_red": 5.3162531784701286e-05,
+          "peak_red_step": 0.7051277160644531
+        },
+        {
+          "source": "sky-oblique",
+          "edge": "top",
+          "offset": 0.0,
+          "nearest_exact": false,
+          "max_rgb_error": 7.62939453125e-05,
+          "rms_red": 5.3162531784701286e-05,
+          "peak_red_step": 0.7051277160644531
+        },
+        {
+          "source": "sky-oblique",
+          "edge": "top",
+          "offset": 0.375,
+          "nearest_exact": false,
+          "max_rgb_error": 7.62939453125e-05,
+          "rms_red": 5.3162531784701286e-05,
+          "peak_red_step": 0.7051277160644531
+        },
+        {
+          "source": "viewport",
+          "edge": "left",
+          "offset": -0.375,
+          "nearest_exact": false,
+          "max_rgb_error": 5.7220458984375e-05,
+          "rms_red": 2.7018726963347607e-05,
+          "peak_red_step": 0.7051706314086914
+        },
+        {
+          "source": "viewport",
+          "edge": "left",
+          "offset": 0.0,
+          "nearest_exact": false,
+          "max_rgb_error": 5.7220458984375e-05,
+          "rms_red": 2.7018726963347607e-05,
+          "peak_red_step": 0.7051706314086914
+        },
+        {
+          "source": "viewport",
+          "edge": "left",
+          "offset": 0.375,
+          "nearest_exact": false,
+          "max_rgb_error": 5.7220458984375e-05,
+          "rms_red": 2.7018726963347607e-05,
+          "peak_red_step": 0.7051706314086914
+        },
+        {
+          "source": "viewport",
+          "edge": "right",
+          "offset": -0.375,
+          "nearest_exact": false,
+          "max_rgb_error": 5.7220458984375e-05,
+          "rms_red": 2.7018726963347607e-05,
+          "peak_red_step": 0.7051706314086914
+        },
+        {
+          "source": "viewport",
+          "edge": "right",
+          "offset": 0.0,
+          "nearest_exact": false,
+          "max_rgb_error": 5.7220458984375e-05,
+          "rms_red": 2.7018726963347607e-05,
+          "peak_red_step": 0.7051706314086914
+        },
+        {
+          "source": "viewport",
+          "edge": "right",
+          "offset": 0.375,
+          "nearest_exact": false,
+          "max_rgb_error": 5.7220458984375e-05,
+          "rms_red": 2.7018726963347607e-05,
+          "peak_red_step": 0.7051706314086914
+        },
+        {
+          "source": "viewport",
+          "edge": "bottom",
+          "offset": -0.375,
+          "nearest_exact": false,
+          "max_rgb_error": 5.7220458984375e-05,
+          "rms_red": 2.7018726963347607e-05,
+          "peak_red_step": 0.7051706314086914
+        },
+        {
+          "source": "viewport",
+          "edge": "bottom",
+          "offset": 0.0,
+          "nearest_exact": false,
+          "max_rgb_error": 5.7220458984375e-05,
+          "rms_red": 2.7018726963347607e-05,
+          "peak_red_step": 0.7051706314086914
+        },
+        {
+          "source": "viewport",
+          "edge": "bottom",
+          "offset": 0.375,
+          "nearest_exact": false,
+          "max_rgb_error": 5.7220458984375e-05,
+          "rms_red": 2.7018726963347607e-05,
+          "peak_red_step": 0.7051706314086914
+        },
+        {
+          "source": "viewport",
+          "edge": "top",
+          "offset": -0.375,
+          "nearest_exact": false,
+          "max_rgb_error": 5.7220458984375e-05,
+          "rms_red": 2.7018726963347607e-05,
+          "peak_red_step": 0.7051706314086914
+        },
+        {
+          "source": "viewport",
+          "edge": "top",
+          "offset": 0.0,
+          "nearest_exact": false,
+          "max_rgb_error": 5.7220458984375e-05,
+          "rms_red": 2.7018726963347607e-05,
+          "peak_red_step": 0.7051706314086914
+        },
+        {
+          "source": "viewport",
+          "edge": "top",
+          "offset": 0.375,
+          "nearest_exact": false,
+          "max_rgb_error": 5.7220458984375e-05,
+          "rms_red": 2.7018726963347607e-05,
+          "peak_red_step": 0.7051706314086914
+        },
+        {
+          "source": "viewport-oblique",
+          "edge": "left",
+          "offset": -0.375,
+          "nearest_exact": false,
+          "max_rgb_error": 6.4849853515625e-05,
+          "rms_red": 4.246260997942578e-05,
+          "peak_red_step": 0.7051277160644531
+        },
+        {
+          "source": "viewport-oblique",
+          "edge": "left",
+          "offset": 0.0,
+          "nearest_exact": false,
+          "max_rgb_error": 6.4849853515625e-05,
+          "rms_red": 4.246260997942578e-05,
+          "peak_red_step": 0.7051277160644531
+        },
+        {
+          "source": "viewport-oblique",
+          "edge": "left",
+          "offset": 0.375,
+          "nearest_exact": false,
+          "max_rgb_error": 6.4849853515625e-05,
+          "rms_red": 4.246260997942578e-05,
+          "peak_red_step": 0.7051277160644531
+        },
+        {
+          "source": "viewport-oblique",
+          "edge": "right",
+          "offset": -0.375,
+          "nearest_exact": false,
+          "max_rgb_error": 6.4849853515625e-05,
+          "rms_red": 4.246260997942578e-05,
+          "peak_red_step": 0.7051277160644531
+        },
+        {
+          "source": "viewport-oblique",
+          "edge": "right",
+          "offset": 0.0,
+          "nearest_exact": false,
+          "max_rgb_error": 6.4849853515625e-05,
+          "rms_red": 4.246260997942578e-05,
+          "peak_red_step": 0.7051277160644531
+        },
+        {
+          "source": "viewport-oblique",
+          "edge": "right",
+          "offset": 0.375,
+          "nearest_exact": false,
+          "max_rgb_error": 6.4849853515625e-05,
+          "rms_red": 4.246260997942578e-05,
+          "peak_red_step": 0.7051277160644531
+        },
+        {
+          "source": "viewport-oblique",
+          "edge": "bottom",
+          "offset": -0.375,
+          "nearest_exact": false,
+          "max_rgb_error": 6.4849853515625e-05,
+          "rms_red": 4.246260997942578e-05,
+          "peak_red_step": 0.7051277160644531
+        },
+        {
+          "source": "viewport-oblique",
+          "edge": "bottom",
+          "offset": 0.0,
+          "nearest_exact": false,
+          "max_rgb_error": 6.4849853515625e-05,
+          "rms_red": 4.246260997942578e-05,
+          "peak_red_step": 0.7051277160644531
+        },
+        {
+          "source": "viewport-oblique",
+          "edge": "bottom",
+          "offset": 0.375,
+          "nearest_exact": false,
+          "max_rgb_error": 6.4849853515625e-05,
+          "rms_red": 4.246260997942578e-05,
+          "peak_red_step": 0.7051277160644531
+        },
+        {
+          "source": "viewport-oblique",
+          "edge": "top",
+          "offset": -0.375,
+          "nearest_exact": false,
+          "max_rgb_error": 6.4849853515625e-05,
+          "rms_red": 4.246260997942578e-05,
+          "peak_red_step": 0.7051277160644531
+        },
+        {
+          "source": "viewport-oblique",
+          "edge": "top",
+          "offset": 0.0,
+          "nearest_exact": false,
+          "max_rgb_error": 6.4849853515625e-05,
+          "rms_red": 4.246260997942578e-05,
+          "peak_red_step": 0.7051277160644531
+        },
+        {
+          "source": "viewport-oblique",
+          "edge": "top",
+          "offset": 0.375,
+          "nearest_exact": false,
+          "max_rgb_error": 6.4849853515625e-05,
+          "rms_red": 4.246260997942578e-05,
+          "peak_red_step": 0.7051277160644531
+        }
+      ]
+    },
+    "limits": {
+      "reach64": {
+        "rays": 66,
+        "escaped": [],
+        "late_loss": [],
+        "double": [
+          2,
+          2
+        ],
+        "tile_parity": true,
+        "first_axis": {
+          "blocked": [
+            [
+              2.0,
+              64.0,
+              0.0,
+              39.99993896484375
+            ],
+            [
+              2.0,
+              64.0,
+              0.0,
+              40.0
+            ],
+            [
+              2.0,
+              64.0,
+              0.0,
+              40.00006103515625
+            ],
+            [
+              0.0,
+              64.0,
+              0.0,
+              39.9990234375
+            ]
+          ],
+          "past": [
+            [
+              0.0,
+              64.0,
+              0.0,
+              39.99993896484375
+            ],
+            [
+              0.0,
+              64.0,
+              0.0,
+              40.0
+            ],
+            [
+              0.0,
+              64.0,
+              0.0,
+              40.00006103515625
+            ],
+            [
+              0.0,
+              64.0,
+              0.0,
+              39.9990234375
+            ]
+          ],
+          "late": [
+            [
+              1.0,
+              63.0,
+              0.01123046875,
+              39.99993896484375
+            ],
+            [
+              1.0,
+              63.0,
+              0.01123046875,
+              40.0
+            ],
+            [
+              1.0,
+              63.0,
+              0.01123046875,
+              40.00006103515625
+            ],
+            [
+              2.0,
+              64.0,
+              0.0,
+              39.9990234375
+            ]
+          ],
+          "empty": [
+            [
+              0.0,
+              64.0,
+              0.0,
+              39.99993896484375
+            ],
+            [
+              0.0,
+              64.0,
+              0.0,
+              40.0
+            ],
+            [
+              0.0,
+              64.0,
+              0.0,
+              40.00006103515625
+            ],
+            [
+              0.0,
+              64.0,
+              0.0,
+              39.9990234375
+            ]
+          ]
+        }
+      },
+      "reach128": {
+        "rays": 66,
+        "escaped": [],
+        "late_loss": [],
+        "double": [
+          2,
+          2
+        ],
+        "tile_parity": true,
+        "first_axis": {
+          "blocked": [
+            [
+              2.0,
+              128.0,
+              0.0,
+              39.99993896484375
+            ],
+            [
+              2.0,
+              128.0,
+              0.0,
+              40.0
+            ],
+            [
+              2.0,
+              128.0,
+              0.0,
+              40.00006103515625
+            ],
+            [
+              0.0,
+              128.0,
+              0.0,
+              39.9990234375
+            ]
+          ],
+          "past": [
+            [
+              0.0,
+              128.0,
+              0.0,
+              39.99993896484375
+            ],
+            [
+              0.0,
+              128.0,
+              0.0,
+              40.0
+            ],
+            [
+              0.0,
+              128.0,
+              0.0,
+              40.00006103515625
+            ],
+            [
+              0.0,
+              128.0,
+              0.0,
+              39.9990234375
+            ]
+          ],
+          "late": [
+            [
+              1.0,
+              127.0,
+              0.00286865234375,
+              39.99993896484375
+            ],
+            [
+              1.0,
+              127.0,
+              0.00286865234375,
+              40.0
+            ],
+            [
+              1.0,
+              127.0,
+              0.00286865234375,
+              40.00006103515625
+            ],
+            [
+              2.0,
+              128.0,
+              0.0,
+              39.9990234375
+            ]
+          ],
+          "empty": [
+            [
+              0.0,
+              128.0,
+              0.0,
+              39.99993896484375
+            ],
+            [
+              0.0,
+              128.0,
+              0.0,
+              40.0
+            ],
+            [
+              0.0,
+              128.0,
+              0.0,
+              40.00006103515625
+            ],
+            [
+              0.0,
+              128.0,
+              0.0,
+              39.9990234375
+            ]
+          ]
+        }
+      },
+      "stencil_red": {
+        "corner": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "planar": [
+          3.2000019550323486,
+          3.1999871730804443,
+          3.1999871730804443,
+          3.2000019550323486,
+          3.1999850273132324,
+          3.200005531311035,
+          3.2000069618225098,
+          3.199998378753662
+        ],
+        "mismatch": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "invalid": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "step": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "footprints": {
+      "cases": [
+        {
+          "scene": "flat-x",
+          "comparison": {
+            "label": "M2 footprint flat-x",
+            "channels": 256,
+            "max_absolute_error": 1.2389761868902838e-05,
+            "max_tolerance_fraction": 0.07931743753803021,
+            "tolerance": {
+              "half_ulps": 0,
+              "absolute": 7e-05,
+              "relative": 2e-05
+            }
+          },
+          "nearest_rms_error": 2.0322458156668732,
+          "nearest_max_frame_step": 8.0,
+          "filtered_rms_error": 7.124896401360042e-06,
+          "filtered_max_frame_step": 0.7051849365234375
+        },
+        {
+          "scene": "flat-y",
+          "comparison": {
+            "label": "M2 footprint flat-y",
+            "channels": 256,
+            "max_absolute_error": 2.22497845676628e-05,
+            "max_tolerance_fraction": 0.17697384245490042,
+            "tolerance": {
+              "half_ulps": 0,
+              "absolute": 7e-05,
+              "relative": 2e-05
+            }
+          },
+          "nearest_rms_error": 2.0322458156668732,
+          "nearest_max_frame_step": 8.0,
+          "filtered_rms_error": 1.0343749591385398e-05,
+          "filtered_max_frame_step": 0.7051849365234375
+        },
+        {
+          "scene": "flat-corner",
+          "comparison": {
+            "label": "M2 footprint flat-corner",
+            "channels": 256,
+            "max_absolute_error": 1.2809285330817044e-05,
+            "max_tolerance_fraction": 0.1648295934456122,
+            "tolerance": {
+              "half_ulps": 0,
+              "absolute": 7e-05,
+              "relative": 2e-05
+            }
+          },
+          "nearest_rms_error": 1.3206627124288774,
+          "nearest_max_frame_step": 0.0,
+          "filtered_rms_error": 5.2541062351039115e-06,
+          "filtered_max_frame_step": 0.3150753378868103,
+          "nearest_lost_subpixel_detail": true
+        },
+        {
+          "scene": "flat-slanted",
+          "comparison": {
+            "label": "M2 footprint flat-slanted",
+            "channels": 256,
+            "max_absolute_error": 1.2389761868902838e-05,
+            "max_tolerance_fraction": 0.07931743753803021,
+            "tolerance": {
+              "half_ulps": 0,
+              "absolute": 7e-05,
+              "relative": 2e-05
+            }
+          },
+          "nearest_rms_error": 2.0322458156668732,
+          "nearest_max_frame_step": 8.0,
+          "filtered_rms_error": 7.124896401360042e-06,
+          "filtered_max_frame_step": 0.7051849365234375
+        },
+        {
+          "scene": "depth-step",
+          "comparison": {
+            "label": "M2 footprint depth-step",
+            "channels": 256,
+            "max_absolute_error": 0.0,
+            "max_tolerance_fraction": 0.0,
+            "tolerance": {
+              "half_ulps": 0,
+              "absolute": 7e-05,
+              "relative": 2e-05
+            }
+          }
+        },
+        {
+          "scene": "crease",
+          "comparison": {
+            "label": "M2 footprint crease",
+            "channels": 256,
+            "max_absolute_error": 0.0,
+            "max_tolerance_fraction": 0.0,
+            "tolerance": {
+              "half_ulps": 0,
+              "absolute": 7e-05,
+              "relative": 2e-05
+            }
+          }
+        },
+        {
+          "scene": "constant",
+          "comparison": {
+            "label": "M2 footprint constant",
+            "channels": 256,
+            "max_absolute_error": 0.0,
+            "max_tolerance_fraction": 0.0,
+            "tolerance": {
+              "half_ulps": 0,
+              "absolute": 7e-05,
+              "relative": 2e-05
+            }
+          }
+        },
+        {
+          "scene": "invalid-neighbor",
+          "comparison": {
+            "label": "M2 footprint invalid-neighbor",
+            "channels": 256,
+            "max_absolute_error": 0.0,
+            "max_tolerance_fraction": 0.0,
+            "tolerance": {
+              "half_ulps": 0,
+              "absolute": 7e-05,
+              "relative": 2e-05
+            }
+          }
+        }
+      ],
+      "frames_per_case": 64,
+      "reference": "Independent unit-pixel box integral of a moving step/corner; depth steps and normal creases remain unfiltered"
+    }
+  },
+  "footprints": {
+    "ok": true,
+    "scope": "Measure a reflection moving parallel to a paired depth boundary.\n\nThese synthetic sweeps begin at accepted hit positions. A second pass\nreplaces only the adjacent occluder with clear sky at exactly the same\ncoordinates. Neither the visibility traversal nor game FPS is measured.\n",
+    "graphics": {
+      "vendor": "Intel",
+      "renderer": "Intel(R) Iris(R) Xe Graphics",
+      "version": "3.3.0 - Build 31.0.101.3962",
+      "glsl_version": "3.30 - Build 31.0.101.3962",
+      "major": 3,
+      "minor": 3,
+      "profile_mask": 2,
+      "profile": "compatibility",
+      "max_texture_size": 16384,
+      "max_texture_units": 32,
+      "max_draw_buffers": 8,
+      "max_color_attachments": 8
+    },
+    "baseline_sha256": "a919d366f9582532799d88f38138262dd134781b506ce23a457e58e2a7f065e0",
+    "shader_sha256": "04ba89d32fb132aa2b190c098f01c873dc977f32507c1f050bbe99ca8d73ed1b",
+    "atlas_size": 120,
+    "frames_per_series": 64,
+    "cross_offsets_px": [
+      -0.375,
+      0.0,
+      0.375
+    ],
+    "opaque_depth_m": [
+      5.0,
+      13.0
+    ],
+    "central_depth_m": 10.0,
+    "bright": [
+      8.0,
+      2.0,
+      0.5
+    ],
+    "reference": "Analytic parallel box integral and paired-to-sky switch at identical coordinates",
+    "rejection_controls": [
+      "two-steps",
+      "two-unequal",
+      "corner",
+      "crease",
+      "no-payload",
+      "depth-mismatch",
+      "opaque-share",
+      "semi-transparent",
+      "bad-center",
+      "bad-inward",
+      "bad-tangent",
+      "bad-near-depth"
+    ],
+    "before": {
+      "shader_sha256": "a919d366f9582532799d88f38138262dd134781b506ce23a457e58e2a7f065e0",
+      "summary": {
+        "peak_red_step": 8.0,
+        "rms_red": 2.0322469570874655,
+        "max_rgb_error": 3.7880859375,
+        "max_sky_switch": 3.78814697265625,
+        "max_sky_error": 7.62939453125e-05
+      },
+      "eligible_queries": 3072,
+      "exact_rejections": 9216,
+      "cases": [
+        {
+          "kind": "near",
+          "edge": "left",
+          "offset": -0.375,
+          "peak_red_step": 8.0,
+          "rms_red": 2.0322456399532505,
+          "max_rgb_error": 3.7880706787109375,
+          "max_sky_error": 5.435943603515625e-05,
+          "max_sky_switch": 3.788092613220215
+        },
+        {
+          "kind": "near",
+          "edge": "left",
+          "offset": 0.0,
+          "peak_red_step": 8.0,
+          "rms_red": 2.0322456399532505,
+          "max_rgb_error": 3.7880706787109375,
+          "max_sky_error": 5.435943603515625e-05,
+          "max_sky_switch": 3.788092613220215
+        },
+        {
+          "kind": "near",
+          "edge": "left",
+          "offset": 0.375,
+          "peak_red_step": 8.0,
+          "rms_red": 2.0322456399532505,
+          "max_rgb_error": 3.7880706787109375,
+          "max_sky_error": 5.435943603515625e-05,
+          "max_sky_switch": 3.788092613220215
+        },
+        {
+          "kind": "near",
+          "edge": "right",
+          "offset": -0.375,
+          "peak_red_step": 8.0,
+          "rms_red": 2.0322456399532505,
+          "max_rgb_error": 3.7880706787109375,
+          "max_sky_error": 5.435943603515625e-05,
+          "max_sky_switch": 3.788092613220215
+        },
+        {
+          "kind": "near",
+          "edge": "right",
+          "offset": 0.0,
+          "peak_red_step": 8.0,
+          "rms_red": 2.0322456399532505,
+          "max_rgb_error": 3.7880706787109375,
+          "max_sky_error": 5.435943603515625e-05,
+          "max_sky_switch": 3.788092613220215
+        },
+        {
+          "kind": "near",
+          "edge": "right",
+          "offset": 0.375,
+          "peak_red_step": 8.0,
+          "rms_red": 2.0322456399532505,
+          "max_rgb_error": 3.7880706787109375,
+          "max_sky_error": 5.435943603515625e-05,
+          "max_sky_switch": 3.788092613220215
+        },
+        {
+          "kind": "near",
+          "edge": "bottom",
+          "offset": -0.375,
+          "peak_red_step": 8.0,
+          "rms_red": 2.0322432385423337,
+          "max_rgb_error": 3.788055419921875,
+          "max_sky_error": 6.103515625e-05,
+          "max_sky_switch": 3.7880897521972656
+        },
+        {
+          "kind": "near",
+          "edge": "bottom",
+          "offset": 0.0,
+          "peak_red_step": 8.0,
+          "rms_red": 2.0322432385423337,
+          "max_rgb_error": 3.788055419921875,
+          "max_sky_error": 6.103515625e-05,
+          "max_sky_switch": 3.7880897521972656
+        },
+        {
+          "kind": "near",
+          "edge": "bottom",
+          "offset": 0.375,
+          "peak_red_step": 8.0,
+          "rms_red": 2.0322432385423337,
+          "max_rgb_error": 3.788055419921875,
+          "max_sky_error": 6.103515625e-05,
+          "max_sky_switch": 3.7880897521972656
+        },
+        {
+          "kind": "near",
+          "edge": "top",
+          "offset": -0.375,
+          "peak_red_step": 8.0,
+          "rms_red": 2.0322432385423337,
+          "max_rgb_error": 3.788055419921875,
+          "max_sky_error": 4.00543212890625e-05,
+          "max_sky_switch": 3.788095474243164
+        },
+        {
+          "kind": "near",
+          "edge": "top",
+          "offset": 0.0,
+          "peak_red_step": 8.0,
+          "rms_red": 2.0322432385423337,
+          "max_rgb_error": 3.788055419921875,
+          "max_sky_error": 4.00543212890625e-05,
+          "max_sky_switch": 3.788095474243164
+        },
+        {
+          "kind": "near",
+          "edge": "top",
+          "offset": 0.375,
+          "peak_red_step": 8.0,
+          "rms_red": 2.0322432385423337,
+          "max_rgb_error": 3.788055419921875,
+          "max_sky_error": 4.00543212890625e-05,
+          "max_sky_switch": 3.788095474243164
+        },
+        {
+          "kind": "far",
+          "edge": "left",
+          "offset": -0.375,
+          "peak_red_step": 8.0,
+          "rms_red": 2.0322456399532505,
+          "max_rgb_error": 3.7880706787109375,
+          "max_sky_error": 5.435943603515625e-05,
+          "max_sky_switch": 3.788092613220215
+        },
+        {
+          "kind": "far",
+          "edge": "left",
+          "offset": 0.0,
+          "peak_red_step": 8.0,
+          "rms_red": 2.0322456399532505,
+          "max_rgb_error": 3.7880706787109375,
+          "max_sky_error": 5.435943603515625e-05,
+          "max_sky_switch": 3.788092613220215
+        },
+        {
+          "kind": "far",
+          "edge": "left",
+          "offset": 0.375,
+          "peak_red_step": 8.0,
+          "rms_red": 2.0322456399532505,
+          "max_rgb_error": 3.7880706787109375,
+          "max_sky_error": 5.435943603515625e-05,
+          "max_sky_switch": 3.788092613220215
+        },
+        {
+          "kind": "far",
+          "edge": "right",
+          "offset": -0.375,
+          "peak_red_step": 8.0,
+          "rms_red": 2.0322456399532505,
+          "max_rgb_error": 3.7880706787109375,
+          "max_sky_error": 5.435943603515625e-05,
+          "max_sky_switch": 3.788092613220215
+        },
+        {
+          "kind": "far",
+          "edge": "right",
+          "offset": 0.0,
+          "peak_red_step": 8.0,
+          "rms_red": 2.0322456399532505,
+          "max_rgb_error": 3.7880706787109375,
+          "max_sky_error": 5.435943603515625e-05,
+          "max_sky_switch": 3.788092613220215
+        },
+        {
+          "kind": "far",
+          "edge": "right",
+          "offset": 0.375,
+          "peak_red_step": 8.0,
+          "rms_red": 2.0322456399532505,
+          "max_rgb_error": 3.7880706787109375,
+          "max_sky_error": 5.435943603515625e-05,
+          "max_sky_switch": 3.788092613220215
+        },
+        {
+          "kind": "far",
+          "edge": "bottom",
+          "offset": -0.375,
+          "peak_red_step": 8.0,
+          "rms_red": 2.032253309886842,
+          "max_rgb_error": 3.7880859375,
+          "max_sky_error": 6.866455078125e-05,
+          "max_sky_switch": 3.7881126403808594
+        },
+        {
+          "kind": "far",
+          "edge": "bottom",
+          "offset": 0.0,
+          "peak_red_step": 8.0,
+          "rms_red": 2.032253309886842,
+          "max_rgb_error": 3.7880859375,
+          "max_sky_error": 6.866455078125e-05,
+          "max_sky_switch": 3.7881126403808594
+        },
+        {
+          "kind": "far",
+          "edge": "bottom",
+          "offset": 0.375,
+          "peak_red_step": 8.0,
+          "rms_red": 2.032253309886842,
+          "max_rgb_error": 3.7880859375,
+          "max_sky_error": 6.866455078125e-05,
+          "max_sky_switch": 3.7881126403808594
+        },
+        {
+          "kind": "far",
+          "edge": "top",
+          "offset": -0.375,
+          "peak_red_step": 8.0,
+          "rms_red": 2.032253309886842,
+          "max_rgb_error": 3.7880859375,
+          "max_sky_error": 7.62939453125e-05,
+          "max_sky_switch": 3.78814697265625
+        },
+        {
+          "kind": "far",
+          "edge": "top",
+          "offset": 0.0,
+          "peak_red_step": 8.0,
+          "rms_red": 2.032253309886842,
+          "max_rgb_error": 3.7880859375,
+          "max_sky_error": 7.62939453125e-05,
+          "max_sky_switch": 3.78814697265625
+        },
+        {
+          "kind": "far",
+          "edge": "top",
+          "offset": 0.375,
+          "peak_red_step": 8.0,
+          "rms_red": 2.032253309886842,
+          "max_rgb_error": 3.7880859375,
+          "max_sky_error": 7.62939453125e-05,
+          "max_sky_switch": 3.78814697265625
+        },
+        {
+          "kind": "near-oblique",
+          "edge": "left",
+          "offset": -0.375,
+          "peak_red_step": 8.0,
+          "rms_red": 2.0322456399532505,
+          "max_rgb_error": 3.7880706787109375,
+          "max_sky_error": 4.76837158203125e-05,
+          "max_sky_switch": 3.788084030151367
+        },
+        {
+          "kind": "near-oblique",
+          "edge": "left",
+          "offset": 0.0,
+          "peak_red_step": 8.0,
+          "rms_red": 2.0322456399532505,
+          "max_rgb_error": 3.7880706787109375,
+          "max_sky_error": 4.76837158203125e-05,
+          "max_sky_switch": 3.788084030151367
+        },
+        {
+          "kind": "near-oblique",
+          "edge": "left",
+          "offset": 0.375,
+          "peak_red_step": 8.0,
+          "rms_red": 2.0322456399532505,
+          "max_rgb_error": 3.7880706787109375,
+          "max_sky_error": 4.76837158203125e-05,
+          "max_sky_switch": 3.788084030151367
+        },
+        {
+          "kind": "near-oblique",
+          "edge": "right",
+          "offset": -0.375,
+          "peak_red_step": 8.0,
+          "rms_red": 2.0322456399532505,
+          "max_rgb_error": 3.7880706787109375,
+          "max_sky_error": 4.76837158203125e-05,
+          "max_sky_switch": 3.788084030151367
+        },
+        {
+          "kind": "near-oblique",
+          "edge": "right",
+          "offset": 0.0,
+          "peak_red_step": 8.0,
+          "rms_red": 2.0322456399532505,
+          "max_rgb_error": 3.7880706787109375,
+          "max_sky_error": 4.76837158203125e-05,
+          "max_sky_switch": 3.788084030151367
+        },
+        {
+          "kind": "near-oblique",
+          "edge": "right",
+          "offset": 0.375,
+          "peak_red_step": 8.0,
+          "rms_red": 2.0322456399532505,
+          "max_rgb_error": 3.7880706787109375,
+          "max_sky_error": 4.76837158203125e-05,
+          "max_sky_switch": 3.788084030151367
+        },
+        {
+          "kind": "near-oblique",
+          "edge": "bottom",
+          "offset": -0.375,
+          "peak_red_step": 8.0,
+          "rms_red": 2.0322432385423337,
+          "max_rgb_error": 3.788055419921875,
+          "max_sky_error": 3.4332275390625e-05,
+          "max_sky_switch": 3.7880897521972656
+        },
+        {
+          "kind": "near-oblique",
+          "edge": "bottom",
+          "offset": 0.0,
+          "peak_red_step": 8.0,
+          "rms_red": 2.0322432385423337,
+          "max_rgb_error": 3.788055419921875,
+          "max_sky_error": 3.4332275390625e-05,
+          "max_sky_switch": 3.7880897521972656
+        },
+        {
+          "kind": "near-oblique",
+          "edge": "bottom",
+          "offset": 0.375,
+          "peak_red_step": 8.0,
+          "rms_red": 2.0322432385423337,
+          "max_rgb_error": 3.788055419921875,
+          "max_sky_error": 3.4332275390625e-05,
+          "max_sky_switch": 3.7880897521972656
+        },
+        {
+          "kind": "near-oblique",
+          "edge": "top",
+          "offset": -0.375,
+          "peak_red_step": 8.0,
+          "rms_red": 2.0322432385423337,
+          "max_rgb_error": 3.788055419921875,
+          "max_sky_error": 4.00543212890625e-05,
+          "max_sky_switch": 3.788095474243164
+        },
+        {
+          "kind": "near-oblique",
+          "edge": "top",
+          "offset": 0.0,
+          "peak_red_step": 8.0,
+          "rms_red": 2.0322432385423337,
+          "max_rgb_error": 3.788055419921875,
+          "max_sky_error": 4.00543212890625e-05,
+          "max_sky_switch": 3.788095474243164
+        },
+        {
+          "kind": "near-oblique",
+          "edge": "top",
+          "offset": 0.375,
+          "peak_red_step": 8.0,
+          "rms_red": 2.0322432385423337,
+          "max_rgb_error": 3.788055419921875,
+          "max_sky_error": 4.00543212890625e-05,
+          "max_sky_switch": 3.788095474243164
+        },
+        {
+          "kind": "far-oblique",
+          "edge": "left",
+          "offset": -0.375,
+          "peak_red_step": 8.0,
+          "rms_red": 2.0322456399532505,
+          "max_rgb_error": 3.7880706787109375,
+          "max_sky_error": 4.76837158203125e-05,
+          "max_sky_switch": 3.788084030151367
+        },
+        {
+          "kind": "far-oblique",
+          "edge": "left",
+          "offset": 0.0,
+          "peak_red_step": 8.0,
+          "rms_red": 2.0322456399532505,
+          "max_rgb_error": 3.7880706787109375,
+          "max_sky_error": 4.76837158203125e-05,
+          "max_sky_switch": 3.788084030151367
+        },
+        {
+          "kind": "far-oblique",
+          "edge": "left",
+          "offset": 0.375,
+          "peak_red_step": 8.0,
+          "rms_red": 2.0322456399532505,
+          "max_rgb_error": 3.7880706787109375,
+          "max_sky_error": 4.76837158203125e-05,
+          "max_sky_switch": 3.788084030151367
+        },
+        {
+          "kind": "far-oblique",
+          "edge": "right",
+          "offset": -0.375,
+          "peak_red_step": 8.0,
+          "rms_red": 2.0322456399532505,
+          "max_rgb_error": 3.7880706787109375,
+          "max_sky_error": 4.76837158203125e-05,
+          "max_sky_switch": 3.788084030151367
+        },
+        {
+          "kind": "far-oblique",
+          "edge": "right",
+          "offset": 0.0,
+          "peak_red_step": 8.0,
+          "rms_red": 2.0322456399532505,
+          "max_rgb_error": 3.7880706787109375,
+          "max_sky_error": 4.76837158203125e-05,
+          "max_sky_switch": 3.788084030151367
+        },
+        {
+          "kind": "far-oblique",
+          "edge": "right",
+          "offset": 0.375,
+          "peak_red_step": 8.0,
+          "rms_red": 2.0322456399532505,
+          "max_rgb_error": 3.7880706787109375,
+          "max_sky_error": 4.76837158203125e-05,
+          "max_sky_switch": 3.788084030151367
+        },
+        {
+          "kind": "far-oblique",
+          "edge": "bottom",
+          "offset": -0.375,
+          "peak_red_step": 8.0,
+          "rms_red": 2.032253309886842,
+          "max_rgb_error": 3.7880859375,
+          "max_sky_error": 6.866455078125e-05,
+          "max_sky_switch": 3.7881126403808594
+        },
+        {
+          "kind": "far-oblique",
+          "edge": "bottom",
+          "offset": 0.0,
+          "peak_red_step": 8.0,
+          "rms_red": 2.032253309886842,
+          "max_rgb_error": 3.7880859375,
+          "max_sky_error": 6.866455078125e-05,
+          "max_sky_switch": 3.7881126403808594
+        },
+        {
+          "kind": "far-oblique",
+          "edge": "bottom",
+          "offset": 0.375,
+          "peak_red_step": 8.0,
+          "rms_red": 2.032253309886842,
+          "max_rgb_error": 3.7880859375,
+          "max_sky_error": 6.866455078125e-05,
+          "max_sky_switch": 3.7881126403808594
+        },
+        {
+          "kind": "far-oblique",
+          "edge": "top",
+          "offset": -0.375,
+          "peak_red_step": 8.0,
+          "rms_red": 2.032253309886842,
+          "max_rgb_error": 3.7880859375,
+          "max_sky_error": 7.62939453125e-05,
+          "max_sky_switch": 3.78814697265625
+        },
+        {
+          "kind": "far-oblique",
+          "edge": "top",
+          "offset": 0.0,
+          "peak_red_step": 8.0,
+          "rms_red": 2.032253309886842,
+          "max_rgb_error": 3.7880859375,
+          "max_sky_error": 7.62939453125e-05,
+          "max_sky_switch": 3.78814697265625
+        },
+        {
+          "kind": "far-oblique",
+          "edge": "top",
+          "offset": 0.375,
+          "peak_red_step": 8.0,
+          "rms_red": 2.032253309886842,
+          "max_rgb_error": 3.7880859375,
+          "max_sky_error": 7.62939453125e-05,
+          "max_sky_switch": 3.78814697265625
+        }
+      ]
+    },
+    "after": {
+      "shader_sha256": "04ba89d32fb132aa2b190c098f01c873dc977f32507c1f050bbe99ca8d73ed1b",
+      "summary": {
+        "peak_red_step": 0.7052135467529297,
+        "rms_red": 3.2960667956254736e-05,
+        "max_rgb_error": 7.62939453125e-05,
+        "max_sky_switch": 0.0,
+        "max_sky_error": 7.62939453125e-05
+      },
+      "eligible_queries": 3072,
+      "exact_rejections": 9216,
+      "cases": [
+        {
+          "kind": "near",
+          "edge": "left",
+          "offset": -0.375,
+          "peak_red_step": 0.7051849365234375,
+          "rms_red": 3.1020538618553815e-05,
+          "max_rgb_error": 5.435943603515625e-05,
+          "max_sky_error": 5.435943603515625e-05,
+          "max_sky_switch": 0.0
+        },
+        {
+          "kind": "near",
+          "edge": "left",
+          "offset": 0.0,
+          "peak_red_step": 0.7051849365234375,
+          "rms_red": 3.1020538618553815e-05,
+          "max_rgb_error": 5.435943603515625e-05,
+          "max_sky_error": 5.435943603515625e-05,
+          "max_sky_switch": 0.0
+        },
+        {
+          "kind": "near",
+          "edge": "left",
+          "offset": 0.375,
+          "peak_red_step": 0.7051849365234375,
+          "rms_red": 3.1020538618553815e-05,
+          "max_rgb_error": 5.435943603515625e-05,
+          "max_sky_error": 5.435943603515625e-05,
+          "max_sky_switch": 0.0
+        },
+        {
+          "kind": "near",
+          "edge": "right",
+          "offset": -0.375,
+          "peak_red_step": 0.7051849365234375,
+          "rms_red": 3.1020538618553815e-05,
+          "max_rgb_error": 5.435943603515625e-05,
+          "max_sky_error": 5.435943603515625e-05,
+          "max_sky_switch": 0.0
+        },
+        {
+          "kind": "near",
+          "edge": "right",
+          "offset": 0.0,
+          "peak_red_step": 0.7051849365234375,
+          "rms_red": 3.1020538618553815e-05,
+          "max_rgb_error": 5.435943603515625e-05,
+          "max_sky_error": 5.435943603515625e-05,
+          "max_sky_switch": 0.0
+        },
+        {
+          "kind": "near",
+          "edge": "right",
+          "offset": 0.375,
+          "peak_red_step": 0.7051849365234375,
+          "rms_red": 3.1020538618553815e-05,
+          "max_rgb_error": 5.435943603515625e-05,
+          "max_sky_error": 5.435943603515625e-05,
+          "max_sky_switch": 0.0
+        },
+        {
+          "kind": "near",
+          "edge": "bottom",
+          "offset": -0.375,
+          "peak_red_step": 0.7052135467529297,
+          "rms_red": 2.96176913323775e-05,
+          "max_rgb_error": 6.103515625e-05,
+          "max_sky_error": 6.103515625e-05,
+          "max_sky_switch": 0.0
+        },
+        {
+          "kind": "near",
+          "edge": "bottom",
+          "offset": 0.0,
+          "peak_red_step": 0.7052135467529297,
+          "rms_red": 2.96176913323775e-05,
+          "max_rgb_error": 6.103515625e-05,
+          "max_sky_error": 6.103515625e-05,
+          "max_sky_switch": 0.0
+        },
+        {
+          "kind": "near",
+          "edge": "bottom",
+          "offset": 0.375,
+          "peak_red_step": 0.7052135467529297,
+          "rms_red": 2.96176913323775e-05,
+          "max_rgb_error": 6.103515625e-05,
+          "max_sky_error": 6.103515625e-05,
+          "max_sky_switch": 0.0
+        },
+        {
+          "kind": "near",
+          "edge": "top",
+          "offset": -0.375,
+          "peak_red_step": 0.7051849365234375,
+          "rms_red": 2.6889557227843636e-05,
+          "max_rgb_error": 4.00543212890625e-05,
+          "max_sky_error": 4.00543212890625e-05,
+          "max_sky_switch": 0.0
+        },
+        {
+          "kind": "near",
+          "edge": "top",
+          "offset": 0.0,
+          "peak_red_step": 0.7051849365234375,
+          "rms_red": 2.6889557227843636e-05,
+          "max_rgb_error": 4.00543212890625e-05,
+          "max_sky_error": 4.00543212890625e-05,
+          "max_sky_switch": 0.0
+        },
+        {
+          "kind": "near",
+          "edge": "top",
+          "offset": 0.375,
+          "peak_red_step": 0.7051849365234375,
+          "rms_red": 2.6889557227843636e-05,
+          "max_rgb_error": 4.00543212890625e-05,
+          "max_sky_error": 4.00543212890625e-05,
+          "max_sky_switch": 0.0
+        },
+        {
+          "kind": "far",
+          "edge": "left",
+          "offset": -0.375,
+          "peak_red_step": 0.7051849365234375,
+          "rms_red": 3.1020538618553815e-05,
+          "max_rgb_error": 5.435943603515625e-05,
+          "max_sky_error": 5.435943603515625e-05,
+          "max_sky_switch": 0.0
+        },
+        {
+          "kind": "far",
+          "edge": "left",
+          "offset": 0.0,
+          "peak_red_step": 0.7051849365234375,
+          "rms_red": 3.1020538618553815e-05,
+          "max_rgb_error": 5.435943603515625e-05,
+          "max_sky_error": 5.435943603515625e-05,
+          "max_sky_switch": 0.0
+        },
+        {
+          "kind": "far",
+          "edge": "left",
+          "offset": 0.375,
+          "peak_red_step": 0.7051849365234375,
+          "rms_red": 3.1020538618553815e-05,
+          "max_rgb_error": 5.435943603515625e-05,
+          "max_sky_error": 5.435943603515625e-05,
+          "max_sky_switch": 0.0
+        },
+        {
+          "kind": "far",
+          "edge": "right",
+          "offset": -0.375,
+          "peak_red_step": 0.7051849365234375,
+          "rms_red": 3.1020538618553815e-05,
+          "max_rgb_error": 5.435943603515625e-05,
+          "max_sky_error": 5.435943603515625e-05,
+          "max_sky_switch": 0.0
+        },
+        {
+          "kind": "far",
+          "edge": "right",
+          "offset": 0.0,
+          "peak_red_step": 0.7051849365234375,
+          "rms_red": 3.1020538618553815e-05,
+          "max_rgb_error": 5.435943603515625e-05,
+          "max_sky_error": 5.435943603515625e-05,
+          "max_sky_switch": 0.0
+        },
+        {
+          "kind": "far",
+          "edge": "right",
+          "offset": 0.375,
+          "peak_red_step": 0.7051849365234375,
+          "rms_red": 3.1020538618553815e-05,
+          "max_rgb_error": 5.435943603515625e-05,
+          "max_sky_error": 5.435943603515625e-05,
+          "max_sky_switch": 0.0
+        },
+        {
+          "kind": "far",
+          "edge": "bottom",
+          "offset": -0.375,
+          "peak_red_step": 0.7051277160644531,
+          "rms_red": 4.382234661441053e-05,
+          "max_rgb_error": 6.866455078125e-05,
+          "max_sky_error": 6.866455078125e-05,
+          "max_sky_switch": 0.0
+        },
+        {
+          "kind": "far",
+          "edge": "bottom",
+          "offset": 0.0,
+          "peak_red_step": 0.7051277160644531,
+          "rms_red": 4.382234661441053e-05,
+          "max_rgb_error": 6.866455078125e-05,
+          "max_sky_error": 6.866455078125e-05,
+          "max_sky_switch": 0.0
+        },
+        {
+          "kind": "far",
+          "edge": "bottom",
+          "offset": 0.375,
+          "peak_red_step": 0.7051277160644531,
+          "rms_red": 4.382234661441053e-05,
+          "max_rgb_error": 6.866455078125e-05,
+          "max_sky_error": 6.866455078125e-05,
+          "max_sky_switch": 0.0
+        },
+        {
+          "kind": "far",
+          "edge": "top",
+          "offset": -0.375,
+          "peak_red_step": 0.7051277160644531,
+          "rms_red": 5.03283493116713e-05,
+          "max_rgb_error": 7.62939453125e-05,
+          "max_sky_error": 7.62939453125e-05,
+          "max_sky_switch": 0.0
+        },
+        {
+          "kind": "far",
+          "edge": "top",
+          "offset": 0.0,
+          "peak_red_step": 0.7051277160644531,
+          "rms_red": 5.03283493116713e-05,
+          "max_rgb_error": 7.62939453125e-05,
+          "max_sky_error": 7.62939453125e-05,
+          "max_sky_switch": 0.0
+        },
+        {
+          "kind": "far",
+          "edge": "top",
+          "offset": 0.375,
+          "peak_red_step": 0.7051277160644531,
+          "rms_red": 5.03283493116713e-05,
+          "max_rgb_error": 7.62939453125e-05,
+          "max_sky_error": 7.62939453125e-05,
+          "max_sky_switch": 0.0
+        },
+        {
+          "kind": "near-oblique",
+          "edge": "left",
+          "offset": -0.375,
+          "peak_red_step": 0.7051706314086914,
+          "rms_red": 1.9328822273037246e-05,
+          "max_rgb_error": 4.76837158203125e-05,
+          "max_sky_error": 4.76837158203125e-05,
+          "max_sky_switch": 0.0
+        },
+        {
+          "kind": "near-oblique",
+          "edge": "left",
+          "offset": 0.0,
+          "peak_red_step": 0.7051706314086914,
+          "rms_red": 1.9328822273037246e-05,
+          "max_rgb_error": 4.76837158203125e-05,
+          "max_sky_error": 4.76837158203125e-05,
+          "max_sky_switch": 0.0
+        },
+        {
+          "kind": "near-oblique",
+          "edge": "left",
+          "offset": 0.375,
+          "peak_red_step": 0.7051706314086914,
+          "rms_red": 1.9328822273037246e-05,
+          "max_rgb_error": 4.76837158203125e-05,
+          "max_sky_error": 4.76837158203125e-05,
+          "max_sky_switch": 0.0
+        },
+        {
+          "kind": "near-oblique",
+          "edge": "right",
+          "offset": -0.375,
+          "peak_red_step": 0.7051706314086914,
+          "rms_red": 1.9328822273037246e-05,
+          "max_rgb_error": 4.76837158203125e-05,
+          "max_sky_error": 4.76837158203125e-05,
+          "max_sky_switch": 0.0
+        },
+        {
+          "kind": "near-oblique",
+          "edge": "right",
+          "offset": 0.0,
+          "peak_red_step": 0.7051706314086914,
+          "rms_red": 1.9328822273037246e-05,
+          "max_rgb_error": 4.76837158203125e-05,
+          "max_sky_error": 4.76837158203125e-05,
+          "max_sky_switch": 0.0
+        },
+        {
+          "kind": "near-oblique",
+          "edge": "right",
+          "offset": 0.375,
+          "peak_red_step": 0.7051706314086914,
+          "rms_red": 1.9328822273037246e-05,
+          "max_rgb_error": 4.76837158203125e-05,
+          "max_sky_error": 4.76837158203125e-05,
+          "max_sky_switch": 0.0
+        },
+        {
+          "kind": "near-oblique",
+          "edge": "bottom",
+          "offset": -0.375,
+          "peak_red_step": 0.7051849365234375,
+          "rms_red": 2.147356080855885e-05,
+          "max_rgb_error": 3.4332275390625e-05,
+          "max_sky_error": 3.4332275390625e-05,
+          "max_sky_switch": 0.0
+        },
+        {
+          "kind": "near-oblique",
+          "edge": "bottom",
+          "offset": 0.0,
+          "peak_red_step": 0.7051849365234375,
+          "rms_red": 2.147356080855885e-05,
+          "max_rgb_error": 3.4332275390625e-05,
+          "max_sky_error": 3.4332275390625e-05,
+          "max_sky_switch": 0.0
+        },
+        {
+          "kind": "near-oblique",
+          "edge": "bottom",
+          "offset": 0.375,
+          "peak_red_step": 0.7051849365234375,
+          "rms_red": 2.147356080855885e-05,
+          "max_rgb_error": 3.4332275390625e-05,
+          "max_sky_error": 3.4332275390625e-05,
+          "max_sky_switch": 0.0
+        },
+        {
+          "kind": "near-oblique",
+          "edge": "top",
+          "offset": -0.375,
+          "peak_red_step": 0.7051849365234375,
+          "rms_red": 2.6889557227843636e-05,
+          "max_rgb_error": 4.00543212890625e-05,
+          "max_sky_error": 4.00543212890625e-05,
+          "max_sky_switch": 0.0
+        },
+        {
+          "kind": "near-oblique",
+          "edge": "top",
+          "offset": 0.0,
+          "peak_red_step": 0.7051849365234375,
+          "rms_red": 2.6889557227843636e-05,
+          "max_rgb_error": 4.00543212890625e-05,
+          "max_sky_error": 4.00543212890625e-05,
+          "max_sky_switch": 0.0
+        },
+        {
+          "kind": "near-oblique",
+          "edge": "top",
+          "offset": 0.375,
+          "peak_red_step": 0.7051849365234375,
+          "rms_red": 2.6889557227843636e-05,
+          "max_rgb_error": 4.00543212890625e-05,
+          "max_sky_error": 4.00543212890625e-05,
+          "max_sky_switch": 0.0
+        },
+        {
+          "kind": "far-oblique",
+          "edge": "left",
+          "offset": -0.375,
+          "peak_red_step": 0.7051706314086914,
+          "rms_red": 1.9328822273037246e-05,
+          "max_rgb_error": 4.76837158203125e-05,
+          "max_sky_error": 4.76837158203125e-05,
+          "max_sky_switch": 0.0
+        },
+        {
+          "kind": "far-oblique",
+          "edge": "left",
+          "offset": 0.0,
+          "peak_red_step": 0.7051706314086914,
+          "rms_red": 1.9328822273037246e-05,
+          "max_rgb_error": 4.76837158203125e-05,
+          "max_sky_error": 4.76837158203125e-05,
+          "max_sky_switch": 0.0
+        },
+        {
+          "kind": "far-oblique",
+          "edge": "left",
+          "offset": 0.375,
+          "peak_red_step": 0.7051706314086914,
+          "rms_red": 1.9328822273037246e-05,
+          "max_rgb_error": 4.76837158203125e-05,
+          "max_sky_error": 4.76837158203125e-05,
+          "max_sky_switch": 0.0
+        },
+        {
+          "kind": "far-oblique",
+          "edge": "right",
+          "offset": -0.375,
+          "peak_red_step": 0.7051706314086914,
+          "rms_red": 1.9328822273037246e-05,
+          "max_rgb_error": 4.76837158203125e-05,
+          "max_sky_error": 4.76837158203125e-05,
+          "max_sky_switch": 0.0
+        },
+        {
+          "kind": "far-oblique",
+          "edge": "right",
+          "offset": 0.0,
+          "peak_red_step": 0.7051706314086914,
+          "rms_red": 1.9328822273037246e-05,
+          "max_rgb_error": 4.76837158203125e-05,
+          "max_sky_error": 4.76837158203125e-05,
+          "max_sky_switch": 0.0
+        },
+        {
+          "kind": "far-oblique",
+          "edge": "right",
+          "offset": 0.375,
+          "peak_red_step": 0.7051706314086914,
+          "rms_red": 1.9328822273037246e-05,
+          "max_rgb_error": 4.76837158203125e-05,
+          "max_sky_error": 4.76837158203125e-05,
+          "max_sky_switch": 0.0
+        },
+        {
+          "kind": "far-oblique",
+          "edge": "bottom",
+          "offset": -0.375,
+          "peak_red_step": 0.7051277160644531,
+          "rms_red": 4.444060918686774e-05,
+          "max_rgb_error": 6.866455078125e-05,
+          "max_sky_error": 6.866455078125e-05,
+          "max_sky_switch": 0.0
+        },
+        {
+          "kind": "far-oblique",
+          "edge": "bottom",
+          "offset": 0.0,
+          "peak_red_step": 0.7051277160644531,
+          "rms_red": 4.444060918686774e-05,
+          "max_rgb_error": 6.866455078125e-05,
+          "max_sky_error": 6.866455078125e-05,
+          "max_sky_switch": 0.0
+        },
+        {
+          "kind": "far-oblique",
+          "edge": "bottom",
+          "offset": 0.375,
+          "peak_red_step": 0.7051277160644531,
+          "rms_red": 4.444060918686774e-05,
+          "max_rgb_error": 6.866455078125e-05,
+          "max_sky_error": 6.866455078125e-05,
+          "max_sky_switch": 0.0
+        },
+        {
+          "kind": "far-oblique",
+          "edge": "top",
+          "offset": -0.375,
+          "peak_red_step": 0.7051277160644531,
+          "rms_red": 5.3162531784701286e-05,
+          "max_rgb_error": 7.62939453125e-05,
+          "max_sky_error": 7.62939453125e-05,
+          "max_sky_switch": 0.0
+        },
+        {
+          "kind": "far-oblique",
+          "edge": "top",
+          "offset": 0.0,
+          "peak_red_step": 0.7051277160644531,
+          "rms_red": 5.3162531784701286e-05,
+          "max_rgb_error": 7.62939453125e-05,
+          "max_sky_error": 7.62939453125e-05,
+          "max_sky_switch": 0.0
+        },
+        {
+          "kind": "far-oblique",
+          "edge": "top",
+          "offset": 0.375,
+          "peak_red_step": 0.7051277160644531,
+          "rms_red": 5.3162531784701286e-05,
+          "max_rgb_error": 7.62939453125e-05,
+          "max_sky_error": 7.62939453125e-05,
+          "max_sky_switch": 0.0
+        }
+      ]
+    }
+  },
+  "rays": {
+    "queries": 960,
+    "blocker_queries": 384,
+    "scope": "Trace reflected rays to a luminous wall beside a column, then reconstruct HDR.\n\nOnly camera projection and synthetic opaque inputs are authored. Both the\nuntiled and tiled production traces run before the reflection filter. The\ncontrol blockers intercept rays before the wall. No game timing is inferred.\n",
+    "variants": [
+      {
+        "version": "baseline",
+        "steps": 64,
+        "tiled": false,
+        "geometry_sha256": "73050b580777f1536a2bb077cb5237e468630fbca137bf92310decd6292509cd",
+        "max_error": 0.0001373291015625,
+        "peak_red_step": 8.0,
+        "series": [
+          8.0,
+          8.0,
+          8.0,
+          8.0,
+          8.0,
+          8.0,
+          8.0,
+          8.0,
+          8.0,
+          8.0,
+          8.0,
+          8.0,
+          8.0,
+          8.0,
+          8.0,
+          8.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          8.0,
+          8.0,
+          8.0,
+          8.0,
+          8.0,
+          8.0,
+          8.0,
+          8.0,
+          8.0,
+          8.0,
+          8.0,
+          8.0,
+          8.0,
+          8.0,
+          8.0,
+          8.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "version": "baseline",
+        "steps": 64,
+        "tiled": true,
+        "geometry_sha256": "73050b580777f1536a2bb077cb5237e468630fbca137bf92310decd6292509cd",
+        "max_error": 0.0001373291015625,
+        "peak_red_step": 8.0,
+        "series": [
+          8.0,
+          8.0,
+          8.0,
+          8.0,
+          8.0,
+          8.0,
+          8.0,
+          8.0,
+          8.0,
+          8.0,
+          8.0,
+          8.0,
+          8.0,
+          8.0,
+          8.0,
+          8.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          8.0,
+          8.0,
+          8.0,
+          8.0,
+          8.0,
+          8.0,
+          8.0,
+          8.0,
+          8.0,
+          8.0,
+          8.0,
+          8.0,
+          8.0,
+          8.0,
+          8.0,
+          8.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "version": "baseline",
+        "steps": 128,
+        "tiled": false,
+        "geometry_sha256": "73050b580777f1536a2bb077cb5237e468630fbca137bf92310decd6292509cd",
+        "max_error": 0.0001373291015625,
+        "peak_red_step": 8.0,
+        "series": [
+          8.0,
+          8.0,
+          8.0,
+          8.0,
+          8.0,
+          8.0,
+          8.0,
+          8.0,
+          8.0,
+          8.0,
+          8.0,
+          8.0,
+          8.0,
+          8.0,
+          8.0,
+          8.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          8.0,
+          8.0,
+          8.0,
+          8.0,
+          8.0,
+          8.0,
+          8.0,
+          8.0,
+          8.0,
+          8.0,
+          8.0,
+          8.0,
+          8.0,
+          8.0,
+          8.0,
+          8.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "version": "baseline",
+        "steps": 128,
+        "tiled": true,
+        "geometry_sha256": "73050b580777f1536a2bb077cb5237e468630fbca137bf92310decd6292509cd",
+        "max_error": 0.0001373291015625,
+        "peak_red_step": 8.0,
+        "series": [
+          8.0,
+          8.0,
+          8.0,
+          8.0,
+          8.0,
+          8.0,
+          8.0,
+          8.0,
+          8.0,
+          8.0,
+          8.0,
+          8.0,
+          8.0,
+          8.0,
+          8.0,
+          8.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          8.0,
+          8.0,
+          8.0,
+          8.0,
+          8.0,
+          8.0,
+          8.0,
+          8.0,
+          8.0,
+          8.0,
+          8.0,
+          8.0,
+          8.0,
+          8.0,
+          8.0,
+          8.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "version": "candidate",
+        "steps": 64,
+        "tiled": false,
+        "geometry_sha256": "73050b580777f1536a2bb077cb5237e468630fbca137bf92310decd6292509cd",
+        "max_error": 0.0001373291015625,
+        "peak_red_step": 0.705230712890625,
+        "series": [
+          4.2118072509765625,
+          4.908843994140625,
+          5.570953369140625,
+          6.1726837158203125,
+          6.69091796875,
+          7.1056976318359375,
+          7.40118408203125,
+          7.5659332275390625,
+          7.5936279296875,
+          7.4832611083984375,
+          7.2389984130859375,
+          6.8702239990234375,
+          6.39117431640625,
+          5.82025146484375,
+          5.1793365478515625,
+          4.4931488037109375,
+          3.7879180908203125,
+          3.0909042358398438,
+          2.4287948608398438,
+          1.82708740234375,
+          1.3088302612304688,
+          0.8940277099609375,
+          0.5985641479492188,
+          0.433837890625,
+          0.40612030029296875,
+          0.516510009765625,
+          0.760772705078125,
+          1.1295013427734375,
+          1.6085739135742188,
+          2.1794967651367188,
+          2.8203887939453125,
+          3.506622314453125,
+          4.2118072509765625,
+          4.908843994140625,
+          5.570953369140625,
+          6.1726837158203125,
+          6.69091796875,
+          7.1056976318359375,
+          7.40118408203125,
+          7.5659332275390625,
+          7.5936279296875,
+          7.4832611083984375,
+          7.2389984130859375,
+          6.8702239990234375,
+          6.39117431640625,
+          5.82025146484375,
+          5.1793365478515625,
+          4.4931488037109375,
+          3.7879180908203125,
+          3.0909042358398438,
+          2.4287948608398438,
+          1.82708740234375,
+          1.3088302612304688,
+          0.8940277099609375,
+          0.5985641479492188,
+          0.433837890625,
+          0.40612030029296875,
+          0.516510009765625,
+          0.760772705078125,
+          1.1295013427734375,
+          1.6085739135742188,
+          2.1794967651367188,
+          2.8203887939453125,
+          3.506622314453125
+        ]
+      },
+      {
+        "version": "candidate",
+        "steps": 64,
+        "tiled": true,
+        "geometry_sha256": "73050b580777f1536a2bb077cb5237e468630fbca137bf92310decd6292509cd",
+        "max_error": 0.0001373291015625,
+        "peak_red_step": 0.705230712890625,
+        "series": [
+          4.2118072509765625,
+          4.908843994140625,
+          5.570953369140625,
+          6.1726837158203125,
+          6.69091796875,
+          7.1056976318359375,
+          7.40118408203125,
+          7.5659332275390625,
+          7.5936279296875,
+          7.4832611083984375,
+          7.2389984130859375,
+          6.8702239990234375,
+          6.39117431640625,
+          5.82025146484375,
+          5.1793365478515625,
+          4.4931488037109375,
+          3.7879180908203125,
+          3.0909042358398438,
+          2.4287948608398438,
+          1.82708740234375,
+          1.3088302612304688,
+          0.8940277099609375,
+          0.5985641479492188,
+          0.433837890625,
+          0.40612030029296875,
+          0.516510009765625,
+          0.760772705078125,
+          1.1295013427734375,
+          1.6085739135742188,
+          2.1794967651367188,
+          2.8203887939453125,
+          3.506622314453125,
+          4.2118072509765625,
+          4.908843994140625,
+          5.570953369140625,
+          6.1726837158203125,
+          6.69091796875,
+          7.1056976318359375,
+          7.40118408203125,
+          7.5659332275390625,
+          7.5936279296875,
+          7.4832611083984375,
+          7.2389984130859375,
+          6.8702239990234375,
+          6.39117431640625,
+          5.82025146484375,
+          5.1793365478515625,
+          4.4931488037109375,
+          3.7879180908203125,
+          3.0909042358398438,
+          2.4287948608398438,
+          1.82708740234375,
+          1.3088302612304688,
+          0.8940277099609375,
+          0.5985641479492188,
+          0.433837890625,
+          0.40612030029296875,
+          0.516510009765625,
+          0.760772705078125,
+          1.1295013427734375,
+          1.6085739135742188,
+          2.1794967651367188,
+          2.8203887939453125,
+          3.506622314453125
+        ]
+      },
+      {
+        "version": "candidate",
+        "steps": 128,
+        "tiled": false,
+        "geometry_sha256": "73050b580777f1536a2bb077cb5237e468630fbca137bf92310decd6292509cd",
+        "max_error": 0.0001373291015625,
+        "peak_red_step": 0.705230712890625,
+        "series": [
+          4.2118072509765625,
+          4.908843994140625,
+          5.570953369140625,
+          6.1726837158203125,
+          6.69091796875,
+          7.1056976318359375,
+          7.40118408203125,
+          7.5659332275390625,
+          7.5936279296875,
+          7.4832611083984375,
+          7.2389984130859375,
+          6.8702239990234375,
+          6.39117431640625,
+          5.82025146484375,
+          5.1793365478515625,
+          4.4931488037109375,
+          3.7879180908203125,
+          3.0909042358398438,
+          2.4287948608398438,
+          1.82708740234375,
+          1.3088302612304688,
+          0.8940277099609375,
+          0.5985641479492188,
+          0.433837890625,
+          0.40612030029296875,
+          0.516510009765625,
+          0.760772705078125,
+          1.1295013427734375,
+          1.6085739135742188,
+          2.1794967651367188,
+          2.8203887939453125,
+          3.506622314453125,
+          4.2118072509765625,
+          4.908843994140625,
+          5.570953369140625,
+          6.1726837158203125,
+          6.69091796875,
+          7.1056976318359375,
+          7.40118408203125,
+          7.5659332275390625,
+          7.5936279296875,
+          7.4832611083984375,
+          7.2389984130859375,
+          6.8702239990234375,
+          6.39117431640625,
+          5.82025146484375,
+          5.1793365478515625,
+          4.4931488037109375,
+          3.7879180908203125,
+          3.0909042358398438,
+          2.4287948608398438,
+          1.82708740234375,
+          1.3088302612304688,
+          0.8940277099609375,
+          0.5985641479492188,
+          0.433837890625,
+          0.40612030029296875,
+          0.516510009765625,
+          0.760772705078125,
+          1.1295013427734375,
+          1.6085739135742188,
+          2.1794967651367188,
+          2.8203887939453125,
+          3.506622314453125
+        ]
+      },
+      {
+        "version": "candidate",
+        "steps": 128,
+        "tiled": true,
+        "geometry_sha256": "73050b580777f1536a2bb077cb5237e468630fbca137bf92310decd6292509cd",
+        "max_error": 0.0001373291015625,
+        "peak_red_step": 0.705230712890625,
+        "series": [
+          4.2118072509765625,
+          4.908843994140625,
+          5.570953369140625,
+          6.1726837158203125,
+          6.69091796875,
+          7.1056976318359375,
+          7.40118408203125,
+          7.5659332275390625,
+          7.5936279296875,
+          7.4832611083984375,
+          7.2389984130859375,
+          6.8702239990234375,
+          6.39117431640625,
+          5.82025146484375,
+          5.1793365478515625,
+          4.4931488037109375,
+          3.7879180908203125,
+          3.0909042358398438,
+          2.4287948608398438,
+          1.82708740234375,
+          1.3088302612304688,
+          0.8940277099609375,
+          0.5985641479492188,
+          0.433837890625,
+          0.40612030029296875,
+          0.516510009765625,
+          0.760772705078125,
+          1.1295013427734375,
+          1.6085739135742188,
+          2.1794967651367188,
+          2.8203887939453125,
+          3.506622314453125,
+          4.2118072509765625,
+          4.908843994140625,
+          5.570953369140625,
+          6.1726837158203125,
+          6.69091796875,
+          7.1056976318359375,
+          7.40118408203125,
+          7.5659332275390625,
+          7.5936279296875,
+          7.4832611083984375,
+          7.2389984130859375,
+          6.8702239990234375,
+          6.39117431640625,
+          5.82025146484375,
+          5.1793365478515625,
+          4.4931488037109375,
+          3.7879180908203125,
+          3.0909042358398438,
+          2.4287948608398438,
+          1.82708740234375,
+          1.3088302612304688,
+          0.8940277099609375,
+          0.5985641479492188,
+          0.433837890625,
+          0.40612030029296875,
+          0.516510009765625,
+          0.760772705078125,
+          1.1295013427734375,
+          1.6085739135742188,
+          2.1794967651367188,
+          2.8203887939453125,
+          3.506622314453125
+        ]
+      }
+    ]
+  },
+  "gallery": {
+    "scope": "Unmodified composite1 and final on a synthetic waterside lantern gallery.\n\nThe camera is level. Wave normals tilt only in YZ. The horizontal coordinate\nof each mirror ray is fixed, so a post beside the ray should not change the\nbrightness on the window. An exact same-view sky slot tests this property.\n",
+    "size": [
+      256,
+      160
+    ],
+    "settings": {
+      "WATER_OPTICS": 1,
+      "WATER_REFLECTION_STRENGTH": 0.75,
+      "WATER_SCREEN_REFLECTIONS": 1,
+      "WATER_REFLECTION_STEPS": 64,
+      "WATER_TRACE_TILES": 0,
+      "WATER_CELESTIAL_GLINT": 0,
+      "WATER_FOAM": 0,
+      "WATER_REFRACTION": 0,
+      "WATER_LAKE_GUARD": 0,
+      "SKY_STYLE": 0,
+      "FOG_ENABLED": 0,
+      "SCENE_COLOR_MODE": 1,
+      "TONE_MAPPING": 1,
+      "IRIS_FEATURE_PER_BUFFER_BLENDING": true
+    },
+    "cases": [
+      {
+        "tilt": -0.1,
+        "changed": 511,
+        "affected_band": 2160,
+        "files": {},
+        "baseline": {
+          "peak": 0.684173583984375,
+          "different": 511,
+          "rms": 0.07163376904729664
+        },
+        "candidate": {
+          "peak": 0.0,
+          "different": 0,
+          "rms": 0.0
+        },
+        "timing": {
+          "summary": {
+            "baseline": {
+              "median_us": 562.094,
+              "p10_us": 550.212,
+              "p90_us": 724.516
+            },
+            "candidate": {
+              "median_us": 555.62,
+              "p10_us": 547.872,
+              "p90_us": 670.8
+            }
+          },
+          "runs": [
+            {
+              "order": [
+                "baseline",
+                "candidate",
+                "candidate",
+                "baseline"
+              ],
+              "gpu_ns": [
+                774800,
+                628992,
+                553436,
+                2060240,
+                749684,
+                596128,
+                566956,
+                1931956,
+                630708,
+                596388,
+                1369836,
+                645320,
+                549016,
+                584064,
+                551564,
+                581984,
+                554216,
+                557128,
+                546000,
+                550628,
+                550836,
+                563836,
+                550992,
+                605748,
+                573352,
+                568724,
+                549120,
+                562068,
+                549276,
+                563108,
+                553280,
+                561028,
+                550420,
+                566800,
+                1381536,
+                724516,
+                624728,
+                3456440,
+                748644,
+                660712,
+                554632,
+                580424,
+                550628,
+                2222376,
+                710112,
+                589056,
+                557752,
+                579644,
+                551044,
+                567944,
+                3228784,
+                756756,
+                616564,
+                589940,
+                555620,
+                585936,
+                554476,
+                571428,
+                550836,
+                562432,
+                3579368,
+                678704,
+                631696,
+                590564
+              ]
+            },
+            {
+              "order": [
+                "candidate",
+                "baseline",
+                "baseline",
+                "candidate"
+              ],
+              "gpu_ns": [
+                670800,
+                609180,
+                557648,
+                570128,
+                2110992,
+                631124,
+                557440,
+                583856,
+                550316,
+                573716,
+                548028,
+                555620,
+                549536,
+                567684,
+                586612,
+                587080,
+                553124,
+                565188,
+                558168,
+                554164,
+                550420,
+                567424,
+                551980,
+                552656,
+                549068,
+                558376,
+                551564,
+                552188,
+                546364,
+                554216,
+                552968,
+                556972,
+                545532,
+                562120,
+                550368,
+                556452,
+                548756,
+                567112,
+                544336,
+                547872,
+                543816,
+                560976,
+                550212,
+                551928,
+                547092,
+                554476,
+                550940,
+                554268,
+                551928,
+                563836,
+                553956,
+                550940,
+                546364,
+                563056,
+                550472,
+                552812,
+                549172,
+                560456,
+                549432,
+                556920,
+                547872,
+                560560,
+                546624,
+                554944
+              ]
+            }
+          ],
+          "timed_readbacks_match": true
+        }
+      },
+      {
+        "tilt": 0.0,
+        "changed": 497,
+        "affected_band": 2160,
+        "files": {
+          "baseline": "3f1a2532e7b19e807de21fc1c763268f93e421cd18c66088108b692826dec4aa",
+          "candidate": "17f13889f4ed8590a9dfa15ef84a5dda1c900bc7facb617be02a242dc3c24e6f"
+        },
+        "baseline": {
+          "peak": 0.70458984375,
+          "different": 497,
+          "rms": 0.06970628514076664
+        },
+        "candidate": {
+          "peak": 0.0,
+          "different": 0,
+          "rms": 0.0
+        },
+        "timing": {
+          "summary": {
+            "baseline": {
+              "median_us": 608.4,
+              "p10_us": 556.66,
+              "p90_us": 2065.7
+            },
+            "candidate": {
+              "median_us": 593.164,
+              "p10_us": 553.956,
+              "p90_us": 760.084
+            }
+          },
+          "runs": [
+            {
+              "order": [
+                "baseline",
+                "candidate",
+                "candidate",
+                "baseline"
+              ],
+              "gpu_ns": [
+                647712,
+                588536,
+                571584,
+                590824,
+                2027636,
+                628732,
+                558740,
+                590876,
+                557596,
+                577096,
+                552760,
+                557752,
+                552448,
+                564200,
+                551668,
+                3776292,
+                791752,
+                671476,
+                558064,
+                2211456,
+                643708,
+                584792,
+                560352,
+                579852,
+                556036,
+                566488,
+                556608,
+                558012,
+                2268344,
+                731016,
+                637572,
+                666900,
+                559624,
+                2560948,
+                639028,
+                590512,
+                559624,
+                583804,
+                548600,
+                551980,
+                555256,
+                566436,
+                2247024,
+                628004,
+                561548,
+                587600,
+                553956,
+                2065700,
+                709436,
+                651612,
+                555984,
+                579800,
+                550368,
+                558376,
+                547820,
+                563576,
+                556660,
+                562224,
+                549172,
+                2162212,
+                628264,
+                611312,
+                635440,
+                668096
+              ]
+            },
+            {
+              "order": [
+                "candidate",
+                "baseline",
+                "baseline",
+                "candidate"
+              ],
+              "gpu_ns": [
+                943228,
+                874588,
+                835172,
+                2561988,
+                927264,
+                2262364,
+                728260,
+                637728,
+                610948,
+                635856,
+                608036,
+                611312,
+                596856,
+                616928,
+                605748,
+                611520,
+                589472,
+                619424,
+                606008,
+                604292,
+                602420,
+                617084,
+                610636,
+                612820,
+                598728,
+                619476,
+                605488,
+                612612,
+                601328,
+                619580,
+                618956,
+                1322464,
+                731900,
+                671736,
+                608764,
+                634764,
+                576160,
+                571168,
+                562276,
+                564668,
+                558792,
+                572936,
+                3605680,
+                760084,
+                625612,
+                598572,
+                562120,
+                583232,
+                563576,
+                3096340,
+                774124,
+                652184,
+                557752,
+                587496,
+                557180,
+                557492,
+                548964,
+                570960,
+                553592,
+                554788,
+                2862964,
+                696748,
+                572884,
+                597064
+              ]
+            }
+          ],
+          "timed_readbacks_match": true
+        }
+      },
+      {
+        "tilt": 0.1,
+        "changed": 501,
+        "affected_band": 2160,
+        "files": {},
+        "baseline": {
+          "peak": 0.739593505859375,
+          "different": 501,
+          "rms": 0.06309640253818437
+        },
+        "candidate": {
+          "peak": 0.0,
+          "different": 0,
+          "rms": 0.0
+        },
+        "timing": {
+          "summary": {
+            "baseline": {
+              "median_us": 587.158,
+              "p10_us": 554.632,
+              "p90_us": 1617.616
+            },
+            "candidate": {
+              "median_us": 573.274,
+              "p10_us": 556.192,
+              "p90_us": 718.38
+            }
+          },
+          "runs": [
+            {
+              "order": [
+                "baseline",
+                "candidate",
+                "candidate",
+                "baseline"
+              ],
+              "gpu_ns": [
+                752024,
+                704132,
+                3204864,
+                760604,
+                658112,
+                700232,
+                672672,
+                646984,
+                633620,
+                644072,
+                614744,
+                2120040,
+                715676,
+                663416,
+                612352,
+                625976,
+                604500,
+                621296,
+                549588,
+                558740,
+                559780,
+                2956408,
+                672516,
+                601848,
+                557024,
+                2129608,
+                718380,
+                676312,
+                637000,
+                606320,
+                556140,
+                562640,
+                555776,
+                560144,
+                563524,
+                562744,
+                2445196,
+                723320,
+                573092,
+                589888,
+                551668,
+                573976,
+                555100,
+                559572,
+                557388,
+                561964,
+                2886624,
+                763724,
+                637208,
+                662220,
+                564720,
+                2216448,
+                646204,
+                586768,
+                569192,
+                2195492,
+                649272,
+                580684,
+                559936,
+                573820,
+                548496,
+                566904,
+                557232,
+                558844
+              ]
+            },
+            {
+              "order": [
+                "candidate",
+                "baseline",
+                "baseline",
+                "candidate"
+              ],
+              "gpu_ns": [
+                713908,
+                605592,
+                553072,
+                575224,
+                554372,
+                633412,
+                555256,
+                560768,
+                557960,
+                1814748,
+                613236,
+                584688,
+                556192,
+                570336,
+                558324,
+                567112,
+                557544,
+                566332,
+                555308,
+                562588,
+                559416,
+                570284,
+                552084,
+                555516,
+                560404,
+                567476,
+                554580,
+                561392,
+                553592,
+                564200,
+                558792,
+                558792,
+                559208,
+                555932,
+                554632,
+                559156,
+                3092908,
+                779636,
+                697580,
+                630136,
+                565292,
+                2618876,
+                721812,
+                657956,
+                1858896,
+                628576,
+                561600,
+                580996,
+                556764,
+                570388,
+                557336,
+                560976,
+                557960,
+                618020,
+                2120976,
+                706004,
+                621400,
+                584428,
+                1617616,
+                619268,
+                560248,
+                584272,
+                554112,
+                573456
+              ]
+            }
+          ],
+          "timed_readbacks_match": true
+        }
+      }
+    ]
+  },
+  "cove": {
+    "size": [
+      512,
+      288
+    ],
+    "seconds": 17.0,
+    "pitch": 2.0,
+    "compute": {
+      "vendor": "Intel",
+      "renderer": "Intel(R) Iris(R) Xe Graphics",
+      "version": "4.3.0 - Build 31.0.101.3962",
+      "glsl_version": "4.30 - Build 31.0.101.3962",
+      "major": 4,
+      "minor": 3,
+      "profile_mask": 2,
+      "profile": "compatibility",
+      "max_texture_size": 16384,
+      "max_texture_units": 32,
+      "max_draw_buffers": 8,
+      "max_color_attachments": 8
+    },
+    "sha256": {
+      "baseline-lit": "07ab9077d985ca1af6ef8c1c423a5c9e618b2a7dd57d5d13d6bbefcf06182fcd",
+      "baseline-dark": "90b45d0f06ebc239c6e55239721bb29d92b343cfe68409dd2b236fe1c9749ad6",
+      "candidate-lit": "59e0d7cef6231ee136be66247467e3cb60850b610544de87700ec5d49f34f214",
+      "candidate-dark": "473258e75740f9fa78872af1740a7f3c5bb04fdd43968e2c9da13fe2f351895a"
+    },
+    "land_and_alpha_preserved": true,
+    "changed_pixels": {
+      "hdr": {
+        "lit": 77,
+        "dark": 77
+      },
+      "display": {
+        "lit": 37,
+        "dark": 37
+      }
+    },
+    "window_pixels": {
+      "hdr": {
+        "baseline": 261,
+        "candidate": 261
+      },
+      "display": {
+        "baseline": 314,
+        "candidate": 315
+      }
+    }
+  },
+  "ok": true,
+  "graphics": {
+    "vendor": "Intel",
+    "renderer": "Intel(R) Iris(R) Xe Graphics",
+    "version": "3.3.0 - Build 31.0.101.3962",
+    "glsl_version": "3.30 - Build 31.0.101.3962",
+    "major": 3,
+    "minor": 3,
+    "profile_mask": 2,
+    "profile": "compatibility",
+    "max_texture_size": 16384,
+    "max_texture_units": 32,
+    "max_draw_buffers": 8,
+    "max_color_attachments": 8
+  },
+  "execution": "Combined separate native runs of the five test groups on the same two shader trees with the MSVC adapter."
+}

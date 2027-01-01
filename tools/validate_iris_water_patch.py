@@ -639,6 +639,17 @@ def window_cases(tree, *, include_water=False):
     yield "high-sky-color", "gbuffers_skybasic", "GBUFFERS_AND_SHADOW", "sky-basic-color", high
 
 
+# Both trees use the stepped Inlet preset for these comparisons.
+STEPPED_PAIRS = {"bed_motion", "reflection_edge"}
+STEPPED_CASES = STEPPED_PAIRS | {"stepped"}
+INLET_CASES = STEPPED_CASES | {"inlet"}
+# Include the three filter-only variants that compile the shared definition
+# without tracing scene rays. All other stages must match byte for byte.
+REFLECTION_EDGE_FRAGMENTS = (
+    FILTER_RESOLVES | {"high-resolve", "untiled-resolve", "disabled-resolve",
+                       "inlet-composite1", "inlet-no-images-composite1"}
+    | {f"inlet-legacy-{mode}-composite1" for mode in range(4)}
+)
 STEPPED_FRAGMENTS = {"inlet-composite", "inlet-composite1", "inlet-no-images-composite1"}
 
 
@@ -779,9 +790,9 @@ def validate_tree(location,tree,runner,cp,compiler,binary,footprint=False,worker
     matrix = shore_cases if shore else footprint_cases if footprint else cases
     if shore == "clock":
         matrix = clock_cases
-    if current in ("inlet", "stepped", "bed_motion"):
+    if current in INLET_CASES:
         matrix = partial(inlet_cases, candidate=location.name == "candidate",
-                         stepped=current != "inlet", bed_motion=current == "bed_motion")
+                         stepped=current != "inlet", bed_motion=current in STEPPED_PAIRS)
     elif current in WINDOW_CHECKS:
         matrix = partial(window_cases, include_water=current in HORIZON_CHECKS)
     elif current in ("filters", "pool", "clip"):
@@ -820,14 +831,14 @@ def validate_tree(location,tree,runner,cp,compiler,binary,footprint=False,worker
             native_pairs.append(" ".join(map(quote, (label,*outputs))))
         record = dict(case=label, entry=program, patch=kind,
                       output_sha256={out.suffix[1:]: sha256(out.read_bytes()).hexdigest() for out in outputs})
-        if current in ("inlet", "stepped", "bed_motion") and not compute:
+        if current in INLET_CASES and not compute:
             code = outputs[-1].read_text(encoding="utf8")
             if label == "inlet-composite1":
                 for symbol in ("waterFilteredRibbon","traceWaterRefractionPlanar","clearRow"):
                     require(symbol in code,"Missing inlet optical path: "+symbol)
-            if current in ("stepped", "bed_motion") and program in ("composite", "composite1"):
+            if current in STEPPED_CASES and program in ("composite", "composite1"):
                 symbol = "minimumBedDepth" if program == "composite" else "traceWaterSteppedBed"
-                expected = (current == "bed_motion" or location.name == "candidate") and label in STEPPED_FRAGMENTS
+                expected = (current in STEPPED_PAIRS or location.name == "candidate") and label in STEPPED_FRAGMENTS
                 require((symbol in code) == expected, "Unexpected stepped path: "+label)
                 record["stepped_bed"] = symbol in code
         elif current in WINDOW_CHECKS and not compute:
@@ -1072,6 +1083,8 @@ def main(runner_type=Runner, compute_driver=None):
                        help="Compare animated foam and ripple history routes with the pre-foam-mask revision")
     focus.add_argument("--water-inlet", dest="water_current", action="store_const", const="inlet",
                        help="Compare the original planar Inlet controls to the same settings applied by hand")
+    focus.add_argument("--water-reflection-edge", dest="water_current", action="store_const", const="reflection_edge",
+                       help="Compare the reflected footprint with 3dbc280 using identical stepped Inlet presets")
     focus.add_argument("--water-bed-motion", dest="water_current", action="store_const", const="bed_motion",
                        help="Check stepped-bed resolve changes against 97eb49b with identical mode 4 presets")
     focus.add_argument("--water-stepped", dest="water_current", action="store_const", const="stepped",
@@ -1119,8 +1132,10 @@ def main(runner_type=Runner, compute_driver=None):
     parser.add_argument("--expected-digest", help="Require this normalized shader SHA-256 before running")
     args=parser.parse_args()
     if args.reference is None:
-        args.reference = ("97eb49ba2d7e06a5d28f178165c101df80ff13b7" if args.water_current == "bed_motion"
-                          else "cab4f4b15637dbc6cbaab2c482c3098025f03e59")
+        args.reference = {
+            "bed_motion": "97eb49ba2d7e06a5d28f178165c101df80ff13b7",
+            "reflection_edge": "3dbc280f64181789884db92c2a9e4b7f03641fdd",
+        }.get(args.water_current, "cab4f4b15637dbc6cbaab2c482c3098025f03e59")
     target=(ROOT/args.report).resolve()
     require(ROOT.resolve() in target.parents and not target.exists(),"Use a fresh project report")
     candidate = args.candidate.resolve(strict=True)
@@ -1134,7 +1149,7 @@ def main(runner_type=Runner, compute_driver=None):
     require(args.expected_digest in (None, before), "Candidate shader digest differs from requested revision")
     with tempfile.TemporaryDirectory(dir=ROOT.parent,prefix="aurora-iris-transform-") as tmp:
         work=Path(tmp)
-        vanilla_sky = args.water_current in WINDOW_CHECKS or args.water_current in ("stepped", "bed_motion")
+        vanilla_sky = args.water_current in WINDOW_CHECKS or args.water_current in STEPPED_CASES
         cp,iris=prepare_java(work,args.iris_jar,water_window=vanilla_sky)
         baseline,tree=archived_tree(work,args.reference)
         runner=runner_type(work,args.cxx)
@@ -1170,6 +1185,12 @@ def main(runner_type=Runner, compute_driver=None):
     if args.water_current == "inlet":
         info["changed_inlet_fragments"] = compare_filters(info["reference"], info["candidate"], set(), count=56)
         info["scope"] += " Includes 16 planar Inlet cases compared to the same settings applied by hand."
+    elif args.water_current == "reflection_edge":
+        info["changed_reflection_edge_fragments"] = compare_filters(
+            info["reference"], info["candidate"], REFLECTION_EDGE_FRAGMENTS, count=64)
+        info["scope"] += (" Both trees use stepped Inlet. Only the 14 fragments containing the shared"
+                          " reflection filter may change. The capture, tile pass, blend bypass,"
+                          " other graphics programs and all ten FFT readbacks must match.")
     elif args.water_current == "bed_motion":
         info["changed_bed_motion_fragments"] = compare_filters(
             info["reference"], info["candidate"], {"inlet-composite1", "inlet-no-images-composite1"}, count=64)

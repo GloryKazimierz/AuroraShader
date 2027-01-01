@@ -93,9 +93,22 @@ vec3 waterFilteredReflectionRadiance(ivec2 hitPixel, vec3 hitView, vec3 nearestR
     // parallel tangents. On a true plane, window depth is affine in
     // pixel coordinates. Allow eight D24 quanta for rounding and setup.
     const float depthTolerance = 8.0 / 16777215.0;
-    if ((support.x * support.y == 1 && abs((zLeft - zCenter) + (zRight - zCenter)) > depthTolerance)
-        || (support.z * support.w == 1 && abs((zDown - zCenter) + (zUp - zCenter)) > depthTolerance))
-        return nearestRadiance;
+    bool edgeX = support.x * support.y == 1 && abs((zLeft - zCenter) + (zRight - zCenter)) > depthTolerance;
+    bool edgeY = support.z * support.w == 1 && abs((zDown - zCenter) + (zUp - zCenter)) > depthTolerance;
+    if (edgeX || edgeY) {
+        // A post beside a window breaks depth across the frame, not along it.
+        // Require five trusted records and a single clear depth outlier.
+        // A corner, two-sided step or ambiguous crease keeps the nearest hit.
+        if (edgeX == edgeY || support.x * support.y * support.z * support.w != 1)
+            return nearestRadiance;
+        vec2 jump = abs((edgeX ? vec2(zLeft,zRight) : vec2(zDown,zUp)) - zCenter);
+        if (max(jump.x,jump.y) <= 4.0 * min(jump.x,jump.y)) return nearestRadiance;
+        // Reuse the silhouette test, including its intact tangent check.
+        // Excluding the outlier disables both cross-edge and diagonal colour.
+        ivec2 keep = jump.x > jump.y ? ivec2(0,1) : ivec2(1,0);
+        if (edgeX) support.xy = keep;
+        else support.zw = keep;
+    }
     vec3 normal;
     if (!waterReflectionGeometricNormal(center, left, right, down, up, support, normal)) return nearestRadiance;
     // Unit-pixel radiance footprint. This is not a solved roughness/highlight lobe.
