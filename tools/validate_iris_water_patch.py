@@ -96,7 +96,7 @@ def checked(args, directory, timeout=160):
     return result.stdout
 
 
-def prepare_java(work, jar, *, water_window=False):
+def prepare_java(work, jar, *, water_window=False, scene=False):
     mod = jar.resolve()
     game = mod.parent.parent
     with ZipFile(mod) as package:
@@ -131,6 +131,15 @@ def prepare_java(work, jar, *, water_window=False):
                             spec[3].endsWith("-color"),false,false,false,false),
                         new Object2ObjectOpenHashMap<>())
                     : spec[3].equals("sodium")"""
+        if scene:
+            vanilla = """spec[3].startsWith("vanilla")
+                    ? TransformPatcher.patchVanilla(program,vertex,null,null,null,fragment,
+                        AlphaTest.ALWAYS,false,false,true,
+                        new net.irisshaders.iris.gl.state.ShaderAttributeInputs(
+                            true,!spec[3].endsWith("-color"),spec[3].endsWith("-entity"),
+                            !spec[3].endsWith("-color"),!spec[3].endsWith("-color")),
+                        new Object2ObjectOpenHashMap<>())
+                    : """ + vanilla
         java = JAVA.replace('spec[3].equals("sodium")', vanilla)
     for name, source in (("Iris.java",HOST),("WaterPatcher.java",java)):
         (work/name).write_text(source,encoding="utf8")
@@ -793,6 +802,63 @@ def analytic_cases(tree, *, candidate):
         yield f"span-{label}-resolve","composite1","COMPOSITE_AND_FINAL","graphics",options
 
 
+def scene_cases(tree):
+    """Link every graphics entry at least once plus a few common alternatives."""
+    profiles = load_profiles(tree)
+    features = dict(IRIS_FEATURE_PER_BUFFER_BLENDING=True, IRIS_FEATURE_COMPUTE_SHADERS=True,
+                    IRIS_FEATURE_CUSTOM_IMAGES=True)
+    standard = dict(profiles["BALANCED"],**features)
+    high = dict(profiles["WATER_HIGH"],**features)
+    ultra = dict(profiles["WATER_ULTRA"],**features)
+    for path in sorted((tree/"shaders").glob("*.fsh")):
+        program = path.stem
+        stage = "COMPOSITE_AND_FINAL"
+        kind = "graphics"
+        if program.startswith("gbuffers_") or program=="shadow":
+            stage = "GBUFFERS_AND_SHADOW"
+            kind = "vanilla"
+            if program in ("shadow","gbuffers_terrain","gbuffers_water"):
+                kind = "sodium"
+            elif program=="gbuffers_skybasic":
+                kind = "sky-basic"
+            elif program=="gbuffers_basic":
+                kind = "vanilla-color"
+            elif program in ("gbuffers_hand","gbuffers_block","gbuffers_entities"):
+                kind = "vanilla-entity"
+        elif program.startswith("deferred"):
+            stage = "DEFERRED"
+        elif program.startswith("prepare"):
+            stage = "PREPARE"
+        yield "scene-"+program,program,stage,kind,standard
+    yield "color-sky","gbuffers_skybasic","GBUFFERS_AND_SHADOW","sky-basic-color",standard
+    for name,settings in (("light",profiles["LIGHT"]),("high",high),("ultra",ultra)):
+        yield name+"-deferred","deferred","DEFERRED","graphics",settings
+        yield name+"-water","gbuffers_water","GBUFFERS_AND_SHADOW","sodium",settings
+        yield name+"-resolve","composite1","COMPOSITE_AND_FINAL","graphics",settings
+    for program in COMPUTE:
+        yield program,program,"SETUP" if program=="setup" else "BEGIN","compute",ultra
+
+
+def compare_scene(before,after):
+    old,new = ({r['case']:r for r in run['linked']} for run in (before,after))
+    require(len(old)==42 and old.keys()==new.keys(),"Incomplete scene coverage")
+    changed = []
+    for name in sorted(old):
+        a,b = [item[name]['output_sha256'] for item in (old,new)]
+        diff = {k for k in a if a[k]!=b[k]}
+        expected = new[name].get("end_biome",False)
+        require(a.keys()==b.keys() and diff==({"frag"} if expected else set()),
+                "Unexpected patch difference in "+name)
+        if diff:
+            changed.append(name)
+    require({"scene-deferred","scene-gbuffers_skybasic","scene-gbuffers_weather",
+             "scene-gbuffers_water","scene-gbuffers_clouds","high-resolve","ultra-resolve"}
+            <=set(changed),"Missing world-specific fragment")
+    require(before['compute']==after['compute'] and len(after['compute']['readback_sha256'])==10,
+            "Changed compute graph")
+    return changed
+
+
 def link_batches(location, runner, pairs, workers):
     # A single large matrix can exceed the harness deadline on integrated
     # graphics. Give every batch a fresh GL context and the same timeout.
@@ -822,7 +888,9 @@ def validate_tree(location,tree,runner,cp,compiler,binary,footprint=False,worker
     matrix = shore_cases if shore else footprint_cases if footprint else cases
     if shore == "clock":
         matrix = clock_cases
-    if current in SPAN_CASES:
+    if current == "scene":
+        matrix = scene_cases
+    elif current in SPAN_CASES:
         matrix = partial(analytic_cases, candidate=location.name == "candidate")
     elif current in INLET_CASES:
         matrix = partial(inlet_cases, candidate=location.name == "candidate",
@@ -865,7 +933,16 @@ def validate_tree(location,tree,runner,cp,compiler,binary,footprint=False,worker
             native_pairs.append(" ".join(map(quote, (label,*outputs))))
         record = dict(case=label, entry=program, patch=kind,
                       output_sha256={out.suffix[1:]: sha256(out.read_bytes()).hexdigest() for out in outputs})
-        if current in INLET_CASES and not compute:
+        if current=="scene" and not compute:
+            code = outputs[-1].read_text(encoding="utf8")
+            record["end_biome"] = "auroraEndBiome" in code
+            if program=="deferred":
+                # The old snapshot helper also has a preHandDepth argument.
+                # Only the foreground guard compares it with surfaceDepth.
+                compact = "".join(code.split())
+                require(("surfaceDepth<preHandDepth" in compact and "textureSize(depthtex2" in compact) ==
+                        (location.name=="candidate"),"Missing foreground check in "+label)
+        elif current in INLET_CASES and not compute:
             code = outputs[-1].read_text(encoding="utf8")
             if current in SPAN_CASES and (label in ANALYTIC_FRAGMENTS or label.startswith("span-")):
                 centered = label in ANALYTIC_FRAGMENTS and (current != "analytic" or location.name == "candidate")
@@ -1132,6 +1209,8 @@ def main(runner_type=Runner, compute_driver=None):
                        help="Compare animated foam and ripple history routes with the pre-foam-mask revision")
     focus.add_argument("--water-inlet", dest="water_current", action="store_const", const="inlet",
                        help="Compare the original planar Inlet controls to the same settings applied by hand")
+    focus.add_argument("--scene-coverage", dest="water_current", action="store_const", const="scene",
+                       help="Patch every pack entry plus alternate foreground and atmosphere paths")
     focus.add_argument("--water-balance", dest="water_current", action="store_const", const="balance",
                        help="Compare solar glint compensation on detailed analytic and FFT water")
     focus.add_argument("--water-wind", dest="water_current", action="store_const", const="wind",
@@ -1198,6 +1277,7 @@ def main(runner_type=Runner, compute_driver=None):
             "analytic": "2f9371cdcca96c2e3b9513bf77885f5a06d8eff3",
             "sunset": "1b500b16ed67b4d94fb1d6e9d809d4e30c226ef0",
             "wind": "d5bf78ee1653f9e04addf5d6d65f54f89b8fe6e8",
+            "scene": "2a261677b516ceffe97ad598e075ecbe7fe7dcd8",
             "balance": "158be0350304081fb9dc2882f276f080fc311d8f",
         }.get(args.water_current, "cab4f4b15637dbc6cbaab2c482c3098025f03e59")
     target=(ROOT/args.report).resolve()
@@ -1214,7 +1294,8 @@ def main(runner_type=Runner, compute_driver=None):
     with tempfile.TemporaryDirectory(dir=ROOT.parent,prefix="aurora-iris-transform-") as tmp:
         work=Path(tmp)
         vanilla_sky = args.water_current in WINDOW_CHECKS or args.water_current in STEPPED_CASES
-        cp,iris=prepare_java(work,args.iris_jar,water_window=vanilla_sky)
+        cp,iris=prepare_java(work,args.iris_jar,water_window=vanilla_sky or args.water_current=="scene",
+                             scene=args.water_current=="scene")
         baseline,tree=archived_tree(work,args.reference)
         runner=runner_type(work,args.cxx)
         binary=compute_driver
@@ -1249,6 +1330,10 @@ def main(runner_type=Runner, compute_driver=None):
     if args.water_current == "inlet":
         info["changed_inlet_fragments"] = compare_filters(info["reference"], info["candidate"], set(), count=56)
         info["scope"] += " Includes 16 planar Inlet cases compared to the same settings applied by hand."
+    elif args.water_current == "scene":
+        info["changed_scene_fragments"] = compare_scene(info["reference"],info["candidate"])
+        info["scope"] += (" Includes patchVanilla with representative color, lit, entity and sky attribute"
+                          " layouts. Tests linked stages, not actual Minecraft draw scheduling or VAO bindings.")
     elif args.water_current == "balance":
         info["changed_balance_resolves"] = compare_filters(
             info["reference"], info["candidate"], WIND_RESOLVES, count=76)

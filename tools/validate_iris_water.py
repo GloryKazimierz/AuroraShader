@@ -34,6 +34,10 @@ class WaterDirectives {
                 var props=new Properties();
                 props.load(new StringReader(PropertiesPreprocessor.preprocessSource(properties,List.of(
                     new StringPair("WATER_BODY",c[1]),new StringPair("WATER_OPTICS",c[2])))));
+                String end=props.getProperty("uniform.bool.auroraEndBiome");
+                if(!"in(biome_category, CAT_THE_END)".equals(end))
+                    throw new AssertionError("End biome uniform must be independent of water profiles");
+                kroppeb.stareval.parser.Parser.parse(end,net.irisshaders.iris.parsing.IrisOptions.options);
                 var names=List.of("variable.bool.auroraIcyWater","variable.bool.auroraTanninWater",
                     "variable.bool.auroraOpenSea","variable.float.auroraGlacialWeight","variable.float.auroraTanninWeight",
                     "variable.float.auroraSeaWeight","uniform.vec3.auroraWaterBiomeWeights");

@@ -127,6 +127,7 @@ void main() {
            dict(label='lit-fogged',fog=1,lighting=1),dict(label='legacy',fog=0,lighting=0,mode=0),
            dict(label='debug',fog=1,lighting=1,debug=5)]
     integrated=[];fog_changed=0;eligible=0
+    foreground_checked=foreground_changed=0
     for case in cases:
         mode=case.get('mode',1);debug=case.get('debug',0);lighting=case['lighting']
         options=dict(SCENE_COLOR_MODE=mode,DEBUG_VIEW=debug,SHADOWS_ENABLED=False,LIGHTING_STRENGTH=float(lighting),
@@ -157,7 +158,21 @@ void main() {
                 cr.append(tuple(half(v) for v in c));dr.append((z,0,0,1));eligible+=int(c[3]==1)
                 if c[3] and baseline[y][x][:3]!=unfogged[y][x][:3]: fog_changed+=1
             expected_color.append(cr);expected_depth.append(dr)
-        for slot,expected in ((0,baseline),(1,expected_color),(2,expected_depth)):
+        # A newer opaque foreground depth leaves the underlying world normal
+        # and light levels stale. Preserve all four input channels there.
+        # Every other pixel must still match the original M19 reference.
+        expected_scene=[]
+        for y in range(height):
+            row=[]
+            for x in range(width):
+                if 0.0 <= dep1[y][x][0] < dep2[y][x][0] <= 1.0:
+                    foreground_checked+=1
+                    foreground_changed+=int(scene[y][x]!=baseline[y][x])
+                    row.append(scene[y][x])
+                else:
+                    row.append(baseline[y][x])
+            expected_scene.append(row)
+        for slot,expected in ((0,expected_scene),(1,expected_color),(2,expected_depth)):
             label='snapshot-deferred-{}-{}'.format(case['label'],slot)
             skipped=optional+(['depthtex2'] if not mode or debug else [])
             if (not mode or debug) and not case['fog']: skipped+=['depthtex1']
@@ -166,9 +181,12 @@ void main() {
             integrated.append(compare(actual,expected,label,half_units=1 if slot==1 else 0))
             if slot==1 and any(a[3]!=e[3] or (e[3]==0 and a!=e) for ar,er in zip(actual,expected) for a,e in zip(ar,er)):
                 raise RuntimeError(label+': snapshot validity mismatch')
+    if foreground_checked!=len(cases) or not foreground_changed:
+        raise RuntimeError('No discriminating foreground control for stale world lighting')
     if fog_changed==0: raise RuntimeError('No test distinguished pre-fog radiance from fogged scene')
     return dict(mrt_controls=controls,helper_cases=len(configs),helper_samples=len(configs)*len(specimens),
                 helper_valid_samples=valid,helper_invalid_samples=invalid,comparisons=comparisons,
                 deferred_cases=len(cases),deferred_pixels=len(cases)*width*height,eligible_deferred_samples=eligible,
                 fog_distinguished_samples=fog_changed,deferred_comparisons=integrated,
-                input='Actual mixed-format 0/5/6 MRT writes; actual deferred versus pinned M19 output; synthetic inputs, no Iris buffer flipping or world rendering')
+                foreground_checked=foreground_checked,foreground_changed=foreground_changed,
+                input='Mixed-format MRT 0/5/6. World color matches M19 and a nearer opaque foreground retains input RGBA. Synthetic inputs, no Iris flips or world rendering.')

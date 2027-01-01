@@ -124,17 +124,35 @@ void main() {
 #endif
 #endif
     if (surface.a > 0.5) {
+        // The opaque hand can replace color and depth after the depthtex2
+        // copy, leaving normals and light levels from the world behind it.
+        // Keep the foreground RGB/alpha and the cleared auxiliary outputs.
+        ivec2 extent = textureSize(colortex0, 0);
+        if (any(notEqual(textureSize(depthtex1, 0), extent))) return;
+        float surfaceDepth = texelFetch(depthtex1, pixel, 0).r;
+        if (isnan(surfaceDepth) || isinf(surfaceDepth) || surfaceDepth < 0.0 || surfaceDepth > 1.0) return;
+        // Without a matching pre-hand image keep ordinary world lighting.
+        // A negative sentinel also prevents an unverified reflection hit.
+        float preHandDepth = -1.0;
+        if (all(equal(textureSize(depthtex2, 0), extent))) {
+            preHandDepth = texelFetch(depthtex2, pixel, 0).r;
+            if (surfaceDepth < preHandDepth && preHandDepth <= 1.0) return;
+        }
         vec2 levels = texelFetch(colortex2, pixel, 0).rg;
         vec3 normalView = decodeNormal(surface.rgb);
-        float visibility = shadowVisibility(pixel, normalView, shadowLightPosition);
-        color.rgb = lightScene(scene.rgb, normalView, levels, visibility);
-        color.rgb = applyCelestialPalette(color.rgb, normalView, levels, visibility);
+        // Preserve the native lightmap when the world has no sun to cast
+        // a directional shadow. Keep the pre-fog scene available to optics.
+        float visibility = 0.0;
+        if (hasSkylight && !auroraEndBiome) {
+            visibility = shadowVisibility(pixel, normalView, shadowLightPosition);
+            color.rgb = lightScene(scene.rgb, normalView, levels, visibility);
+            color.rgb = applyCelestialPalette(color.rgb, normalView, levels, visibility);
+        }
         // Fog is added AFTER direct/ambient lighting, so shadows cannot darken its color.
-        float surfaceDepth = texelFetch(depthtex1, pixel, 0).r;
         // Capture the same lit surface before applying camera-to-surface atmosphere.
         // Later reflection/transmission rays need their own path-dependent attenuation.
         encodeWaterSceneSnapshot(color.rgb, surface.a, surfaceDepth,
-            texelFetch(depthtex2, pixel, 0).r, waterSceneColor, waterSceneDepth);
+            preHandDepth, waterSceneColor, waterSceneDepth);
 #ifdef AURORA_WATER_OPTICS_ACTIVE
         ivec2 ownershipSize = textureSize(colortex8, 0);
         if (waterSceneColor.a == 1.0 && waterSceneDepth >= 0.0 && waterSceneDepth < 1.0

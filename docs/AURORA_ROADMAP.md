@@ -1,6 +1,6 @@
 # AuroraShader: visual direction and development roadmap
 
-Updated 2026-12-02. [中文路线图](AURORA_ROADMAP.zh-CN.md).
+[中文路线图](AURORA_ROADMAP.zh-CN.md).
 
 ## Product direction
 
@@ -10,9 +10,19 @@ performance tiers; Aurora's artistic choices and implementation are developed
 within this project. The user's selected direction is **rich fantasy: vivid
 skies, dreamlike nights, and expressive color**.
 
-**Current priority: realistic, beautiful water.** The user's 2026-11-21 direction
-puts waves, flow, reflections/refraction and all-view stability first, while retaining
-Aurora's fantasy identity. [The water roadmap](WATER_ROADMAP.md) owns the ranked
+**Current priority — playable coverage across the pack.** Keep the fantasy palette consistent through travel, changing weather and first-person play. Finish missing everyday behavior before polishing individual effects.
+
+| Area | Implemented | Next checks or additions |
+|---|---|---|
+| Overworld | Sky, moon, aurora, clouds, fog, bloom, foliage and filtered shadows | Rain and direct light, distant shadow transitions |
+| Nether and End | [Native light and distance fog](SCENE_COVERAGE.md) | Portals, biome transitions and status effects in Minecraft |
+| First person and entities | Opaque foreground depth guard, entity and glint programs | Translucent hands, armor, emissive layers and particles |
+| Image quality | HDR, grading, water-specific history | Whole-scene edge smoothing and frame time by preset |
+| Water | Waves, foam, refraction, reflections and underwater optics | Retain regression coverage while expanding other systems |
+
+## Earlier water work
+
+[The water roadmap](WATER_ROADMAP.md) owns the ranked
 dependencies and controlled observation matrix. W1 matched scene/depth capture is
 implemented on `water-01-scene-snapshot`, with CPU/offline/native checks passed.
 W3 is the first water consumer; Minecraft/Iris runtime remains unobserved.

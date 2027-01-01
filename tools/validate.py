@@ -290,6 +290,7 @@ def test_lake_guard():
 
 
 def test_pack():
+    from validate_scene_history import legacy_scene_source
     options = option_definitions(ROOT)
     defaults = {key: spec['default'] for key, spec in options.items()}
     require(defaults['WATER_OPTICS'] == '0' and defaults['WATER_CLARITY'] == '1.0', 'Water defaults')
@@ -351,7 +352,7 @@ def test_pack():
         for name in sorted(old):
             for ext in ('.vsh','.fsh'):
                 old_source = prior(name+ext)
-                new_source = expand(SHADERS/(BLOOM.get(name,name)+ext))
+                new_source = legacy_scene_source(SHADERS/(BLOOM.get(name,name)+ext))
                 for case in cases:
                     a, ma = select(old_source, case)
                     b, mb = legacy_selection(name+ext, new_source, case)
@@ -359,7 +360,7 @@ def test_pack():
                     words = set(re.findall(r'\b\w+\b', a))
                     require(all(ma.get(k)==mb.get(k) for k in words), f'Legacy macro differs: {name}{ext} {case}')
                     checks += 1
-    print(f'PASS: {checks} legacy stages matched after adapting the tested water IDs, shared flow expressions and opt-in temporal hook', flush=True)
+    print(f'PASS: {checks} legacy stages matched with pinned scene edits, reviewed water IDs, shared flow and opt-in temporal hook', flush=True)
     for supported, enabled, style, hdr, debug in product((False,True),(0,1),(0,1),(0,1),(0,7,8,9)):
         case = {FEATURE:supported, 'WATER_OPTICS':enabled, 'WATER_STYLE':style, 'SCENE_COLOR_MODE':hdr, 'DEBUG_VIEW':debug}
         active = bool(supported and enabled and style and hdr and not debug)

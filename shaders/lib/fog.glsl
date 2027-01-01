@@ -18,6 +18,19 @@ float fogTransmission(vec3 viewPosition) {
     if (isnan(rayLength) || isinf(rayLength)) return 1.0;
     float start = max(FOG_START, 0.0);
     if (rayLength <= start || FOG_DENSITY <= 0.0) return 1.0;
+#if FOG_ENABLED != 0 && SCENE_COLOR_MODE != 0 && DEBUG_VIEW == 0
+    // In the End or without skylight, a dark lightmap does not imply a cave.
+    // Keep the native fog color and the clear near range. There is no
+    // Overworld sea-level layer or weather term in this distance-only path.
+    if (!hasSkylight || auroraEndBiome) {
+        if (isEyeInWater != 0 || isnan(blindness) || isinf(blindness)
+            || isnan(darknessFactor) || isinf(darknessFactor)
+            || any(isnan(fogColor)) || any(isinf(fogColor))) return 1.0;
+        float vision = 1.0 - clamp(max(blindness, darknessFactor), 0.0, 1.0);
+        float density = FOG_DENSITY * (hasCeiling ? 1.4 : 0.65);
+        return exp(-clamp(density * (rayLength - start) * vision, 0.0, 80.0));
+    }
+#endif
     float skyAccess = smoothstep(0.0, 0.5, clamp(float(eyeBrightnessSmooth.y) / 240.0, 0.0, 1.0));
     float environment = celestialEnvironmentWeight() * skyAccess;
     if (environment <= 0.0) return 1.0;

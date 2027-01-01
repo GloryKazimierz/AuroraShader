@@ -19,6 +19,8 @@ SOLAR = ('water-sunset-candidate', *(f'solar-{version}-{angle}'
          if (version,angle)!=('baseline',5)))
 
 
+WORLDS = tuple(f'fog-{world}-{version}' for world in ('islands', 'vault')
+               for version in ('baseline', 'candidate'))
 BALANCE = ('balance-baseline-35','balance-candidate-35','solar-sweep-baseline','solar-sweep-candidate')
 WIND = (*(f'{tag}-candidate-{angle}' for tag in ('solar','wind') for angle in (15,25)),
         *(f'solar-motion-{tag}-{angle}' for tag in ('baseline','candidate') for angle in (15,25,35,55,75)),
@@ -48,24 +50,27 @@ def bundle():
 <html lang="zh-CN">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AuroraShader · 水面实验 / Water studies</title>
+<title>AuroraShader · 光影对照 / Shader studies</title>
 <style>
 body{margin:0;background:#08131e;color:#edf8ff;display:grid;grid-template-rows:auto 1fr;height:100vh;height:100dvh}
-nav{display:grid;justify-content:center;grid-template-columns:repeat(6,auto);gap:6px;padding:6px;border-bottom:1px solid #2a4759}
+nav{display:grid;justify-content:center;grid-template-columns:repeat(7,auto);gap:6px;padding:6px;border-bottom:1px solid #2a4759}
 button{color:inherit;background:transparent;border:1px solid #355162;border-radius:8px;padding:7px 10px;
        font:600 13px system-ui,"Microsoft YaHei",sans-serif;cursor:pointer}
 button[aria-pressed=true]{background:#8bf3d6;color:#08131e}
-@media(max-width:900px){nav{grid-template-columns:repeat(6,1fr);gap:4px}
-button{grid-column:span 2;padding:4px 1px;font-size:12px}}
+@media(max-width:1000px){nav{grid-template-columns:repeat(12,1fr);gap:4px}
+button{grid-column:span 3;padding:4px 1px;font-size:12px}button:nth-child(-n+3){grid-column:span 4}}
+@media(max-width:450px){nav{grid-template-columns:repeat(3,1fr)}
+button,button:nth-child(-n+3){grid-column:span 1}button:first-child{grid-column:span 3}}
 main{position:relative}
 iframe{position:absolute;inset:0;border:none;width:100%;height:100%}
 iframe[inert]{visibility:hidden}
 </style>
-<nav><button aria-pressed="true">日光 · Sun</button><button aria-pressed="false">风纹 · Ripples</button><button aria-pressed="false">碎金 · Sunset</button><button aria-pressed="false">稳定性 · Stability</button><button aria-pressed="false">水流 · Currents</button><button aria-pressed="false">倒影 · Reflections</button></nav>
+<nav><button aria-pressed="true">维度 · Worlds</button><button aria-pressed="false">日光 · Sun</button><button aria-pressed="false">风纹 · Ripples</button><button aria-pressed="false">碎金 · Sunset</button><button aria-pressed="false">稳定性 · Stability</button><button aria-pressed="false">水流 · Currents</button><button aria-pressed="false">倒影 · Reflections</button></nav>
 <main>
 """
     frames = []
-    for name,images,inactive in [('water-balance',BALANCE,''),('water-wind',WIND,' inert'),('water-sunset',SOLAR,' inert'),
+    for name,images,inactive in [('scene-coverage',WORLDS,''),
+                                 ('water-balance',BALANCE,' inert'),('water-wind',WIND,' inert'),('water-sunset',SOLAR,' inert'),
                                  ('water-glint',GLINT,' inert'),
                                  ('creek-view',CREEK,' inert'),
                                  ('water-reflection-edge',EDGE,' inert')]:

@@ -1,6 +1,19 @@
 # AuroraShader
 
-AuroraShader pairs azure days, coral sunsets and indigo nights with world-anchored water motion. Select **Shader Pack Settings → Water / Aurora Coast** for the signature look. Two wave scales break up reflections of visible banks, the camera biome sets the water color, and moving foam glows blue-green on open water at night. On clear nights, the same teal and violet ribbons visible in the northern sky break into reflections across the waves. Enable **Filter Aurora Reflections** in the water lighting settings to soften thin bands on steeply changing wave slopes. Vertical waterfalls carry thin, locally lit strands downward while the bank stays visible through the sheet. Where the waterfall meets a pool, short ripples bend as they travel out into the pool, warping bank reflections and breaking up the sun or moon glint.
+AuroraShader is a fantasy shader pack for Minecraft with Iris. Start with **Balanced** for everyday play. The Overworld moves from azure days through coral sunsets to nights lit by teal and violet auroras. The Nether and End keep their own light and fog.
+
+**整包进展**　下界远景逐渐融入暖雾，末地浮岛保留原生光照。手持物挡住地形时，身后墙壁的阴影不再参与这部分前景的着色。
+
+[功能总览 · Features](#current-features) · [设置 · Settings](#settings-and-quality-profiles) · [中文路线](docs/AURORA_ROADMAP.zh-CN.md) · [English roadmap](docs/AURORA_ROADMAP.md)
+
+[![末地浮岛，显卡合成测试 · End islands, synthetic GPU scene](docs/images/fog-islands-candidate.png)](docs/SCENE_COVERAGE.md)
+
+[维度与手持物 · Dimensions and held items](docs/SCENE_COVERAGE.md) · [离线滑动对照 · Local comparison](docs/scene-coverage.html). The image above is a controlled GPU render outside Minecraft. Open the local HTML page to compare both worlds from the same viewpoints.
+
+<details>
+<summary>水体预设与实验 · Water presets and studies</summary>
+
+Select **Shader Pack Settings → Water / Aurora Coast** for the signature look. Two wave scales break up reflections of visible banks, the camera biome sets the water color, and moving foam glows blue-green on open water at night. On clear nights, the same teal and violet ribbons visible in the northern sky break into reflections across the waves. Enable **Filter Aurora Reflections** in the water lighting settings to soften thin bands on steeply changing wave slopes. Vertical waterfalls carry thin, locally lit strands downward while the bank stays visible through the sheet. Where the waterfall meets a pool, short ripples bend as they travel out into the pool, warping bank reflections and breaking up the sun or moon glint.
 
 **Water / Moonlit Inlet** brings out warm cabin lights against dark northern water. It uses stronger waves, a longer reflection search, filtered aurora reflections and [refraction over submerged steps](docs/WATER_STEPPED.md). Follow a stone edge as a ripple passes over it. The light bends toward the first visible face, including the vertical side of a step. The image below uses the shader on a synthetic scene. Balanced remains the default.
 
@@ -109,6 +122,8 @@ waterfall and translucent edges at different depths, times and weather condition
 [场景反射原理](docs/WATER_03_SCREEN_REFLECTIONS.zh-CN.md) ·
 [English roadmap](docs/AURORA_ROADMAP.md)
 
+</details>
+
 ## Current features
 
 | System | Implemented scope |
@@ -116,6 +131,7 @@ waterfall and translucent edges at different depths, times and weather condition
 | Lighting and shadows | Deferred directional light; ambient/block-light protection; hard, 3x3, 5x5 or eight-tap Poisson shadows; constant or angle-aware bias |
 | Sky and light color | Continuous azure/coral/indigo palette; warm angular sun glow and cool phase-aware moon glow in the background |
 | Scene color | Linear HDR scene storage, exposure once, highlight shoulder, sRGB display conversion and configurable grading |
+| Dimensions and held items | Native light and distance fog in End biomes and unskylit worlds. Depth-aware protection for closer opaque foreground draws |
 | Fog and clouds | Height/distance atmosphere, compatible late-source fog and native-cloud color; original cloud geometry retained |
 | Bloom | Four-pass half-resolution bright-pixel extraction, separable blur and recombination |
 | Aurora | Bounded procedural teal/violet sky ribbons at night, with weather/vision fallbacks |

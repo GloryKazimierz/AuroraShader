@@ -236,6 +236,7 @@ def stage_fingerprint(source,options,legacy_program=None):
 
 
 def diagnostic_tests():
+    from validate_scene_history import legacy_scene_source
     from validate import select,routing,require,FEATURE
     from validate_settings_profiles import option_definitions,parse_properties,load_profiles
     fixture=json.loads((ROOT/'tools/fixtures/water_diagnostic_baseline.json').read_text(encoding='utf-8'))
@@ -265,7 +266,7 @@ def diagnostic_tests():
         if case['program'] == 'composite1.fsh':
             options['CELESTIAL_GLOW'] = 0
         name=case['program']
-        source=expand(SHADERS/name)
+        source=legacy_scene_source(SHADERS/name)
         live=stage_fingerprint(source,options,legacy_program=name)
         if name=='composite1.fsh':
             previous=stage_fingerprint(archived_fft(PRE_BALANCE)[name],options,name)

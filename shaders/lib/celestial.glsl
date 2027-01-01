@@ -7,6 +7,9 @@ uniform vec3 upPosition;
 uniform float rainStrength;
 uniform bool hasSkylight;
 uniform bool hasCeiling;
+// The End can report skylight. Iris supplies a camera-biome category in
+// shaders.properties, independent of the water preset and sky options.
+uniform bool auroraEndBiome;
 uniform int isEyeInWater;
 uniform float blindness;
 uniform float darknessFactor;
@@ -20,7 +23,7 @@ vec3 celestialUnit(vec3 direction) {
 float celestialEnvironmentWeight() {
     // Iris dimension properties also opt in open, skylit MODDED dimensions.
     // Fade the new styling out for vision effects; keep M6 as the fallback.
-    if (!hasSkylight || hasCeiling || isEyeInWater != 0) return 0.0;
+    if (!hasSkylight || hasCeiling || auroraEndBiome || isEyeInWater != 0) return 0.0;
     return 1.0 - clamp(max(blindness, darknessFactor), 0.0, 1.0);
 }
 vec2 celestialPhases() {

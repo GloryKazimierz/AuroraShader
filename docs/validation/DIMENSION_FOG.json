@@ -1,0 +1,253 @@
+{
+  "ok": true,
+  "scope": "Native OpenGL comparison of End and unskylit fog on opaque and late draws.\n\nA fixed perspective fixture uses deferred's real MRTs and gbuffers_weather's\nfragment stage with synthetic geometry. No in-game dimension switch or\nMinecraft blend scheduling is implied by these source-color measurements.\n",
+  "gl": {
+    "vendor": "Intel",
+    "renderer": "Intel(R) Iris(R) Xe Graphics",
+    "version": "3.3.0 - Build 31.0.101.3962",
+    "glsl_version": "3.30 - Build 31.0.101.3962",
+    "major": 3,
+    "minor": 3,
+    "profile_mask": 2,
+    "profile": "compatibility",
+    "max_texture_size": 16384,
+    "max_texture_units": 32,
+    "max_draw_buffers": 8,
+    "max_color_attachments": 8
+  },
+  "size": [
+    11,
+    7
+  ],
+  "reference_commit": "2a261677b516ceffe97ad598e075ecbe7fe7dcd8",
+  "previous_sha256": "22aee9aa573b1bdaca3d8198e8a1fdc18bd01a0dedbae05f639228902fd9a042",
+  "shader_sha256": "aedfbaab705bd1f36e5a49a960b76d8f9992c520c7a77881711b3f12eef327e3",
+  "snapshot_equal": true,
+  "deferred": {
+    "ceiling": {
+      "changed": 45,
+      "max_error": 5.430740956935409e-08
+    },
+    "open": {
+      "changed": 45,
+      "max_error": 4.7205464565047706e-08
+    },
+    "ceiling-weather": {
+      "changed": 45,
+      "max_error": 5.430740956935409e-08
+    },
+    "open-weather": {
+      "changed": 45,
+      "max_error": 4.7205464565047706e-08
+    },
+    "partial-vision": {
+      "changed": 45,
+      "max_error": 6.878988090264215e-08
+    },
+    "end": {
+      "changed": 45,
+      "max_error": 4.7205464565047706e-08
+    },
+    "end-water": {
+      "changed": 0,
+      "max_error": 0.0
+    },
+    "blind": {
+      "changed": 0,
+      "max_error": 0.0
+    },
+    "dark": {
+      "changed": 0,
+      "max_error": 0.0
+    },
+    "water": {
+      "changed": 0,
+      "max_error": 0.0
+    },
+    "lava": {
+      "changed": 0,
+      "max_error": 0.0
+    },
+    "snow": {
+      "changed": 0,
+      "max_error": 0.0
+    },
+    "disabled": {
+      "changed": 0,
+      "max_error": 0.0
+    },
+    "clear": {
+      "changed": 0,
+      "max_error": 0.0
+    },
+    "legacy": {
+      "changed": 0,
+      "max_error": 0.0
+    },
+    "debug": {
+      "changed": 0,
+      "max_error": 0.0
+    },
+    "skylit": {
+      "changed": 0,
+      "max_error": 0.0
+    },
+    "skylit-rain": {
+      "changed": 0,
+      "max_error": 0.0
+    },
+    "cave": {
+      "changed": 0,
+      "max_error": 0.0
+    },
+    "skylit-ceiling": {
+      "changed": 0,
+      "max_error": 0.0
+    }
+  },
+  "late": {
+    "open-alpha": {
+      "max_error": 5.153434773363941e-08
+    },
+    "open-replace": {
+      "max_error": 5.153434773363941e-08
+    },
+    "open-add": {
+      "max_error": 4.9753544506536684e-08
+    },
+    "open-alpha-add": {
+      "max_error": 4.9753544506536684e-08
+    },
+    "open-square": {
+      "max_error": 3.1140699296994256e-08
+    },
+    "open-other": {
+      "max_error": 0.0
+    },
+    "ceiling-alpha": {
+      "max_error": 3.7078553949410065e-08
+    },
+    "ceiling-replace": {
+      "max_error": 3.7078553949410065e-08
+    },
+    "ceiling-add": {
+      "max_error": 6.588081563618786e-08
+    },
+    "ceiling-alpha-add": {
+      "max_error": 6.588081563618786e-08
+    },
+    "ceiling-square": {
+      "max_error": 4.6736091996457674e-08
+    },
+    "ceiling-other": {
+      "max_error": 0.0
+    },
+    "end-alpha": {
+      "max_error": 5.153434773363941e-08
+    },
+    "end-replace": {
+      "max_error": 5.153434773363941e-08
+    },
+    "end-add": {
+      "max_error": 4.9753544506536684e-08
+    },
+    "end-alpha-add": {
+      "max_error": 4.9753544506536684e-08
+    },
+    "end-square": {
+      "max_error": 3.1140699296994256e-08
+    },
+    "end-other": {
+      "max_error": 0.0
+    }
+  },
+  "lighting": {
+    "end": {
+      "hasSkylight": 1,
+      "hasCeiling": 0,
+      "auroraEndBiome": 1,
+      "baseline_day": [
+        0.2399015724658966,
+        0.4178210198879242,
+        0.7127366065979004,
+        0.5
+      ],
+      "baseline_night": [
+        0.12576816976070404,
+        0.2075423300266266,
+        0.43143796920776367,
+        0.5
+      ],
+      "candidate_day": [
+        0.17625878751277924,
+        0.2509130835533142,
+        0.44090983271598816,
+        0.5
+      ],
+      "candidate_night": [
+        0.17625878751277924,
+        0.2509130835533142,
+        0.44090983271598816,
+        0.5
+      ]
+    },
+    "overworld": {
+      "hasSkylight": 1,
+      "hasCeiling": 0,
+      "auroraEndBiome": 0,
+      "baseline_day": [
+        0.2399015724658966,
+        0.4178210198879242,
+        0.7127366065979004,
+        0.5
+      ],
+      "baseline_night": [
+        0.12576816976070404,
+        0.2075423300266266,
+        0.43143796920776367,
+        0.5
+      ],
+      "candidate_day": [
+        0.2399015724658966,
+        0.4178210198879242,
+        0.7127366065979004,
+        0.5
+      ],
+      "candidate_night": [
+        0.12576816976070404,
+        0.2075423300266266,
+        0.43143796920776367,
+        0.5
+      ]
+    },
+    "vault": {
+      "hasSkylight": 0,
+      "hasCeiling": 1,
+      "auroraEndBiome": 0,
+      "baseline_day": [
+        0.30000001192092896,
+        0.45000001788139343,
+        0.75,
+        0.5
+      ],
+      "baseline_night": [
+        0.30000001192092896,
+        0.45000001788139343,
+        0.75,
+        0.5
+      ],
+      "candidate_day": [
+        0.29053550958633423,
+        0.1710262894630432,
+        0.25965747237205505,
+        0.5
+      ],
+      "candidate_night": [
+        0.29053550958633423,
+        0.1710262894630432,
+        0.25965747237205505,
+        0.5
+      ]
+    }
+  }
+}

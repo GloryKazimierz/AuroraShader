@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AuroraShader · 维度 / Worlds</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#0c111c;color:#f4f4fd;font:15px/1.6 system-ui,"Microsoft YaHei",sans-serif}
+main{width:min(880px,93%);margin:clamp(12px,3vh,30px) auto;--accent:#cfbdff}
+main[data-world=vault]{--accent:#ffb889}
+header,section,nav,footer{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+header{color:var(--accent);font:700 12px/1.6 system-ui;letter-spacing:.17em}
+button{border:1px solid #414860;border-radius:9px;background:#151d30;color:inherit;font:600 14px system-ui;cursor:pointer;padding:8px 14px}
+button[aria-pressed=true]{background:var(--accent);border-color:transparent;color:#111428}
+button:focus-visible,figure:focus-within{outline:2px solid #fff;outline-offset:3px}
+h1{line-height:1.15;margin:10px 0;font-size:clamp(26px,4.2vw,40px);letter-spacing:-.025em}
+p{margin:10px 0;color:#c2cce0}
+figure{position:relative;margin:16px 0 8px;aspect-ratio:16/9;border-radius:12px;overflow:hidden;--line:42%;background:#201939}
+img{position:absolute;width:100%;height:100%;image-rendering:pixelated;user-select:none}
+#old{clip-path:inset(0 calc(100% - var(--line)) 0 0)}
+i{position:absolute;left:var(--line);top:0;height:100%;width:2px;transform:translateX(-50%);background:white}
+i:after{content:'‹  ›';display:grid;place-items:center;position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:38px;height:38px;background:#fff;border-radius:50%;box-shadow:0 2px 12px #0006;color:#1c1830;white-space:pre;font:700 19px system-ui}
+figure span{position:absolute;top:12px;padding:3px 10px;background:#080c19cf;border-radius:5px;font-weight:600;font-size:13px}
+#before{left:12px}#after{right:12px}
+input{position:absolute;inset:0;margin:0;width:100%;height:100%;cursor:ew-resize;opacity:0;touch-action:pan-y}
+footer{color:#a5b2cc;font-size:13px}
+article{margin:20px 0;border-top:1px solid #323b53;padding-top:16px}
+strong{color:var(--accent);font-size:17px}
+@media(max-width:560px){body{font-size:14px}button{padding:6px 10px}section{display:block}figure{margin-top:12px}footer{gap:2px}i:after{width:30px;height:30px}}
+</style>
+</head>
+<body>
+<main data-world="islands">
+<header>AURORA / WORLDS <button id="lang" lang="en">English</button></header>
+<section><h1 id="title"></h1>
+<nav><button id="islands" aria-pressed="true"></button><button id="vault" aria-pressed="false"></button></nav></section>
+<p id="tip"></p>
+<figure>
+<img id="now" src="images/fog-islands-candidate.png" alt="">
+<img id="old" src="images/fog-islands-baseline.png" alt="">
+<span id="before"></span><span id="after"></span><i aria-hidden="true"></i>
+<input id="slider" type="range" min="0" max="100" value="42">
+</figure>
+<footer><span id="usage"></span><span id="source"></span></footer>
+<article><strong id="hand"></strong><p id="example"></p></article>
+</main>
+<script>
+const el = id => document.getElementById(id)
+const main = document.querySelector('main')
+let en = false
+const captions = {
+  title: ['维度里的光与雾','Light and fog across worlds'],
+  islands: ['末地浮岛','End islands'], vault: ['下界长廊','Nether vault'],
+  before: ['之前','Before'], after: ['现在','After'],
+  usage: ['拖动分界线或使用方向键','Drag the divider or use the arrow keys'],
+  source: ['显卡合成场景 · 非游戏截图','Synthetic GPU scenes · outside Minecraft'],
+  hand: ['手里的物品为什么会突然变暗？','Why would an item in your hand go dark?'],
+  example: [
+    '手挡住了地形，但光照计算还在读取身后的阴影。现在用前后两张深度图识别遮挡。测试物品的红色通道原来在 0.308 和 0.157 之间跳变，修正后两次都保持输入值 0.276。',
+    'The hand covered the terrain but still picked up its shadow. Two depth images now identify the closer surface. In a separate test the red channel used to jump between 0.308 and 0.157. Both draws now keep the original 0.276.'
+  ]
+}
+const views = {
+  islands:['看远处石岛和桥门。去掉主世界的日照偏色，再让远景融入末地的紫雾。','Watch the distant islands and arch. The Overworld sun tint is gone and the horizon fades into violet.'],
+  vault:['看远处的门框。红雾沿长廊逐渐加深，身旁的灯柱和石砖仍然清晰。','Follow the arches into the red haze. Nearby lamps and paving stones stay clear.']
+}
+function show(world){
+  main.dataset.world = world
+  document.documentElement.lang = en ? 'en' : 'zh-CN'
+  el('lang').lang = en ? 'zh-CN' : 'en'
+  el('lang').textContent = en ? '中文' : 'English'
+  for(const [key,text] of Object.entries(captions)) el(key).textContent = text[+en]
+  for(const key of Object.keys(views)) el(key).setAttribute('aria-pressed',String(key===world))
+  el('tip').textContent = views[world][+en]
+  el('slider').setAttribute('aria-label',en?'Before image coverage':'旧版画面占比')
+  for(const [id,version,label] of [['old','baseline','before'],['now','candidate','after']]){
+    const src = 'images/fog-'+world+'-'+version+'.png'
+    el(id).src = src
+    el(id).alt = captions[world][+en]+' · '+captions[label][+en]
+  }
+  split()
+}
+function split(){
+  const value = el('slider').value
+  document.querySelector('figure').style.setProperty('--line',value+'%')
+  el('slider').setAttribute('aria-valuetext',captions.before[+en]+' '+value+'%')
+  el('before').hidden = value<25
+  el('after').hidden = value>75
+}
+el('slider').oninput = split
+el('lang').onclick = () => { en = !en; show(main.dataset.world) }
+for(const key of Object.keys(views)) el(key).onclick = () => show(key)
+show('islands')
+</script>
+</body>
+</html>

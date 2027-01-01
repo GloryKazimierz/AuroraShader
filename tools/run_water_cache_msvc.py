@@ -117,6 +117,15 @@ def run(library, suite):
     elif suite == "wind-cost":
         import benchmark_water_wind
         benchmark_water_wind.main(timer=Timer)
+    elif suite == "foreground":
+        import validate_gpu_foreground
+        validate_gpu_foreground.main(sequence=Draw)
+    elif suite == "dimension-fog":
+        import validate_gpu_dimension_fog
+        validate_gpu_dimension_fog.main(sequence=Draw)
+    elif suite == "dimension-gallery":
+        import render_dimension_fog
+        render_dimension_fog.main(sequence=Draw)
     elif suite == "balance":
         import validate_gpu_water_balance
         validate_gpu_water_balance.main(sequence=Draw)
@@ -256,7 +265,8 @@ def main():
     parser.add_argument("suite",choices=("probe","rays","edges","matrix","iris","resolve","cost",
                                          "currents","stream","capture","rapids","chute","foam",
                                          "foam-strip","foam-cost","glow","glow-replay","level",
-                                         "filters","filter-cost","window-cost","subpixel","stencil","wall","inlay","pool","pool-crops","clip-edge","window","internal-edge","horizon","lake-horizon","lake-extent","reach","focal","clear-tiles","stepped","bed-motion","bed-rim","bed-cost","bed-fast","reflection-edge","creek","analytic","analytic-cost","sunset","wind","wind-cost","wind-phases","wind-energy","balance"))
+                                         "filters","filter-cost","window-cost","subpixel","stencil","wall","inlay","pool","pool-crops","clip-edge","window","internal-edge","horizon","lake-horizon","lake-extent","reach","focal","clear-tiles","stepped","bed-motion","bed-rim","bed-cost","bed-fast","reflection-edge","creek","analytic","analytic-cost","sunset","wind","wind-cost","wind-phases","wind-energy","balance",
+                                         "foreground","dimension-fog","dimension-gallery"))
     parser.add_argument("options",nargs=argparse.REMAINDER)
     args = parser.parse_args()
     cl = shutil.which("cl.exe")
