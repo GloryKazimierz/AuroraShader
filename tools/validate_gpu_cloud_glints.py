@@ -186,8 +186,10 @@ def main():
     ap.add_argument('--shaders',type=Path,default=Path(__file__).resolve().parents[1]/'shaders')
     ap.add_argument('--report',type=Path,required=True)
     ap.add_argument('--plate',type=Path,help='Optional matched sun and moon glint comparison')
+    ap.add_argument('--wind',action='store_true',help='Resolve detailed wave highlights using the same receiver grid')
     a=ap.parse_args();out=a.report.resolve()
     plate=a.plate
+    wind=a.wind
     if plate:require(not plate.exists() and plate.resolve()!=out,'Fresh comparison path required')
     tiles=[] if plate else None
     require(not out.exists(),'Fresh output needed')
@@ -196,7 +198,12 @@ def main():
     FORMATS['shadowtex1']='R32F'
     with tempfile.TemporaryDirectory(prefix='cloud-glint-',dir=out.parent) as tmp:
         r=quad.make_runner(Path(tmp))
-        a=produce(r,1.,2)
+        def scene(alpha,mode,cover=False):
+            basis=produce(r,alpha,mode,cover=cover)
+            if wind:
+                basis[3].update(WATER_WAVES=1,WATER_SURFACE_DETAIL=1,WATER_WAVE_STRENGTH=.6)
+            return basis
+        a=scene(1.,2)
         rows=[check(r,a,'opaque',validate=True,tiles=tiles),
               check(r,a,'full-moon',moon=0,tiles=tiles),check(r,a,'quarter-moon',moon=2),
               check(r,a,'new-moon',moon=4),check(r,a,'shadow',shadow=0.),
@@ -204,13 +211,14 @@ def main():
               check(r,a,'disabled',mode=0)]
         require(abs(rows[1]['peak_after']-2.*rows[2]['peak_after'])<1.e-5,'Lunar phase changed')
         for alpha in (.6,.3):
-            rows.append(check(r,produce(r,alpha,2),'alpha'+str(alpha)))
-        rows.append(check(r,produce(r,1.,2,cover=True),'early-glass'))
-        rows.append(check(r,produce(r,.6,1),'screen',mode=1))
+            rows.append(check(r,scene(alpha,2),'alpha'+str(alpha)))
+        rows.append(check(r,scene(1.,2,cover=True),'early-glass'))
+        rows.append(check(r,scene(.6,1),'screen',mode=1))
         require(o.gpu.shader_digest()==digest,'Shaders changed during run')
         if plate:comparison(r,tiles,a[3],plate)
         result=dict(shader_sha256=digest,driver=r.gl,cases=rows,scope=__doc__,
                     display=[1280,720],elevation_deg=14,minimum_glint=1.e-4)
+        if wind:result.update(waves=1,detail=1,strength=.6)
         with out.open('x',encoding='utf8') as f:json.dump(result,f,indent=2,allow_nan=False)
 
 

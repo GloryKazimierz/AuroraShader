@@ -10,6 +10,7 @@
 #if WATER_WAVES == 1 && WATER_SURFACE_DETAIL == 1
 #define AURORA_WATER_CENTERED_GLINT
 #include "/lib/water_fft_footprint.glsl"
+#include "/lib/water_sun_ripples.glsl"
 #endif
 #include "/lib/water_interface_lighting.glsl"
 // The sky halo also reads the phase when both lighting effects are active.
@@ -67,6 +68,27 @@ vec3 applyWaterGlint(vec3 scene,ivec2 pixel,ivec2 size) {
     alpha2+=waterUnresolvedSlopeVariance(dx,dy,float(WATER_WAVE_STRENGTH));
 #endif
 #endif
+#ifdef AURORA_WATER_CENTERED_GLINT
+    // Resolve a small part of the dry glint into wind ripples. Use a
+    // smooth fade at grazing angles and leave the moon and rain alone.
+    float crestScale = 1.0;
+    float elevation = min(dot(up,v),alt);
+    if(nh > .85 && elevation > .10 && rainStrength < 1.0 && WATER_WAVE_STRENGTH > 0.0
+       && dot(l,celestialUnit(sunPosition)) >= 0.0) {
+        float s = clamp(float(WATER_WAVE_STRENGTH),0.0,1.0);
+        float support = s*(2.0-s)*(1.-clamp(rainStrength,0.0,1.0))
+                      * smoothstep(.10,.22,elevation)
+                      * smoothstep(.09,.22,min(nv,nl))
+                      * smoothstep(.85,.95,nh);
+        float broadAlpha2 = alpha2;
+        waterSunRipples(viewToPlayerPosition(point),dx,dy,support,n,alpha2);
+        nv = dot(n,v);
+        nl = dot(n,l);
+        // The Beckmann peak scales as 1/alpha^2. Keep its former peak
+        // scale when narrowing the lobe, at the cost of integrated light.
+        crestScale = alpha2 / broadAlpha2;
+    }
+#endif
 #if WATER_DIAGNOSTIC == 5 && defined(AURORA_WATER_DIAGNOSTIC_ACTIVE)
     waterDiagnosticRoughness = sqrt(alpha2);
 #endif
@@ -79,7 +101,8 @@ vec3 applyWaterGlint(vec3 scene,ivec2 pixel,ivec2 size) {
     float facing = smoothstep(0.0,edgeWidth,nv);
     // Tone mapping makes even a tiny fraction of a bright sun glint visible.
     facing *= facing;
-#ifdef AURORA_WATER_IMPACT_RIPPLES_ACTIVE
+// Use the captured receiver for shadow bias, even on a bright ripple.
+#if defined(AURORA_WATER_IMPACT_RIPPLES_ACTIVE) || defined(AURORA_WATER_CENTERED_GLINT)
     float visible=waterInterfaceVisibility(point,surface.xyz,l);
 #else
     float visible=waterInterfaceVisibility(point,n,l);
@@ -93,6 +116,9 @@ vec3 applyWaterGlint(vec3 scene,ivec2 pixel,ivec2 size) {
     // Ease out the extra attenuation by daylight. Apply it only to the
     // solar source so foam, cloud and shadow visibility stay multiplicative.
     if (!moon) light *= mix(0.025, 1.0, smoothstep(0.08, 0.62, alt));
+#ifdef AURORA_WATER_CENTERED_GLINT
+    light *= crestScale;
+#endif
     float exposure=facing*nl*brdf*visible*smoothstep(.05,.8,owner.b)*env*smoothstep(.01,.12,alt)
                   *(1.0-.92*clamp(rainStrength,0.0,1.0));
 #if FOG_ENABLED != 0

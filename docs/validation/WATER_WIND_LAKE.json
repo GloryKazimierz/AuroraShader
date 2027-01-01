@@ -1,0 +1,69 @@
+{
+  "lake": {
+    "15": {
+      "changed_hdr": 4975,
+      "changed_display": 3045,
+      "window_xywh": [
+        277,
+        139,
+        63,
+        149
+      ],
+      "baseline": {
+        "clipped": 532,
+        "vertical": 38025
+      },
+      "candidate": {
+        "clipped": 493,
+        "vertical": 56795
+      },
+      "files": {
+        "wind-baseline-15.png": "8bca21e083d27d430c01c52275777287a5a8beeb2da6dd9aeabb9da8be188c20",
+        "wind-candidate-15.png": "10704e1b5da60cb51e4ca23efe2e9af014c977b4ceedeb104f4877af79a1c897"
+      }
+    },
+    "25": {
+      "changed_hdr": 8818,
+      "changed_display": 6785,
+      "window_xywh": [
+        277,
+        139,
+        63,
+        149
+      ],
+      "baseline": {
+        "clipped": 313,
+        "vertical": 39617
+      },
+      "candidate": {
+        "clipped": 105,
+        "vertical": 71077
+      },
+      "files": {
+        "wind-baseline-25.png": "34d0d4ff44dfb82e04f5bce685c52537e0fc460a63a9f0dc7c59648dd0e1802e",
+        "wind-candidate-25.png": "c4be30608f772a24f3411c7ed6b1f7780144a125169eeca8719bbe47dce8dfc5"
+      }
+    }
+  },
+  "ok": true,
+  "scope": "Filtered solar glints on recorded water, a moving plane and the inlet.\n\nUse the same archived shader tree for the paired draws in all sections.\nThe grid and motion tests isolate the highlight. The optional gallery\nincludes sky, screen reflections, bloom and the pack display transform.\n",
+  "gl": {
+    "vendor": "Intel",
+    "renderer": "Intel(R) Iris(R) Xe Graphics",
+    "version": "3.3.0 - Build 31.0.101.3962",
+    "glsl_version": "3.30 - Build 31.0.101.3962",
+    "major": 3,
+    "minor": 3,
+    "profile_mask": 2,
+    "profile": "compatibility",
+    "max_texture_size": 16384,
+    "max_texture_units": 32,
+    "max_draw_buffers": 8,
+    "max_color_attachments": 8
+  },
+  "shader_sha256": {
+    "baseline": "ad5e138182ef19df146099fb38696ea92ab9592c29694c5300d054bee788db2e",
+    "candidate": "d7421121279aca4f703fc0d7ce954042a6650fb97a5d388f5923809a44f6b545"
+  },
+  "reference_commit": "d5bf78ee1653f9e04addf5d6d65f54f89b8fe6e8"
+}

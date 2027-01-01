@@ -1,0 +1,351 @@
+{
+  "oracle": {
+    "draws": 8,
+    "samples_per_draw": 6727,
+    "probes": [
+      {
+        "seconds": 0.0,
+        "speed": 1,
+        "rotated": false,
+        "seam": false,
+        "max_slope_error": 4.4143522094719195e-06,
+        "max_alpha2_error": 1.0828136130791588e-10,
+        "max_mean_power_error": 3.739512762163458e-09
+      },
+      {
+        "seconds": 200.0,
+        "speed": 1,
+        "rotated": false,
+        "seam": false,
+        "max_slope_error": 4.414352201957889e-06,
+        "max_alpha2_error": 1.0828136130791588e-10,
+        "max_mean_power_error": 3.739512762163458e-09
+      },
+      {
+        "seconds": 3600.0,
+        "speed": 1,
+        "rotated": false,
+        "seam": false,
+        "max_slope_error": 4.4143522024658746e-06,
+        "max_alpha2_error": 1.0828136130791588e-10,
+        "max_mean_power_error": 3.739512762163458e-09
+      },
+      {
+        "seconds": 17.375,
+        "speed": 0,
+        "rotated": false,
+        "seam": false,
+        "max_slope_error": 4.4143522094719195e-06,
+        "max_alpha2_error": 1.0828136130791588e-10,
+        "max_mean_power_error": 3.739512762163458e-09
+      },
+      {
+        "seconds": 17.375,
+        "speed": 1,
+        "rotated": false,
+        "seam": false,
+        "max_slope_error": 5.7230954758809135e-06,
+        "max_alpha2_error": 1.0828136130791588e-10,
+        "max_mean_power_error": 6.900049369764141e-10
+      },
+      {
+        "seconds": 17.375,
+        "speed": 1,
+        "rotated": false,
+        "seam": true,
+        "max_slope_error": 5.7230954758809135e-06,
+        "max_alpha2_error": 1.0828136130791588e-10,
+        "max_mean_power_error": 6.900049369764141e-10
+      },
+      {
+        "seconds": 17.375,
+        "speed": 1,
+        "rotated": true,
+        "seam": false,
+        "max_slope_error": 5.713656885552722e-06,
+        "max_alpha2_error": 1.0828136130791588e-10,
+        "max_mean_power_error": 7.688757087606635e-10
+      },
+      {
+        "seconds": 3599.875,
+        "speed": 2,
+        "rotated": true,
+        "seam": true,
+        "max_slope_error": 9.12987440881538e-06,
+        "max_alpha2_error": 1.0828136130791588e-10,
+        "max_mean_power_error": 2.632622420951393e-09
+      }
+    ],
+    "power_by_band": [
+      0.0019219999999999999,
+      0.0009812942072168656,
+      0.0008969548625254758,
+      6.62635645668706e-05,
+      0.00043061647436090536,
+      0.0,
+      0.0
+    ],
+    "anchor_exact": true,
+    "cycle_exact": true,
+    "static_exact": true,
+    "shader_sha256": "d7421121279aca4f703fc0d7ce954042a6650fb97a5d388f5923809a44f6b545",
+    "scope": "Check wind-slope normals against a double precision plane-wave model.\n\nThe lattice samples the full periodic square. All tested modes have distinct,\nnon-opposite residues and no DC or Nyquist component. Hence the spatial mean\nof squared slopes is independently measurable without fitting any phases.\n"
+  },
+  "controls": {
+    "sun": 0.6776890754699707,
+    "fft": 0.6706936359405518,
+    "zero": 0.0,
+    "waves-off": 0.0,
+    "detail-off": 0.0,
+    "disabled": 0.0,
+    "rain": 0.0,
+    "moon": 0.0,
+    "horizon": 0.0,
+    "fft-rain": 0.0,
+    "fft-moon": 0.0,
+    "fft-zero": 0.0
+  },
+  "motion": {
+    "scope": "Follow moving analytic water through a fixed perspective highlight crop.\n\nTwelve 30 Hz samples per light direction. Real water capture, composite1\nand final run on a horizontal test plane over a plain linear background.\nNo bloom, shadows or SSR. This is a subsecond synthetic motion test, not\na measurement of Minecraft frame time.\n",
+    "size": [
+      96,
+      144
+    ],
+    "fov_y": 78.0,
+    "full_height": 720,
+    "eye_m": 1.8,
+    "times_s": [
+      17.375,
+      17.408333333333335,
+      17.441666666666666,
+      17.475,
+      17.508333333333333,
+      17.541666666666668,
+      17.575,
+      17.608333333333334,
+      17.641666666666666,
+      17.675,
+      17.708333333333332,
+      17.741666666666667
+    ],
+    "display_region_xywh": [
+      16,
+      12,
+      64,
+      120
+    ],
+    "gl": {
+      "vendor": "Intel",
+      "renderer": "Intel(R) Iris(R) Xe Graphics",
+      "version": "3.3.0 - Build 31.0.101.3962",
+      "glsl_version": "3.30 - Build 31.0.101.3962",
+      "major": 3,
+      "minor": 3,
+      "profile_mask": 2,
+      "profile": "compatibility",
+      "max_texture_size": 16384,
+      "max_texture_units": 32,
+      "max_draw_buffers": 8,
+      "max_color_attachments": 8
+    },
+    "baseline": {
+      "shader_sha256": "ad5e138182ef19df146099fb38696ea92ab9592c29694c5300d054bee788db2e",
+      "angles": {
+        "15": {
+          "crest": {
+            "mean": 4.982351345486111,
+            "rms": 10.63703400920674,
+            "p99": 46.0,
+            "peak": 83.5
+          },
+          "step": {
+            "mean": 0.35957623106060604,
+            "rms": 0.7329097648993691,
+            "p99": 3,
+            "peak": 4
+          },
+          "second_difference": {
+            "mean": 0.2610807291666667,
+            "rms": 0.5113681607543955,
+            "p99": 1,
+            "peak": 2
+          },
+          "clipped_mean": 0.38475477430555555,
+          "clipped_per_frame": [
+            0.38307291666666665,
+            0.38333333333333336,
+            0.38372395833333334,
+            0.38359375,
+            0.38372395833333334,
+            0.3841145833333333,
+            0.3841145833333333,
+            0.3848958333333333,
+            0.38619791666666664,
+            0.3865885416666667,
+            0.38671875,
+            0.38697916666666665
+          ],
+          "mean_red": 201.62842881944445,
+          "shift_peak": 1,
+          "shift_over_eight": 0,
+          "shift_changed": 9,
+          "frozen_exact": true,
+          "file": "solar-motion-baseline-15.png",
+          "sha256": "94ebfa53bcaf7a40d0dee207bc7c9a3221cc0ff8b320de83113c024d5da0db9e"
+        },
+        "25": {
+          "crest": {
+            "mean": 1.1583713107638889,
+            "rms": 1.9939381605307707,
+            "p99": 8.0,
+            "peak": 11.0
+          },
+          "step": {
+            "mean": 0.4452059659090909,
+            "rms": 0.8177785990848697,
+            "p99": 3,
+            "peak": 3
+          },
+          "second_difference": {
+            "mean": 0.36450520833333333,
+            "rms": 0.6038936164590581,
+            "p99": 1,
+            "peak": 2
+          },
+          "clipped_mean": 0.16848958333333333,
+          "clipped_per_frame": [
+            0.179296875,
+            0.17708333333333334,
+            0.17473958333333334,
+            0.17317708333333334,
+            0.17122395833333334,
+            0.17005208333333333,
+            0.16783854166666667,
+            0.16575520833333332,
+            0.16354166666666667,
+            0.16119791666666666,
+            0.15989583333333332,
+            0.15807291666666667
+          ],
+          "mean_red": 218.82745225694444,
+          "shift_peak": 1,
+          "shift_over_eight": 0,
+          "shift_changed": 11,
+          "frozen_exact": true,
+          "file": "solar-motion-baseline-25.png",
+          "sha256": "ab64ab18ad8e72ff1d890cd2784692d269525cfbf2296ce4221f970392ecfec7"
+        }
+      }
+    },
+    "candidate": {
+      "shader_sha256": "d7421121279aca4f703fc0d7ce954042a6650fb97a5d388f5923809a44f6b545",
+      "angles": {
+        "15": {
+          "crest": {
+            "mean": 26.555311414930557,
+            "rms": 41.383304799449405,
+            "p99": 135.0,
+            "peak": 205.5
+          },
+          "step": {
+            "mean": 2.478125,
+            "rms": 4.6656790080395165,
+            "p99": 18,
+            "peak": 30
+          },
+          "second_difference": {
+            "mean": 0.5806770833333333,
+            "rms": 1.0271192522454895,
+            "p99": 4,
+            "peak": 9
+          },
+          "clipped_mean": 0.2777018229166667,
+          "clipped_per_frame": [
+            0.2799479166666667,
+            0.27825520833333334,
+            0.2772135416666667,
+            0.2752604166666667,
+            0.276171875,
+            0.2760416666666667,
+            0.27421875,
+            0.276171875,
+            0.27682291666666664,
+            0.2786458333333333,
+            0.279296875,
+            0.284375
+          ],
+          "mean_red": 166.99765625,
+          "shift_peak": 1,
+          "shift_over_eight": 0,
+          "shift_changed": 29,
+          "frozen_exact": true,
+          "file": "solar-motion-candidate-15.png",
+          "sha256": "0078a7473a08b4b64c92727b7934f61bb951ee73000ec2126c29a05a2cc24c14"
+        },
+        "25": {
+          "crest": {
+            "mean": 22.10478515625,
+            "rms": 37.10816635458633,
+            "p99": 137.5,
+            "peak": 184.0
+          },
+          "step": {
+            "mean": 3.4835345643939393,
+            "rms": 5.830445375485063,
+            "p99": 20,
+            "peak": 29
+          },
+          "second_difference": {
+            "mean": 0.7991927083333333,
+            "rms": 1.2559441999282186,
+            "p99": 5,
+            "peak": 10
+          },
+          "clipped_mean": 0.09771050347222222,
+          "clipped_per_frame": [
+            0.10338541666666666,
+            0.10338541666666666,
+            0.10338541666666666,
+            0.10286458333333333,
+            0.10169270833333334,
+            0.099609375,
+            0.09752604166666666,
+            0.09427083333333333,
+            0.091015625,
+            0.091015625,
+            0.09075520833333334,
+            0.09361979166666666
+          ],
+          "mean_red": 167.06463758680556,
+          "shift_peak": 1,
+          "shift_over_eight": 0,
+          "shift_changed": 36,
+          "frozen_exact": true,
+          "file": "solar-motion-candidate-25.png",
+          "sha256": "aef6e5cc3dde57c00315373a69836f03fd5aa0416c322b285bec0934cba3e227"
+        }
+      }
+    }
+  },
+  "ok": true,
+  "scope": "Filtered solar glints on recorded water, a moving plane and the inlet.\n\nUse the same archived shader tree for the paired draws in all sections.\nThe grid and motion tests isolate the highlight. The optional gallery\nincludes sky, screen reflections, bloom and the pack display transform.\n",
+  "gl": {
+    "vendor": "Intel",
+    "renderer": "Intel(R) Iris(R) Xe Graphics",
+    "version": "3.3.0 - Build 31.0.101.3962",
+    "glsl_version": "3.30 - Build 31.0.101.3962",
+    "major": 3,
+    "minor": 3,
+    "profile_mask": 2,
+    "profile": "compatibility",
+    "max_texture_size": 16384,
+    "max_texture_units": 32,
+    "max_draw_buffers": 8,
+    "max_color_attachments": 8
+  },
+  "shader_sha256": {
+    "baseline": "ad5e138182ef19df146099fb38696ea92ab9592c29694c5300d054bee788db2e",
+    "candidate": "d7421121279aca4f703fc0d7ce954042a6650fb97a5d388f5923809a44f6b545"
+  },
+  "reference_commit": "d5bf78ee1653f9e04addf5d6d65f54f89b8fe6e8"
+}

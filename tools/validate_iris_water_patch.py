@@ -658,7 +658,9 @@ SUNSET_RESOLVES = (
     | {f"inlet-legacy-{i}-composite1" for i in range(4)}
     | {f"span-{name}-resolve" for name in ("waves-off", "detail-off", "zero", "flow-off", "diagnostic")}
 )
-STEPPED_PAIRS = {"bed_motion", "reflection_edge", "creek", "analytic", "sunset"}
+WIND_RESOLVES = SUNSET_RESOLVES - {"span-waves-off-resolve", "span-detail-off-resolve"}
+SPAN_CASES = {"analytic", "sunset", "wind"}
+STEPPED_PAIRS = {"bed_motion", "reflection_edge", "creek"} | SPAN_CASES
 STEPPED_CASES = STEPPED_PAIRS | {"stepped"}
 INLET_CASES = STEPPED_CASES | {"inlet"}
 # Include the three filter-only variants that compile the shared definition
@@ -820,7 +822,7 @@ def validate_tree(location,tree,runner,cp,compiler,binary,footprint=False,worker
     matrix = shore_cases if shore else footprint_cases if footprint else cases
     if shore == "clock":
         matrix = clock_cases
-    if current in ("analytic", "sunset"):
+    if current in SPAN_CASES:
         matrix = partial(analytic_cases, candidate=location.name == "candidate")
     elif current in INLET_CASES:
         matrix = partial(inlet_cases, candidate=location.name == "candidate",
@@ -865,11 +867,16 @@ def validate_tree(location,tree,runner,cp,compiler,binary,footprint=False,worker
                       output_sha256={out.suffix[1:]: sha256(out.read_bytes()).hexdigest() for out in outputs})
         if current in INLET_CASES and not compute:
             code = outputs[-1].read_text(encoding="utf8")
-            if current in ("analytic", "sunset") and (label in ANALYTIC_FRAGMENTS or label.startswith("span-")):
-                centered = label in ANALYTIC_FRAGMENTS and (current == "sunset" or location.name == "candidate")
+            if current in SPAN_CASES and (label in ANALYTIC_FRAGMENTS or label.startswith("span-")):
+                centered = label in ANALYTIC_FRAGMENTS and (current != "analytic" or location.name == "candidate")
                 require(code.count("waterFftCenteredFootprint") == (2 if centered else 0),
                         "Unexpected analytic pixel footprint: "+label)
                 record["centered_analytic"] = centered
+            if current == "wind":
+                wind = label in WIND_RESOLVES and location.name == "candidate"
+                require(code.count("waterSunRipples") == (2 if wind else 0),
+                        "Unexpected directional ripples: "+label)
+                record["sun_ripples"] = wind
             if label == "inlet-composite1":
                 for symbol in ("waterFilteredRibbon","traceWaterRefractionPlanar","clearRow"):
                     require(symbol in code,"Missing inlet optical path: "+symbol)
@@ -1120,6 +1127,8 @@ def main(runner_type=Runner, compute_driver=None):
                        help="Compare animated foam and ripple history routes with the pre-foam-mask revision")
     focus.add_argument("--water-inlet", dest="water_current", action="store_const", const="inlet",
                        help="Compare the original planar Inlet controls to the same settings applied by hand")
+    focus.add_argument("--water-wind", dest="water_current", action="store_const", const="wind",
+                       help="Check filtered solar ripples on both analytic and FFT water")
     focus.add_argument("--water-sunset", dest="water_current", action="store_const", const="sunset",
                        help="Check directional water glints across analytic and FFT paths")
     focus.add_argument("--water-analytic", dest="water_current", action="store_const", const="analytic",
@@ -1181,6 +1190,7 @@ def main(runner_type=Runner, compute_driver=None):
             "creek": "10bc486a965ea1b30073b0e31d03105e1d6e059a",
             "analytic": "2f9371cdcca96c2e3b9513bf77885f5a06d8eff3",
             "sunset": "1b500b16ed67b4d94fb1d6e9d809d4e30c226ef0",
+            "wind": "d5bf78ee1653f9e04addf5d6d65f54f89b8fe6e8",
         }.get(args.water_current, "cab4f4b15637dbc6cbaab2c482c3098025f03e59")
     target=(ROOT/args.report).resolve()
     require(ROOT.resolve() in target.parents and not target.exists(),"Use a fresh project report")
@@ -1231,6 +1241,11 @@ def main(runner_type=Runner, compute_driver=None):
     if args.water_current == "inlet":
         info["changed_inlet_fragments"] = compare_filters(info["reference"], info["candidate"], set(), count=56)
         info["scope"] += " Includes 16 planar Inlet cases compared to the same settings applied by hand."
+    elif args.water_current == "wind":
+        info["changed_wind_resolves"] = compare_filters(
+            info["reference"], info["candidate"], WIND_RESOLVES, count=76)
+        info["scope"] += (" Wind only changes detailed directional glints. Zero amplitude retains"
+                          " its guard. Wave, detail and glint switches off preserve prior sources.")
     elif args.water_current == "sunset":
         info["changed_sunset_resolves"] = compare_filters(
             info["reference"], info["candidate"], SUNSET_RESOLVES, count=76)

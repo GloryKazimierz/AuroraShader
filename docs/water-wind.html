@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AuroraShader · 风过水面 / Wind on water</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--amber:#ffca95;--foam:#9ae8e2;--soft:#b7c6d8;--edge:#2b4055}
+body{margin:0;background:#0b1422;color:#f3f7fa;font:15px/1.65 system-ui,"Microsoft YaHei",sans-serif}
+main{max-width:1104px;padding:20px 28px;margin:auto}
+header,.bar,nav,figcaption,.steps,.range{display:flex;justify-content:space-between;align-items:center;gap:8px}
+header{font-weight:600;color:var(--foam);letter-spacing:.12em;font-size:12px}
+button{font:inherit;cursor:pointer;background:transparent;border:1px solid var(--edge);border-radius:7px;color:inherit;padding:6px 14px;line-height:1.45}
+button:focus-visible,input:focus-visible{outline:2px solid var(--foam);outline-offset:3px}
+button:hover{border-color:var(--amber)}
+button[aria-pressed=true],#play{background:var(--amber);border-color:var(--amber);color:#181321}
+h1{font-size:clamp(28px,3.4vw,38px);letter-spacing:.035em;line-height:1.2;margin:0;font-weight:600}
+h2{font-size:20px;font-weight:600;line-height:1.35;margin:0}
+p{margin:8px 0 14px;color:var(--soft)}
+.bar{margin-top:12px;flex-wrap:wrap}
+nav{gap:5px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+figure{margin:0;min-width:0}
+.shot{aspect-ratio:16/9;overflow:hidden;border-radius:7px;background:#192539}
+img{display:block;image-rendering:pixelated;width:100%;height:100%}
+.zoom .shot img{transform-origin:0 0;transform:translate(-129%,var(--y)) scale(3)}
+figcaption{font-size:14px;color:var(--amber);margin:5px 0 0}
+figure:last-child figcaption{color:var(--foam)}
+small,footer{font-size:13px;color:var(--soft)}
+.study{display:grid;grid-template-columns:.93fr 1.22fr;gap:32px;align-items:center;margin:15px 0 20px;padding-top:19px;border-top:1px solid var(--edge)}
+.strip{width:min(100%,176px);aspect-ratio:2/3;overflow:hidden;background:#162a45;border-radius:6px}
+.strip img{width:1200%;max-width:none;transform:translateX(var(--shift,0))}
+#closeups{margin:auto;gap:14px;justify-content:center;grid-template-columns:repeat(2,minmax(0,176px));width:100%}
+#closeups figcaption{margin-top:6px;font-variant-numeric:tabular-nums}
+.steps{justify-content:flex-start;margin-bottom:6px}
+#play{min-width:9.5em;font-weight:600}
+.range{gap:14px}
+input{width:100%;min-width:90px;cursor:pointer;accent-color:var(--foam)}
+output{font-variant-numeric:tabular-nums;font-size:14px;color:var(--foam);white-space:nowrap}
+footer{padding-top:14px;border-top:1px solid var(--edge)}
+@media(max-width:760px){
+ main{padding:14px}.bar{gap:12px}.study{grid-template-columns:1fr;gap:17px}
+ .study>div:last-child{grid-row:1}.pair{gap:10px}.steps{flex-wrap:wrap}figcaption{font-size:13px}
+ #closeups{max-width:350px}nav{font-size:14px}button{padding:6px 10px}
+}
+@media(max-width:540px){
+ #bay{grid-template-columns:1fr}nav{width:100%}nav button{flex:1}.bar{margin:10px 0}
+ #bay figcaption{margin-top:2px}p{font-size:14px}
+}
+</style>
+<main>
+<header>AURORASHADER / WATER <button id="lang">English</button></header>
+<div class="bar">
+<h1 data-en="Wind on water">风过水面</h1>
+<nav aria-label="太阳高度 / Elevation">
+<button id="low" aria-pressed="true">15°</button>
+<button id="high" aria-pressed="false">25°</button>
+<button id="zoom" aria-pressed="false" data-en="3× detail">放大 3 倍</button>
+</nav>
+</div>
+<p data-en="Follow the light to the right of the cabin. Four short waves break up the reflection. Both frames use the same camera, clock, sky and bloom.">看小木屋右侧的反光。四组短波把光带分成光斑。两张图使用同一视点、时间、天空和辉光设置。</p>
+<div class="pair" id="bay">
+<figure><div class="shot"><img id="old" src="images/solar-candidate-15.png" alt="旧版海湾"></div>
+<figcaption><span data-en="Previous">调整前</span><small>d5bf78e</small></figcaption></figure>
+<figure><div class="shot"><img id="new" src="images/wind-candidate-15.png" alt="新版海湾"></div>
+<figcaption><span data-en="With wind ripples">加入风纹</span><small>512 × 288</small></figcaption></figure>
+</div>
+<div class="study">
+<div id="closeups" class="pair">
+<figure><div class="strip"><img id="left" src="images/solar-motion-baseline-15.png" alt="旧版高光逐帧图"></div>
+<figcaption><span data-en="Before">调整前</span><b id="before"></b></figcaption></figure>
+<figure><div class="strip"><img id="right" src="images/solar-motion-candidate-15.png" alt="新版高光逐帧图"></div>
+<figcaption><span data-en="After">调整后</span><b id="after"></b></figcaption></figure>
+</div>
+<div>
+<h2 data-en="Twelve frames of sunlight">十二帧里的阳光</h2>
+<p data-en="This separate test follows the same patch of water. Step through both views together to see the bright crests drift. The plain background isolates direct sunlight.">这组独立测试固定水面位置，用纯色背景单独观察直射阳光。两侧同步切换，可以看到亮点怎样随波移动。</p>
+<div class="steps">
+<button id="play" data-en="Play · ⅛ speed">八倍慢放</button>
+<button id="prev" aria-label="上一帧 / Previous frame">←</button>
+<button id="next" aria-label="下一帧 / Next frame">→</button>
+</div>
+<div class="range">
+<input type="range" min="0" max="11" step="1" value="0" id="frame" aria-label="帧 / Frame">
+<output id="count" for="frame"></output>
+</div>
+<p><small data-en="Percentages show the mean share of the center crop with red at 255 over all twelve frames. Captured 1/30 s apart. No bloom or added frames.">百分比表示十二帧中，中央区域红色通道达到 255 的平均面积占比。每隔 1/30 秒采样一次，关闭辉光，未做补帧。</small></p>
+</div>
+</div>
+<footer data-en="Local GPU renders with synthetic geometry. Use the arrow keys to step. The upper scene includes screen reflections. The motion study omits them. Neither test measures gameplay FPS.">画面来自显卡渲染的合成场景。可用方向键逐帧查看。上方海湾包含屏幕空间反射，下方独立测试关闭了倒影。游戏内观感与帧率待实测。</footer>
+</main>
+<script>
+const $=id=>document.getElementById(id)
+const labels=[...document.querySelectorAll('[data-en]')]
+for(const node of labels)node.dataset.zh=node.textContent
+const saturation={15:[38.48,27.77],25:[16.85,9.77]}
+let en=false,timer=null,index=0
+function load(id,name){
+ const src = 'images/'+name+'.png'
+ $(id).src=src
+}
+function show(i){
+ index=Math.min(11,Math.max(0,i))
+ $('frame').value=index
+ $('count').value=(index+1)+' / 12  ·  '+Math.round(index*1000/30)+' ms'
+ $('closeups').style.setProperty('--shift',-index*100/12+'%')
+}
+function stop(){
+ clearInterval(timer)
+ timer=null
+ $('play').textContent=en?'Play · ⅛ speed':'八倍慢放'
+}
+function setAngle(angle){
+ stop()
+ $('low').setAttribute('aria-pressed',String(angle===15))
+ $('high').setAttribute('aria-pressed',String(angle===25))
+ $('bay').style.setProperty('--y',angle===15?'-147%':'-174%')
+ load('old','solar-candidate-'+angle)
+ load('new','wind-candidate-'+angle)
+ load('left','solar-motion-baseline-'+angle)
+ load('right','solar-motion-candidate-'+angle)
+ $('before').textContent=saturation[angle][0].toFixed(2)+'%'
+ $('after').textContent=saturation[angle][1].toFixed(2)+'%'
+}
+$('low').onclick=()=>setAngle(15)
+$('high').onclick=()=>setAngle(25)
+$('zoom').onclick=()=>$('zoom').setAttribute('aria-pressed',String($('bay').classList.toggle('zoom')))
+$('frame').oninput=e=>{stop();show(+e.target.value)}
+$('prev').onclick=()=>{stop();show(index-1)}
+$('next').onclick=()=>{stop();show(index+1)}
+$('play').onclick=()=>{
+ if(timer!==null){stop();return}
+ if(index===11)show(0)
+ $('play').textContent=en?'Pause':'暂停'
+ timer=setInterval(()=>{show(index+1);if(index===11)stop()},8000/30)
+}
+$('lang').onclick=()=>{
+ stop()
+ en=!en
+ document.documentElement.lang=en?'en':'zh-CN'
+ $('lang').textContent=en?'中文':'English'
+ for(const node of labels)node.textContent=en?node.dataset.en:node.dataset.zh
+ $('old').alt=en?'Previous inlet':'旧版海湾'
+ $('new').alt=en?'Inlet with ripples':'新版海湾'
+ $('left').alt=en?'Previous glint sequence':'旧版高光逐帧图'
+ $('right').alt=en?'Glint sequence with ripples':'新版高光逐帧图'
+}
+document.addEventListener('keydown',e=>{
+ if(e.ctrlKey||e.metaKey||e.altKey||!['ArrowLeft','ArrowRight'].includes(e.key))return
+ e.preventDefault()
+ stop()
+ show(index+(e.key==='ArrowLeft'?-1:1))
+})
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()})
+show(0)
+setAngle(15)
+</script>
+</html>
