@@ -52,6 +52,43 @@ In the full inlet, the 63 × 149 window starting at (277, 139) had 532 → 493 s
 
 At all three higher elevations, neither build clipped red in the test window. The peak aligned difference at fixed time was one code value in every case. The largest drop in mean red occurred at 35°. The crop follows the reflection and covers only a small part of the water. These measurements cannot tell us the total energy reflected by the whole lake.
 
+## 反光变暗了多少？ · Where did the light go?
+
+在[离线对照](water-wind.html)的特写里选择 **35°**，比较 12 帧的光带。再点下方第 4 和第 10 组柱子。两幅水面都能看见碎光，但红通道均值相差 65.73。只凭这一小段慢放，很难分清反光是向外铺开了，还是整体变暗了。
+
+### 看清波纹 · Local contrast
+
+用中央 64 × 120 像素做判断。取显示红通道中相隔四行的上、中、下三个值 *a*、*b*、*c*。每点计算 `abs(2b − a − c) / (2b + a + c)`，全黑时记零。先逐点计算比例，再对所有像素和帧求均值。均匀放大未饱和的数值时，分子和分母同比放大，比例不变。这个指标与上面的绝对级差互补。
+
+| 12 帧局部对比度 · Contrast | 15° | 25° | 35° | 55° | 75° |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 调整前 · Before | 2.08% | 0.35% | 0.19% | 0.11% | 0.13% |
+| 风纹版 · Ripples | 11.58% | 9.53% | 4.28% | 0.97% | 0.42% |
+
+At each elevation the camera pitches down to center the reflection. Use the five buttons in the motion study independently of the two inlet views. The percentages below each close-up now show normalized local contrast. Red clipping is listed separately. The per-pixel ratio above cancels a common gain on the displayed samples, subject to rounding and clipping. It cannot remove the influence of tone mapping.
+
+### 取样一整轮 · A full cycle
+
+[17 组同相位数据](validation/WATER_WIND_PHASES.json)以 17.375 秒为起点，在 200 秒里等距取样。两版各自的首张图与 35° 慢放的第一帧逐字节相同。17 组里，新版中央红通道均值都更低，绝对级差和局部对比度都更高。旧版红通道未达满值，新版有两次取样出现满值，累计 25 个像素样本，占 130,560 个样本的 0.019%。
+
+The 17 samples are spaced 200/17 seconds apart. Each harmonic visits 17 distinct phases, though these deterministic samples do not exhaust all possible wave combinations. Mean displayed red fell from **210.13 to 156.24**. The mean absolute crest difference rose from 0.51 to 9.09. The plotted bars are independent observations. Use the 30 Hz strip for motion.
+
+### 调色之前 · Before tone mapping
+
+[宽视野测量](validation/WATER_WIND_ENERGY.json)固定 35° 太阳高度和俯角，把视野扩到 50° × 50°。在同一张采集图上开关直射高光，相减取得线性 RGB。每个像素按覆盖的立体角加权，避免把边缘和中央像素视为等大。六组对照的采集图和关闭高光的图像都与旧版完全一致。
+
+| 线性 RGB 三通道之和的角积分 · Angular integral | 调整前 · Before | 风纹版 · Ripples | 保留比例 · Ratio |
+| --- | ---: | ---: | ---: |
+| 全窗口 · Whole window | 0.13107 | 0.08597 | 65.59% |
+| 原中央角域 · Center | 0.09205 | 0.06045 | 65.67% |
+| 其余角域 · Outside center | 0.03902 | 0.02553 | 65.41% |
+
+At samples 1, 4, 7, 10, 13 and 16 the integral fell both inside and outside the central angular region. The outer four rows and columns contributed under 0.001% of the full integral in each draw. The lower central signal cannot be explained by spreading alone. Mean peak linear red actually rose from 1.89 to 2.09.
+
+The wide view uses 192 × 192 samples. It integrates center radiance over each perspective pixel's solid angle. Its central region matches the narrow test in angular bounds, with different pixel footprints. The table compares ratios of means. It measures a finite camera view and uses an unweighted sum of linear RGB channels. It gives neither a hemispherical energy measurement nor a perceptual brightness score.
+
+两版沿用相同水面采集。风纹版用峰值补偿控制碎光过曝，代价在这六个时刻都能量到。此处记录该取舍，未再次调整着色器。
+
 ## 验证边界 · Validation
 
 - [独立计算](../tools/wind_oracle.py)覆盖 53,816 个显卡样本，包括旋转视角、跨越大坐标接缝、不同像素宽度、静止波形和时钟回绕。最大坡度误差低于 0.00001。
@@ -86,3 +123,14 @@ python -B tools/run_water_cache_msvc.py $GLHeaders wind --gallery --output ..\wi
 python -B tools/run_water_cache_msvc.py $GLHeaders wind --high-sun --output ..\wind-angles-msvc
 python -B tools/run_water_cache_msvc.py $GLHeaders wind-cost --report ..\wind-draws-msvc.json
 ```
+
+分时和宽视野测试各自从 Git 提取 `d5bf78e` 与 `1f8360e`。先创建两个空目录。The paired studies pin both shader trees. Use fresh output directories. The gallery check reads the committed PNG strips and verifies them against the reports and the displayed values.
+
+```powershell
+New-Item -ItemType Directory ..\wind-phases, ..\wind-energy
+python -B tools/solar_phases.py --report ..\wind-phases\report.json
+python -B tools/solar_energy.py --report ..\wind-energy\report.json
+python -B tools/validate_wind_gallery.py
+```
+
+MSVC 可通过 `tools/run_water_cache_msvc.py $GLHeaders` 后接 `wind-phases` 或 `wind-energy` 调用，报告路径参数相同。For MSVC use the same two suite names and separate output paths.

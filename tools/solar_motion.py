@@ -50,24 +50,30 @@ def programs(runner,vertex,speed):
             runner.pair('composite1',config),runner.pair('final',config))
 
 
-def draw(runner,pairs,pitch,seconds,shift=0,light_altitude=None):
-    capture,resolve,final = pairs
-    u = camera(pitch,seconds,shift,light_altitude)
+def receiver_inputs(runner,capture,u,width,height):
+    """Capture water over a constant background for display and linear tests."""
     inputs = [('gtexture',[[(.15,.34,.42,.55)]],'RGBA32F'),('lightmap',[[(1.,)*4]],'RGBA32F')]
     inputs.extend((n,[[(1.,0.,0.,0.)]],'R32F') for n in ('colortex5','colortex6','depthtex1'))
-    surface = runner.render('Motion capture',capture,W,H,inputs,u,
+    surface = runner.render('Motion capture',capture,width,height,inputs,u,
                             optional={k for k,_,_ in inputs+u},
                             extra_targets=((1,1,'RGBA32F'),(2,2,'RGBA8')),read_target=1)
     require(all(0.<p[3]<1. and abs(math.hypot(*p[:3])-1.)<.001
                 for row in surface for p in row),'Missing water plane')
     def flat(rgba):
-        return [[rgba]*W]*H
+        return [[rgba]*width]*height
     depth = [[(p[3],0.,0.,1.) for p in row] for row in surface]
     images = dict(colortex7=surface,depthtex0=depth,colortex0=flat((.011,.029,.072,.5)),
                   colortex8=flat((1/255.,0.,1.,0.)),colortex5=flat((0.,)*4),
                   colortex9=flat((-1.,0.,0.,1.)),colortex6=flat((1.,0.,0.,1.)),
                   depthtex1=flat((1.,0.,0.,1.)))
     textures = [(n,img,FORMATS[n]) for n,img in images.items()]
+    return textures
+
+
+def draw(runner,pairs,pitch,seconds,shift=0,light_altitude=None):
+    capture,resolve,final = pairs
+    u = camera(pitch,seconds,shift,light_altitude)
+    textures = receiver_inputs(runner,capture,u,W,H)
     optional = {k for k,_,_ in textures+u}
     optional -= {'colortex0','colortex7','colortex8','depthtex0','shadowLightPosition'}
     hdr = runner.render('Motion glint',resolve,W,H,textures,u,optional=optional)

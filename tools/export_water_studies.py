@@ -19,9 +19,9 @@ SOLAR = ('water-sunset-candidate', *(f'solar-{version}-{angle}'
          if (version,angle)!=('baseline',5)))
 
 
-WIND = tuple(name for angle in (15,25) for name in (
-    f'solar-candidate-{angle}',f'wind-candidate-{angle}',
-    f'solar-motion-baseline-{angle}',f'solar-motion-candidate-{angle}'))
+WIND = (*(f'{tag}-candidate-{angle}' for tag in ('solar','wind') for angle in (15,25)),
+        *(f'solar-motion-{tag}-{angle}' for tag in ('baseline','candidate') for angle in (15,25,35,55,75)),
+        'phase-baseline-35-17','phase-candidate-35-17')
 
 
 def embed(viewer, names):
@@ -35,7 +35,7 @@ def embed(viewer, names):
     html = re.sub(r'<a href="WATER_REFLECTION_EDGE.md".*?</a>', '', html)
     html, count = re.subn(r' src="images/[^"]+\.png"', '', html)
     html, dynamic = re.subn(r"const src\s*=\s*('images/[^\n]+?\.png')", r"const src = assets[\1]", html)
-    expected = {'water-wind':4, 'water-glint':3}.get(viewer,2)
+    expected = {'water-wind':6, 'water-glint':3}.get(viewer,2)
     if count!=expected or dynamic!=1 or html.count('<script>')!=1 or 'href=' in html:
         raise ValueError('Viewer asset contract changed in '+viewer)
     script = '<script>const assets = '+json.dumps(images)+'</script><script>'

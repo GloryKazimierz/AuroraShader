@@ -30,21 +30,38 @@ small,footer{font-size:13px;color:var(--soft)}
 .study{display:grid;grid-template-columns:.93fr 1.22fr;gap:32px;align-items:center;margin:15px 0 20px;padding-top:19px;border-top:1px solid var(--edge)}
 .strip{width:min(100%,176px);aspect-ratio:2/3;overflow:hidden;background:#162a45;border-radius:6px}
 .strip img{width:1200%;max-width:none;transform:translateX(var(--shift,0))}
-#closeups{margin:auto;gap:14px;justify-content:center;grid-template-columns:repeat(2,minmax(0,176px));width:100%}
-#closeups figcaption{margin-top:6px;font-variant-numeric:tabular-nums}
+.study .closeups{margin:auto;gap:14px;justify-content:center;grid-template-columns:repeat(2,minmax(0,176px));width:100%}
+.closeups figcaption{margin-top:6px;font-variant-numeric:tabular-nums}
 .steps{justify-content:flex-start;margin-bottom:6px}
 #play{min-width:9.5em;font-weight:600}
 .range{gap:14px}
 input{width:100%;min-width:90px;cursor:pointer;accent-color:var(--foam)}
 output{font-variant-numeric:tabular-nums;font-size:14px;color:var(--foam);white-space:nowrap}
 footer{padding-top:14px;border-top:1px solid var(--edge)}
+#angles{display:flex;gap:6px;margin-top:10px}
+.readings{display:grid;grid-template-columns:auto 1fr 1fr;gap:1px 10px;font-size:14px;margin-top:11px;font-variant-numeric:tabular-nums}
+.readings span:nth-child(3n+2),.old{color:var(--amber)}
+.readings span:nth-child(3n),.current{color:var(--foam)}
+.readings span:nth-child(3n+2),.readings span:nth-child(3n){text-align:right}
+details{font-size:13px;color:var(--soft);margin-top:7px}
+summary{cursor:pointer}
+#phases .strip img{width:1700%}
+.bars{display:flex;gap:1px;height:115px;margin-top:4px;border-bottom:1px solid var(--edge)}
+.bars button{padding:0;border:0;background:transparent;flex:1;display:flex;align-items:end;justify-content:center;gap:2px;min-width:0;border-radius:4px 4px 0 0}
+.bars button[aria-pressed=true]{background:#34465b;box-shadow:0 2px var(--foam)}
+.bars button:hover{background:#253b50}
+.bars i{width:31%;background:var(--amber);border-radius:2px 2px 0 0}
+.bars i+i{background:var(--foam)}
+.axis{display:flex;justify-content:space-between;gap:6px;font-size:13px;margin:7px 0;color:var(--soft)}
+.scale{display:flex;gap:14px;flex-wrap:wrap}
+.scale small{margin-left:auto}
 @media(max-width:760px){
  main{padding:14px}.bar{gap:12px}.study{grid-template-columns:1fr;gap:17px}
  .study>div:last-child{grid-row:1}.pair{gap:10px}.steps{flex-wrap:wrap}figcaption{font-size:13px}
- #closeups{max-width:350px}nav{font-size:14px}button{padding:6px 10px}
+ .study .closeups{max-width:350px}nav{font-size:14px}button{padding:6px 10px}
 }
 @media(max-width:540px){
- #bay{grid-template-columns:1fr}nav{width:100%}nav button{flex:1}.bar{margin:10px 0}
+ #bay{grid-template-columns:1fr}nav{width:100%}nav button{flex:1}#angles button{flex:1;padding:6px 2px}.readings{font-size:13px}.bars{height:94px}.bars button{gap:1px}.bar{margin:10px 0}
  #bay figcaption{margin-top:2px}p{font-size:14px}
 }
 </style>
@@ -58,7 +75,7 @@ footer{padding-top:14px;border-top:1px solid var(--edge)}
 <button id="zoom" aria-pressed="false" data-en="3× detail">放大 3 倍</button>
 </nav>
 </div>
-<p data-en="Follow the light to the right of the cabin. Four short waves break up the reflection. Both frames use the same camera, clock, sky and bloom.">看小木屋右侧的反光。四组短波把光带分成光斑。两张图使用同一视点、时间、天空和辉光设置。</p>
+<p data-en="Follow the light to the right of the cabin. Four short waves break up the reflection. Both views use the same camera, clock, sky and bloom. These controls only change the inlet.">看小木屋右侧的反光。四组短波把光带分成光斑。两张图使用同一视点、时间、天空和辉光设置。上方按钮只切换海湾。</p>
 <div class="pair" id="bay">
 <figure><div class="shot"><img id="old" src="images/solar-candidate-15.png" alt="旧版海湾"></div>
 <figcaption><span data-en="Previous">调整前</span><small>d5bf78e</small></figcaption></figure>
@@ -66,7 +83,7 @@ footer{padding-top:14px;border-top:1px solid var(--edge)}
 <figcaption><span data-en="With wind ripples">加入风纹</span><small>512 × 288</small></figcaption></figure>
 </div>
 <div class="study">
-<div id="closeups" class="pair">
+<div id="closeups" class="pair closeups">
 <figure><div class="strip"><img id="left" src="images/solar-motion-baseline-15.png" alt="旧版高光逐帧图"></div>
 <figcaption><span data-en="Before">调整前</span><b id="before"></b></figcaption></figure>
 <figure><div class="strip"><img id="right" src="images/solar-motion-candidate-15.png" alt="新版高光逐帧图"></div>
@@ -74,7 +91,8 @@ footer{padding-top:14px;border-top:1px solid var(--edge)}
 </div>
 <div>
 <h2 data-en="Twelve frames of sunlight">十二帧里的阳光</h2>
-<p data-en="This separate test follows the same patch of water. Step through both views together to see the bright crests drift. The plain background isolates direct sunlight.">这组独立测试固定水面位置，用纯色背景单独观察直射阳光。两侧同步切换，可以看到亮点怎样随波移动。</p>
+<div id="angles" role="group" aria-label="特写角度 / Test angle"><button data-angle="15">15°</button><button data-angle="25">25°</button><button data-angle="35">35°</button><button data-angle="55">55°</button><button data-angle="75">75°</button></div>
+<p data-en="Tilt the camera down as the sun rises to keep the reflection centered. Each angle has its own 12 frames, sampled at 30 Hz without bloom.">这个特写单独调节角度。太阳越高，镜头越朝下，反光始终居中。每个角度连续采集 12 帧，间隔 1/30 秒，关闭辉光。</p>
 <div class="steps">
 <button id="play" data-en="Play · ⅛ speed">八倍慢放</button>
 <button id="prev" aria-label="上一帧 / Previous frame">←</button>
@@ -84,16 +102,40 @@ footer{padding-top:14px;border-top:1px solid var(--edge)}
 <input type="range" min="0" max="11" step="1" value="0" id="frame" aria-label="帧 / Frame">
 <output id="count" for="frame"></output>
 </div>
-<p><small data-en="Percentages show the mean share of the center crop with red at 255 over all twelve frames. Captured 1/30 s apart. No bloom or added frames.">百分比表示十二帧中，中央区域红色通道达到 255 的平均面积占比。每隔 1/30 秒采样一次，关闭辉光，未做补帧。</small></p>
+<div class="readings">
+<small data-en="12-frame mean">12 帧均值</small><span data-en="Before">调整前</span><span data-en="After">调整后</span>
+<span data-en="Local contrast">局部对比度</span><span id="contrast0"></span><span id="contrast1"></span>
+<span data-en="Mean red">红通道均值</span><span id="red0"></span><span id="red1"></span>
+<span data-en="Red at 255">红通道满值占比</span><span id="clip0"></span><span id="clip1"></span>
+</div>
+<details><summary data-en="How to read the numbers">怎样读这些数据</summary>
+<span data-en="The percentages under each pair are local contrast. We compare each red value with the mean four rows above and below, divide the absolute difference by their sum and average the ratios in the central 64 × 120 pixels. All three measurements use displayed red codes (0–255).">两组特写下方的百分比都是局部对比度。取红通道数值，与上下各隔 4 行的两点均值作比较，用绝对差除以两者之和，再对中央 64 × 120 区域求平均。三项数值都来自显示红通道（0–255）。</span>
+</details>
 </div>
 </div>
-<footer data-en="Local GPU renders with synthetic geometry. Use the arrow keys to step. The upper scene includes screen reflections. The motion study omits them. Neither test measures gameplay FPS.">画面来自显卡渲染的合成场景。可用方向键逐帧查看。上方海湾包含屏幕空间反射，下方独立测试关闭了倒影。游戏内观感与帧率待实测。</footer>
+<div class="study">
+<div id="phases" class="pair closeups">
+<figure><div class="strip"><img id="phaseA" src="images/phase-baseline-35-17.png" alt="旧版分时采样"></div>
+<figcaption><span data-en="Before">调整前</span><b id="local0"></b></figcaption></figure>
+<figure><div class="strip"><img id="phaseB" src="images/phase-candidate-35-17.png" alt="风纹版分时采样"></div>
+<figcaption><span data-en="After">调整后</span><b id="local1"></b></figcaption></figure>
+</div>
+<div>
+<h2 data-en="35° across one wave cycle">35° 下的一轮波浪</h2>
+<p data-en="Select a pair of bars to see that instant. The 17 samples are about 11.76 seconds apart. At every sample the central reflection has a lower mean red value and stronger local contrast.">点选一组柱子查看当时的水面。200 秒内均匀采样 17 次，间隔约 11.76 秒。每个时刻，光带中央的红通道均值都降低了，局部对比度都提高了。</p>
+<div class="scale"><b class="old" id="value0"></b><b class="current" id="value1"></b><small data-en="Mean red · 0–255">红通道均值 · 0–255</small></div>
+<div class="bars" id="bars" role="group" aria-label="采样点 / Samples"></div>
+<div class="axis"><span data-en="Sample">采样点</span><output id="cursor"></output><span data-en="Cycle time">周期内时间</span></div>
+<small data-en="The first sample matches frame one at 35° above. Bars show separate samples in capture order. The last sample wraps through zero.">第一个采样点与上方 35° 的第一帧相同。各组按取样顺序排列，最后一次跨过了周期零点。图片下方为当次的局部对比度。</small>
+</div>
+</div>
+<footer data-en="Local GPU renders with synthetic geometry. Use the arrow keys on each control. The upper scene includes screen reflections. The motion study omits them. Neither test measures gameplay FPS.">画面来自显卡渲染的合成场景。可用方向键切换帧、角度或采样点。上方海湾包含屏幕空间反射，下方独立测试关闭了倒影。游戏内观感与帧率待实测。</footer>
 </main>
 <script>
 const $=id=>document.getElementById(id)
 const labels=[...document.querySelectorAll('[data-en]')]
 for(const node of labels)node.dataset.zh=node.textContent
-const saturation={15:[38.48,27.77],25:[16.85,9.77]}
+const study={"angles":{"15":[[2.08,201.63,38.48],[11.58,167.0,27.77]],"25":[[0.35,218.83,16.85],[9.53,167.06,9.77]],"35":[[0.19,209.63,0.0],[4.28,147.81,0.0]],"55":[[0.11,163.48,0.0],[0.97,158.3,0.0]],"75":[[0.13,140.34,0.0],[0.42,113.64,0.0]]},"phases":[[17.38,[0.19,209.69,0.0],[4.33,144.1,0.0]],[29.14,[0.11,200.93,0.0],[4.1,134.13,0.0]],[40.9,[0.14,210.05,0.0],[3.45,160.74,0.0]],[52.67,[0.13,198.62,0.0],[4.05,118.87,0.0]],[64.43,[0.13,223.94,0.0],[4.57,146.02,0.0]],[76.2,[0.13,214.17,0.0],[3.46,164.36,0.0]],[87.96,[0.1,211.21,0.0],[3.08,172.45,0.3]],[99.73,[0.13,205.97,0.0],[4.35,133.13,0.0]],[111.49,[0.14,203.98,0.0],[3.19,154.22,0.0]],[123.26,[0.11,221.36,0.0],[3.26,184.6,0.0]],[135.02,[0.15,210.43,0.0],[4.17,152.42,0.0]],[146.79,[0.09,214.26,0.0],[2.84,162.19,0.03]],[158.55,[0.16,206.1,0.0],[3.02,175.72,0.0]],[170.32,[0.11,203.41,0.0],[3.44,163.27,0.0]],[182.08,[0.13,216.46,0.0],[4.57,155.0,0.0]],[193.85,[0.12,202.57,0.0],[2.81,166.57,0.0]],[5.61,[0.11,219.15,0.0],[2.93,168.25,0.0]]]}
 let en=false,timer=null,index=0
 function load(id,name){
  const src = 'images/'+name+'.png'
@@ -117,10 +159,49 @@ function setAngle(angle){
  $('bay').style.setProperty('--y',angle===15?'-147%':'-174%')
  load('old','solar-candidate-'+angle)
  load('new','wind-candidate-'+angle)
- load('left','solar-motion-baseline-'+angle)
- load('right','solar-motion-candidate-'+angle)
- $('before').textContent=saturation[angle][0].toFixed(2)+'%'
- $('after').textContent=saturation[angle][1].toFixed(2)+'%'
+}
+const angleButtons=[...document.querySelectorAll('#angles button')]
+function choose(degrees){
+ stop()
+ for(const button of angleButtons)button.setAttribute('aria-pressed',String(+button.dataset.angle===degrees))
+ load('left','solar-motion-baseline-'+degrees)
+ load('right','solar-motion-candidate-'+degrees)
+ study.angles[degrees].forEach(([contrast,red,full],i)=>{
+  $('contrast'+i).textContent=contrast.toFixed(2)+'%'
+  $('red'+i).textContent=red.toFixed(2)
+  $('clip'+i).textContent=full.toFixed(2)+'%'
+  $(i?'after':'before').textContent=$('contrast'+i).textContent
+ })
+}
+for(const button of angleButtons)button.onclick=()=>choose(+button.dataset.angle)
+const bars=$('bars')
+let selected=0
+study.phases.forEach(([seconds,a,b],i)=>{
+ const button=document.createElement('button')
+ for(const values of [a,b]){
+  const bar=document.createElement('i')
+  bar.style.height=(100*values[1]/255)+'%'
+  button.append(bar)
+ }
+ button.onclick=()=>pick(i)
+ bars.append(button)
+})
+function pick(position){
+ selected=Math.min(16,Math.max(0,position))
+ const [time,a,b]=study.phases[selected]
+ $('phases').style.setProperty('--shift',-selected*100/17+'%')
+ $('cursor').value=(selected+1)+' / 17  ·  '+time.toFixed(2)+' s'
+ $('value0').textContent=(en?'Before ':'调整前 ')+a[1].toFixed(2)
+ $('value1').textContent=(en?'After ':'调整后 ')+b[1].toFixed(2)
+ $('local0').textContent=a[0].toFixed(2)+'%'
+ $('local1').textContent=b[0].toFixed(2)+'%'
+ study.phases.forEach(([t,old,now],i)=>{
+  const btn=bars.children[i]
+  btn.setAttribute('aria-pressed',String(i===selected))
+  btn.tabIndex=i===selected?0:-1
+  btn.title=(en?'Sample ':'采样点 ')+(i+1)+' · '+t.toFixed(2)+' s · '+old[1].toFixed(2)+' → '+now[1].toFixed(2)
+  btn.setAttribute('aria-label',btn.title)
+ })
 }
 $('low').onclick=()=>setAngle(15)
 $('high').onclick=()=>setAngle(25)
@@ -144,15 +225,29 @@ $('lang').onclick=()=>{
  $('new').alt=en?'Inlet with ripples':'新版海湾'
  $('left').alt=en?'Previous glint sequence':'旧版高光逐帧图'
  $('right').alt=en?'Glint sequence with ripples':'新版高光逐帧图'
+ $('phaseA').alt=en?'Previous phase samples':'旧版分时采样'
+ $('phaseB').alt=en?'Phase samples with ripples':'风纹版分时采样'
+ pick(selected)
 }
 document.addEventListener('keydown',e=>{
  if(e.ctrlKey||e.metaKey||e.altKey||!['ArrowLeft','ArrowRight'].includes(e.key))return
  e.preventDefault()
  stop()
- show(index+(e.key==='ArrowLeft'?-1:1))
+ const d=e.key==='ArrowLeft'?-1:1
+ if(e.target.closest('#bars')){pick(selected+d);bars.children[selected].focus()}
+ else if(e.target.closest('#angles')){
+  const pos=angleButtons.indexOf(e.target)
+  const to=angleButtons[Math.max(0,Math.min(angleButtons.length-1,pos+d))]
+  to.focus()
+  to.click()
+ }else show(index+d)
 })
 document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()})
 show(0)
 setAngle(15)
+choose(15)
+load('phaseA','phase-baseline-35-17')
+load('phaseB','phase-candidate-35-17')
+pick(0)
 </script>
 </html>

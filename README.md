@@ -6,7 +6,7 @@ AuroraShader pairs azure days, coral sunsets and indigo nights with world-anchor
 
 [![Moonlit Inlet at the rocky shore, rendered on the GPU](docs/images/water-reflection-edge-cove.png)](docs/WATER_REFLECTION_EDGE.md)
 
-[风过水面 · Wind on water](docs/WATER_WIND.md) · [同步慢放 · Slow motion](docs/water-wind.html). Choose **25°** to see the broad reflection separate into moving highlights. Use the arrow keys to compare twelve paired frames, or select **Play** to watch them at one eighth speed.
+[风过水面 · Wind on water](docs/WATER_WIND.md) · [同步慢放 · Slow motion](docs/water-wind.html). 在特写中切换五种角度，点选下方柱子查看 35° 的 17 组实测画面。Select **25°** in the motion study and play at one eighth speed to see the reflection break into moving highlights. The 35° chart compares 17 separate moments across one wave cycle.
 
 [落日碎金 · Flecks of gold](docs/WATER_SUNSET.md) · [五个太阳高度 · Five sun angles](docs/water-sunset.html). Choose **5°** and **3× detail** in the local comparison. The low sun leaves a broken copper reflection on the water, while the cabin light and the moon keep their previous brightness.
 
