@@ -644,7 +644,15 @@ CREEK_CAPTURES = {
     "high-water", "ultra-water", "coastal-water", "aurora-water", "untiled-water",
     "disabled-water", "inlet-gbuffers_water", "inlet-no-images-gbuffers_water",
 }
-STEPPED_PAIRS = {"bed_motion", "reflection_edge", "creek"}
+ANALYTIC_FRAGMENTS = (
+    {f"{name}-{stage}" for name in ("coastal", "high", "untiled", "disabled")
+                       for stage in ("water", "resolve")}
+    | {"filter-march", "filter-rgb", "inlet-no-images-gbuffers_water", "inlet-no-images-composite1"}
+    | {f"span-{name}-{stage}" for name in ("zero", "flow-off", "diagnostic")
+                              for stage in ("water", "resolve")}
+    | {"span-glint-off-water"}
+)
+STEPPED_PAIRS = {"bed_motion", "reflection_edge", "creek", "analytic"}
 STEPPED_CASES = STEPPED_PAIRS | {"stepped"}
 INLET_CASES = STEPPED_CASES | {"inlet"}
 # Include the three filter-only variants that compile the shared definition
@@ -765,6 +773,18 @@ def compare_footprint(reference, candidate):
     return sorted(expected)
 
 
+def analytic_cases(tree, *, candidate):
+    yield from inlet_cases(tree,candidate=candidate,stepped=True,bed_motion=True)
+    base = dict(load_profiles(tree)["WATER_MEDIUM"], IRIS_FEATURE_PER_BUFFER_BLENDING=True,
+                IRIS_FEATURE_COMPUTE_SHADERS=True, IRIS_FEATURE_CUSTOM_IMAGES=True)
+    for label,settings in (("waves-off",dict(WATER_WAVES=0)), ("detail-off",dict(WATER_SURFACE_DETAIL=0)),
+                           ("zero",dict(WATER_WAVE_STRENGTH=0.0)), ("flow-off",dict(WATER_FLOW=0)),
+                           ("glint-off",dict(WATER_CELESTIAL_GLINT=0)), ("diagnostic",dict(WATER_DIAGNOSTIC=5))):
+        options = dict(base,**settings)
+        yield f"span-{label}-water","gbuffers_water","GBUFFERS_AND_SHADOW","sodium",options
+        yield f"span-{label}-resolve","composite1","COMPOSITE_AND_FINAL","graphics",options
+
+
 def link_batches(location, runner, pairs, workers):
     # A single large matrix can exceed the harness deadline on integrated
     # graphics. Give every batch a fresh GL context and the same timeout.
@@ -794,7 +814,9 @@ def validate_tree(location,tree,runner,cp,compiler,binary,footprint=False,worker
     matrix = shore_cases if shore else footprint_cases if footprint else cases
     if shore == "clock":
         matrix = clock_cases
-    if current in INLET_CASES:
+    if current == "analytic":
+        matrix = partial(analytic_cases, candidate=location.name == "candidate")
+    elif current in INLET_CASES:
         matrix = partial(inlet_cases, candidate=location.name == "candidate",
                          stepped=current != "inlet", bed_motion=current in STEPPED_PAIRS)
     elif current in WINDOW_CHECKS:
@@ -837,6 +859,11 @@ def validate_tree(location,tree,runner,cp,compiler,binary,footprint=False,worker
                       output_sha256={out.suffix[1:]: sha256(out.read_bytes()).hexdigest() for out in outputs})
         if current in INLET_CASES and not compute:
             code = outputs[-1].read_text(encoding="utf8")
+            if current == "analytic" and (label in ANALYTIC_FRAGMENTS or label.startswith("span-")):
+                centered = label in ANALYTIC_FRAGMENTS and location.name == "candidate"
+                require(code.count("waterFftCenteredFootprint") == (2 if centered else 0),
+                        "Unexpected analytic pixel footprint: "+label)
+                record["centered_analytic"] = centered
             if label == "inlet-composite1":
                 for symbol in ("waterFilteredRibbon","traceWaterRefractionPlanar","clearRow"):
                     require(symbol in code,"Missing inlet optical path: "+symbol)
@@ -1087,6 +1114,8 @@ def main(runner_type=Runner, compute_driver=None):
                        help="Compare animated foam and ripple history routes with the pre-foam-mask revision")
     focus.add_argument("--water-inlet", dest="water_current", action="store_const", const="inlet",
                        help="Compare the original planar Inlet controls to the same settings applied by hand")
+    focus.add_argument("--water-analytic", dest="water_current", action="store_const", const="analytic",
+                       help="Verify six-wave capture and glint sampling plus disabled controls")
     focus.add_argument("--water-creek", dest="water_current", action="store_const", const="creek",
                        help="Verify near-axis current captures and unchanged bypass paths")
     focus.add_argument("--water-reflection-edge", dest="water_current", action="store_const", const="reflection_edge",
@@ -1142,6 +1171,7 @@ def main(runner_type=Runner, compute_driver=None):
             "bed_motion": "97eb49ba2d7e06a5d28f178165c101df80ff13b7",
             "reflection_edge": "3dbc280f64181789884db92c2a9e4b7f03641fdd",
             "creek": "10bc486a965ea1b30073b0e31d03105e1d6e059a",
+            "analytic": "2f9371cdcca96c2e3b9513bf77885f5a06d8eff3",
         }.get(args.water_current, "cab4f4b15637dbc6cbaab2c482c3098025f03e59")
     target=(ROOT/args.report).resolve()
     require(ROOT.resolve() in target.parents and not target.exists(),"Use a fresh project report")
@@ -1192,6 +1222,12 @@ def main(runner_type=Runner, compute_driver=None):
     if args.water_current == "inlet":
         info["changed_inlet_fragments"] = compare_filters(info["reference"], info["candidate"], set(), count=56)
         info["scope"] += " Includes 16 planar Inlet cases compared to the same settings applied by hand."
+    elif args.water_current == "analytic":
+        info["changed_analytic_fragments"] = compare_filters(
+            info["reference"], info["candidate"], ANALYTIC_FRAGMENTS, count=76)
+        info["scope"] += (" Includes analytic controls for waves, detail, zero strength, flow,"
+                          " glint and diagnostic 5. Zero strength retains the guard in source."
+                          " FFT programs and native wave readbacks must stay identical.")
     elif args.water_current == "creek":
         info["changed_creek_captures"] = compare_filters(
             info["reference"], info["candidate"], CREEK_CAPTURES, count=64)

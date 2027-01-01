@@ -7,7 +7,8 @@
 #define AURORA_WATER_GLINT_ACTIVE
 #include "/lib/water_glint_model.glsl"
 #include "/lib/water_fft_dynamics.glsl"
-#ifdef AURORA_WATER_FFT_ACTIVE
+#if WATER_WAVES == 1 && WATER_SURFACE_DETAIL == 1
+#define AURORA_WATER_CENTERED_GLINT
 #include "/lib/water_fft_footprint.glsl"
 #endif
 #include "/lib/water_interface_lighting.glsl"
@@ -48,8 +49,8 @@ vec3 applyWaterGlint(vec3 scene,ivec2 pixel,ivec2 size) {
     // Even the widest calibrated lobe is negligible outside this range.
     if(nh<=.70) return scene;
     vec2 dx,dy;
-#ifdef AURORA_WATER_FFT_ACTIVE
-    // Match the visible normal's centered pixel width. Retain the legacy
+#ifdef AURORA_WATER_CENTERED_GLINT
+    // Match the centered pixel width on flat water. Retain the legacy
     // plane query for unsupported projections and near-horizon cases.
     // A tilted top can face the viewer above eye level. The old plane
     // query rejected those points; never create a horizontal glint there.

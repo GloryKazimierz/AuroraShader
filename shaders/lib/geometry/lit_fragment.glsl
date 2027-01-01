@@ -6,8 +6,13 @@
 #endif
 #ifdef APPLY_WATER_STYLE
 #include "/lib/water.glsl"
-#ifdef AURORA_WATER_FFT_ACTIVE
+// Both spectral and analytic waves use the same projected pixel on
+// horizontal water. Keep the original derivatives for non-optical packs.
+#if defined(AURORA_WATER_FFT_ACTIVE) || defined(AURORA_WATER_OPTICS_ACTIVE)
+#if WATER_WAVES == 1 && WATER_SURFACE_DETAIL == 1
+#define AURORA_WATER_CENTERED_CAPTURE
 #include "/lib/water_fft_footprint.glsl"
+#endif
 #endif
 #include "/lib/water_debug_capture.glsl"
 #include "/lib/water_interaction_settings.glsl"
@@ -89,12 +94,12 @@ void main() {
     // this before alpha discard and every material/environment/reflection gate.
     vec2 waterScreenUV = gl_FragCoord.xy / vec2(viewWidth, viewHeight);
     vec3 waterViewPosition = reconstructViewPosition(waterScreenUV, gl_FragCoord.z);
-#if defined(AURORA_WATER_FLOW_ACTIVE) || defined(AURORA_WATER_FFT_ACTIVE)
+#if defined(AURORA_WATER_FLOW_ACTIVE) || defined(AURORA_WATER_CENTERED_CAPTURE)
     vec3 flowDx = mat3(gbufferModelViewInverse) * dFdx(waterViewPosition);
     vec3 flowDy = mat3(gbufferModelViewInverse) * dFdy(waterViewPosition);
     waterWorldDx = flowDx.xz;
     waterWorldDy = flowDy.xz;
-#ifdef AURORA_WATER_FFT_ACTIVE
+#ifdef AURORA_WATER_CENTERED_CAPTURE
     // Only horizontal sheets have the same plane in capture and resolve.
     // Keep raw derivatives for currents and waterfalls. For the flatness
     // test use interpolated reciprocal clip W: differencing reconstructed

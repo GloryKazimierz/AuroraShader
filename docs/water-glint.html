@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AuroraShader · 余晖 / Afterglow</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#0c101c;color:#f8f2ea;font:15px/1.6 system-ui,"Microsoft YaHei",sans-serif}
+main{max-width:1032px;margin:auto;padding:20px 24px}
+header,.line,nav,figcaption{display:flex;align-items:center;justify-content:space-between;gap:10px}
+header{font:600 12px ui-monospace,monospace;letter-spacing:.12em;color:#ffc098}
+button{border:1px solid #4d5066;border-radius:20px;color:#eee5df;padding:6px 16px;background:transparent;cursor:pointer;font:inherit}
+button[aria-pressed=true]{background:#ffc098;color:#1b1321;border-color:#ffc098}
+button:hover{border-color:#ffe2ca}
+button:focus-visible{outline:2px solid #8df4ed;outline-offset:3px}
+h1{font-size:clamp(28px,3.3vw,40px);font-weight:600;letter-spacing:.03em;line-height:1.2;margin:.6em 0 .4em}
+p{color:#c4c5d6;margin:8px 0 16px}
+.overview{display:grid;grid-template-columns:1.16fr 1fr;gap:32px;align-items:center;margin:20px 0 26px}
+#bay{width:100%;height:auto;display:block;border-radius:7px}
+figcaption{padding:7px 0;font-size:13px;color:#c6cadb}
+figure{margin:0;min-width:0}
+nav{flex-wrap:wrap;justify-content:flex-start;font-size:14px}
+h2{font-size:20px;font-weight:550;margin:10px 0}
+a{color:#ffc098}
+section{border-top:1px solid #34384d;padding:10px 0}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:14px}
+.crop{width:100%;aspect-ratio:110/63;overflow:hidden;border-radius:6px;background:#162c43}
+.crop img{display:block;width:100%;height:100%;object-fit:cover;image-rendering:pixelated}
+strong{font-size:18px;font-variant-numeric:tabular-nums;color:#ffba8e}
+#after{color:#85e2d5}
+.muted{font-size:13px;color:#a6acc0}
+footer{font-size:13px;border-top:1px solid #34384d;padding-top:14px;color:#abb3c8}
+@media(max-width:720px){
+ main{padding:15px}.overview{display:flex;flex-direction:column-reverse;gap:12px}
+ .line{align-items:start;flex-direction:column}.pair{gap:10px}
+ figcaption{flex-wrap:wrap;gap:3px}button{padding:6px 11px}.crop{aspect-ratio:60/63}
+}
+</style>
+<main>
+<header>AURORASHADER / WATER <button id="lang">English</button></header>
+<div class="overview">
+<figure>
+<img id="bay" src="images/water-sunset-candidate.png" alt="夕阳下的小木屋与海湾" width="512" height="288">
+<figcaption><span data-en="OpenGL study · Synthetic inlet">OpenGL 合成海湾</span>512 × 288</figcaption>
+</figure>
+<div>
+<span class="muted" data-en="SUN 5°  /  WATER HIGH">太阳高度 5°　/　高画质水面</span>
+<h1 data-en="Afterglow">水面上的余晖</h1>
+<p data-en="Watch the copper streak beside the cabin. A still frame changes very little. To see what happens when sampling shifts, compare the aligned strips below.">留意小屋右侧那道铜色的光。单张画面前后差别很小，采样位置移动时的变化更值得看。下方把两次采样对齐，放大了高光。</p>
+<nav id="scene" aria-label="海湾 / Inlet">
+<button aria-pressed="false" data-en="Before">旧版</button>
+<button aria-pressed="true" data-en="Centered">新版</button>
+</nav>
+</div></div>
+<section>
+<div class="line">
+<h2 data-en="Same ray, one row apart">移动一行，看同一条光线</h2>
+<nav id="frames" aria-label="取样 / Samples">
+<button aria-pressed="true" data-en="A · First">A 原位</button>
+<button aria-pressed="false" data-en="B · Shifted">B 移一行</button>
+<button id="play" aria-pressed="false" data-en="Alternate">交替看</button>
+</nav>
+</div>
+<div class="pair">
+<figure><div class="crop"><img id="left" src="images/water-glint-baseline-0.png" alt="旧版高光"></div>
+<figcaption><span data-en="Before · Peak change">旧版 · 最大变化</span> <strong>69 / 255</strong></figcaption></figure>
+<figure><div class="crop"><img id="right" src="images/water-glint-candidate-0.png" alt="新版高光"></div>
+<figcaption><span data-en="Centered · Peak change">新版 · 最大变化</span> <strong id="after">1 / 255</strong></figcaption></figure>
+</div>
+<p data-en="Use ← and → to switch samples. Look along the thin edges of the light. The camera sits 0.5 m above flat water. The sun is at 3°. Time stays fixed. A plain background isolates the glint from reflections and bloom.">用 ← 和 → 切换采样，注意光带两侧。这里单独测试高光，视点离平水面 0.5 米，太阳高度 3°。固定时间，使用纯色背景，排除倒影和辉光干扰。</p>
+<p class="muted" data-en="Each value is the largest absolute 8-bit RGB channel change between A and B over all 256 × 63 aligned pixels. The center is enlarged here. Changes above 8 fell from 15 pixels to zero.">数值取两次采样对齐后 256 × 63 像素里最大的单通道差值。这里只放大中间部分。差值超过 8 的像素从 15 个降到 0 个。</p>
+</section>
+<footer data-en="Local GPU renders with synthetic geometry. Minecraft gameplay and frame rate remain unverified.">画面来自本机显卡渲染的合成场景。Minecraft 游戏表现与帧率仍待实测。</footer>
+</main>
+<script>
+const $=id=>document.getElementById(id)
+let en=false,phase=0,timer=null
+const labels=[...document.querySelectorAll('[data-en]')]
+for (const node of labels) node.dataset.zh=node.textContent
+function load(id,name){
+ const src = 'images/water-'+name+'.png'
+ $(id).src=src
+}
+function select(id,k){
+ for (const [j,el] of [...$(id).children].slice(0,2).entries())
+  el.setAttribute('aria-pressed',String(j===k))
+}
+function inlet(k){
+ select('scene',k)
+ load('bay','sunset-'+(k?'candidate':'baseline'))
+}
+function sample(k){
+ phase=k
+ select('frames',k)
+ load('left','glint-baseline-'+k)
+ load('right','glint-candidate-'+k)
+}
+function playback(active){
+ clearInterval(timer)
+ timer=active?setInterval(()=>sample(1-phase),800):null
+ $('play').setAttribute('aria-pressed',String(active))
+ $('play').textContent=active?(en?'Pause':'暂停'):(en?'Alternate':'交替看')
+}
+for (let i=0;i<2;i++){
+ $('scene').children[i].onclick=()=>inlet(i)
+ $('frames').children[i].onclick=()=>{playback(false);sample(i)}
+}
+$('play').onclick=()=>playback(!timer)
+document.addEventListener('visibilitychange',()=>{if(document.hidden) playback(false)})
+document.addEventListener('keydown',e=>{
+ if(e.key==='ArrowLeft'||e.key==='ArrowRight'){
+  if(e.altKey||e.ctrlKey||e.metaKey)return
+  e.preventDefault()
+  playback(false)
+  sample(Number(e.key==='ArrowRight'))
+ }
+})
+$('lang').onclick=()=>{
+ en=!en
+ document.documentElement.lang=en?'en':'zh-CN'
+ $('lang').textContent=en?'中文':'English'
+ for (const node of labels)node.textContent=en?node.dataset.en:node.dataset.zh
+ $('bay').alt=en?'Cabin and inlet at dusk':'夕阳下的小木屋与海湾'
+ $('left').alt=en?'Previous highlight':'旧版高光'
+ $('right').alt=en?'Centered highlight':'新版高光'
+ playback(!!timer)
+}
+inlet(1)
+sample(0)
+</script>
+</html>

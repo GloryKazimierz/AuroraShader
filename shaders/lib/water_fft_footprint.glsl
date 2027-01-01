@@ -7,6 +7,11 @@
 bool waterFftCenteredFootprint(vec3 viewPoint, vec2 size, out vec2 dx, out vec2 dy) {
     dx = vec2(0.0);
     dy = vec2(0.0);
+#ifndef AURORA_WATER_FFT_ACTIVE
+    // Zero analytic wave height keeps the old interaction footprint
+    // and the one-sided horizon rejection in the glint pass.
+    if (WATER_WAVE_STRENGTH <= 0.0) return false;
+#endif
     mat4 p = gbufferProjectionInverse;
     // Perspective, including jitter and off-axis crops. Orthographic and
     // oblique near planes keep the caller's existing footprint. Matrix
